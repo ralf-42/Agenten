@@ -39,9 +39,9 @@ Der Kurs passt besonders für:
 - IT-Fachkräfte, die KI-Agenten in Arbeitsprozesse einordnen möchten,
 - fortgeschrittene GenAI-Anwenderinnen und -Anwender, die von Prompts und Chains zu kontrollierten Workflows wechseln wollen.
 
-Hilfreich sind sichere Grundlagen in Python, Jupyter/Colab und API-Nutzung.
+Vorausgesetzt sind gute Python-Grundlagen — Funktionen, Klassen, Decorators, Type Hints und `try/except` — sowie AI- und API-Basics: LLM, Tokens, Requests, Responses und JSON. Hilfreich sind sichere Grundlagen in Jupyter und Colab.
 
-Der Kurs baut auf dem GenAI-Kurs auf. Wer Prompting, Modellaufrufe, Chains, RAG und strukturierte Ausgaben kennt, kann sich hier auf kontrollierte Handlung, Zustand, Tool-Auswahl, Freigabe und Evaluation konzentrieren.
+**Der GenAI-Kurs ist keine Voraussetzung.** Erste Erfahrung mit LLMs ist hilfreich, zum Beispiel aus dem Kurs „Anwendung Generativer KI": Wer Prompting, Modellaufrufe, Chains, RAG und strukturierte Ausgaben bereits kennt, kann sich hier stärker auf kontrollierte Handlung, Zustand, Tool-Auswahl, Freigabe und Evaluation konzentrieren. Die dafür nötigen Grundlagen werden im Kurs eingeführt.
 
 ## Was der Kurs vermittelt
 
@@ -56,6 +56,14 @@ Nach dem Kurs ist es möglich:
 - einen PMO-Assistenten für Meeting-Vorbereitung, Dokumentenaufbereitung, Aufgabenverfolgung sowie quellengebundene Briefings und Statusübersichten weiterzuentwickeln.
 
 Das praktische Ergebnis ist kein loses Beispielset, sondern ein **wachsendes Zielsystem**: ein Agent, der Projektmaterial durchsucht, Meeting-Briefings und Statusübersichten erstellt, offene Aufgaben strukturiert erfasst, relevante Evidenz sammelt, menschliche Freigaben einbezieht und am Ende als überprüfbarer Prototyp weitergeführt werden kann.
+
+## Einstieg: die Bausicht vor dem ersten Notebook
+
+Der erste Block am Montag stellt Ziele und Ablauf vor, richtet die Umgebung ein und grenzt Agenten von Chatbots und einzelnen Modellaufrufen ab. Die [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}) liefern dafür die Bausicht: Vier Verantwortungen und zwei Querschnitte zeigen, woraus das Zielsystem besteht, bevor das erste Notebook läuft.
+
+Dieser Einstieg beantwortet die Frage „Was ist an einem Agenten anders?" strukturell statt definitorisch — mit den vorausgesetzten Begriffen Python-Funktion, Modellaufruf und JSON, ohne Kursbegriffe vorwegzunehmen. Er erklärt außerdem, warum im ersten Block schon Tracing aktiviert wird, bevor ein Agent existiert: Beobachtung und Nachweis sind ein Querschnitt über alle Schichten, keine Abschlussstufe.
+
+Die Landkarte ist keine Baureihenfolge. Der Kurs arbeitet von innen nach außen — Werkzeuge und Agentenschleife zuerst, eigene Oberfläche und Evaluation später.
 
 ## Kursstruktur
 
@@ -111,6 +119,21 @@ Im Tag-5-Block spielen die Teilnehmenden nach Human-in-the-Loop eine KI-Delegati
 ## Kursblöcke am PMO-Assistenten
 
 Jeder Block ergänzt dasselbe Zielsystem: Tools und Prompts schaffen Handlungsmöglichkeiten, LangGraph macht Abläufe steuerbar, RAG liefert Quellen und HITL sowie Evaluation machen Ergebnisse prüfbar. Aufbau- und Vertiefungsnotebooks erweitern diese Fähigkeiten gezielt.
+
+### Module und Systemschichten
+
+Die [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}) geben diesen Blöcken Namen: Sie beschreiben, woraus der PMO-Assistent besteht, während **Planen – Handeln – Prüfen** beschreibt, was er tut. Die Tabelle ordnet die Module ihrer Hauptverantwortung zu.
+
+| Schicht | Kernpfad | Aufbau und Vertiefung |
+| --- | --- | --- |
+| **Steuerung und Ablauf** — System-Prompt, State, Routing, Limits, Delegation | M02–M04, M06–M10, M14 (Checkpointing), M15–M18 | M50–M53 |
+| **Fähigkeiten und Aktionen** — Werkzeuge und Protokollschnittstellen | M01, M05 | M25 |
+| **Kontext und Wissen** — Projektkorpus, Suche, Gedächtnis | M11–M12, M14 (Memory) | M19, M23 |
+| **Zugang und Oberfläche** — Eingabeprüfung, Anzeige, Freigabebedienung | im Kernpfad durch Colab vertreten | M20 (Eingabeprüfung), M24 |
+| *Querschnitt* **Kontrollkette** — Schema, Gate, Bewertung, menschliche Freigabe | M04, M09, M13, M15, M17 | M20, M21, M26, M40 |
+| *Querschnitt* **Betrieb und Nachweis** — Tracing, Kosten, Eval, Regression | M13, ab M01 in jedem Lauf | M21, M22, M27, M90, M91 |
+
+Module erscheinen bewusst mehrfach: Die beiden Querschnitte greifen in mehrere Schichten gleichzeitig, und Sessions und Memory trennen Laufzeit-Zustand von fachlichem Gedächtnis. M40 ist das einzige Notebook, in dem alle vier Verantwortungen und beide Querschnitte zusammen vorliegen.
 
 
 ## Vorbereitung

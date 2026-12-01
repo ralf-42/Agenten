@@ -21,6 +21,7 @@ Die Aufgabe bestimmt den Lösungsweg: Ein Prompt, eine feste Verarbeitungskette 
 | [Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html' | relative_url }}) | Agentenmuster und ihre Kontrollflüsse vergleichen. |
 | [Multi-Agent-Systeme]({{ '/02-architekturen/multi-agent-systeme.html' | relative_url }}) | Rollen, Übergaben, gemeinsamen State und Review-Schleifen gestalten. |
 | [Agenten-Kommunikationsprotokolle]({{ '/02-architekturen/agenten-kommunikationsprotokolle.html' | relative_url }}) | MCP, Toolschnittstellen und Kommunikation zwischen Agenten einordnen. |
+| [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}) | Vier Verantwortungen und zwei Querschnitte als Landkarte über die Kursnotebooks. |
 
 ## Weiterführend
 

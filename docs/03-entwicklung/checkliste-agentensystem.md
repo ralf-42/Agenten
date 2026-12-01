@@ -137,6 +137,7 @@ Diese Punkte sind abhängig von Risiko, Last und Betriebsumgebung zusätzlich zu
 | Thema | Dokument |
 |---|---|
 | Architektur und Agenten-Patterns | [Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html' | relative_url }}) |
+| Einordnung der Bausteine ins Gesamtsystem | [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}) |
 | Tool Use und Function Calling | [Tool Use & Function Calling]({{ '/03-entwicklung/prompts-werkzeuge/tool-use-function-calling.html' | relative_url }}) |
 | Kontextstrategie | [Context Engineering]({{ '/03-entwicklung/kontext-wissen/context-engineering.html' | relative_url }}) |
 | RAG und Grounding | [RAG-Konzepte]({{ '/03-entwicklung/kontext-wissen/rag-konzepte.html' | relative_url }}) |

@@ -30,6 +30,9 @@ Ein Agent ist nicht ein Chatbot mit mehr Prompts. Ein Chatbot braucht Inferenz u
 
 **Faustregel**: Komplexität wird hinzugefügt, wenn etwas Bestimmtes kaputtgeht — nicht vorher.
 
+> [!NOTE] Abgrenzung<br>
+> Diese Seite ordnet **Infrastruktur und Produkte** je Schicht ein: Einstiegspunkt, Anbieter, Wechselkriterium. Die Verantwortungen im eigenen Code beschreiben die [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}); dort steht auch die Zuordnung der Begriffe beider Modelle. Die Schichtnamen sind nicht deckungsgleich, weil die Leitfragen verschieden sind: hier „Welches Produkt wähle ich?", dort „Welche Verantwortung baue ich?".
+
 ### Die sechs Schichten
 
 ```text

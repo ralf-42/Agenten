@@ -275,9 +275,11 @@ Jedes der sechs Register hat eine eigene Farbe, damit am Badge ablesbar ist, woh
 | <img src="https://img.shields.io/badge/Agent_Lab-Agenten--Architekturen-0f766e" alt="Agent Lab: Agenten-Architekturen"> | Agenten-Architekturen | `#0f766e` Teal |
 | <img src="https://img.shields.io/badge/Agent_Lab-Kontext_%26_Wissen-4d7c0f" alt="Agent Lab: Kontext und Wissen"> | Kontext & Wissen | `#4d7c0f` Oliv |
 | <img src="https://img.shields.io/badge/Agent_Lab-Loop_Engineering-b45309" alt="Agent Lab: Loop Engineering"> | Loop Engineering | `#b45309` Bernstein-Braun |
-| <img src="https://img.shields.io/badge/Agent_Lab-State_%26_Checkpoints-475569" alt="Agent Lab: State und Checkpoints"> | State & Checkpoints | `#475569` Schiefer |
+| <img src="https://img.shields.io/badge/Agent_Lab-State_%26_Checkpoints-007c91" alt="Agent Lab: State und Checkpoints"> | State & Checkpoints | `#007c91` Cyanblau |
 | <img src="https://img.shields.io/badge/Agent_Lab-Agent_Harness-9f1239" alt="Agent Lab: Agent Harness"> | Agent Harness | `#9f1239` Karmin |
 | <img src="https://img.shields.io/badge/Agent_Lab-Evaluation-86198f" alt="Agent Lab: Evaluation"> | Evaluation | `#86198f` Dunkelmagenta |
+
+Die Farbe für **State & Checkpoints** ist bewusst gesättigt: Sie muss sich von der grauen Beschriftungsfläche des Badges und den benachbarten Architektur-Badges unterscheiden. Weiße Schrift auf `#007c91` erreicht einen Kontrast von etwa 4,89:1.
 
 Diese sechs Töne sind bewusst gedeckter als die Kennfarben der Verantwortungsbereiche und Querschnitte. Dadurch bleibt in der Badge-Zeile lesbar, was Einordnung ist und was auf ein Werkzeug verweist: helle Farbe für den Verantwortungsbereich, gedeckte Farbe für das Lab. Die Farben überschneiden sich mit keiner Kennfarbe und mit keiner Kurspfad-Farbe.
 

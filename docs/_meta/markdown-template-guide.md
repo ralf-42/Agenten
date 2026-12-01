@@ -333,6 +333,7 @@ Listen bleiben für echte Zusatzinformationen möglich, etwa die Einordnung in P
 
 ## Konsistenz zwischen Dokumentation und Agent Lab
 
+- Das Kursmodell und seine Grafik heißen **Systemarchitektur**. Die vier Einzelbereiche heißen **Verantwortungsbereiche**, Kontrollkette sowie Betrieb und Nachweis heißen **Querschnitte**. Notebook- und Fachseiten-Badges tragen das Label **Systemarchitektur** mit dem konkreten Bereichsnamen beziehungsweise **Querschnitt** mit dem Querschnittsnamen. Sie verwenden dieselben Werte und Kennfarben wie die zentrale Seite `02-architekturen/systemarchitektur.md`.
 - Bereichslinks verwenden die aktuellen Namen aus der Navigation und führen direkt zum aktuellen Ziel. Historische URLs bleiben in `redirect_from` erhalten und werden nicht als neue interne Linkziele verwendet.
 - Links auf eigene Kursseiten werden im statischen Agent Lab relativ angegeben. Dokumentationslinks zum Lab öffnen mit `{:target="_blank" rel="noopener"}` einen neuen Tab.
 - Jeder Arbeitsreiter erhält einen passenden Rücklink von seiner maßgeblichen Dokumentationsseite. Das gilt zusätzlich für direkt zugeordnete Spezialdemos wie Skills und Modellstufen-Routing.

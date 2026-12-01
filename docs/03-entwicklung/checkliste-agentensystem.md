@@ -10,6 +10,8 @@ redirect_from: ["/04-agenten-implementierung/checkliste-agentensystem.html"]
 
 # Checkliste: Erstellung eines Agentensystems
 
+<a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-alle_vier_Bereiche-334155" alt="Systemarchitektur: alle vier Bereiche"></a> <a href="{{ '/02-architekturen/systemarchitektur.html#die-zwei-querschnitte' | relative_url }}"><img src="https://img.shields.io/badge/Querschnitt-Kontrollkette-ca8a04" alt="Querschnitt: Kontrollkette"></a> <a href="{{ '/02-architekturen/systemarchitektur.html#die-zwei-querschnitte' | relative_url }}"><img src="https://img.shields.io/badge/Querschnitt-Betrieb_und_Nachweis-c026d3" alt="Querschnitt: Betrieb und Nachweis"></a>
+
 Diese Checkliste begleitet Entwurf, Umsetzung und Freigabe. Sie enthält die entscheidenden Prüfpunkte; Erklärungen und Umsetzungsmuster stehen in den verlinkten Fachkapiteln und Projektstandards. Produktionsspezifische Ergänzungen sind am Ende als optional gekennzeichnet.
 
 ## Inhaltsverzeichnis
@@ -137,7 +139,7 @@ Diese Punkte sind abhängig von Risiko, Last und Betriebsumgebung zusätzlich zu
 | Thema | Dokument |
 |---|---|
 | Architektur und Agenten-Patterns | [Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html' | relative_url }}) |
-| Einordnung der Bausteine ins Gesamtsystem | [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}) |
+| Einordnung der Bausteine ins Gesamtsystem | [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) |
 | Tool Use und Function Calling | [Tool Use & Function Calling]({{ '/03-entwicklung/prompts-werkzeuge/tool-use-function-calling.html' | relative_url }}) |
 | Kontextstrategie | [Context Engineering]({{ '/03-entwicklung/kontext-wissen/context-engineering.html' | relative_url }}) |
 | RAG und Grounding | [RAG-Konzepte]({{ '/03-entwicklung/kontext-wissen/rag-konzepte.html' | relative_url }}) |

@@ -720,98 +720,120 @@
       <section class="card system-map-card" aria-labelledby="systemMapTitle">
         <div class="card-header">
           <div>
-            <h3 id="systemMapTitle">Systemkarte: Die fünf Schichten eines Agentensystems</h3>
-            <p class="muted-sm">Vier funktionale Schichten von der Schnittstelle bis zum Werkzeugzugriff, begleitet von LLMOps &amp; Governance als Querschnitt. Die Sprungmarken öffnen direkt die passende Übung im Lab.</p>
+            <h3 id="systemMapTitle">Systemarchitektur: Vier Verantwortungsbereiche und zwei Querschnitte</h3>
+            <p class="muted-sm">Bausicht aus <a href="../../02-architekturen/systemarchitektur.html" target="_blank" rel="noopener">Systemarchitektur ↗</a> — bewusst ohne Nummerierung: Die Anordnung zeigt Verantwortungsbereiche und Querschnitte; sie legt weder eine Ausführungs- noch eine Baureihenfolge fest. Die Sprungmarken öffnen direkt die passende Übung im Lab.</p>
           </div>
         </div>
 
         <div class="system-map-grid">
-          <div class="system-map-stack" aria-label="Funktionale Systemschichten 1 bis 4">
-            <article class="system-layer system-layer-1" aria-labelledby="sysLayer1Title">
+          <div class="system-map-stack" aria-label="Vier Verantwortungsbereiche der Systemarchitektur">
+            <article class="system-layer system-layer-access" aria-labelledby="sysLayerAccessTitle">
               <div class="system-layer-head">
-                <span class="system-layer-badge">Schicht 1</span>
-                <span class="system-layer-sub">Experience / Gateway Layer</span>
+                <span class="system-layer-badge">Verantwortungsbereich</span>
+                <span class="system-layer-sub">Eingabeprüfung · Anzeige · Freigabebedienung</span>
               </div>
-              <h4 id="sysLayer1Title">Interface &amp; Edge-Guardrails</h4>
-              <p>Annahme von Anfragen, Oberfläche, Authentifizierung sowie Eingangs- und Ausgangsprüfungen (PII-Schutz, Antwortschema und Freigabe vor Versand).</p>
+              <h4 id="sysLayerAccessTitle">Zugang und Oberfläche</h4>
+              <p>Der Rand des Systems: Annahme und Prüfung eingehender Anfragen, Reduktion sensibler Angaben sowie Darstellung von Antwort, Fundstellen und Prüfstatus samt Bedienelementen für Freigabe, Überarbeitung und Ablehnung.</p>
               <div class="system-layer-links">
                 <span class="system-layer-label">Im Lab:</span>
-                <a class="map-chip" href="#hitl">HITL-Freigabe</a>
-                <a class="map-chip" href="#harness">Schema- &amp; Belegprüfung</a>
+                <a class="map-chip" href="#hitl">Freigabebedienung (HITL)</a>
+                <a class="map-chip" href="#checkpoints">Freigabepause &amp; Fortsetzung</a>
               </div>
-              <p class="muted-sm system-layer-outside"><strong>Kurs &amp; Betrieb:</strong> Produktive Chat-UI (Gradio), API-Gateway, Authentifizierung und vorgelagerte PII-Filter.</p>
+              <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> Im Kernpfad vertritt die Notebook-Umgebung diesen Verantwortungsbereich; als eigene Oberfläche ergänzen Eingabe-/PII-Prüfung und Gradio die getrennte Anzeige der Prüfstände.</p>
             </article>
 
-            <article class="system-layer system-layer-2" aria-labelledby="sysLayer2Title">
+            <article class="system-layer system-layer-control" aria-labelledby="sysLayerControlTitle">
               <div class="system-layer-head">
-                <span class="system-layer-badge">Schicht 2 · Schwerpunkt im Lab</span>
-                <span class="system-layer-sub">Agent Runtime / Harness Layer</span>
+                <span class="system-layer-badge">Verantwortungsbereich · Schwerpunkt im Lab</span>
+                <span class="system-layer-sub">System-Prompt · State · Routing · Limits · Delegation</span>
               </div>
-              <h4 id="sysLayer2Title">Orchestrierung &amp; Steuerung</h4>
-              <p>Das eigentliche Agenten-Programm: Systemanweisung (Policy), Arbeitsstand (State &amp; Checkpoints), Routing, Schleifenlimits, Tool-/Daten-Gates und menschliche Freigaben.</p>
+              <h4 id="sysLayerControlTitle">Steuerung und Ablauf</h4>
+              <p>Das eigentliche Agentenprogramm: Rolle und Regeln im System-Prompt, Arbeitsstand eines Laufs (State &amp; Checkpointer), Entscheidung über Werkzeugaufrufe und Kontext, Schleifenlimits, Unterbrechungspunkte und Rollenverteilung.</p>
               <div class="system-layer-links">
                 <span class="system-layer-label">Im Lab:</span>
                 <a class="map-chip" href="#augmented">Agenten-Architekturen</a>
                 <a class="map-chip" href="#loops">Loop Engineering</a>
                 <a class="map-chip" href="#checkpoints">State &amp; Checkpoints</a>
                 <a class="map-chip" href="#harness">Agent Harness</a>
-                <a class="map-chip" href="#deterministic">Deterministische Regeln</a>
                 <a class="map-chip" href="#skills">Skills</a>
               </div>
-              <p class="muted-sm system-layer-outside"><strong>Kurs &amp; Betrieb:</strong> Zustandsbehaftete LangGraph-Workflows und persistente Datenbank-Checkpointer.</p>
+              <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> LangChain-Agenten, LCEL, LangGraph-StateGraph, Checkpointing, Multi-Agent-Muster und DeepAgents-Harness.</p>
             </article>
 
-            <article class="system-layer system-layer-3" aria-labelledby="sysLayer3Title">
+            <article class="system-layer system-layer-actions" aria-labelledby="sysLayerActionsTitle">
               <div class="system-layer-head">
-                <span class="system-layer-badge">Schicht 3</span>
-                <span class="system-layer-sub">Data &amp; Memory Layer</span>
+                <span class="system-layer-badge">Verantwortungsbereich</span>
+                <span class="system-layer-sub">Werkzeuge · Protokollschnittstellen</span>
               </div>
-              <h4 id="sysLayer3Title">Kontext &amp; Wissen</h4>
-              <p>Gezielte Bereitstellung relevanter Informationen über Vektorsuche (RAG), Dokumentaufbereitung, Kurzzeitverlauf, sitzungsübergreifendes Memory und Beispielsammlungen.</p>
+              <h4 id="sysLayerActionsTitle">Fähigkeiten und Aktionen</h4>
+              <p>Alles, womit der Agent nach außen wirkt: Werkzeuge mit beschriebenen Eingaben, API- und Datenbankzugriffe, Code-Ausführung und Protokollschnittstellen. Ein Werkzeug führt aus, was es kann — die Berechtigung liegt in Steuerung und Kontrollkette.</p>
+              <div class="system-layer-links">
+                <span class="system-layer-label">Im Lab:</span>
+                <a class="map-chip" href="#harness">Werkzeugaufruf &amp; Rechte-Gate</a>
+                <a class="map-chip" href="#react">ReAct Tool-Schleife</a>
+                <a class="map-chip" href="../ki_agent_architektur/" target="_blank" rel="noopener">Tool-Simulator ↗</a>
+              </div>
+              <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> Python-Werkzeuge mit Fehlerbehandlung, lokale MCP-Server und isolierte Ausführungsumgebungen.</p>
+            </article>
+
+            <article class="system-layer system-layer-knowledge" aria-labelledby="sysLayerKnowledgeTitle">
+              <div class="system-layer-head">
+                <span class="system-layer-badge">Verantwortungsbereich</span>
+                <span class="system-layer-sub">Projektkorpus · Suche · Gedächtnis</span>
+              </div>
+              <h4 id="sysLayerKnowledgeTitle">Kontext und Wissen</h4>
+              <p>Belege für nachvollziehbare Antworten: kuratierter Projektkorpus, Chunking, Embeddings, Suche sowie ausgewählte Informationen für spätere Sitzungen — fachlich getrennt vom kurzlebigen Ausführungszustand eines Laufs.</p>
               <div class="system-layer-links">
                 <span class="system-layer-label">Im Lab:</span>
                 <a class="map-chip" href="#context">Kontext &amp; Wissen (5 Demos)</a>
                 <a class="map-chip" href="#harness">Seiten-Memory &amp; Kontextübergabe</a>
               </div>
-              <p class="muted-sm system-layer-outside"><strong>Kurs &amp; Betrieb:</strong> Vektordatenbank (ChromaDB), echte Embeddings und dauerhaftes Nutzer-Memory.</p>
-            </article>
-
-            <article class="system-layer system-layer-4" aria-labelledby="sysLayer4Title">
-              <div class="system-layer-head">
-                <span class="system-layer-badge">Schicht 4</span>
-                <span class="system-layer-sub">Action / Capability Layer</span>
-              </div>
-              <h4 id="sysLayer4Title">Tools &amp; Integration</h4>
-              <p>Kontrollierte Funktionsaufrufe für Außenwelt-Interaktionen (Lesefunktionen, APIs, Datenbanken, Code-Ausführung und MCP-Server) an einer expliziten Vertrauensgrenze.</p>
-              <div class="system-layer-links">
-                <span class="system-layer-label">Im Lab:</span>
-                <a class="map-chip" href="#harness">Tool-Schema &amp; Rechte-Gate</a>
-                <a class="map-chip" href="#react">ReAct Tool-Schleife</a>
-                <a class="map-chip" href="../ki_agent_architektur/" target="_blank" rel="noopener">Tool-Simulator ↗</a>
-              </div>
-              <p class="muted-sm system-layer-outside"><strong>Kurs &amp; Betrieb:</strong> Externe APIs, lokale MCP-Server und isolierte Ausführungsumgebungen (Sandboxes).</p>
+              <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> ChromaDB-Vektorsuche, Retrieval als Werkzeug, erweiterte RAG-Pipelines und sitzungsübergreifendes Gedächtnis.</p>
             </article>
           </div>
 
-          <aside class="system-layer system-layer-5" aria-labelledby="sysLayer5Title">
-            <div class="system-layer-head">
-              <span class="system-layer-badge">Schicht 5 · Querschnitt</span>
-              <span class="system-layer-sub">Cross-Cutting / Platform Layer</span>
-            </div>
-            <h4 id="sysLayer5Title">LLMOps &amp; Governance</h4>
-            <p>Greift über die Schichten 1 bis 4 hinweg ein: Modellzugang und Modellstufen, Tracing aller Schritte, Evaluations-Pipelines, Kosten-/Aufrufbudgets und verbindliche Sicherheitsregeln.</p>
-            <div class="system-layer-links">
-              <span class="system-layer-label">Im Lab:</span>
-              <a class="map-chip" href="#evaluation">Evaluation</a>
-              <a class="map-chip" href="#model_tiers">Modellstufen &amp; Budget</a>
-              <a class="map-chip" href="#prompt_injection">Sicherheit &amp; Prompt Injection</a>
-              <span class="map-chip map-chip-passive">Modellmodus (Kopfleiste) &amp; Live-Trace</span>
-            </div>
-            <p class="muted-sm system-layer-outside"><strong>Kurs &amp; Betrieb:</strong> Produktives Tracing und Monitoring (LangSmith), Model-Gateway, Audit-Logs und reale Euro-Kostenkontrolle. Weiterführend: <a href="../../06-praxis-betrieb/minimum-viable-agent-stack.html" target="_blank" rel="noopener">Minimum Viable Agent Stack ↗</a>.</p>
-          </aside>
+          <div class="system-map-crosscut" aria-label="Zwei Querschnitte über alle Verantwortungsbereiche">
+            <aside class="system-layer system-layer-chain" aria-labelledby="sysLayerChainTitle">
+              <div>
+                <div class="system-layer-head">
+                  <span class="system-layer-badge">Querschnitt</span>
+                  <span class="system-layer-sub">Schema · Gate · Bewertung · Freigabe</span>
+                </div>
+                <h4 id="sysLayerChainTitle">Kontrollkette</h4>
+                <p>Vier aufeinander aufbauende Prüfschritte: Schemaprüfung, Quellen- und Formgate, automatische Bewertung und menschliche Freigabe. Leitplanken wirken dabei nicht nur am Rand, sondern vor jedem Werkzeug- und Datenzugriff.</p>
+                <div class="system-layer-links">
+                  <span class="system-layer-label">Im Lab:</span>
+                  <a class="map-chip" href="#harness">Schema- &amp; Quellen-Gate</a>
+                  <a class="map-chip" href="#deterministic">Deterministische Regeln</a>
+                  <a class="map-chip" href="#prompt_injection">Daten- &amp; Tool-Grenzen</a>
+                  <a class="map-chip" href="#evaluation">Regelprüfung &amp; Mensch-Urteil</a>
+                  <a class="map-chip" href="#hitl">Menschliche Freigabe</a>
+                </div>
+              </div>
+              <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> Strukturierte Ausgaben, Qualitäts-Gates im Graph, Compliance-Skill und Referenzimplementierung.</p>
+            </aside>
+
+            <aside class="system-layer system-layer-ops" aria-labelledby="sysLayerOpsTitle">
+              <div>
+                <div class="system-layer-head">
+                  <span class="system-layer-badge">Querschnitt</span>
+                  <span class="system-layer-sub">Tracing · Kosten · Eval-Sets · Regression</span>
+                </div>
+                <h4 id="sysLayerOpsTitle">Betrieb und Nachweis</h4>
+                <p>Beobachtbarkeit über alle Verantwortungsbereiche hinweg: nachvollziehbare Traces ab dem ersten Lauf, rollenbasierte Modellwahl mit Ausweichpfaden, Verbrauchsmessung, Budgets, feste Eval-Sets und Regressionsvergleiche.</p>
+                <div class="system-layer-links">
+                  <span class="system-layer-label">Im Lab:</span>
+                  <a class="map-chip" href="#evaluation">Baseline &amp; Regression</a>
+                  <a class="map-chip" href="#model_tiers">Modellstufen &amp; Budget</a>
+                  <span class="map-chip map-chip-passive">Modellmodus (Kopfleiste) &amp; Live-Trace</span>
+                </div>
+              </div>
+              <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> Durchgängiges LangSmith-Tracing, Modell-Routing mit Kostenkontrolle und Learning Loop. Infrastruktur-Auswahl: <a href="../../06-praxis-betrieb/minimum-viable-agent-stack.html" target="_blank" rel="noopener">Minimum Viable Agent Stack ↗</a>.</p>
+            </aside>
+          </div>
         </div>
 
-        <p class="muted-sm system-map-note"><strong>Einordnung:</strong> Die fünf Schichten beschreiben das Gesamtsystem (vertiefend in <a href="../../02-architekturen/systemschichten.html" target="_blank" rel="noopener">Systemschichten ↗</a>); die sechs Bausteine unter <a href="#harness">Agent Harness</a> zoomen dagegen in die Laufzeitkontrollen eines einzelnen Durchlaufs hinein. Sicherheitsprüfungen wirken nicht nur am Ein- und Ausgang (Schicht 1), sondern vor jedem Tool- und Datenzugriff zwischen Schicht 2, 3 und 4.</p>
+        <p class="muted-sm system-map-note"><strong>Einstiegssicht, nicht Bauweg:</strong> Der Kurs baut das System von innen nach außen auf (erst Werkzeuge und Steuerung, dann Wissen, Kontrollkette und zuletzt eigene Oberfläche). Die sechs Bausteine unter <a href="#harness">Agent Harness</a> sind kein Modell des gesamten Systems, sondern bündeln die Laufzeitkontrollen eines einzelnen Durchlaufs.</p>
       </section>
 
       <section class="card" style="margin-bottom: 16px;">

@@ -12,7 +12,7 @@ grand_parent: "Entwicklung"
 # Modellauswahl
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [Modellstufen-Routing]({{ '/visualisierungen/agent_patterns_lab/#model_tiers' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+> **Im Agent Lab ausprobieren:** [Modellstufen-Routing]({{ '/visualisierungen/agent_patterns_lab/#model_tiers' | relative_url }}){:target="_blank" rel="noopener"}  .
 
 > [!NOTE] Kernfrage<br>
 > Welches Modell passt zur Aufgabe, zum Risiko, zum Budget und zur Latenzanforderung?

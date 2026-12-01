@@ -26,7 +26,7 @@ Die Dokumentation enthält mehr Inhalte als der Grundlagenpfad. Die folgende Ein
 
 | Einordnung            | Bedeutung                                                                                                         | Typische Dokumente                                                                                                             |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Grundlagen / Kern** | Gemeinsame fachliche Basis und zentrale Bausteine des PMO-Assistenten.                                            | Orientierung, Agenten-Architekturen, Tool Use, State Management, LangChain, LangGraph, RAG, Sessions, Memory, HITL, Evaluation |
+| **Grundlagen**           | Gemeinsame fachliche Basis und zentrale Bausteine des PMO-Assistenten.                                            | Orientierung, Agenten-Architekturen, Tool Use, State Management, LangChain, LangGraph, RAG, Sessions, Memory, HITL, Evaluation |
 | **Aufbau**            | *Optionale* Erweiterungen, wenn die Grundlagen stehen und weitere Zeit oder ein passendes Lernziel vorhanden ist. | Agentic RAG, Security, Evaluation & Testing, Routing, Kostenkontrolle, Integration, Advanced RAG                               |
 | **Vertiefung**        | Weiterführende Themen, die nach Bedarf ausgewählt werden.                                                         | UI, MCP, Skills, DeepAgents, Deployment, Monitoring, Capstone                                                                  |
 

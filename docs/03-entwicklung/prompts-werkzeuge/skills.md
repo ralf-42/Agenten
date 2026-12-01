@@ -12,7 +12,7 @@ redirect_from: ["/06-multi-agent-erweiterungen/skills.html"]
 # Skills
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [Skills]({{ '/visualisierungen/agent_patterns_lab/#skills' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+> **Im Agent Lab ausprobieren:** [Skills]({{ '/visualisierungen/agent_patterns_lab/#skills' | relative_url }}){:target="_blank" rel="noopener"}  .
 
 > [!NOTE] Kernfrage<br>
 > Wann wird aus einem Prompt ein wiederverwendbarer Skill mit Regeln, Referenzen und Hilfslogik?

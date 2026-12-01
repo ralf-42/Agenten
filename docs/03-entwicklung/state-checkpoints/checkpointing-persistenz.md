@@ -12,7 +12,7 @@ redirect_from: ["/04-agenten-implementierung/ablauf-zustand/checkpointing-persis
 # Checkpointing & Persistenz
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [State & Checkpoints]({{ '/visualisierungen/agent_patterns_lab/#checkpoints' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+> **Im Agent Lab ausprobieren:** [State & Checkpoints]({{ '/visualisierungen/agent_patterns_lab/#checkpoints' | relative_url }}){:target="_blank" rel="noopener"}  .
 
 > **Ein Checkpoint hält den Arbeitszustand eines Agenten fest: Nachrichten, Zwischenergebnisse und den nächsten Schritt.**
 

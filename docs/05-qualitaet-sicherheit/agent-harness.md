@@ -11,7 +11,9 @@ redirect_from: ["/07-qualitaet-sicherheit/agent-harness.html"]
 # Agent Harness
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [Agent Harness]({{ '/visualisierungen/agent_patterns_lab/#harness' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+<a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-Steuerung_und_Ablauf-4f46e5" alt="Systemarchitektur: Steuerung und Ablauf"></a> <a href="{{ '/02-architekturen/systemarchitektur.html#die-zwei-querschnitte' | relative_url }}"><img src="https://img.shields.io/badge/Querschnitt-Kontrollkette-ca8a04" alt="Querschnitt: Kontrollkette"></a>
+
+> **Im Agent Lab ausprobieren:** [Agent Harness]({{ '/visualisierungen/agent_patterns_lab/#harness' | relative_url }}){:target="_blank" rel="noopener"}.
 
 > [!NOTE] Kernfrage<br>
 > Welche Infrastruktur sorgt dafür, dass ein Agent nicht nur handeln, sondern kontrolliert, nachvollziehbar und zuverlässig handeln kann?
@@ -38,7 +40,7 @@ Interaktive Demo: [Agent Lab – Agent Harness (Bausteine nach LangChain)]({{ '/
 
 Im Lab sind die Bereiche **Harness-Bausteine**, **HITL & deterministische Kontrolle** und **Sicherheit & Prompt Injection** direkt am Einstieg auswählbar. Der bestehende [Injection-Direktlink]({{ '/visualisierungen/agent_patterns_lab/#prompt_injection' | relative_url }}){:target="_blank" rel="noopener"} öffnet den Sicherheitsbereich. Die deterministische Sicherheitsdemo benötigt keine Modellaufrufe.
 
-Die Demo orientiert sich an [LangChains Harness-Beschreibung](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) und zeigt sechs zusammenwirkende Bausteine: Arbeitsbereich und Zustand, Tools und Ausführung, Ausführungsumgebung und Rechte, Memory und Suche, Kontextmanagement sowie Planung und Verifikation. Sie sind eine didaktische Bündelung, keine verbindliche Schichtenarchitektur; die Bausicht auf das Gesamtsystem steht in den [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}). Das Browser-Lab verwendet lokale Lesefunktionen und flüchtigen Zustand; Shell, produktive Sandbox, Websuche und Langzeitpersistenz werden nicht implementiert.
+Die Demo orientiert sich an [LangChains Harness-Beschreibung](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) und zeigt sechs zusammenwirkende Bausteine: Arbeitsbereich und Zustand, Tools und Ausführung, Ausführungsumgebung und Rechte, Memory und Suche, Kontextmanagement sowie Planung und Verifikation. Sie sind eine didaktische Bündelung, kein verbindliches Modell des gesamten Systems; die Bausicht auf das Gesamtsystem steht in der [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}). Das Browser-Lab verwendet lokale Lesefunktionen und flüchtigen Zustand; Shell, produktive Sandbox, Websuche und Langzeitpersistenz werden nicht implementiert.
 
 **Prüfregel für Harness-Demos:** Verbindliche Policies werden unabhängig von veränderlichem Memory vor jedem Tool-Zugriff geprüft. Erfolgsmeldungen entstehen aus tatsächlichen Schema-, Quellen- und Belegprüfungen. Blockaden, ungültige Ergebnisse, Aufruflimit, Timeout, Abbruch und technische Fehler erhalten eigene Endzustände. Eine technische Validierung ersetzt keine fachliche Freigabe.
 
@@ -79,7 +81,7 @@ Mit wachsender Laufzeit steigen deshalb die Anforderungen an Abbruchregeln, Budg
 
 ## Die Bausteine eines Harnesses
 
-Die Bausteine überschneiden sich in der Praxis. Für Entwurf und Review hilft trotzdem eine klare Frage pro Schicht: Wo befindet sich der Agent, was kann er tun, was darf er tun, was soll er sehen und woran wird der Erfolg geprüft?
+Die Bausteine überschneiden sich in der Praxis. Für Entwurf und Review hilft trotzdem eine klare Frage pro Baustein: Wo befindet sich der Agent, was kann er tun, was darf er tun, was soll er sehen und woran wird der Erfolg geprüft?
 
 ### State und Laufkontext: Wo befindet sich der Agent?
 

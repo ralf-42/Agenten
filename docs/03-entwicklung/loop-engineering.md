@@ -11,7 +11,9 @@ redirect_from: ["/04-agenten-implementierung/ablauf-zustand/loop-engineering.htm
 # Loop Engineering
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [Loop Engineering]({{ '/visualisierungen/agent_patterns_lab/#loops' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+<a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-Steuerung_und_Ablauf-4f46e5" alt="Systemarchitektur: Steuerung und Ablauf"></a>
+
+> **Im Agent Lab ausprobieren:** [Loop Engineering]({{ '/visualisierungen/agent_patterns_lab/#loops' | relative_url }}){:target="_blank" rel="noopener"}  .
 
 > **Loop Engineering gestaltet wiederholte Schritte so, dass ein Agent Fortschritt macht, Ergebnisse prüft und kontrolliert endet.**
 

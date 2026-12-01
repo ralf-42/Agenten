@@ -11,7 +11,9 @@ redirect_from: ["/04-agenten-implementierung/entwurf/agent-architekturen.html"]
 # Agenten-Architekturen
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [Agenten-Architekturen]({{ '/visualisierungen/agent_patterns_lab/#augmented' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+<a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-Steuerung_und_Ablauf-4f46e5" alt="Systemarchitektur: Steuerung und Ablauf"></a>
+
+> **Im Agent Lab ausprobieren:** [Agenten-Architekturen]({{ '/visualisierungen/agent_patterns_lab/#augmented' | relative_url }}){:target="_blank" rel="noopener"}  .
 
 > **Wähle die einfachste Struktur, die deine Aufgabe zuverlässig löst.**
 

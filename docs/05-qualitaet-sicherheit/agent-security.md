@@ -11,6 +11,10 @@ redirect_from: ["/07-qualitaet-sicherheit/agent-security.html"]
 # Agenten-Sicherheit
 {: .no_toc }
 
+<a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-Zugang_und_Oberfläche-0284c7" alt="Systemarchitektur: Zugang und Oberfläche"></a> <a href="{{ '/02-architekturen/systemarchitektur.html#die-zwei-querschnitte' | relative_url }}"><img src="https://img.shields.io/badge/Querschnitt-Kontrollkette-ca8a04" alt="Querschnitt: Kontrollkette"></a>
+
+Die Badges zeigen die Doppelrolle dieser Seite: Eingabeprüfung und Datenreduktion gehören zum Rand des Systems, Werkzeugrechte und Argumentprüfung zur Kontrollkette. Ein System, das nur Eingabe und Endantwort filtert, hat einen unerlaubten Werkzeugaufruf bereits ausgeführt.
+
 > [!NOTE] Kernfrage<br>
 > Wie werden Agenten abgesichert, wenn sie Tools, Daten und externe Schnittstellen nutzen?
 

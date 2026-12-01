@@ -11,7 +11,9 @@ redirect_from: ["/07-qualitaet-sicherheit/agent-evaluation-observability-best-pr
 # Evaluation & Observability
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [Evaluation]({{ '/visualisierungen/agent_patterns_lab/#evaluation' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+<a href="{{ '/02-architekturen/systemarchitektur.html#die-zwei-querschnitte' | relative_url }}"><img src="https://img.shields.io/badge/Querschnitt-Betrieb_und_Nachweis-c026d3" alt="Querschnitt: Betrieb und Nachweis"></a> <a href="{{ '/02-architekturen/systemarchitektur.html#die-zwei-querschnitte' | relative_url }}"><img src="https://img.shields.io/badge/Querschnitt-Kontrollkette-ca8a04" alt="Querschnitt: Kontrollkette"></a>
+
+> **Im Agent Lab ausprobieren:** [Evaluation]({{ '/visualisierungen/agent_patterns_lab/#evaluation' | relative_url }}){:target="_blank" rel="noopener"}.
 
 > [!NOTE] Kernfrage<br>
 > Wie wird sichtbar, ob ein Agent fachlich gut arbeitet und warum Ergebnisse kippen?

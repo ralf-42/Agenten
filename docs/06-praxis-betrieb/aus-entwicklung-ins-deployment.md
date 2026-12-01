@@ -11,6 +11,8 @@ redirect_from: ["/08-deployment-betrieb/aus-entwicklung-ins-deployment.html"]
 # Produktionsreife Agentenanwendung
 {: .no_toc }
 
+<a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-Zugang_und_Oberfläche-0284c7" alt="Systemarchitektur: Zugang und Oberfläche"></a> <a href="{{ '/02-architekturen/systemarchitektur.html#die-zwei-querschnitte' | relative_url }}"><img src="https://img.shields.io/badge/Querschnitt-Betrieb_und_Nachweis-c026d3" alt="Querschnitt: Betrieb und Nachweis"></a>
+
 > [!NOTE] Kernfrage<br>
 > Wie wird aus einem Notebook eine wartbare, testbare und deploybare Agentenanwendung?
 

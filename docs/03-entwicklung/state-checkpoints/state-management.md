@@ -12,7 +12,7 @@ redirect_from: ["/04-agenten-implementierung/ablauf-zustand/state-management.htm
 # State Management
 {: .no_toc }
 
-> **Im Agent Lab ausprobieren:** [State & Checkpoints]({{ '/visualisierungen/agent_patterns_lab/#checkpoints' | relative_url }}){:target="_blank" rel="noopener"} (neuer Tab).
+> **Im Agent Lab ausprobieren:** [State & Checkpoints]({{ '/visualisierungen/agent_patterns_lab/#checkpoints' | relative_url }}){:target="_blank" rel="noopener"}  .
 
 > **State Management hält zusammen, was ein mehrstufiger Workflow wissen muss.**
 

@@ -11,6 +11,10 @@ redirect_from: ["/06-multi-agent-erweiterungen/agenten-kommunikationsprotokolle.
 # Kommunikationsprotokolle
 {: .no_toc }
 
+<a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-Fähigkeiten_und_Aktionen-ea580c" alt="Systemarchitektur: Fähigkeiten und Aktionen"></a>
+
+Aus Sicht des Agenten ist ein Server hinter einem Protokoll ein Werkzeug. Als eigener Prozess ist er zugleich eine Systemgrenze mit eigenen Berechtigungen — die Prüfung dieser Grenze gehört nicht in das Protokoll, sondern in die Steuerung und die Kontrollkette.
+
 > [!NOTE] Kernfrage<br>
 > Wann brauchen Agenten eigene Kommunikationsprotokolle statt direkter Tool-Aufrufe oder gewöhnlicher APIs?
 

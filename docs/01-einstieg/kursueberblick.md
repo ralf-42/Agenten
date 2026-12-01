@@ -59,7 +59,7 @@ Das praktische Ergebnis ist kein loses Beispielset, sondern ein **wachsendes Zie
 
 ## Einstieg: die Bausicht vor dem ersten Notebook
 
-Der erste Block am Montag stellt Ziele und Ablauf vor, richtet die Umgebung ein und grenzt Agenten von Chatbots und einzelnen Modellaufrufen ab. Die [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}) liefern dafür die Bausicht: Vier Verantwortungen und zwei Querschnitte zeigen, woraus das Zielsystem besteht, bevor das erste Notebook läuft.
+Der erste Block am Montag stellt Ziele und Ablauf vor, richtet die Umgebung ein und grenzt Agenten von Chatbots und einzelnen Modellaufrufen ab. Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) liefert dafür die Bausicht: Vier Verantwortungsbereiche und zwei Querschnitte zeigen, woraus das Zielsystem besteht, bevor das erste Notebook läuft.
 
 Dieser Einstieg beantwortet die Frage „Was ist an einem Agenten anders?" strukturell statt definitorisch — mit den vorausgesetzten Begriffen Python-Funktion, Modellaufruf und JSON, ohne Kursbegriffe vorwegzunehmen. Er erklärt außerdem, warum im ersten Block schon Tracing aktiviert wird, bevor ein Agent existiert: Beobachtung und Nachweis sind ein Querschnitt über alle Schichten, keine Abschlussstufe.
 
@@ -67,15 +67,15 @@ Die Landkarte ist keine Baureihenfolge. Der Kurs arbeitet von innen nach außen 
 
 ## Kursstruktur
 
-Der Kurs umfasst die Kursmodule M01–M27 (Grundlagen, Aufbau, Vertiefung) und die optionale Vertiefungsreihe M50–M53. Der gemeinsame Kernpfad umfasst M01–M18. In diesen Kern-Notebooks sind die Grundlagenaufgaben das gemeinsame Mindestziel; Aufbau- und Vertiefungsaufgaben sind Wahlangebote.
+Der Kurs umfasst die Kursmodule M01–M27 (Grundlagen, Aufbau, Vertiefung) und die optionale Vertiefungsreihe M50–M53. Der gemeinsame Grundlagenpfad umfasst M01–M18. In diesen Notebooks sind die Grundlagenaufgaben das gemeinsame Mindestziel; Aufbau- und Vertiefungsaufgaben sind Wahlangebote.
 
-| Kurstag   | Schwerpunkt                                                    | Grundlagen / Kern | Aufbau im Kurs (optional)                               | Vertiefung an Tag 5 (optional)                                                             |
-| --------- | -------------------------------------------------------------- | ----------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| **Tag 1** | Agentenbegriff, erste Tools und erster Agent                   | M01–M02           | —                                                       | —                                                                                          |
-| **Tag 2** | Prompts, strukturierte Ausgaben, mehrere Tools und LCEL        | M03–M06           | —                                                       | —                                                                                          |
-| **Tag 3** | LangGraph, State, Routing und Tool-Schleifen                   | M07–M10           | M20 Agent Security Best Practices                       | —                                                                                          |
-| **Tag 4** | RAG, Retrieval als Tool und erste Evaluation                   | M11–M13           | M19 Agentic RAG, M21 Agent Evaluation, M23 Advanced RAG | —                                                                                          |
-| **Tag 5** | Sessions, Freigaben, Delegation und Multi-Agent-Zusammenarbeit | M14–M18           | M27 Learning Loop nach M21                              | M24 Gradio UI, M26 Agent Skill Compliance, M51 DeepAgents Skill                            |
+| Kurstag   | Schwerpunkt                                                    | Grundlagen | Aufbau (optional)                                       | Vertiefung (optional)                                           |
+| --------- | -------------------------------------------------------------- | ---------- | ------------------------------------------------------- | --------------------------------------------------------------- |
+| **Tag 1** | Agentenbegriff, erste Tools und erster Agent                   | M01–M02    | —                                                       | —                                                               |
+| **Tag 2** | Prompts, strukturierte Ausgaben, mehrere Tools und LCEL        | M03–M06    | —                                                       | —                                                               |
+| **Tag 3** | LangGraph, State, Routing und Tool-Schleifen                   | M07–M10    | M20 Agent Security Best Practices                       | —                                                               |
+| **Tag 4** | RAG, Retrieval als Tool und erste Evaluation                   | M11–M13    | M19 Agentic RAG, M21 Agent Evaluation, M23 Advanced RAG | —                                                               |
+| **Tag 5** | Sessions, Freigaben, Delegation und Multi-Agent-Zusammenarbeit | M14–M18    | M27 Learning Loop nach M21                              | M24 Gradio UI, M26 Agent Skill Compliance, M51 DeepAgents Skill |
 
 Die optionalen Module sind keine Voraussetzung für die gemeinsamen Kursziele. 
 
@@ -120,20 +120,20 @@ Im Tag-5-Block spielen die Teilnehmenden nach Human-in-the-Loop eine KI-Delegati
 
 Jeder Block ergänzt dasselbe Zielsystem: Tools und Prompts schaffen Handlungsmöglichkeiten, LangGraph macht Abläufe steuerbar, RAG liefert Quellen und HITL sowie Evaluation machen Ergebnisse prüfbar. Aufbau- und Vertiefungsnotebooks erweitern diese Fähigkeiten gezielt.
 
-### Module und Systemschichten
+### Module und Systemarchitektur
 
-Die [Systemschichten]({{ '/02-architekturen/systemschichten.html' | relative_url }}) geben diesen Blöcken Namen: Sie beschreiben, woraus der PMO-Assistent besteht, während **Planen – Handeln – Prüfen** beschreibt, was er tut. Die Tabelle ordnet die Module ihrer Hauptverantwortung zu.
+Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) ordnet diese Blöcke ein: Sie beschreibt, woraus der PMO-Assistent besteht, während **Planen – Handeln – Prüfen** beschreibt, was er tut. Die Tabelle ordnet die Module ihrer Hauptverantwortung zu.
 
-| Schicht | Kernpfad | Aufbau und Vertiefung |
+| Verantwortungsbereich / Querschnitt | Grundlagen | Aufbau und Vertiefung |
 | --- | --- | --- |
-| **Steuerung und Ablauf** — System-Prompt, State, Routing, Limits, Delegation | M02–M04, M06–M10, M14 (Checkpointing), M15–M18 | M50–M53 |
+| **Steuerung und Ablauf** — System-Prompt, State, Routing, Limits, Delegation | M02–M04, M06–M10, M12 (Werkzeugwahl), M14 (Checkpointing), M15–M18 | M26, M50–M53 |
 | **Fähigkeiten und Aktionen** — Werkzeuge und Protokollschnittstellen | M01, M05 | M25 |
-| **Kontext und Wissen** — Projektkorpus, Suche, Gedächtnis | M11–M12, M14 (Memory) | M19, M23 |
-| **Zugang und Oberfläche** — Eingabeprüfung, Anzeige, Freigabebedienung | im Kernpfad durch Colab vertreten | M20 (Eingabeprüfung), M24 |
-| *Querschnitt* **Kontrollkette** — Schema, Gate, Bewertung, menschliche Freigabe | M04, M09, M13, M15, M17 | M20, M21, M26, M40 |
-| *Querschnitt* **Betrieb und Nachweis** — Tracing, Kosten, Eval, Regression | M13, ab M01 in jedem Lauf | M21, M22, M27, M90, M91 |
+| **Kontext und Wissen** — Projektkorpus, Suche, Gedächtnis | M11–M12, M14 (Gedächtnis) | M19, M23 |
+| **Zugang und Oberfläche** — Eingabeprüfung, Anzeige, Freigabebedienung | im Grundlagenpfad durch Colab vertreten | M20, M24 |
+| *Querschnitt* **Kontrollkette** — Schema, Gate, Bewertung, menschliche Freigabe | M04, M09, M13, M15, M17 | M20, M21, M24, M26, M53 |
+| *Querschnitt* **Betrieb und Nachweis** — Tracing, Kosten, Eval, Regression | M13, ab M01 in jedem Lauf | M21, M22, M27 |
 
-Module erscheinen bewusst mehrfach: Die beiden Querschnitte greifen in mehrere Schichten gleichzeitig, und Sessions und Memory trennen Laufzeit-Zustand von fachlichem Gedächtnis. M40 ist das einzige Notebook, in dem alle vier Verantwortungen und beide Querschnitte zusammen vorliegen.
+Module erscheinen bewusst mehrfach: Die beiden Querschnitte greifen in mehrere Verantwortungsbereiche gleichzeitig, M12 verbindet Wissensabruf und Werkzeugwahl, M14 trennt Laufzeit-Zustand von fachlichem Gedächtnis, und Skills (M26, M51–M52) verbinden mehrere Verantwortungsbereiche. Die Referenzimplementierung M40 führt alle vier Verantwortungsbereiche und beide Querschnitte zusammen; die Hilfsnotebooks M90 und M91 unterstützen Einrichtung und Projektpflege außerhalb der regulären Kursmodule.
 
 
 ## Vorbereitung

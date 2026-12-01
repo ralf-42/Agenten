@@ -26,4 +26,4 @@ Agenten benötigen die passenden Informationen zum richtigen Zeitpunkt. Der Eins
 
 ## Weiterführend
 
-**Im Agent Lab erkunden:** [Kontext & Wissen]({{ '/visualisierungen/agent_patterns_lab/#context' | relative_url }}){:target="_blank" rel="noopener"} bündelt fünf vorhandene Visualisierungen mit Beobachtungsaufträgen zu Kontextauswahl, RAG, Chunking, Embeddings und Gesprächsverlauf (neuer Tab).
+**Im Agent Lab erkunden:** [Kontext & Wissen]({{ '/visualisierungen/agent_patterns_lab/#context' | relative_url }}){:target="_blank" rel="noopener"} bündelt fünf vorhandene Visualisierungen mit Beobachtungsaufträgen zu Kontextauswahl, RAG, Chunking, Embeddings und Gesprächsverlauf  .

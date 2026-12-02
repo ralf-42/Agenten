@@ -39,7 +39,7 @@ function setup() {
   cnv.style('border-radius', '8px');
 
   setCacheMode("NONE");
-  logMessage("Simulator geladen. Wähle einen Modus.");
+  logMessage("Simulator geladen. Modus wählen.");
 }
 
 function draw() {

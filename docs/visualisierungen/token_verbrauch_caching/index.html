@@ -174,7 +174,7 @@
 <!-- Feedback -->
 <div id="fb" class="fb fb-idle">
   <i class="ti ti-info-circle" style="font-size:17px;flex-shrink:0"></i>
-  <span id="fb-txt">Wähle eine Anfrage — und sieh, was entlang der Pipeline passiert.</span>
+  <span id="fb-txt">Eine Anfrage wählen — und sehen, was entlang der Pipeline passiert.</span>
 </div>
 
 <!-- Query buttons -->
@@ -455,7 +455,7 @@ function resetAll() {
   const fb=document.getElementById('fb');
   fb.className='fb fb-idle';
   fb.querySelector('i').className='ti ti-info-circle';
-  document.getElementById('fb-txt').textContent='Wähle eine Anfrage — und sieh, was entlang der Pipeline passiert.';
+  document.getElementById('fb-txt').textContent='Eine Anfrage wählen — und sehen, was entlang der Pipeline passiert.';
   document.getElementById('pipe-st').textContent='';
   document.getElementById('ctx-st').textContent='';
   ['p-in','p-cache','p-ctx','p-llm'].forEach(id=>setBlk(id,'','–'));

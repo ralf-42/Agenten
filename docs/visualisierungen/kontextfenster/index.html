@@ -300,7 +300,7 @@
     <div class="container">
         <div class="header">
             <h1>🤖 Chatbot Kontext-Verlust Demo</h1>
-            <p>Erleben Sie, wie ein Chatbot bei begrenzter Kontextkapazität ältere Informationen "vergisst"</p>
+            <p>Die Demo zeigt, wie ein Chatbot bei begrenzter Kontextkapazität ältere Informationen "vergisst"</p>
         </div>
 
         <div class="controls">
@@ -322,7 +322,7 @@
             <div class="chat-container">
                 <div class="chat-messages" id="chatMessages"></div>
                 <div class="input-container">
-                    <input type="text" id="messageInput" placeholder="Schreiben Sie eine Nachricht..." maxlength="200">
+                    <input type="text" id="messageInput" placeholder="Nachricht eingeben..." maxlength="200">
                     <button onclick="sendMessage()">Senden</button>
                 </div>
             </div>
@@ -548,7 +548,7 @@
                 
                 // Willkommensnachricht
                 setTimeout(() => {
-                    this.addMessage('bot', 'Hallo! Ich bin ein Chatbot mit begrenztem Kontext. Beginnen Sie eine Unterhaltung und beobachten Sie, wie ich ältere Nachrichten vergesse, wenn mein Speicher voll wird.');
+                    this.addMessage('bot', 'Hallo! Ich bin ein Chatbot mit begrenztem Kontext. Im Verlauf einer Unterhaltung wird sichtbar, wie ich ältere Nachrichten vergesse, wenn mein Speicher voll wird.');
                 }, 500);
             }
         }
@@ -561,7 +561,7 @@
             
             // Willkommensnachricht
             setTimeout(() => {
-                chatDemo.addMessage('bot', 'Willkommen! Ich bin ein Chatbot mit begrenztem Kontext. Senden Sie mir Nachrichten und beobachten Sie, wie ich bei Erreichen der Kapazitätsgrenze ältere Informationen vergesse.');
+                chatDemo.addMessage('bot', 'Willkommen! Ich bin ein Chatbot mit begrenztem Kontext. Nach mehreren Nachrichten wird sichtbar, wie ich bei Erreichen der Kapazitätsgrenze ältere Informationen vergesse.');
             }, 1000);
         };
 

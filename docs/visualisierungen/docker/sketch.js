@@ -322,7 +322,7 @@ function drawDetailedStatusText() {
       
       fill(71, 85, 105);
       textStyle(NORMAL); textSize(12.5);
-      text("Das Dockerfile ist ein reines Textdokument. Es definiert deklarativ die exakte Umgebung für deine App\n(z.B. OS-Basis, Umgebungsvariablen, Abhängigkeiten und Startbefehle). Dies verhindert das klassische Problem\n'Works on my machine', da der Bauplan absolut deterministisch und plattformunabhängig ausführbar ist.", baseWidth / 2, textY);
+      text("Das Dockerfile ist ein reines Textdokument. Es definiert deklarativ die exakte Umgebung für die eigene App\n(z.B. OS-Basis, Umgebungsvariablen, Abhängigkeiten und Startbefehle). Dies verhindert das klassische Problem\n'Works on my machine', da der Bauplan absolut deterministisch und plattformunabhängig ausführbar ist.", baseWidth / 2, textY);
       break;
       
     case 1:

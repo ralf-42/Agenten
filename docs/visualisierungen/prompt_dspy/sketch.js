@@ -57,7 +57,7 @@ function drawTitle() {
   textStyle(NORMAL);
   textSize(14);
   fill(90);
-  text("Interaktive Demo: Klicke die Schritte oben an", width / 2, 70);
+  text("Interaktive Demo: die Schritte oben anklicken", width / 2, 70);
 }
 
 function drawWorkflowSteps() {
@@ -227,7 +227,7 @@ function drawModulePhase() {
 
   fill(60);
   textSize(14);
-  text("Klicke auf das Modul, um Testdaten hindurchzuschicken.", width / 2, 420);
+  text("Ein Klick auf das Modul schickt Testdaten hindurch.", width / 2, 420);
 
   drawMiniPipeline();
 }

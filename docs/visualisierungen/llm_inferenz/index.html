@@ -799,7 +799,7 @@ function renderStep1(s, left, right) {
     </div>
 
     <div class="callout">
-      <strong>Klicke rechts auf die 5 Pipeline-Stationen:</strong><br>
+      <strong>Rechts auf die 5 Pipeline-Stationen klicken:</strong><br>
       Das Mermaid-Diagramm hebt die gewählte Station farblich hervor und zeigt den Datenfluss vom API-Aufruf bis zur GPU-Berechnung.
     </div>
 
@@ -1263,7 +1263,7 @@ function renderStep5(s, left, right) {
 
     <div class="callout ${isFinished ? 'teal' : ''}">
       ${s5DecodeStep === 0
-        ? `<strong>Status: Prefill abgeschlossen.</strong><br>Die 5 Prompt-Tokens liegen im KV-Cache. Klicke auf <strong>„⏭ Nächstes Token“</strong>, um den ersten Decode-Schritt auszuführen.`
+        ? `<strong>Status: Prefill abgeschlossen.</strong><br>Die 5 Prompt-Tokens liegen im KV-Cache. Ein Klick auf <strong>„⏭ Nächstes Token“</strong> führt den ersten Decode-Schritt aus.`
         : isFinished
           ? `<strong>Status: [EOS] (End-of-Sequence) erreicht!</strong><br>Das Modell hat das Stopp-Token generiert. Die Inferenz-Schleife wird beendet und der GPU-Slot für die nächste Anfrage freigegeben.`
           : `<strong>Decode-Schritt ${s5DecodeStep}:</strong><br>Das soeben erzeugte Token <code>"${generated[generated.length - 1].tok}"</code> wird sofort wieder als Input für Schritt ${s5DecodeStep + 1} eingespeist (Autoregression).`

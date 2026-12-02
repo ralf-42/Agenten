@@ -485,7 +485,7 @@
       Visualisierung eines LLM-basierten Agenten, der Ziele verfolgt, Tools auswählt und in mehreren Schritten eine Aufgabe löst.
     </div>
     <div class="tagline">
-      Nutze <strong>„Nächster Schritt“</strong> oder <strong>„Auto“</strong>, um den Agenten-Loop interaktiv zu zeigen.
+      <strong>„Nächster Schritt“</strong> oder <strong>„Auto“</strong> zeigen den Agenten-Loop interaktiv.
     </div>
   </header>
 
@@ -595,7 +595,7 @@
       </div>
       <div class="terminal-body" id="log">
         <div class="log-line log-type-info">
-<span class="log-prefix">system ▸</span> Willkommen in der Agenten-Simulation. Wähle ein Szenario und starte, um den Schritt-für-Schritt-Ablauf zu sehen.
+<span class="log-prefix">system ▸</span> Willkommen in der Agenten-Simulation. Nach Auswahl und Start eines Szenarios erscheint der Schritt-für-Schritt-Ablauf.
         </div>
       </div>
     </section>
@@ -956,7 +956,7 @@
       autoTimer = null;
     }
     logEl.innerHTML =
-      '<div class="log-line"><span class="log-prefix">system ▸</span> Simulation zurückgesetzt. Wähle ein Szenario und starte erneut.</div>';
+      '<div class="log-line"><span class="log-prefix">system ▸</span> Simulation zurückgesetzt. Ein Szenario auswählen und erneut starten.</div>';
     resetAgentsAndTools();
     updateScenarioDescription();
     updateProgress();
@@ -1020,7 +1020,7 @@
     updateProgress();
 
     if (currentStepIndex === scenario.steps.length - 1) {
-      setStatus("Simulation abgeschlossen. Nutze Reset für ein neues Szenario.", "done");
+      setStatus("Simulation abgeschlossen. Reset startet ein neues Szenario.", "done");
       btnNext.disabled = true;
       btnAuto.disabled = true;
       autoMode = false;
@@ -1042,7 +1042,7 @@
         clearTimeout(autoTimer);
         autoTimer = null;
       }
-      setStatus("Auto-Modus pausiert. Nutze „Nächster Schritt“.", "paused");
+      setStatus("Auto-Modus pausiert. Weiter mit „Nächster Schritt“.", "paused");
     }
   }
 

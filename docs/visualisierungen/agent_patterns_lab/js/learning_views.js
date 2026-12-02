@@ -150,7 +150,7 @@
           " Fälle · " +
           value.config.repetitions +
           " Wiederholung(en). Weitere Messungen ersetzen diese Baseline nicht."
-        : "Noch keine Baseline. Messe zuerst die Ausgangsversion und halte die vollständige Messung ausdrücklich fest.";
+        : "Noch keine Baseline. Zuerst die Ausgangsversion messen und die vollständige Messung ausdrücklich festhalten.";
       by_id("evalPinBaselineBtn").disabled = this.running || !this.complete;
       by_id("evalPinBaselineBtn").textContent = value
         ? "Baseline ausdrücklich durch letzte Messung ersetzen"

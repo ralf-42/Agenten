@@ -175,7 +175,7 @@ Vier Prüfschritte, die der Kurs durchgängig auseinanderhält. Sie bauen aufein
 
 Tracing über alle Verantwortungsbereiche hinweg, Modellwahl und kontrollierte Ausweichpfade, Verbrauchsmessung und Budgetgrenzen, Eval-Sets, Regressionsvergleiche und der begründete Umgang mit Änderungen.
 
-Dieser Querschnitt beginnt nicht am Ende des Kurses, sondern im ersten Notebook: Jeder Lauf trägt einen Projekt- und Laufnamen und ist im Trace nachvollziehbar. Die Modellwahl liegt an genau einer Stelle als Rollenkonstante, nicht als Name im Code.
+Dieser Querschnitt beginnt nicht am Ende des Kurses, sondern mit dem ersten Agentenlauf: Von da an trägt jeder Lauf einen Projekt- und Laufnamen und ist im Trace nachvollziehbar. Das erste Notebook arbeitet noch mit reinen Python-Funktionen und ruft kein Modell auf; dort ist das Tracing bewusst abgeschaltet. Die Modellwahl liegt an genau einer Stelle als Rollenkonstante, nicht als Name im Code.
 
 **Im Kurs:** Evaluationsgrundlagen, Evaluation und Testing, Modell-Routing mit Kostenkontrolle und der Learning Loop.
 
@@ -278,6 +278,7 @@ Jedes der sechs Register hat eine eigene Farbe, damit am Badge ablesbar ist, woh
 | <img src="https://img.shields.io/badge/Agent_Lab-State_%26_Checkpoints-007c91" alt="Agent Lab: State und Checkpoints"> | State & Checkpoints | `#007c91` Cyanblau |
 | <img src="https://img.shields.io/badge/Agent_Lab-Agent_Harness-9f1239" alt="Agent Lab: Agent Harness"> | Agent Harness | `#9f1239` Karmin |
 | <img src="https://img.shields.io/badge/Agent_Lab-Evaluation-86198f" alt="Agent Lab: Evaluation"> | Evaluation | `#86198f` Dunkelmagenta |
+| <img src="https://img.shields.io/badge/Agent_Lab-Start-3f3f46" alt="Agent Lab: Start"> | Start (Übersichtskarte) | `#3f3f46` Zink |
 
 Die Farbe für **State & Checkpoints** ist bewusst gesättigt: Sie muss sich von der grauen Beschriftungsfläche des Badges und den benachbarten Architektur-Badges unterscheiden. Weiße Schrift auf `#007c91` erreicht einen Kontrast von etwa 4,89:1.
 

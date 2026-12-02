@@ -201,7 +201,7 @@
             <div><b>Pre-Training</b>• Nächstes Token vorhersagen<br>• Öffentlich verfügbare Texte<br>• Ergebnis: Sprachmuster und etwas Weltwissen, aber unvorhersehbar</div>
             <div class="b"><b>Post-Training</b>• Ausrichtung auf gewünschtes Verhalten<br>• Gold-Beispiele (SFT – Supervised Fine-Tuning) und Belohnungen (RL – Reinforcement Learning)<br>• Ziel: sicher, formatiert, hilfreich, genauer, angenehm</div>
           </div></div>
-        <div class="callout"><b>Klicken Sie rechts auf die Stationen</b>Die Reihenfolge SFT (Supervised Fine-Tuning), dann RL (Reinforcement Learning) ist laut Video der gemeinsame Nenner aktueller Modelle. Ein Standardverhältnis zwischen beiden gibt es nicht.</div>`;
+        <div class="callout"><b>Rechts auf die Stationen klicken</b>Die Reihenfolge SFT (Supervised Fine-Tuning), dann RL (Reinforcement Learning) ist laut Video der gemeinsame Nenner aktueller Modelle. Ein Standardverhältnis zwischen beiden gibt es nicht.</div>`;
     },
     right(el) {
       const st = [
@@ -476,8 +476,8 @@
             h = `<p class="lead">Ein zweites Modell (Auto-Rater) prüft jede Antwort gegen die aktiven Kriterien. Das skaliert; von Hand wäre es zu aufwendig.</p>
               ${resp.map(r => { const ok = r.p[crit].reduce((s, v, i) => s + (a[i] ? v : 0), 0), sc = n ? ok / n : 0;
                 return `<div class="box" style="margin-top:6px"><div style="display:flex;justify-content:space-between"><span>${r.t}</span><b>${n ? ok + " / " + n : "–"}</b></div><div class="bar" style="margin-top:6px"><i class="${sc >= .75 ? "good" : sc < .5 ? "warn" : ""}" style="width:${sc * 100}%"></i></div></div>`; }).join("")}
-              ${n ? "" : '<p class="note">Kein aktives Kriterium. Wechseln Sie zu Schritt 1.</p>'}`; }
-          else h = `<p class="lead">Menschen prüfen Stichproben der Bewertungen, und vor dem Produktiveinsatz sind robustere Tests nötig. Mit definierten Kriterien und passenden Prompts erhalten Sie eine Zahl, die schnell berechenbar ist.</p><div class="box gold" style="margin-top:8px">Ergebnis: ein vergleichbarer Wert pro Modellstand statt eines Bauchgefühls.</div>`;
+              ${n ? "" : '<p class="note">Kein aktives Kriterium. Zurück zu Schritt 1.</p>'}`; }
+          else h = `<p class="lead">Menschen prüfen Stichproben der Bewertungen, und vor dem Produktiveinsatz sind robustere Tests nötig. Mit definierten Kriterien und passenden Prompts entsteht eine Zahl, die schnell berechenbar ist.</p><div class="box gold" style="margin-top:8px">Ergebnis: ein vergleichbarer Wert pro Modellstand statt eines Bauchgefühls.</div>`;
           body.innerHTML = card("Bewertung in fünf Schritten", `${seg(names, st, "data-s")}<div style="margin-top:12px">${h}</div>`);
           $$("[data-s]", body).forEach(b => b.addEventListener("click", () => { st = +b.dataset.s; render(); }));
           $$("[data-k]", body).forEach(b => b.addEventListener("click", () => { crit = b.dataset.k; render(); }));

@@ -488,7 +488,7 @@
                 <div class="explanation" id="explanation">
                     <div class="explanation-step">Bereit</div>
                     <div class="explanation-text">
-                        Starte das Training, um zu beobachten, wie das Netzwerk lernt. Mit jeder Iteration werden die Gewichte angepasst, um den Loss zu minimieren.
+                        Nach dem Start des Trainings wird sichtbar, wie das Netzwerk lernt. Mit jeder Iteration werden die Gewichte angepasst, um den Loss zu minimieren.
                     </div>
                 </div>
             </div>
@@ -912,7 +912,7 @@ function drawLossChart() {
 
     if (!lossHistory.length) {
         lossCtx.fillStyle='#5a6a8a'; lossCtx.font='12px Outfit'; lossCtx.textAlign='center';
-        lossCtx.fillText('Starte Training, um den Verlauf zu sehen', w/2, h/2);
+        lossCtx.fillText('Training starten, um den Verlauf zu sehen', w/2, h/2);
         return;
     }
 
@@ -1334,7 +1334,7 @@ function resetNetwork() {
 
     explanationEl.innerHTML = `
         <div class="explanation-step">Bereit</div>
-        <div class="explanation-text">Starte das Training, um zu beobachten, wie das Netzwerk lernt. Mit jeder Iteration werden die Gewichte angepasst.</div>`;
+        <div class="explanation-text">Nach dem Start des Trainings wird sichtbar, wie das Netzwerk lernt. Mit jeder Iteration werden die Gewichte angepasst.</div>`;
 
     setButtonsDisabled(false);
     renderNetwork(); drawLossChart();

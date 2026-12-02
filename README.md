@@ -105,7 +105,7 @@ Die Modul-IDs verweisen auf die Notebook-Dateien. Details stehen in der [Noteboo
 ### Block 1: Agenten-Grundlagen
 | Nr. | Modul | Thema                             | Beschreibung                                                    |
 | ---: | ----- | --------------------------------- | --------------------------------------------------------------- |
-| 1 | KI-Agenten und Tool Use   | Kurs-Intro, Was sind KI-Agenten? & Tool Use | Setup, Agent-Definition, ReAct/TAO-Prinzip, Agent-Typen, @tool Decorator, Research-Tools bauen |
+| 1 | KI-Agenten und Tool Use   | Kurs-Intro, Was sind KI-Agenten? & Tool Use | Setup, Agent-Definition, ReAct/TAO-Prinzip, Agent-Typen, Python-Werkzeuge mit Typen, Docstrings und Fehlerbehandlung (noch ohne Modellaufruf) |
 | 2 | LangChain Erste Agenten   | Erste Agenten mit LangChain       | create_agent(), Deprecated Patterns (EINMALIG)                  |
 
 ### Block 2: Strukturierte Agenten

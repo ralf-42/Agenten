@@ -112,7 +112,7 @@ function drawHeader() {
   fill(100, 116, 139);
   textStyle(NORMAL);
   textSize(13);
-  text("Klicke auf eine Stufe, um den Dekompositions-Prozess eines AI-Produkts zu durchlaufen.", baseWidth / 2, 62);
+  text("Ein Klick auf eine Stufe durchläuft den Dekompositions-Prozess eines AI-Produkts.", baseWidth / 2, 62);
 }
 
 function getStageX(index) {

@@ -286,7 +286,7 @@
     <div class="container">
         <div class="header">
             <h1>🤖 Automatisierung Checkliste</h1>
-            <p>Schritt-für-Schritt Bewertung Ihres Automatisierungsprojekts</p>
+            <p>Schritt-für-Schritt Bewertung des Automatisierungsprojekts</p>
             <div class="progress-container">
                 <div class="progress-bar">
                     <div class="progress-fill" id="progressFill"></div>
@@ -339,7 +339,7 @@
 
             <!-- Results Card -->
             <div class="result-card" id="resultCard">
-                <h2>📊 Ergebnis Ihrer Bewertung</h2>
+                <h2>📊 Ergebnis der Bewertung</h2>
                 <div class="score-display" id="totalScore">0 / 135</div>
                 <div class="recommendation" id="recommendation"></div>
                 <div class="details-breakdown" id="breakdown">
@@ -700,25 +700,25 @@
                 return {
                     class: 'excellent',
                     title: '🚀 Automatisierung dringend empfohlen!',
-                    text: 'Ihr Projekt erfüllt alle wichtigen Kriterien. Die Automatisierung wird sich definitiv lohnen und sollte prioritär umgesetzt werden.'
+                    text: 'Das Projekt erfüllt alle wichtigen Kriterien. Die Automatisierung wird sich definitiv lohnen und sollte prioritär umgesetzt werden.'
                 };
             } else if (percentage >= 52) {
                 return {
                     class: 'good',
                     title: '✅ Automatisierung sinnvoll',
-                    text: 'Ihr Projekt hat gute Erfolgsaussichten. Prüfen Sie die schwächeren Bereiche und starten Sie mit einem MVP.'
+                    text: 'Das Projekt hat gute Erfolgsaussichten. Die schwächeren Bereiche sind zu prüfen; der Start erfolgt am besten mit einem MVP.'
                 };
             } else if (percentage >= 37) {
                 return {
                     class: 'moderate',
                     title: '⚠️ Grenzfall - MVP testen',
-                    text: 'Das Projekt ist grenzwertig. Starten Sie mit einem kleinen Prototyp um die Machbarkeit zu validieren.'
+                    text: 'Das Projekt ist grenzwertig. Ein kleiner Prototyp validiert zunächst die Machbarkeit.'
                 };
             } else {
                 return {
                     class: 'poor',
                     title: '❌ Automatisierung nicht empfohlen',
-                    text: 'Das Projekt erfüllt zu wenige Kriterien. Überdenken Sie die Anforderungen oder bleiben Sie bei manueller Bearbeitung.'
+                    text: 'Das Projekt erfüllt zu wenige Kriterien. Die Anforderungen sind zu überdenken; andernfalls bleibt die manuelle Bearbeitung.'
                 };
             }
         }

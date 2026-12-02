@@ -82,10 +82,24 @@ for (const page of allPages) {
 assert.ok(labLinks > 0, 'Keine Lab-Verweise geprüft');
 console.log(`PASS ${labLinks} Dokumentationsverweise öffnen das Lab einheitlich in einem neuen Tab`);
 
-for (const match of lab.matchAll(/href=["']([^"']+)["']/g)) {
-  assert.ok(!match[1].startsWith('https://ralf-42.github.io/Agenten/'), 'Eigene Kursseiten werden im Lab relativ verlinkt');
+const pagesPrefix = 'https://ralf-42.github.io/Agenten/';
+let verifiedPagesLinks = 0;
+for (const match of lab.matchAll(/<a\s+[^>]*href=["']([^"']+)["']/g)) {
+  const href = match[1];
+  assert.ok(!href.startsWith('../') && !href.startsWith('file:'), `Relativer oder lokaler Dateipfad im Lab verboten: ${href}`);
+  if (href.startsWith(pagesPrefix)) {
+    const rel = href.slice(pagesPrefix.length).split('#')[0].split('?')[0];
+    const candidate = rel.endsWith('.html')
+      ? path.join(docs, rel.replace(/\.html$/, '.md'))
+      : fs.existsSync(path.join(docs, rel, 'index.md'))
+        ? path.join(docs, rel, 'index.md')
+        : path.join(docs, rel, 'index.html');
+    assert.ok(fs.existsSync(candidate), `Lab-Linkziel fehlt unter docs/: ${href}`);
+    verifiedPagesLinks++;
+  }
 }
-console.log('PASS Lab-Verweise auf eigene Kursseiten verwenden einheitlich relative URLs');
+assert.ok(verifiedPagesLinks > 0, 'Keine GitHub-Pages-Links im Lab geprüft');
+console.log(`PASS ${verifiedPagesLinks} Lab-Verweise zeigen auf gültige GitHub-Pages-Ziele (keine lokalen/relativen Pfade)`);
 
 // Auch dynamische Meldungen und vorbereitete Beispielantworten bleiben ohne Anrede.
 const languageSources = [path.join(__dirname, '../index.html'), ...fs.readdirSync(path.join(__dirname, '../js')).filter(name => name.endsWith('.js')).map(name => path.join(__dirname, '../js', name))];

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LLM-Finder – Finde dein passendes KI-Modell</title>
+    <title>LLM-Finder – Das passende KI-Modell finden</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -605,7 +605,7 @@
                 <div class="logo-icon">🤖</div>
                 <span class="logo-text">LLM-Finder</span>
             </div>
-            <p class="tagline">Finde das perfekte KI-Modell für deine Anforderungen</p>
+            <p class="tagline">Das perfekte KI-Modell für die eigenen Anforderungen finden</p>
         </header>
 
         <div class="progress-container" id="progressContainer">
@@ -622,9 +622,9 @@
             <!-- Welcome Screen -->
             <div id="welcomeScreen" class="welcome">
                 <div class="welcome-icon">✨</div>
-                <h1 class="welcome-title">Welches KI-Modell passt zu dir?</h1>
+                <h1 class="welcome-title">Welches KI-Modell passt?</h1>
                 <p class="welcome-desc">
-                    Beantworte 5 einfache Fragen und erhalte eine personalisierte Empfehlung 
+                    Fünf einfache Fragen führen zu einer personalisierten Empfehlung 
                     der Top 3 KI-Modelle von OpenAI, Anthropic, Google und Mistral.
                 </p>
                 <button class="btn btn-start" onclick="startQuiz()">
@@ -651,8 +651,8 @@
             <!-- Results Screen -->
             <div id="resultsScreen" class="hidden">
                 <div class="results-header">
-                    <h2 class="results-title">🎯 Deine Top 3 Empfehlungen</h2>
-                    <p class="results-subtitle">Basierend auf deinen Antworten sind diese Modelle ideal für dich:</p>
+                    <h2 class="results-title">🎯 Die Top 3 Empfehlungen</h2>
+                    <p class="results-subtitle">Basierend auf den Antworten sind diese Modelle ideal:</p>
                 </div>
                 <div class="result-cards" id="resultCards"></div>
                 <div style="text-align: center;">
@@ -809,8 +809,8 @@
         // Questions
         const questions = [
             {
-                title: 'Was möchtest du hauptsächlich mit der KI machen?',
-                hint: 'Wähle den Bereich, der am besten zu deinem typischen Anwendungsfall passt.',
+                title: 'Wofür soll die KI hauptsächlich eingesetzt werden?',
+                hint: 'Maßgeblich ist der Bereich, der am besten zum typischen Anwendungsfall passt.',
                 options: [
                     { icon: '✍️', title: 'Texte schreiben', desc: 'Blogposts, E-Mails, kreative Inhalte', weights: { creative: 3 } },
                     { icon: '💻', title: 'Programmieren', desc: 'Code schreiben, debuggen, erklären', weights: { code: 3 } },
@@ -819,8 +819,8 @@
                 ]
             },
             {
-                title: 'Wie komplex sind deine typischen Aufgaben?',
-                hint: 'Überlege, wie viel Nachdenken die KI für deine Aufgaben benötigt.',
+                title: 'Wie komplex sind die typischen Aufgaben?',
+                hint: 'Entscheidend ist, wie viel Nachdenken die KI für diese Aufgaben benötigt.',
                 options: [
                     { icon: '🌱', title: 'Einfach', desc: 'Kurze Fragen, einfache Texte, schnelle Antworten', weights: { simple: 3, speed: 1 } },
                     { icon: '🌿', title: 'Mittel', desc: 'Längere Texte, mehrstufige Aufgaben', weights: { simple: 1, complex: 1 } },
@@ -829,7 +829,7 @@
                 ]
             },
             {
-                title: 'Wie wichtig ist dir die Geschwindigkeit?',
+                title: 'Wie wichtig ist die Geschwindigkeit?',
                 hint: 'Manche Modelle sind schneller, andere nehmen sich mehr Zeit für bessere Ergebnisse.',
                 options: [
                     { icon: '⚡', title: 'Sehr wichtig', desc: 'Ich brauche sofortige Antworten', weights: { speed: 3, budget: 1 } },
@@ -839,7 +839,7 @@
                 ]
             },
             {
-                title: 'Arbeitest du mit Bildern oder nur mit Text?',
+                title: 'Kommen Bilder zum Einsatz oder nur Text?',
                 hint: 'Multimodale Modelle können Bilder analysieren und verstehen.',
                 options: [
                     { icon: '📝', title: 'Nur Text', desc: 'Ich arbeite ausschließlich mit Texten', weights: {} },
@@ -849,7 +849,7 @@
                 ]
             },
             {
-                title: 'Wie wichtig ist dir der Preis?',
+                title: 'Wie wichtig ist der Preis?',
                 hint: 'Premium-Modelle liefern oft bessere Ergebnisse, kosten aber mehr.',
                 options: [
                     { icon: '💰', title: 'Sehr wichtig', desc: 'Ich möchte so wenig wie möglich ausgeben', weights: { budget: 4 } },

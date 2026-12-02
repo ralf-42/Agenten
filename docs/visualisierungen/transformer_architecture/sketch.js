@@ -105,7 +105,7 @@ function drawAttentionView() {
 
   fill(180, 190, 210);
   textSize(14);
-  text("Klicke auf ein Wort, um zu sehen, worauf der Transformer seine Aufmerksamkeit (Attention) richtet:", width / 2, 190);
+  text("Ein Klick auf ein Wort zeigt, worauf der Transformer seine Aufmerksamkeit (Attention) richtet:", width / 2, 190);
 
   // Verbindungen (Attention Lines) zeichnen
   for (let j = 0; j < words.length; j++) {
@@ -189,7 +189,7 @@ function drawExplanationBox() {
   if (activeW === "Attention") {
     explanation = "Das Modell verknüpft das Wort 'Attention' aktuell mit einem mathematischen Wert von " + weightToLearning + " mit dem Wort 'learning'. Es hat gelernt, dass im Kontext dieses Satzes 'Attention' das Kernkonzept für das anschließende 'learning' beschreibt.";
   } else if (activeW === "deep" || activeW === "learning") {
-    explanation = "Hier siehst du die direkte Verbindung zwischen 'deep' (" + weightToDeep + ") und 'learning' (" + weightToLearning + "). Der Transformer erkennt durch diese Gewichte, dass die beiden Wörter zusammen einen festen, zusammenhängenden Begriff ('Deep Learning') bilden.";
+    explanation = "Hier zeigt sich die direkte Verbindung zwischen 'deep' (" + weightToDeep + ") und 'learning' (" + weightToLearning + "). Der Transformer erkennt durch diese Gewichte, dass die beiden Wörter zusammen einen festen, zusammenhängenden Begriff ('Deep Learning') bilden.";
   } else {
     explanation = "Wenn das Modell das Wort '" + activeW + "' verarbeitet, behält es sich selbst zu " + selfWeight + " im Fokus (Self-Attention). Die restliche Aufmerksamkeit verteilt sich simultan auf alle anderen Wörter im Satz, um den grammatikalischen Kontext zu erfassen.";
   }

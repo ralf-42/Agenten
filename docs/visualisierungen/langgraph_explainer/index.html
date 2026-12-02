@@ -527,7 +527,7 @@ const STEPS = [
   {
     badge: 'Baustein 1/5: State',
     title: '1. State – Das gemeinsame Python-Dictionary',
-    desc: 'Die Grundidee von LangGraph ist simpel: Ein einziges Python-Dictionary (der <code>state</code>) wird von Station zu Station weitergereicht. Mit <code>TypedDict</code> legst du fest, welche Schlüssel darin existieren.',
+    desc: 'Die Grundidee von LangGraph ist simpel: Ein einziges Python-Dictionary (der <code>state</code>) wird von Station zu Station weitergereicht. Mit <code>TypedDict</code> wird festgelegt, welche Schlüssel darin existieren.',
     vizStatus: '📘 Baustein 1: Unser BriefingState-Dictionary hat zwei Schlüssel: messages (Liste aller Nachrichten) und step (Zähler).',
     statePreview: `<span class="sc"># So sieht der State beim Start als Python-Dict aus:</span>
 state = {
@@ -583,7 +583,7 @@ node_return = {
         text: 'Will das LLM die Python-Funktion aufrufen, übernimmt der fertige Baustein <code>ToolNode(tools)</code> die Ausführung und hängt das Ergebnis an <code>state["messages"]</code> an.'
       }
     ],
-    takeaway: '<strong>Merksatz für Python-Entwickler:</strong> Du veränderst <code>state</code> in einer Node-Funktion niemals direkt per <code>state["step"] = 1</code>, sondern gibst immer ein neues Update-Dict zurück: <code>return {"step": state["step"] + 1}</code>.',
+    takeaway: '<strong>Merksatz für Python-Entwickler:</strong> <code>state</code> wird in einer Node-Funktion niemals direkt per <code>state["step"] = 1</code> verändert; zurückgegeben wird immer ein neues Update-Dict: <code>return {"step": state["step"] + 1}</code>.',
     takeawayWarn: false,
     code: [
       { t: '<span class="kw">from</span> langchain.chat_models <span class="kw">import</span> <span class="fn">init_chat_model</span>' },
@@ -612,7 +612,7 @@ node_return = {
   {
     badge: 'Baustein 3/5: Edges & Loop',
     title: '3. Edges & Weiche – Feste Wege und if/else-Routing',
-    desc: 'Mit <strong>Edges</strong> (Kanten) verbindest du deine Funktionen zu einem Ablaufplan. Der Clou: Nach dem Werkzeug-Aufruf führt eine <strong>Rückkante</strong> zurück zu <code>agent</code> – so entsteht eine kontrollierte Schleife (Tool-Loop).',
+    desc: 'Mit <strong>Edges</strong> (Kanten) werden die Funktionen zu einem Ablaufplan verbunden. Der Clou: Nach dem Werkzeug-Aufruf führt eine <strong>Rückkante</strong> zurück zu <code>agent</code> – so entsteht eine kontrollierte Schleife (Tool-Loop).',
     vizStatus: '🔀 Baustein 3: Der router entscheidet per if/else: Braucht das LLM ein Tool → tools (und zurück zu agent). Ist die Antwort fertig → END.',
     statePreview: `<span class="sc"># Die Weiche (router) ist eine simple if/else-Prüfung:</span>
 last_msg = state[<span class="sk">"messages"</span>][-<span class="sn">1</span>]
@@ -660,7 +660,7 @@ last_msg = state[<span class="sk">"messages"</span>][-<span class="sn">1</span>]
   {
     badge: 'Baustein 4/5: Compile & Memory',
     title: '4. Compile & Checkpointer – Vom Bauplan zum Agenten',
-    desc: 'Bisher ist <code>briefing_builder</code> nur ein Bauplan. Erst <code>.compile()</code> macht daraus ein ausführbares Objekt. Übergibst du dabei einen <strong>Checkpointer</strong>, merkt sich der Agent den State auch über mehrere Aufrufe hinweg.',
+    desc: 'Bisher ist <code>briefing_builder</code> nur ein Bauplan. Erst <code>.compile()</code> macht daraus ein ausführbares Objekt. Wird dabei ein <strong>Checkpointer</strong> übergeben, merkt sich der Agent den State auch über mehrere Aufrufe hinweg.',
     vizStatus: '💾 Baustein 4: briefing_agent ist kompiliert. Der InMemorySaver legt den State unter thread_id="pmo_session_1" im Speicher ab.',
     statePreview: `<span class="sc"># Speicher-Snapshot im InMemorySaver:</span>
 checkpoint_store[<span class="sv">"pmo_session_1"</span>] = {
@@ -695,10 +695,10 @@ checkpoint_store[<span class="sv">"pmo_session_1"</span>] = {
   {
     badge: 'Baustein 5/5: Live-Durchlauf',
     title: '5. Live-Durchlauf (invoke) – Dem State-Dict beim Wandern zuschauen',
-    desc: 'Jetzt übergeben wir ein Start-Dictionary an <code>briefing_agent.invoke(...)</code>. Klicke links im <strong>Python State-Inspektor</strong> auf <strong>„⏭ Nächste Phase“</strong>, um in Ruhe zu verfolgen, wie jeder Knoten das <code>state</code>-Dictionary verändert.',
-    vizStatus: '🚀 Bereit: Klicke unten links auf „⏭ Nächste Phase“ (Einzelschritt) oder „▶ Auto-Play (3s)“.',
-    statePreview: `<span class="sc"># Klicke oben rechts in dieser Box auf</span>
-<span class="sc"># „⏭ Nächste Phase“ oder „▶ Auto-Play (3s)“,</span>
+    desc: 'Jetzt übergeben wir ein Start-Dictionary an <code>briefing_agent.invoke(...)</code>. Ein Klick links im <strong>Python State-Inspektor</strong> auf <strong>„⏭ Nächste Phase“</strong> zeigt in Ruhe, wie jeder Knoten das <code>state</code>-Dictionary verändert.',
+    vizStatus: '🚀 Bereit: unten links auf „⏭ Nächste Phase“ (Einzelschritt) oder „▶ Auto-Play (3s)“ klicken.',
+    statePreview: `<span class="sc"># Oben rechts in dieser Box auf</span>
+<span class="sc"># „⏭ Nächste Phase“ oder „▶ Auto-Play (3s)“ klicken,</span>
 <span class="sc"># um live zu sehen, wie sich state = {...}</span>
 <span class="sc"># von Station zu Station verändert!</span>`,
     cards: [

@@ -82,7 +82,7 @@
 
     <div class="controls">
         <div class="control-group">
-            <label for="sentence-select">Wähle einen Beispielsatz aus:</label>
+            <label for="sentence-select">Beispielsatz auswählen:</label>
             <select id="sentence-select">
                 <option value="0">AI can read text fast</option>
                 <option value="1">Attention is all you need for deep learning</option>
@@ -94,7 +94,7 @@
         <svg id="simulator-canvas" width="850" height="460"></svg>
         
         <div class="info-box" id="explanation">
-            💡 <strong>Erste Schritte:</strong> Fahre mit der Maus über die Quadrate in der Matrix. Jedes Quadrat zeigt dir, wie intensiv zwei Wörter logisch und grammatikalisch vom KI-Modell miteinander verknüpft werden.
+            💡 <strong>Erste Schritte:</strong> Beim Darüberfahren mit der Maus zeigt jedes Quadrat in der Matrix, wie intensiv zwei Wörter logisch und grammatikalisch vom KI-Modell miteinander verknüpft werden.
         </div>
     </div>
 </div>
@@ -241,7 +241,7 @@
 
                     if (r === c) {
                         textContent = `<strong>Was bedeutet das für dieses Wort?</strong><br><br>
-                        <strong>Bezug zu sich selbst (Self-Attention):</strong> Du hast ein Quadrat auf der Hauptdiagonale ausgewählt. Diese <span class="highlight-blue">${pct}%</span> zeigen, wie stark das Wort unbeeinflusst im Raum steht. Das Modell sagt damit: <em>"Um das Wort '${words[r]}' zu verstehen, ist seine eigene Grundbedeutung zu ${pct}% wichtig."</em><br><br>
+                        <strong>Bezug zu sich selbst (Self-Attention):</strong> Ausgewählt ist ein Quadrat auf der Hauptdiagonale. Diese <span class="highlight-blue">${pct}%</span> zeigen, wie stark das Wort unbeeinflusst im Raum steht. Das Modell sagt damit: <em>"Um das Wort '${words[r]}' zu verstehen, ist seine eigene Grundbedeutung zu ${pct}% wichtig."</em><br><br>
                         <strong>Der Kontext-Fokus (${restPct}%):</strong> Die verbleibenden <span class="highlight-orange">${restPct}%</span> der Aufmerksamkeit fließen in die restlichen Wörter des Satzes, damit '${words[r]}' seine Bedeutung an die Umgebung anpassen kann.`;
                     } else {
                         textContent = `<strong>Was bedeutet das für diese Verknüpfung?</strong><br><br>

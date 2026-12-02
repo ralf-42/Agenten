@@ -443,12 +443,12 @@
             <div class="phase-content active" id="phase-1">
                 <div class="phase-header">
                     <div class="phase-title">📊 Phase 1: Strategische Analyse & Vorbereitung</div>
-                    <div class="phase-description">Schaffen Sie die Grundlage für Ihre KI-Transformation durch eine umfassende Analyse Ihrer aktuellen Situation.</div>
+                    <div class="phase-description">Grundlage für die KI-Transformation ist eine umfassende Analyse der aktuellen Situation.</div>
                 </div>
 
                 <div class="input-group">
                     <label>Unternehmensname</label>
-                    <input type="text" id="companyName" placeholder="Ihr Unternehmen">
+                    <input type="text" id="companyName" placeholder="Name des Unternehmens">
                 </div>
 
                 <div class="input-group">
@@ -527,17 +527,17 @@
             <div class="phase-content" id="phase-2">
                 <div class="phase-header">
                     <div class="phase-title">💡 Phase 2: Ideenfindung & Use Case Sammlung</div>
-                    <div class="phase-description">Sammeln Sie systematisch potenzielle KI-Anwendungsfälle für Ihr Unternehmen.</div>
+                    <div class="phase-description">Systematische Sammlung potenzieller KI-Anwendungsfälle für das Unternehmen.</div>
                 </div>
 
                 <div class="input-group">
-                    <label>Beschreiben Sie Ihre Vision für KI in Ihrem Unternehmen</label>
-                    <textarea id="vision" rows="4" placeholder="Wie soll KI Ihr Unternehmen in 2-3 Jahren unterstützen?"></textarea>
+                    <label>Vision für KI im Unternehmen</label>
+                    <textarea id="vision" rows="4" placeholder="Wie soll KI das Unternehmen in 2-3 Jahren unterstützen?"></textarea>
                 </div>
 
                 <div class="input-group">
                     <label>Welche Prozesse sind besonders zeitaufwändig oder fehleranfällig?</label>
-                    <textarea id="painPoints" rows="4" placeholder="Beschreiben Sie konkrete Problembereiche..."></textarea>
+                    <textarea id="painPoints" rows="4" placeholder="Konkrete Problembereiche beschreiben..."></textarea>
                 </div>
 
                 <div class="input-group">
@@ -580,7 +580,7 @@
             <div class="phase-content" id="phase-3">
                 <div class="phase-header">
                     <div class="phase-title">⚖️ Phase 3: Use Case Bewertung & Priorisierung</div>
-                    <div class="phase-description">Bewerten Sie Ihre Use Cases nach verschiedenen Kriterien und priorisieren Sie diese.</div>
+                    <div class="phase-description">Bewertung der Use Cases nach verschiedenen Kriterien und anschließende Priorisierung.</div>
                 </div>
 
                 <div id="useCaseEvaluation">
@@ -597,7 +597,7 @@
             <div class="phase-content" id="phase-4">
                 <div class="phase-header">
                     <div class="phase-title">🎯 Phase 4: SMART-Ziele & KPIs definieren</div>
-                    <div class="phase-description">Definieren Sie messbare Ziele für Ihr prioritäres KI-Projekt.</div>
+                    <div class="phase-description">Messbare Ziele für das prioritäre KI-Projekt definieren.</div>
                 </div>
 
                 <div id="smartGoals">
@@ -614,7 +614,7 @@
             <div class="phase-content" id="phase-5">
                 <div class="phase-header">
                     <div class="phase-title">🔍 Phase 5: Detaillierte Use Case Analyse</div>
-                    <div class="phase-description">Entdecken Sie passende Use Cases mit konkreten ROI-Erwartungen für Ihre Branche.</div>
+                    <div class="phase-description">Passende Use Cases mit konkreten ROI-Erwartungen für die gewählte Branche.</div>
                 </div>
 
                 <div id="recommendedUseCases">
@@ -631,7 +631,7 @@
             <div class="phase-content" id="phase-6">
                 <div class="phase-header">
                     <div class="phase-title">🗺️ Phase 6: Implementierungs-Roadmap</div>
-                    <div class="phase-description">Ihre personalisierte Roadmap zur erfolgreichen KI-Implementierung.</div>
+                    <div class="phase-description">Die personalisierte Roadmap zur erfolgreichen KI-Implementierung.</div>
                 </div>
 
                 <div id="implementationRoadmap">
@@ -648,7 +648,7 @@
             <div class="phase-content" id="phase-7">
                 <div class="phase-header">
                     <div class="phase-title">📈 Phase 7: Monitoring & Erfolgsmessung</div>
-                    <div class="phase-description">Dashboard und KPIs für die kontinuierliche Überwachung Ihrer KI-Projekte.</div>
+                    <div class="phase-description">Dashboard und KPIs für die kontinuierliche Überwachung der KI-Projekte.</div>
                 </div>
 
                 <div id="monitoringDashboard">
@@ -820,11 +820,11 @@
             const selectedUseCases = getSelectedUseCases();
             
             if (selectedUseCases.length === 0) {
-                container.innerHTML = '<p>Bitte gehen Sie zurück und wählen Sie mindestens einen Use Case aus.</p>';
+                container.innerHTML = '<p>Bitte zurückgehen und mindestens einen Use Case auswählen.</p>';
                 return;
             }
 
-            let html = '<h3>Bewerten Sie Ihre ausgewählten Use Cases:</h3>';
+            let html = '<h3>Bewertung der ausgewählten Use Cases:</h3>';
             
             selectedUseCases.forEach(useCase => {
                 html += `
@@ -903,7 +903,7 @@
             const topUseCase = getTopRatedUseCase();
             
             if (!topUseCase) {
-                container.innerHTML = '<p>Bitte vervollständigen Sie zunächst die Bewertung in der vorherigen Phase.</p>';
+                container.innerHTML = '<p>Bitte zunächst die Bewertung in der vorherigen Phase vervollständigen.</p>';
                 return;
             }
 
@@ -911,13 +911,13 @@
             
             container.innerHTML = `
                 <div class="results-container">
-                    <div class="results-title">🎯 Ihr priorisierter Use Case: ${useCaseLabel}</div>
-                    <p>Basierend auf Ihrer Bewertung ist dies Ihr vielversprechendster Use Case für den Start.</p>
+                    <div class="results-title">🎯 Priorisierter Use Case: ${useCaseLabel}</div>
+                    <p>Basierend auf der Bewertung ist dies der vielversprechendste Use Case für den Start.</p>
                 </div>
 
                 <div class="input-group">
                     <label>S - Spezifisches Ziel</label>
-                    <textarea id="smart-specific" rows="3" placeholder="Was genau wollen Sie erreichen? (z.B. Automatisierung der Rechnungsverarbeitung)"></textarea>
+                    <textarea id="smart-specific" rows="3" placeholder="Was genau soll erreicht werden? (z.B. Automatisierung der Rechnungsverarbeitung)"></textarea>
                 </div>
 
                 <div class="input-group">
@@ -927,7 +927,7 @@
 
                 <div class="input-group">
                     <label>A - Erreichbares Ziel</label>
-                    <textarea id="smart-achievable" rows="2" placeholder="Warum ist dieses Ziel mit Ihren Ressourcen erreichbar?"></textarea>
+                    <textarea id="smart-achievable" rows="2" placeholder="Warum ist dieses Ziel mit den vorhandenen Ressourcen erreichbar?"></textarea>
                 </div>
 
                 <div class="input-group">
@@ -979,8 +979,8 @@
             
             let html = `
                 <div class="results-container">
-                    <div class="results-title">💡 Empfohlene Use Cases für Ihre Branche</div>
-                    <p>Diese Use Cases haben sich in Ihrer Branche bereits bewährt und zeigen konkrete ROI-Werte.</p>
+                    <div class="results-title">💡 Empfohlene Use Cases für die gewählte Branche</div>
+                    <p>Diese Use Cases haben sich in der gewählten Branche bereits bewährt und zeigen konkrete ROI-Werte.</p>
                 </div>
             `;
             
@@ -1041,8 +1041,8 @@
 
             let html = `
                 <div class="results-container">
-                    <div class="results-title">🗺️ Ihre personalisierte Implementierungs-Roadmap</div>
-                    <p>Zeitplan und Meilensteine für die erfolgreiche Umsetzung Ihres KI-Projekts.</p>
+                    <div class="results-title">🗺️ Die personalisierte Implementierungs-Roadmap</div>
+                    <p>Zeitplan und Meilensteine für die erfolgreiche Umsetzung des KI-Projekts.</p>
                 </div>
 
                 <div class="roadmap-timeline">
@@ -1118,8 +1118,8 @@
 
             let html = `
                 <div class="results-container">
-                    <div class="results-title">📊 Ihr KI-Projekt Dashboard</div>
-                    <p>Überwachen Sie kontinuierlich den Fortschritt und Erfolg Ihrer KI-Initiative.</p>
+                    <div class="results-title">📊 KI-Projekt-Dashboard</div>
+                    <p>Fortschritt und Erfolg der KI-Initiative kontinuierlich überwachen.</p>
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 30px 0;">
@@ -1307,21 +1307,21 @@
 
         function showHelp() {
             const helpTexts = {
-                1: "In dieser Phase erfassen wir Ihre Ausgangssituation. Seien Sie ehrlich bei der Einschätzung Ihrer Herausforderungen - das hilft bei der späteren Empfehlung passender Use Cases.",
-                2: "Denken Sie groß! Sammeln Sie alle Ideen, auch wenn sie zunächst unrealistisch erscheinen. Die Bewertung kommt später.",
-                3: "Bewerten Sie realistisch. Eine 5 bedeutet 'sehr gut/einfach', eine 1 bedeutet 'schlecht/schwer'. Bei Unsicherheit wählen Sie 3.",
-                4: "SMART-Ziele sind der Schlüssel zum Erfolg. Je konkreter Sie hier sind, desto besser können Sie später den Erfolg messen.",
-                5: "Diese Use Cases basieren auf realen Erfahrungen aus Ihrer Branche. Die ROI-Angaben sind Durchschnittswerte aus der Praxis.",
-                6: "Die Roadmap ist ein Vorschlag. Passen Sie die Zeiten an Ihre Ressourcen und Prioritäten an.",
-                7: "Monitoring ist entscheidend! Definieren Sie schon jetzt, wie Sie den Erfolg messen wollen."
+                1: "In dieser Phase wird die Ausgangssituation erfasst. Eine ehrliche Einschätzung der Herausforderungen hilft bei der späteren Empfehlung passender Use Cases.",
+                2: "Groß denken: zunächst alle Ideen sammeln, auch scheinbar unrealistische. Die Bewertung kommt später.",
+                3: "Realistisch bewerten: Eine 5 bedeutet 'sehr gut/einfach', eine 1 bedeutet 'schlecht/schwer'. Bei Unsicherheit ist 3 die passende Wahl.",
+                4: "SMART-Ziele sind der Schlüssel zum Erfolg. Je konkreter die Angaben hier sind, desto besser lässt sich der Erfolg später messen.",
+                5: "Diese Use Cases basieren auf realen Erfahrungen aus der gewählten Branche. Die ROI-Angaben sind Durchschnittswerte aus der Praxis.",
+                6: "Die Roadmap ist ein Vorschlag. Die Zeiten lassen sich an die vorhandenen Ressourcen und Prioritäten anpassen.",
+                7: "Monitoring ist entscheidend: Schon jetzt ist zu definieren, wie der Erfolg gemessen wird."
             };
             
-            alert(helpTexts[currentPhase] || "Allgemeine Hilfe: Diese WebApp führt Sie strukturiert durch den KI-Optimierungsprozess. Bei Fragen zu einzelnen Feldern, lesen Sie die Beschreibungen oder kontaktieren Sie Ihren KI-Berater.");
+            alert(helpTexts[currentPhase] || "Allgemeine Hilfe: Diese WebApp führt strukturiert durch den KI-Optimierungsprozess. Bei Fragen zu einzelnen Feldern helfen die Feldbeschreibungen oder eine Rückfrage an die KI-Beratung.");
         }
 
         function generateReport() {
             const report = `
-# KI-Transformations-Report für ${userData.companyName || 'Ihr Unternehmen'}
+# KI-Transformations-Report für ${userData.companyName || 'das Unternehmen'}
 
 ## Zusammenfassung
 **Branche:** ${userData.industry}
@@ -1353,7 +1353,7 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             
-            alert('📊 Ihr vollständiger KI-Transformations-Report wurde heruntergeladen!');
+            alert('📊 Der vollständige KI-Transformations-Report wurde heruntergeladen!');
         }
 
         // Event Listeners

@@ -61,9 +61,22 @@ Das praktische Ergebnis ist kein loses Beispielset, sondern ein **wachsendes Zie
 
 Der erste Block am Montag stellt Ziele und Ablauf vor, richtet die Umgebung ein und grenzt Agenten von Chatbots und einzelnen Modellaufrufen ab. Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) liefert dafür die Bausicht: Vier Verantwortungsbereiche und zwei Querschnitte zeigen, woraus das Zielsystem besteht, bevor das erste Notebook läuft.
 
-Dieser Einstieg beantwortet die Frage „Was ist an einem Agenten anders?" strukturell statt definitorisch — mit den vorausgesetzten Begriffen Python-Funktion, Modellaufruf und JSON, ohne Kursbegriffe vorwegzunehmen. Er erklärt außerdem, warum im ersten Block schon Tracing aktiviert wird, bevor ein Agent existiert: Beobachtung und Nachweis sind ein Querschnitt über alle Schichten, keine Abschlussstufe.
+Dieser Einstieg beantwortet die Frage „Was ist an einem Agenten anders?" strukturell statt definitorisch — mit den vorausgesetzten Begriffen Python-Funktion, Modellaufruf und JSON, ohne Kursbegriffe vorwegzunehmen. Er erklärt außerdem, warum die LangSmith-Zugänge schon im ersten Block eingerichtet werden, bevor ein Agent existiert: Beobachtung und Nachweis sind ein Querschnitt über alle Verantwortungsbereiche, keine Abschlussstufe. Das erste Notebook selbst ruft noch kein Modell auf und läuft ohne Tracing; der erste Agentenlauf mit Trace folgt am Nachmittag.
 
 Die Landkarte ist keine Baureihenfolge. Der Kurs arbeitet von innen nach außen — Werkzeuge und Agentenschleife zuerst, eigene Oberfläche und Evaluation später.
+
+## Lernwerkzeuge: Dokumentation, Agent Lab und Notebooks
+
+Vier Bausteine begleiten den Kurs. Jeder beantwortet eine andere Frage, keiner ersetzt einen anderen:
+
+| Baustein | Leitfrage | Rolle |
+|---|---|---|
+| **Kursüberblick** (diese Seite) und [PMO-Assistent]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}) | Wohin arbeiten wir, und wann? | Fahrplan und Zielbild |
+| [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) | Woraus besteht das Gesamtsystem, und woran arbeite ich gerade? | Landkarte: vier Verantwortungsbereiche, zwei Querschnitte. Sie erklärt die Badges über jedem Notebook. |
+| [Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#docs' | relative_url }}){:target="_blank" rel="noopener"} | Wie verhält sich ein Muster im Ablauf — ohne Setup? | Interaktive Werkbank im Browser: Visualisierung vor Code, ohne API-Key und ohne Kosten |
+| Notebooks in `01_notebook/` | Wie baue ich diesen Baustein in Python? | Bauweg von innen nach außen, Schritt für Schritt |
+
+Das Agent Lab läuft im Mock-Modus ohne Modellaufruf. Der Start-Reiter zeigt dieselbe Landkarte wie die Systemarchitektur-Seite; von dort führen die Reiter zu Architekturmustern, Kontext und Wissen, Loop Engineering, State und Checkpoints, Agent Harness und Evaluation. Die farbigen Badges im Kopf jedes Notebooks sind der Standortanzeiger: Sie nennen Kurspfad, Verantwortungsbereich, Querschnitt und das passende Lab-Register.
 
 ## Kursstruktur
 
@@ -131,7 +144,7 @@ Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative
 | **Kontext und Wissen** — Projektkorpus, Suche, Gedächtnis | M11–M12, M14 (Gedächtnis) | M19, M23 |
 | **Zugang und Oberfläche** — Eingabeprüfung, Anzeige, Freigabebedienung | im Grundlagenpfad durch Colab vertreten | M20, M24 |
 | *Querschnitt* **Kontrollkette** — Schema, Gate, Bewertung, menschliche Freigabe | M04, M09, M13, M15, M17 | M20, M21, M24, M26, M53 |
-| *Querschnitt* **Betrieb und Nachweis** — Tracing, Kosten, Eval, Regression | M13, ab M01 in jedem Lauf | M21, M22, M27 |
+| *Querschnitt* **Betrieb und Nachweis** — Tracing, Kosten, Eval, Regression | M13, ab M02 in jedem Agentenlauf | M21, M22, M27 |
 
 Module erscheinen bewusst mehrfach: Die beiden Querschnitte greifen in mehrere Verantwortungsbereiche gleichzeitig, M12 verbindet Wissensabruf und Werkzeugwahl, M14 trennt Laufzeit-Zustand von fachlichem Gedächtnis, und Skills (M26, M51–M52) verbinden mehrere Verantwortungsbereiche. Die Referenzimplementierung M40 führt alle vier Verantwortungsbereiche und beide Querschnitte zusammen; die Hilfsnotebooks M90 und M91 unterstützen Einrichtung und Projektpflege außerhalb der regulären Kursmodule.
 
@@ -142,6 +155,7 @@ Für die praktischen Übungen werden typischerweise benötigt:
 
 - ein Google-Account für Google Colab und Google Drive,
 - ein OpenAI-Account mit API-Key und kleinem API-Guthaben,
+- ein Hugging-Face-Account mit Lesetoken — die RAG-Grundlagen und die Kursbibliothek greifen darauf zu,
 - ein LangSmith-Account für Tracing, Debugging und Evaluation,
 - ein Gerät, auf dem Browser, Notebook-Umgebung und Kursmaterial zuverlässig funktionieren,
 - Solides Grundverständnis von Python-Funktionen, Decorators, Type Hints, Dictionaries und Fehlerbehandlung.
@@ -150,9 +164,12 @@ Google Colab und Google Drive sind vor allem für den gemeinsamen Kursbetrieb pr
 
 Bei Business-Laptops sollte vorab geprüft werden, ob Cloud-Dienste, API-Zugriffe, GitHub, Google Colab und LangSmith durch die IT-Richtlinien erlaubt sind.
 
+Alle drei Schlüssel werden in Google Colab als Secrets hinterlegt und nie in den Notebook-Code geschrieben. Das Notebook **Accounts und API-Keys einrichten und testen** legt sie an und prüft jeden Zugang einmal: [auf GitHub ansehen](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M90_API_Keys_einrichten_und_testen.ipynb) oder [in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M90_API_Keys_einrichten_und_testen.ipynb). Dieser Schritt gehört vor den Kurs — ein Schlüsselproblem mitten im Vormittag unterbricht sonst den inhaltlichen Faden.
+
 Nützliche Einstiege:
 
 - [OpenAI Platform](https://platform.openai.com/)
+- [Hugging Face](https://huggingface.co/settings/tokens)
 - [LangSmith](https://smith.langchain.com/)
 - [Google Colab](https://colab.research.google.com/)
 

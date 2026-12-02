@@ -115,7 +115,7 @@ function resetChat() {
   messages = [];
   pending = [];
   scrollY = 0;
-  addMessage('bot', 'Willkommen! Mein Kontext ist begrenzt. Tipp: Fragen Sie später nach Ihrer ersten Nachricht.');
+  addMessage('bot', 'Willkommen! Mein Kontext ist begrenzt. Tipp: später nach der ersten Nachricht fragen.');
 }
 
 function wrapText(str, maxW) {

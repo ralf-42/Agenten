@@ -48,7 +48,7 @@ Das Eval-Set `eval_pmo.json` enthält 38 reguläre Fragen und deckt die fachlich
 | `protokoll_steuerkreis_2026-04-28.pdf` | q08, q26, e08 |
 | `protokoll_fachbereich_workshop_2026-05-05.pdf` | q09, q27, e04 |
 | `protokoll_steuerkreis_2026-05-19.pdf` | q10, q28, e07 |
-| `entscheidungsprotokoll_gesamt.pdf` | q11, q19, q32 |
+| `entscheidungsprotokoll_gesamt.pdf` | q11, q32 |
 | `follow_up_tracker.pdf` | q12, q29 |
 | `agenda_vorlage_steuerkreis.pdf` | q13, q30, e09 |
 | `meilensteinplan_phasen_kompass.md` | q38 |
@@ -56,7 +56,7 @@ Das Eval-Set `eval_pmo.json` enthält 38 reguläre Fragen und deckt die fachlich
 | `meeting_notizen_raw_2026-05-19.md` | q35 |
 | `change_request_cr02_cloud_vektordatenbank.md` | q36 |
 | `ressourcen_kapazitaetsmatrix_2026.csv` | q37 |
-| `anforderungskatalog_pmo_assistent_v1.md` | q39, q40, q42, q43 |
+| `anforderungskatalog_pmo_assistent_v1.md` | q19, q39, q40, q42, q43 |
 | `statusbericht_projekt_kompass_2026-05-20.md` | q41 |
 | `protokoll_fremdprojekt_nordstern_2026-05-14.md` | e17, e19 |
 | `entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md` | e18, e20 |

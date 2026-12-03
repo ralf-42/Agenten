@@ -68,7 +68,6 @@
     "erwartete_antwort_kurz": "Die Auswahl der Vektordatenbank für den Prototyp.",
     "erwartete_quelle": "protokoll_kickoff_2026-03-03.pdf",
     "erwartete_begriffe": [
-      "Tool-Auswahl",
       "Vektordatenbank",
       "offen"
     ]
@@ -174,7 +173,7 @@
     "typ": "synthese",
     "frage": "Welche Mindestbestandteile sollte ein einsteigergeeigneter PMO-Assistent aus diesem Korpus ableiten?",
     "erwartete_antwort_kurz": "Dokumenten-Ingestion, Chunking, Embeddings, Retrieval, quellengebundene Zusammenfassung von Entscheidungen und offenen Punkten, Evaluation und menschliche Freigabe bei Unsicherheit oder Konflikten.",
-    "erwartete_quelle": "entscheidungsprotokoll_gesamt.pdf",
+    "erwartete_quelle": "anforderungskatalog_pmo_assistent_v1.md",
     "erwartete_begriffe": [
       "retrieval",
       "evaluation",

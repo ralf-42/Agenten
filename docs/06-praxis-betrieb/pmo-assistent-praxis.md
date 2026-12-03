@@ -304,7 +304,7 @@ Jedes Dokument braucht mindestens:
 
 ### Aufgabe 3.2: Retrieval implementieren
 
-Für eine Basisversion reicht Retrieval-Light mit einfacher Chunk-Suche. Die bessere Variante nutzt Embeddings, ChromaDB und Score-Thresholds. Der Aufbau von Vectorstore und Suchtool steht mit `genai_lib.pmo_rag` (`get_pmo_vectorstore`, `index_pmo_corpus`, `make_search_knowledge_base_tool`) als fertiger Baustein bereit.
+Für eine Basisversion reicht Retrieval-Light mit einfacher Chunk-Suche. Die bessere Variante nutzt Embeddings, ChromaDB und Score-Thresholds. Mit `get_pmo_vectorstore` und `index_pmo_corpus` aus `genai_lib.pmo_rag` richtest du den Vectorstore ein. M12 zeigt, wie du die Suche als Agenten-Tool definierst.
 
 **Typischer Fehler:** zwei Skalen vermischen. Chroma liefert bei `similarity_search_with_score` eine **Distanz** (kleiner = ähnlicher). Ein `score_threshold` im Retriever arbeitet mit einem **Relevanz-Score** (höher = besser).
 

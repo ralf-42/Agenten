@@ -2,7 +2,7 @@
 pmo_rag.py — Wiederverwendbare Chroma-RAG-Kette für den PMO-Assistenten
 
 Extrahiert aus der in M12_RAG_Agent.ipynb final genutzten Implementierung
-(Dokumentladen, Zeichen-Chunking, Chroma-Erstellung/Indexierung, Retrieval-Tool),
+(Dokumentladen, Zeichen-Chunking, Chroma-Erstellung/Indexierung),
 damit LangSmith Evaluations Basics und die nachfolgenden Module (Advanced RAG Pipeline Patterns, Gradio UI für Agenten) dieselbe Kette wiederverwenden statt sie zu duplizieren.
 
 RAG Grundlagen enthält die früheren Schritte zu Chroma-Indexing und RAG-Chain und baut die Kette weiterhin
@@ -22,11 +22,11 @@ Installation (einmalig):
     !uv pip install --system -q git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
 
 Import im Notebook:
-    from genai_lib.pmo_rag import get_pmo_vectorstore, index_pmo_corpus, make_search_knowledge_base_tool
+    from genai_lib.pmo_rag import get_pmo_vectorstore, index_pmo_corpus, read_table_data
 
     vectorstore = get_pmo_vectorstore()
-    index_pmo_corpus(vectorstore, KORPUS_TARGET)
-    search_knowledge_base = make_search_knowledge_base_tool(vectorstore)
+    index_pmo_corpus(vectorstore, CORPUS_TARGET)
+    budget = read_table_data("budget", directory_path=CORPUS_TARGET)
 
 Lokaler Test ohne Google Drive:
     vectorstore = get_pmo_vectorstore(persist_directory="./chroma_pmo_local")
@@ -44,7 +44,6 @@ from pathlib import Path
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_core.tools import tool
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
@@ -427,102 +426,47 @@ def format_docs(docs: list[Document], max_chars: int | None = None) -> str:
     return "\n\n---\n\n".join(teile)
 
 
-def make_search_knowledge_base_tool(vectorstore: Chroma, rag_chain=None):
-    """Baut das @tool search_knowledge_base für eine gegebene Vectorstore-Instanz.
+def read_table_data(area: str, directory_path: str | Path) -> str:
+    """Liest die Budget- oder Ressourcentabelle im PMO-Korpus als Markdown.
 
-    Factory-Pattern nötig, weil @tool-Funktionen vom Agenten mit genau einem
-    Argument (question) aufgerufen werden — der vectorstore wird per Closure
-    injiziert statt über globalen Modul-State.
-
-    Wird ``rag_chain`` übergeben, führt das Tool Retrieval, Kontextformatierung
-    und den Aufruf der reinen Chain explizit nacheinander aus. Ohne Chain wird
-    der formatierte Korpuskontext zurückgegeben.
-    """
-
-    @tool
-    def search_knowledge_base(question: str) -> str:
-        """Durchsucht den Meeting- & Projekt-Korpus zu Entscheidungen, Risiken, Aufgaben und offenen Punkten.
-        Geeignet für belegbare Fragen zu Projekt Kompass und Fragen nach Quellen.
-
-        Ohne rag_chain wird der formatierte Korpuskontext zurückgegeben.
-        Mit rag_chain wird daraus eine quellengebundene Antwort erzeugt.
-        """
-        try:
-            # 1. Dokumente explizit abrufen
-            retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
-            retrieved = retriever.invoke(question)
-
-            # 2. Dokumente formatieren
-            kontext_text = format_docs(retrieved)
-            if not retrieved:
-                return "Nicht im Korpus. Keine relevanten Informationen gefunden."
-
-            if rag_chain is None:
-                return kontext_text
-
-            # 3. Chain mit dem fertigen Dictionary aufrufen
-            return rag_chain.invoke(
-                {"context": kontext_text, "question": question},
-                config={"run_name": "pmo_rag_chain_antwort"},
-            )
-        except Exception as exc:
-            return f"Fehler bei der Datenbanksuche: {exc}"
-
-    return search_knowledge_base
-
-
-def make_read_table_data_tool(directory_path: str):
-    """Baut das @tool read_table_data für strukturierte CSV-Analysen im PMO-Korpus.
-
-    Ermöglicht dem Tabellen-Worker im Supervisor-Pattern den gezielten Zugriff
-    auf Controlling- und Ressourcentabellen (projektbudget_kostenstatus_q2_2026.csv,
-    ressourcen_kapazitaetsmatrix_2026.csv) ohne Vektor-Chunking-Verluste.
+    Beispiel: read_table_data("budget", directory_path="/content/files")
     """
     korpus_dir = Path(directory_path)
+    area_clean = area.strip().lower()
+    if "budget" in area_clean or "kosten" in area_clean:
+        datei = korpus_dir / "projektbudget_kostenstatus_q2_2026.csv"
+    elif "ressource" in area_clean or "kapazit" in area_clean or "allokation" in area_clean:
+        datei = korpus_dir / "ressourcen_kapazitaetsmatrix_2026.csv"
+    else:
+        return (
+            f"Unbekannter Tabellenbereich '{area}'. "
+            "Verfügbare Bereiche: 'budget' (Kostenstatus) und 'ressourcen' (Kapazitätsmatrix)."
+        )
 
-    @tool
-    def read_table_data(area: str) -> str:
-        """Liest strukturierte Tabellendaten aus dem PMO-Korpus.
-        Gültige Bereiche: 'budget' (Kostenstatus, Forecast, Abweichungen) oder
-        'ressourcen' (Kapazitätsmatrix, Rollenallokation, Engpässe).
-        """
-        area_clean = area.strip().lower()
-        if "budget" in area_clean or "kosten" in area_clean:
-            datei = korpus_dir / "projektbudget_kostenstatus_q2_2026.csv"
-        elif "ressource" in area_clean or "kapazit" in area_clean or "allokation" in area_clean:
-            datei = korpus_dir / "ressourcen_kapazitaetsmatrix_2026.csv"
+    if not datei.exists():
+        kandidaten = list(korpus_dir.rglob(datei.name))
+        if kandidaten:
+            datei = kandidaten[0]
         else:
-            return (
-                f"Unbekannter Tabellenbereich '{area}'. "
-                "Verfügbare Bereiche: 'budget' (Kostenstatus) und 'ressourcen' (Kapazitätsmatrix)."
-            )
+            return f"Tabelle {datei.name} nicht im Verzeichnis {directory_path} gefunden."
 
-        if not datei.exists():
-            kandidaten = list(korpus_dir.rglob(datei.name))
-            if kandidaten:
-                datei = kandidaten[0]
-            else:
-                return f"Tabelle {datei.name} nicht im Verzeichnis {directory_path} gefunden."
+    try:
+        with open(datei, mode="r", encoding="utf-8") as f:
+            reader = csv.DictReader(f, delimiter=";")
+            zeilen = list(reader)
+        if not zeilen:
+            return f"Tabelle {datei.name} ist leer."
 
-        try:
-            with open(datei, mode="r", encoding="utf-8") as f:
-                reader = csv.DictReader(f, delimiter=";")
-                zeilen = list(reader)
-            if not zeilen:
-                return f"Tabelle {datei.name} ist leer."
+        header = list(zeilen[0].keys())
+        md_zeilen = [
+            f"### Tabelle: {datei.name}",
+            "",
+            "| " + " | ".join(header) + " |",
+            "| " + " | ".join(["---"] * len(header)) + " |",
+        ]
+        for row in zeilen:
+            md_zeilen.append("| " + " | ".join(str(row.get(col, "")) for col in header) + " |")
 
-            header = list(zeilen[0].keys())
-            md_zeilen = [
-                f"### Tabelle: {datei.name}",
-                "",
-                "| " + " | ".join(header) + " |",
-                "| " + " | ".join(["---"] * len(header)) + " |",
-            ]
-            for row in zeilen:
-                md_zeilen.append("| " + " | ".join(str(row.get(col, "")) for col in header) + " |")
-
-            return "\n".join(md_zeilen)
-        except Exception as exc:
-            return f"Fehler beim Lesen der Tabelle {datei.name}: {exc}"
-
-    return read_table_data
+        return "\n".join(md_zeilen)
+    except Exception as exc:
+        return f"Fehler beim Lesen der Tabelle {datei.name}: {exc}"

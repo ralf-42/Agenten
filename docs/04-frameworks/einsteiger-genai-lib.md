@@ -36,7 +36,7 @@ Die `genai_lib` bündelt wiederkehrende Hilfsfunktionen für den Agenten-Kurs: E
 | Konzept | Bedeutung |
 |---|---|
 | `utilities.py` | Setup-, Diagnose- und Komfortfunktionen für Notebooks |
-| `pmo_rag.py` | Laden, Chunking, Chroma-Indexierung und Agenten-Tools für den PMO-Korpus |
+| `pmo_rag.py` | Laden, Chunking, Chroma-Indexierung und Tabellenzugriff für den PMO-Korpus |
 | `model_config.py` | Rollenbasierte Modellwahl für Agenten-Komponenten |
 | Environment-Setup | Reproduzierbare Colab- und lokale Laufzeitumgebung |
 | Model Roles | Trennung von Baseline, Worker, Judge, Planner und Router |
@@ -62,7 +62,7 @@ Die Bibliothek besteht aus drei Hauptmodulen:
 | Modul | Beschreibung | Hauptfunktionen |
 |-------|-------------|----------------|
 | **utilities.py** | Hilfsfunktionen für Environment-Setup | Environment-Checks, Paket-Installation, API-Keys, Prompt-Templates, LLM-Response-Parsing, Model-Profile, GitHub-Datei-Download |
-| **pmo_rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tools `search_knowledge_base` und `read_table_data` |
+| **pmo_rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tabellenzugriff mit `read_table_data` |
 | **model_config.py** | Rollenbasierte Modell-Konfiguration | BASELINE, WORKER, JUDGE, PLANNER, ROUTER, CODING, WORKER_PREMIUM, FRONTIER, Medien-Rollen, EMBEDDINGS |
 
 ---
@@ -493,7 +493,7 @@ show_trace(os.environ["LANGSMITH_PROJECT"], limit=3, show_steps=True)
 
 ### Überblick
 
-Das Modul `pmo_rag` bündelt die RAG-Kette des PMO-Assistenten: Dokumente laden, in Chunks teilen, in eine persistente Chroma-Collection indexieren und als Tool für Agenten bereitstellen. Notebooks wie RAG-Agent, LangSmith Evaluations Basics, Integration Pipeline, Advanced RAG Pipeline Patterns und Gradio UI für Agenten verwenden dieselbe Kette, statt sie jeweils neu aufzubauen. RAG Grundlagen baut dieselben Schritte bewusst Schritt für Schritt selbst, um die Mechanik zu zeigen.
+Das Modul `pmo_rag` bündelt die RAG-Kette des PMO-Assistenten: Dokumente laden, in Chunks teilen, in eine persistente Chroma-Collection indexieren. M12 definiert sein Suchtool im Notebook. Notebooks wie RAG-Agent, LangSmith Evaluations Basics, Integration Pipeline, Advanced RAG Pipeline Patterns und Gradio UI für Agenten verwenden dieselbe Kette, statt sie jeweils neu aufzubauen. RAG Grundlagen baut dieselben Schritte bewusst Schritt für Schritt selbst, um die Mechanik zu zeigen.
 
 ### Architektur
 
@@ -503,7 +503,7 @@ pmo_rag
 ├── Chunking:   split_documents_by_characters (Standard 300/30, Wortgrenzen)
 ├── Vectorstore: get_pmo_vectorstore + index_pmo_corpus (Chroma, Batching)
 ├── Kontext:    load_korpus_metadata, format_docs
-└── Tools:      make_search_knowledge_base_tool, make_read_table_data_tool
+└── Tabellen:   read_table_data
 ```
 
 ### Hauptfunktionen
@@ -514,8 +514,7 @@ pmo_rag
 | `index_pmo_corpus(vectorstore, directory_path, chunk_size=1200, chunk_overlap=200, batch_size=500, force=False)` | Lädt, teilt und indexiert den Korpus; prüft Inhalt, Metadaten und Chunk-Parameter vor Wiederverwendung |
 | `load_documents_from_directory(directory_path)` | Mehrformat-Lader für PDF, Markdown/Text, CSV, XLSX, JSON, XML, HTML und Word |
 | `split_documents_by_characters(documents, chunk_size, chunk_overlap)` | Chunking mit Zeichenlängen an Wortgrenzen (`RecursiveCharacterTextSplitter`); `chunk_index` und `chunk_version` in den Metadaten |
-| `make_search_knowledge_base_tool(vectorstore, rag_chain=None)` | Erzeugt das Agenten-Tool `search_knowledge_base` |
-| `make_read_table_data_tool(directory_path)` | Erzeugt das Tool `read_table_data` für Budget- und Ressourcentabellen |
+| `read_table_data(area, directory_path)` | Liest Budget- und Ressourcentabellen als Markdown |
 | `check_corpus(vectorstore, directory_path)` | Vergleicht Korpusdateien mit den indexierten Quellen |
 | `load_korpus_metadata(metadata_path=None)` | Lädt Datum, Dokumenttyp sowie Entscheidungs- und Risiko-IDs |
 | `format_docs(docs)` | Formatiert Treffer mit Quelle und Korpus-Metadaten |
@@ -529,17 +528,18 @@ drive.mount("/content/drive")
 from genai_lib.pmo_rag import (
     get_pmo_vectorstore,
     index_pmo_corpus,
-    make_search_knowledge_base_tool,
+    format_docs,
+    read_table_data,
 )
 
 vectorstore = get_pmo_vectorstore()
 index_pmo_corpus(vectorstore, "/content/files", chunk_size=1200, chunk_overlap=200)
 
-search_knowledge_base = make_search_knowledge_base_tool(vectorstore)
-tools = [search_knowledge_base]
+budget = read_table_data("budget", directory_path="/content/files")
+retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 ```
 
-Ohne `rag_chain` liefert das Tool den formatierten Korpuskontext (Quelle, Dokument-Metadaten, Ausschnitt). Mit `rag_chain` erzeugt es daraus eine quellengebundene Antwort.
+M40 ruft die Tabellenfunktion direkt auf. M12 definiert im Notebook ein Suchtool, das den Retriever und die Antwort-Chain verwendet.
 
 Der RAG-Ablauf bleibt in drei Schritte getrennt:
 
@@ -563,18 +563,9 @@ Die Chain selbst umfasst ausschließlich:
 rag_chain = prompt | llm | parser
 ```
 
-Das optionale `rag_chain` kann beim Erzeugen des Tools übergeben werden:
-
-```python
-search_knowledge_base = make_search_knowledge_base_tool(
-    vectorstore,
-    rag_chain=rag_chain,
-)
-```
-
 ### Retriever und Relevanz-Score
 
-`pmo_rag.py` verwendet für das Tool den normalen Retriever-Aufruf
+Das Suchtool in M12 verwendet den normalen Retriever-Aufruf
 `retriever.invoke(question)`. Wenn in eigenen Experimenten zusätzlich Scores oder
 Schwellwerte ausgewertet werden, gilt: Ein `score_threshold` bei
 `as_retriever(search_type="similarity_score_threshold")` arbeitet mit einem

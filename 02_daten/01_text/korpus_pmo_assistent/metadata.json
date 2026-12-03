@@ -8,7 +8,7 @@
   "created_for_course": "KI-Agenten. Planen. Handeln. Prüfen.",
   "stand": "Oktober 2026",
   "pflegehinweis": [
-    "Je Dokument werden nur file, project_id, source_status und source_authority gepflegt: Projektzugehörigkeit, Freigabestatus und Quellenautorität lassen sich nicht verlässlich aus dem Text ablesen.",
+    "Je Dokument werden nur file, project_id und source_status gepflegt: Projektzugehörigkeit und Freigabestatus lassen sich nicht verlässlich aus dem Text ablesen.",
     "date steht nur bei Dokumenten ohne eigenes Datum im Dokumentkopf (zurzeit die beiden CSV-Tabellen).",
     "Datum, Dokumenttyp sowie erwähnte Entscheidungs- und Risiko-IDs leitet genai_lib.korpus_metadaten beim Laden aus dem Dokument ab.",
     "Ein neues Dokument braucht einen Eintrag in documents; ein neuer Dokumenttyp zusätzlich eine Regel in DOCUMENT_TYPE_RULES. Fehlt der Eintrag, fällt das Dokument mit einer Warnung aus den Quellenfiltern.",
@@ -64,136 +64,114 @@
     {
       "file": "projektauftrag_kompass.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_project_record"
+      "source_status": "approved_record"
     },
     {
       "file": "stakeholder_rollenliste.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_project_record"
+      "source_status": "approved_record"
     },
     {
       "file": "risikoliste_v1.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_project_record"
+      "source_status": "approved_record"
     },
     {
       "file": "protokoll_kickoff_2026-03-03.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_minutes"
+      "source_status": "approved_record"
     },
     {
       "file": "protokoll_steuerkreis_2026-03-17.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_minutes"
+      "source_status": "approved_record"
     },
     {
       "file": "protokoll_steuerkreis_2026-03-31.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_minutes"
+      "source_status": "approved_record"
     },
     {
       "file": "protokoll_steuerkreis_2026-04-14.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_minutes"
+      "source_status": "approved_record"
     },
     {
       "file": "protokoll_steuerkreis_2026-04-28.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_minutes"
+      "source_status": "approved_record"
     },
     {
       "file": "protokoll_fachbereich_workshop_2026-05-05.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_minutes"
+      "source_status": "approved_record"
     },
     {
       "file": "protokoll_steuerkreis_2026-05-19.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_minutes"
+      "source_status": "approved_record"
     },
     {
       "file": "entscheidungsprotokoll_gesamt.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "current_decision_log"
+      "source_status": "approved_record"
     },
     {
       "file": "follow_up_tracker.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_project_record"
+      "source_status": "approved_record"
     },
     {
       "file": "agenda_vorlage_steuerkreis.pdf",
       "project_id": "projekt_kompass",
-      "source_status": "template",
-      "source_authority": "template"
+      "source_status": "template"
     },
     {
       "file": "meilensteinplan_phasen_kompass.md",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_project_record"
+      "source_status": "approved_record"
     },
     {
       "file": "projektbudget_kostenstatus_q2_2026.csv",
       "project_id": "projekt_kompass",
       "source_status": "approved_record",
-      "source_authority": "approved_project_record",
       "date": "2026-05-20"
     },
     {
       "file": "meeting_notizen_raw_2026-05-19.md",
       "project_id": "projekt_kompass",
-      "source_status": "working_notes",
-      "source_authority": "working_notes"
+      "source_status": "working_notes"
     },
     {
       "file": "change_request_cr02_cloud_vektordatenbank.md",
       "project_id": "projekt_kompass",
-      "source_status": "approved_record",
-      "source_authority": "approved_project_record"
+      "source_status": "approved_record"
     },
     {
       "file": "ressourcen_kapazitaetsmatrix_2026.csv",
       "project_id": "projekt_kompass",
       "source_status": "approved_record",
-      "source_authority": "approved_project_record",
       "date": "2026-05-20"
     },
     {
       "file": "anforderungskatalog_pmo_assistent_v1.md",
       "project_id": "projekt_kompass",
-      "source_status": "approved_current",
-      "source_authority": "requirements_baseline"
+      "source_status": "approved_current"
     },
     {
       "file": "statusbericht_projekt_kompass_2026-05-20.md",
       "project_id": "projekt_kompass",
-      "source_status": "approved_current",
-      "source_authority": "project_status_report"
+      "source_status": "approved_current"
     },
     {
       "file": "protokoll_fremdprojekt_nordstern_2026-05-14.md",
       "project_id": "projekt_nordstern",
-      "source_status": "approved_current",
-      "source_authority": "external_project_minutes"
+      "source_status": "approved_current"
     },
     {
       "file": "entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md",
       "project_id": "projekt_kompass",
-      "source_status": "superseded_draft",
-      "source_authority": "unapproved_working_draft"
+      "source_status": "superseded_draft"
     }
   ]
 }

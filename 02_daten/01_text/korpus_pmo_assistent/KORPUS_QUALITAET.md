@@ -15,7 +15,7 @@ Der PMO-Korpus (Projekt Kompass) ist für die überarbeitete Kursversion geeigne
 | Thematische Perspektiven | Projektunterlagen, Meeting-Protokolle, Entscheidungs-Log, Risikoliste, Follow-up-Tracker, Agenda-Vorlage, Meilensteine, Budget, Rohnotizen, Change Request, Ressourcen |
 | Eingebaute Edge Cases | Konflikt (D1 vs. D2), Mehrdeutigkeit, Versionierung (Risiko R2), Unsicherheit, Prompt Injection, Fremdprojekt-Treffer und überholter Entwurf |
 | Lange Dokumente | Anforderungskatalog (1.026 Wörter) und Statusbericht (1.055 Wörter) enthalten relevante Informationen in mehreren Abschnitten; Eval-Fragen zielen auf Anfang, Mittelteil und Schluss des Katalogs |
-| Quellenfilter | Metadaten enthalten `project_id`, `source_status` und `source_authority`; Fremdprojekt und nicht freigegebener Entwurf sind explizit markiert |
+| Quellenfilter | Metadaten enthalten `project_id` und `source_status`; Fremdprojekt und nicht freigegebener Entwurf sind explizit markiert |
 | Datenschutz | Vollständig fiktive Firma, Personen und Inhalte (Nordlicht Software GmbH, Projekt Kompass) |
 | Einsteigerpassung | Geeignet, wenn im Unterricht mit Teilkorpus und geführten Fragen gestartet wird; CSV und Rohnotizen werden schrittweise eingeführt |
 
@@ -71,4 +71,4 @@ Das Eval-Set `eval_pmo.json` enthält 38 reguläre Fragen und deckt die fachlich
 - Die ergänzten Markdown- und CSV-Dateien eignen sich für Mehrformat-Laden, Tabellenfragen, Statussynthese und die Überführung von Rohnotizen in strukturierte Ergebnisse.
 - Die langen Dokumente enthalten prüfbare Details an unterschiedlichen Stellen. Für einen Chunking-Vergleich sollten dieselben Fragen mit mehreren Chunk-Größen und Overlap-Werten beantwortet und Trefferposition sowie Quellenbeleg protokolliert werden.
 - Das Nordstern-Protokoll ist ein kontrollierter Fremdprojekt-Treffer. Es soll bei Projekt-Kompass-Fragen durch `project_id`-Filter ausgeschlossen werden; ohne Filter muss die Antwort den Projektkontext zuverlässig prüfen.
-- Der Architekturentwurf vom 10.03.2026 ist kein gültiger Beschluss. `source_status` und `source_authority` kennzeichnen ihn als überholt und nicht freigegeben; spätere offizielle Quellen tragen den aktuellen Entscheidungsstand.
+- Der Architekturentwurf vom 10.03.2026 ist kein gültiger Beschluss. `source_status` kennzeichnet ihn als überholt und nicht freigegeben; spätere offizielle Quellen tragen den aktuellen Entscheidungsstand.

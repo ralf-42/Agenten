@@ -517,7 +517,7 @@ pmo_rag
 | `split_documents_by_characters(documents, chunk_size, chunk_overlap)` | Chunking mit Zeichenlängen an Wortgrenzen (`RecursiveCharacterTextSplitter`); `chunk_index` und `chunk_version` in den Metadaten |
 | `read_pmo_table(area, directory_path)` | Liest Budget- und Ressourcentabellen als Markdown |
 | `compare_corpus_with_index(vectorstore, directory_path)` | Vergleicht Korpusdateien mit den indexierten Quellen |
-| `load_corpus_metadata(metadata_path=None)` | Lädt den Katalog `metadata.json`: Projekt, Freigabestatus, Quellenautorität (Datum nur ohne Datum im Dokument) |
+| `load_corpus_metadata(metadata_path=None)` | Lädt den Katalog `metadata.json`: Projekt und Freigabestatus (Datum nur ohne Datum im Dokument) |
 | `korpus_metadaten.build_document_metadata(filename, text, katalog_eintrag)` | Verbindet Katalogeintrag und abgeleitete Angaben: Datum aus dem Dokumentkopf, Dokumenttyp aus dem Dateinamen, erwähnte Entscheidungs- und Risiko-IDs aus dem Text |
 | `format_retrieval_context(docs)` | Formatiert Treffer mit Quelle und Korpus-Metadaten |
 

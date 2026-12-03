@@ -111,7 +111,7 @@ def load_documents_from_directory(directory_path: str) -> list[Document]:
     Wissensquellen indexiert. Die Konvertierung erzeugt pro Datei ein
     LangChain-Document mit Dateiquelle und Dateityp als Metadaten.
 
-    Projekt, Freigabestatus und Quellenautorität stammen aus ``metadata.json``;
+    Projekt und Freigabestatus stammen aus ``metadata.json``;
     Datum, Dokumenttyp und erwähnte Entscheidungs- und Risiko-IDs werden aus dem
     Dokument abgeleitet (``genai_lib.korpus_metadaten``). Fehlende oder abweichende
     Katalogangaben werden als Warnung ausgegeben.
@@ -288,7 +288,7 @@ _KORPUS_METADATA_CACHE: dict[str | None, dict[str, dict]] = {}
 def load_corpus_metadata(metadata_path: str | None = None) -> dict[str, dict]:
     """Lädt den Dokumentkatalog des Korpus als Dict {dateiname: eintrag}.
 
-    Der Katalog enthält Projekt, Freigabestatus und Quellenautorität; ein Datum nur
+    Der Katalog enthält Projekt und Freigabestatus; ein Datum nur
     für Dokumente ohne eigenes Datum im Dokumentkopf. Alles Weitere wird beim Laden
     aus den Dokumenten abgeleitet und steht in den Chunk-Metadaten.
 
@@ -326,7 +326,6 @@ def _format_document_metadata(eintrag: dict | None) -> str:
         "document_type": "Typ",
         "project_id": "Projekt",
         "source_status": "Quellenstatus",
-        "source_authority": "Quellenautorität",
     }
     teile = [
         f"{bezeichnung}: {eintrag[feld]}"
@@ -355,7 +354,7 @@ def compare_corpus_with_index(vectorstore: Chroma, directory_path: str) -> dict[
     im_index = {Path((meta or {}).get("source", "")).name for meta in metadaten} - {""}
     aktuelle_metadaten = load_corpus_metadata(str(Path(directory_path) / "metadata.json"))
     # Nur Katalogfelder; abgeleitete Angaben stehen nicht im Katalog.
-    relevante_felder = ("project_id", "source_status", "source_authority", "date")
+    relevante_felder = ("project_id", "source_status", "date")
     metadaten_veraltet = set()
     for meta in metadaten:
         meta = meta or {}

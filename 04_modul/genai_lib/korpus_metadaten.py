@@ -4,7 +4,7 @@ korpus_metadaten.py — Metadaten des PMO-Korpus: gepflegter Katalog plus Ableit
 ``metadata.json`` enthält nur noch Angaben, die sich nicht verlässlich aus einem
 Dokument ablesen lassen:
 
-- je Dokument: ``file``, ``project_id``, ``source_status``, ``source_authority``
+- je Dokument: ``file``, ``project_id``, ``source_status``
 - ``date`` nur für Dokumente ohne eigenes Datum im Dokumentkopf (zurzeit die
   beiden CSV-Tabellen)
 - zentral: ``projektbeteiligte`` (Personen je Projekt)
@@ -23,7 +23,7 @@ RAG-Abhängigkeiten laden können.
 import re
 from pathlib import Path
 
-KATALOG_PFLICHTFELDER = ("project_id", "source_status", "source_authority")
+KATALOG_PFLICHTFELDER = ("project_id", "source_status")
 KATALOG_OPTIONALE_FELDER = ("date",)
 
 # Erster passender Präfix des Dateinamens gewinnt; die Werte sind Filterwerte der Notebooks.

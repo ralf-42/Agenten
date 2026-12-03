@@ -49,6 +49,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
 
 from genai_lib.model_config import EMBEDDINGS
+from genai_lib.korpus_metadaten import build_document_metadata
 from genai_lib.utilities import mprint
 
 DEFAULT_COLLECTION_NAME = "pmo_korpus"
@@ -66,7 +67,7 @@ IGNORED_FILENAMES = {"README.md", "KORPUS_QUALITAET.md", "metadata.json", "anfor
 CHUNK_HEADER_PREFIX = "Dokument: "
 DEFAULT_CHUNK_SIZE = 1200
 DEFAULT_CHUNK_OVERLAP = 200
-CHUNK_VERSION = 4  # Gemeinsame Konfiguration, Quellenbereinigung und überprüfbare Indexsignatur
+CHUNK_VERSION = 5  # Gemeinsame Konfiguration, Quellenbereinigung, überprüfbare Indexsignatur und abgeleitete Metadaten
 
 
 def _require_drive_mounted(persist_directory: str) -> None:
@@ -122,6 +123,11 @@ def load_documents_from_directory(directory_path: str) -> list[Document]:
     Word-Dokumente. Verwaltungsdateien des PMO-Korpus werden nicht als
     Wissensquellen indexiert. Die Konvertierung erzeugt pro Datei ein
     LangChain-Document mit Dateiquelle und Dateityp als Metadaten.
+
+    Projekt, Freigabestatus und Quellenautorität stammen aus ``metadata.json``;
+    Datum, Dokumenttyp und erwähnte Entscheidungs- und Risiko-IDs werden aus dem
+    Dokument abgeleitet (``genai_lib.korpus_metadaten``). Fehlende oder abweichende
+    Katalogangaben werden als Warnung ausgegeben.
     """
     try:
         from markitdown import MarkItDown
@@ -160,19 +166,18 @@ def load_documents_from_directory(directory_path: str) -> list[Document]:
             if not text:
                 mprint(f"  ⚠ {file_path.name} übersprungen (kein Text)")
                 continue
-            eintrag = metadata_by_file.get(file_path.name, {})
-            skalare_metadaten = {
-                key: value
-                for key, value in eintrag.items()
-                if isinstance(value, (str, int, float, bool))
-            }
+            abgeleitete_metadaten, warnungen = build_document_metadata(
+                file_path.name, text, metadata_by_file.get(file_path.name)
+            )
+            for warnung in warnungen:
+                mprint(f"  ⚠ {warnung}")
             documents.append(
                 Document(
                     page_content=text,
                     metadata={
                         "source": str(file_path),
                         "file_type": file_path.suffix.lower().lstrip("."),
-                        **skalare_metadaten,
+                        **abgeleitete_metadaten,
                     },
                 )
             )
@@ -301,7 +306,11 @@ _KORPUS_METADATA_CACHE: dict[str | None, dict[str, dict]] = {}
 
 
 def load_korpus_metadata(metadata_path: str | None = None) -> dict[str, dict]:
-    """Lädt die Dokument-Metadaten des Korpus als Dict {dateiname: eintrag}.
+    """Lädt den Dokumentkatalog des Korpus als Dict {dateiname: eintrag}.
+
+    Der Katalog enthält Projekt, Freigabestatus und Quellenautorität; ein Datum nur
+    für Dokumente ohne eigenes Datum im Dokumentkopf. Alles Weitere wird beim Laden
+    aus den Dokumenten abgeleitet und steht in den Chunk-Metadaten.
 
     Ohne metadata_path wird metadata.json aus dem Kurs-Repository (GitHub, main)
     geladen. Ist die Datei nicht erreichbar, wird ein leeres Dict zurückgegeben —
@@ -329,7 +338,7 @@ def load_korpus_metadata(metadata_path: str | None = None) -> dict[str, dict]:
 
 
 def _format_metadaten(eintrag: dict | None) -> str:
-    """Formatiert Datum, Projekt, Quellenstatus und IDs als eine Zeile."""
+    """Formatiert Datum, Projekt, Quellenstatus und erwähnte IDs als eine Zeile."""
     if not eintrag:
         return ""
     bezeichnungen = {
@@ -344,10 +353,11 @@ def _format_metadaten(eintrag: dict | None) -> str:
         for feld, bezeichnung in bezeichnungen.items()
         if eintrag.get(feld) is not None
     ]
-    if eintrag.get("decision_ids"):
-        teile.append("Entscheidungen: " + ", ".join(eintrag["decision_ids"]))
-    if eintrag.get("risk_ids"):
-        teile.append("Risiken: " + ", ".join(eintrag["risk_ids"]))
+    for feld, bezeichnung in (("decision_ids", "Erwähnte Entscheidungen"), ("risk_ids", "Erwähnte Risiken")):
+        ids = eintrag.get(feld)
+        if ids:
+            # In Chroma als Text gespeichert ("D1, D2"); ältere Kataloge lieferten Listen.
+            teile.append(f"{bezeichnung}: " + (ids if isinstance(ids, str) else ", ".join(ids)))
     return " | ".join(teile)
 
 
@@ -372,15 +382,8 @@ def check_corpus(vectorstore: Chroma, directory_path: str) -> dict[str, list[str
     metadaten = vectorstore.get(include=["metadatas"])["metadatas"]
     im_index = {Path((meta or {}).get("source", "")).name for meta in metadaten} - {""}
     aktuelle_metadaten = load_korpus_metadata(str(Path(directory_path) / "metadata.json"))
-    relevante_felder = (
-        "project_id",
-        "corpus_part",
-        "document_type",
-        "date",
-        "priority",
-        "source_status",
-        "source_authority",
-    )
+    # Nur Katalogfelder; abgeleitete Angaben stehen nicht im Katalog.
+    relevante_felder = ("project_id", "source_status", "source_authority", "date")
     metadaten_veraltet = set()
     for meta in metadaten:
         meta = meta or {}

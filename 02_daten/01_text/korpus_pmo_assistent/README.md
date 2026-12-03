@@ -25,14 +25,12 @@ Der Korpus enthält **22 kuratierte Wissensartefakte**: 13 PDFs, 7 Markdown-Date
 
 ## Maschinenlesbare Metadaten
 
-Die Datei `metadata.json` beschreibt jedes Dokument mit stabilen Feldern für Retrieval, Filterung und Evaluation:
+Die Datei `metadata.json` ist ein schlanker Katalog. Sie enthält nur Angaben, die sich nicht verlässlich aus einem Dokument ablesen lassen; alles Übrige wird beim Laden aus dem Dokument abgeleitet:
 
-- `corpus_part`: `project` für Projekt-/Meeting-Artefakte
-- `document_type`: z. B. `meeting_protokoll`, `decision_log`, `risikoliste`
-- `date`, `stakeholders`, `priority`
-- `has_decision`, `has_open_question`, `decision_ids`, `risk_ids`
-- `topics` und `recommended_modules`
-- `project_id`, `source_status` und `source_authority` für Projektfilter und Quellenprüfung
+- **Gepflegt:** `project_id`, `source_status` und `source_authority` für Projektfilter und Quellenprüfung, `date` nur bei Dokumenten ohne eigenes Datum im Dokumentkopf, zentral `projektbeteiligte`
+- **Abgeleitet:** `date` aus dem Dokumentkopf, `document_type` aus dem Dateinamen (z. B. `meeting_protokoll`, `decision_log`, `risikoliste`), `decision_ids` und `risk_ids` aus dem Text
+
+**Was in `metadata.json` gepflegt wird:** Je Dokument nur `file`, `project_id`, `source_status` und `source_authority`. Projektzugehörigkeit, Freigabestatus und Quellenautorität lassen sich nicht verlässlich aus dem Text ablesen. `date` steht nur bei Dokumenten ohne eigenes Datum im Dokumentkopf, zurzeit bei den beiden CSV-Tabellen. Zentral gepflegt wird außerdem `projektbeteiligte`, die Personen je Projekt. Datum, Dokumenttyp sowie erwähnte Entscheidungs- und Risiko-IDs leitet `genai_lib.korpus_metadaten` beim Laden aus dem Dokument ab. Ein neues Dokument braucht deshalb einen Katalogeintrag, ein neuer Dokumenttyp zusätzlich eine Regel in `DOCUMENT_TYPE_RULES`. Fehlt der Eintrag, fällt das Dokument mit einer Warnung aus den Quellenfiltern.
 
 Empfehlung für den Unterricht: In Tool Loop/RAG Grundlagen zuerst mit einem Teil der Protokolle arbeiten und den Korpus erst danach vollständig verwenden.
 
@@ -63,7 +61,7 @@ Empfehlung für den Unterricht: In Tool Loop/RAG Grundlagen zuerst mit einem Tei
 | `protokoll_fremdprojekt_nordstern_2026-05-14.md` | Ähnliches Protokoll eines anderen Projekts; gezielter Retrieval-Distraktor | ja (Nordstern) | ja (Support-Übergabe) | Nordstern-Team | mittel |
 | `entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md` | Nicht freigegebener, überholter Architekturentwurf | nein | ja (damalige Prüfungen) | Jonas Reiter | niedrig |
 
-Die beiden Distraktoren sind absichtlich enthalten. `corpus_part`, `project_id`, `source_status` und `source_authority` unterscheiden Projektquellen, Fremdprojekt, Arbeitsnotizen und überholten Entwurf. Filter und Quellenprüfung sollen verhindern, dass ein ähnlicher Treffer als gültige Aussage zu Projekt Kompass verwendet wird.
+Die beiden Distraktoren sind absichtlich enthalten. `project_id`, `source_status` und `source_authority` unterscheiden Projektquellen, Fremdprojekt, Arbeitsnotizen und überholten Entwurf. Filter und Quellenprüfung sollen verhindern, dass ein ähnlicher Treffer als gültige Aussage zu Projekt Kompass verwendet wird.
 
 ## Empfohlene Nutzung im Kurs
 
@@ -103,4 +101,4 @@ Die früheren `eval_research*`-Dateinamen wurden abgelöst; Notebooks und Dokume
 
 ---
 
-**Stand:** Oktober 2026
+**Stand:** Dezember 2026

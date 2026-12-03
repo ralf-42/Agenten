@@ -502,7 +502,8 @@ pmo_rag
 ├── Laden:      load_documents_from_directory (MarkItDown), load_pdf_documents (pypdf)
 ├── Chunking:   split_documents_by_characters (Standard 300/30, Wortgrenzen)
 ├── Vectorstore: get_pmo_vectorstore + index_pmo_corpus (Chroma, Batching)
-├── Kontext:    load_korpus_metadata, format_docs
+├── Metadaten:  load_korpus_metadata (Katalog) + korpus_metadaten (Ableitung)
+├── Kontext:    format_docs
 └── Tabellen:   read_table_data
 ```
 
@@ -516,7 +517,8 @@ pmo_rag
 | `split_documents_by_characters(documents, chunk_size, chunk_overlap)` | Chunking mit Zeichenlängen an Wortgrenzen (`RecursiveCharacterTextSplitter`); `chunk_index` und `chunk_version` in den Metadaten |
 | `read_table_data(area, directory_path)` | Liest Budget- und Ressourcentabellen als Markdown |
 | `check_corpus(vectorstore, directory_path)` | Vergleicht Korpusdateien mit den indexierten Quellen |
-| `load_korpus_metadata(metadata_path=None)` | Lädt Datum, Dokumenttyp sowie Entscheidungs- und Risiko-IDs |
+| `load_korpus_metadata(metadata_path=None)` | Lädt den Katalog `metadata.json`: Projekt, Freigabestatus, Quellenautorität (Datum nur ohne Datum im Dokument) |
+| `korpus_metadaten.build_document_metadata(filename, text, katalog_eintrag)` | Verbindet Katalogeintrag und abgeleitete Angaben: Datum aus dem Dokumentkopf, Dokumenttyp aus dem Dateinamen, erwähnte Entscheidungs- und Risiko-IDs aus dem Text |
 | `format_docs(docs)` | Formatiert Treffer mit Quelle und Korpus-Metadaten |
 
 ### Typischer Ablauf im Notebook
@@ -577,7 +579,7 @@ gemischt werden.
 
 - **Typischer Fehler:** Google Drive ist nicht gemountet. Bei Drive-Pfaden bricht `get_pmo_vectorstore()` mit `RuntimeError` ab, statt einen leeren Index anzulegen.
 - **Typischer Fehler:** `force=True` am falschen Vectorstore. Der Aufruf löscht alle vorhandenen Einträge der Collection und baut sie neu auf.
-- **Metadaten:** `load_korpus_metadata()` lädt `metadata.json` standardmäßig von GitHub. Offline entfällt nur die Zeile `Metadaten:` in der Tool-Ausgabe; die Suche selbst funktioniert weiter. Nur erfolgreiche Abrufe werden zwischengespeichert, nach einem Netzfehler versucht die nächste Anfrage es erneut. Lokal hilft `metadata_path`.
+- **Metadaten:** Beim Indexieren landen Katalog- und abgeleitete Angaben in den Chunk-Metadaten. `load_korpus_metadata()` lädt `metadata.json` für `format_docs` zusätzlich von GitHub. Offline fehlen dort nur Katalogangaben zu Dokumenten, die nicht aus dem Index stammen; die Suche selbst funktioniert weiter. Nur erfolgreiche Abrufe werden zwischengespeichert, nach einem Netzfehler versucht die nächste Anfrage es erneut. Lokal hilft `metadata_path`.
 - **Chunking:** Chunks werden an Absätzen, Zeilenumbrüchen und Leerzeichen geschnitten, nicht mitten im Wort. Wer `chunk_size` oder `chunk_overlap` ändert, muss die Collection mit `force=True` neu indexieren, sonst mischen sich alte und neue Chunks.
 - **Überlappung:** `chunk_overlap` greift nur, wenn ganze Zeilen oder Sätze hineinpassen. Bei kurzen Zeilen (zum Beispiel Tabellen in PDFs) fällt die tatsächliche Überlappung kleiner aus.
 - **Chunk-Kopfzeile:** Jeder Chunk beginnt mit `Dokument: <Dateiname>` (zum Beispiel `Dokument: risikoliste v1`), damit Embeddings den Dokumenttyp abbilden. `index_pmo_corpus` erkennt Collections mit älterem Chunking (ohne Kopfzeile oder `chunk_version`) und baut sie automatisch neu auf.
@@ -782,7 +784,7 @@ Die Module stehen unter der MIT-Lizenz und können frei für eigene Projekte ver
 ---
 
 **Version:** 3.6<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 
 

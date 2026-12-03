@@ -560,6 +560,7 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
                steps_for: str | None = None) -> None:
     """
     Zeigt die letzten LangSmith-Runs eines Projekts als formatierte Tabelle.
+    Wartet vor der Abfrage auf ausstehende Uploads des lokalen LangChain-Tracers.
 
     Mit show_steps=True werden die Child-Runs (Tool-Calls, LLM-Calls) des letzten
     Runs aufgelistet — nützlich zur Analyse von Agenten-Verhalten:
@@ -634,6 +635,17 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
         # Alle Runs einer Trace in einer Abfrage; direkte Kinder ergeben sich aus parent_run_ids[-1]
         traces = [await laden(trace_id=w.trace_id) for w in wurzeln]
         return wurzeln, traces
+
+    try:
+        from langchain_core.tracers.langchain import wait_for_all_tracers
+    except ImportError:
+        pass  # Die Trace-Anzeige funktioniert auch mit LangSmith allein.
+    else:
+        try:
+            wait_for_all_tracers()
+        except Exception as exc:
+            mprint(f"> ⚠️ Lokale Trace-Daten konnten nicht vollständig übertragen werden: `{exc}`. "
+                   "Die Tabelle zeigt den verfügbaren Stand.")
 
     try:
         # Eigener Thread, weil Colab/Jupyter bereits einen laufenden Event-Loop hat

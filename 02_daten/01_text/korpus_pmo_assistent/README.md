@@ -30,7 +30,11 @@ Die Datei `metadata.json` ist ein schlanker Katalog. Sie enthält nur Angaben, d
 - **Gepflegt:** `project_id` und `source_status` für Projektfilter und Quellenprüfung, `date` nur bei Dokumenten ohne eigenes Datum im Dokumentkopf, zentral `projektbeteiligte`
 - **Abgeleitet:** `date` aus dem Dokumentkopf, `document_type` aus dem Dateinamen (z. B. `meeting_protokoll`, `decision_log`, `risikoliste`), `decision_ids` und `risk_ids` aus dem Text
 
-**Was in `metadata.json` gepflegt wird:** Je Dokument nur `file`, `project_id` und `source_status`. Projektzugehörigkeit und Freigabestatus lassen sich nicht verlässlich aus dem Text ablesen. `date` steht nur bei Dokumenten ohne eigenes Datum im Dokumentkopf, zurzeit bei den beiden CSV-Tabellen. Zentral gepflegt wird außerdem `projektbeteiligte`, die Personen je Projekt. Datum, Dokumenttyp sowie erwähnte Entscheidungs- und Risiko-IDs leitet `genai_lib.korpus_metadaten` beim Laden aus dem Dokument ab. Ein neues Dokument braucht deshalb einen Katalogeintrag, ein neuer Dokumenttyp zusätzlich eine Regel in `DOCUMENT_TYPE_RULES`. Fehlt der Eintrag, fällt das Dokument mit einer Warnung aus den Quellenfiltern.
+**Was in `metadata.json` gepflegt wird:** Der Katalog ordnet jeder Quelldatei (`file`) ein Projekt (`project_id`) und einen Freigabestatus (`source_status`) zu. Unter `projektbeteiligte` sind die Personen je Projekt hinterlegt.
+
+Beim Laden bestimmt `genai_lib.korpus_metadaten` den Dokumenttyp anhand des Dateinamens. Das Datum liest der Lader zuerst aus dem Dokumentkopf, ersatzweise aus dem Dateinamen. Fehlt es an beiden Stellen, verwendet er `date` aus dem Katalog. Das betrifft derzeit die Budget- und die Ressourcentabelle. Erwähnte Entscheidungs- und Risiko-IDs wie `D1` und `R2` liest er aus dem Text.
+
+Jede neue Quelldatei braucht einen Katalogeintrag. Fehlt er, gibt der Lader eine Warnung aus. Das Dokument kann indexiert werden, erscheint aber bei der gefilterten Suche nach freigegebenen Projektunterlagen nicht. Für einen neuen Dokumenttyp wird eine Regel in `DOCUMENT_TYPE_RULES` ergänzt.
 
 Empfehlung für den Unterricht: In Tool Loop/RAG Grundlagen zuerst mit einem Teil der Protokolle arbeiten und den Korpus erst danach vollständig verwenden.
 

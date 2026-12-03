@@ -1,14 +1,14 @@
 """
 pmo_rag.py — Wiederverwendbare Chroma-RAG-Kette für den PMO-Assistenten
 
-Extrahiert aus der in M12_RAG_Agent.ipynb final genutzten Implementierung
+Extrahiert aus der in M12_RAG_Tool_Selection.ipynb final genutzten Implementierung
 (Dokumentladen, Zeichen-Chunking, Chroma-Erstellung/Indexierung),
 damit LangSmith Evaluations Basics und die nachfolgenden Module (Advanced RAG Pipeline Patterns, Gradio UI für Agenten) dieselbe Kette wiederverwenden statt sie zu duplizieren.
 
 RAG Grundlagen enthält die früheren Schritte zu Chroma-Indexing und RAG-Chain und baut die Kette weiterhin
-Schritt für Schritt selbst als Inline-Code. RAG-Agent nutzt den Mehrformat-Lader
+Schritt für Schritt selbst als Inline-Code. RAG-Toolwahl nutzt den Mehrformat-Lader
 dieses Moduls, damit der PMO-Korpus einschließlich Markdown- und CSV-Artefakten
-indexiert werden kann. Agentic RAG nutzt
+indexiert werden kann. RAG-Nachrecherche nutzt
 bewusst einen synthetischen In-Memory-Datensatz.
 
 Nur für Google Colab: Die produktive Collection liegt auf Google Drive

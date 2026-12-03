@@ -1,6 +1,6 @@
 ---
-name: m12_rag_agent_system_prompt
-description: System-Prompt für den RAG-Agenten in RAG-Agent
+name: m12_rag_tool_selection_system_prompt
+description: System-Prompt für den RAG-Agenten im Modul RAG-Toolwahl
 variables: []
 ---
 

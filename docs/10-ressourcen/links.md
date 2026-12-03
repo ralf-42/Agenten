@@ -140,7 +140,7 @@ Wissenschaftliche Arbeiten, die die theoretische Basis des Kurses bilden.
 | [Toolformer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761) | Grundlage für Tool Use & Function Calling (→ KI-Agenten und Tool Use) |
 | [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | Originalpaper zur Transformer-Architektur – Basis aller verwendeten LLMs (→ KI-Agenten und Tool Use) |
 | [Learning to Summarize with Human Feedback (RLHF)](https://arxiv.org/abs/2009.01325) | Grundlage für RLHF – Hintergrund zu Alignment und Agenten-Verhalten |
-| [Self-RAG: Learning to Retrieve, Generate, and Critique](https://arxiv.org/abs/2310.11511) | Grundlage für Agentic RAG – Agent steuert Retrieval aktiv (→ Agentic RAG/Advanced RAG Pipeline Patterns) |
+| [Self-RAG: Learning to Retrieve, Generate, and Critique](https://arxiv.org/abs/2310.11511) | Grundlage für Agentic RAG – Agent steuert Retrieval aktiv (→ RAG-Nachrecherche/Advanced RAG Pipeline Patterns) |
 
 ---
 
@@ -156,7 +156,7 @@ Orientierung im Ökosystem – für Vergleiche und weiterführende Projekte nach
 | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | Offizielles OpenAI-Framework für Agenten (alternatives SDK) |
 | [OpenAI Skills Repository (GitHub)](https://github.com/openai/skills) | Offizielle Skill-Sammlung von OpenAI, kompatibel mit dem SKILL.md-Standard |
 | [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) | Microsoft-Alternative mit Plugin-System und Enterprise-Fokus |
-| [Haystack](https://haystack.deepset.ai/) | RAG-orientiertes Framework von deepset – Vergleich zu LangChain RAG (→ RAG Grundlagen bis RAG-Agent) |
+| [Haystack](https://haystack.deepset.ai/) | RAG-orientiertes Framework von deepset – Vergleich zu LangChain RAG (→ RAG Grundlagen bis RAG-Toolwahl) |
 | [Awesome Agent Harness (GitHub)](https://github.com/RUCAIBox/awesome-agent-harness) | Kuratierte Liste zu Agent-Harness-Systemen (DeepAgents, Claude Code, Manus u. a.) – Ergänzung zu DeepAgents Harness bis DeepAgents Vertiefung |
 
 ---
@@ -173,7 +173,7 @@ Ressourcen zu Retrieval Augmented Generation und systematischer Agenten-Evaluati
 | [RAG Chunking Simulator](https://a2z.tools/rag-chunking-simulator) | Frei zugänglicher Browser-Visualizer für einfache Chunking-Strategien; zeigt Grenzen und Tokenverteilung, ersetzt keine Retrieval-Evaluation |
 | [apprun.icu AI-Tools](https://apprun.icu/ai-tools/) | Übersicht kostenloser Browser-Tools für KI-Anwendungen, darunter der Chunking Strategy Comparator |
 | [RAG Survey: Retrieval-Augmented Generation for Large Language Models](https://arxiv.org/abs/2312.10997) | Umfassender Überblick über RAG-Strategien und Pipeline-Varianten (→ RAG Grundlagen) |
-| [LlamaIndex Docs](https://docs.llamaindex.ai/) | RAG-orientierte Alternative zu LangChain mit starkem Index-Fokus (→ RAG Grundlagen bis RAG-Agent) |
+| [LlamaIndex Docs](https://docs.llamaindex.ai/) | RAG-orientierte Alternative zu LangChain mit starkem Index-Fokus (→ RAG Grundlagen bis RAG-Toolwahl) |
 | [Agent-as-a-Judge: Evaluate Agents with Agents](https://arxiv.org/abs/2410.10934) | Grundlagenpaper zur State-Verification statt Text-Trust bei Agenten-Evaluation – Erweiterung von LLM-as-a-Judge auf Tool-Trajektorien (→ Agent Security Best Practices/Agent Evaluation und Testing) |
 
 ---

@@ -55,7 +55,7 @@ Beispiele und Aufgaben im Kurs richten sich vor allem auf drei Kernfunktionen ei
 | Aufgabenverfolgung | Extraktion von Aufgaben, Verantwortlichen und Terminen | Sehr hoch | KI-Agenten und Tool Use, Structured Output, Tool Loop, DeepAgents Skill PMO-Assistent |
 | Statusreporting | Erstellung eines Managementberichts aus Projektinformationen | Sehr hoch | Multi-Agent Patterns bis Reflection, Parallel, Hierarchy |
 | Risikomanagement | Identifikation möglicher Risiken in Projektberichten | Hoch | Structured Output, Conditional Routing, Agent Security Best Practices |
-| Dokumentenmanagement | Semantische Suche in Projektunterlagen mittels RAG | Hoch | RAG Grundlagen, RAG-Agent, Agentic RAG, Advanced RAG Pipeline Patterns |
+| Dokumentenmanagement | Semantische Suche in Projektunterlagen mittels RAG | Hoch | RAG Grundlagen, RAG-Toolwahl, RAG-Nachrecherche, Advanced RAG Pipeline Patterns |
 | Stakeholderkommunikation | Zielgruppenspezifische Formulierung von Projektinformationen | Hoch | Prompt Engineering für Agenten, Human in the Loop, Model Routing und Cost Control |
 
 Die Spalte „Schwerpunkt in Modulen" nennt, wo ein Anwendungsfall vorrangig geübt wird. Freigabe und Entscheidungsunterstützung ziehen sich als Querschnitt durch alle Fälle. Verbindliche Projektentscheidungen bleiben bei den verantwortlichen Personen.

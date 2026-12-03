@@ -87,7 +87,7 @@ Der Kurs umfasst die Kursmodule M01–M27 (Grundlagen, Aufbau, Vertiefung) und d
 | **Tag 1** | Agentenbegriff, erste Tools und erster Agent                   | M01–M02    | —                                                       | —                                                               |
 | **Tag 2** | Prompts, strukturierte Ausgaben, mehrere Tools und LCEL        | M03–M06    | —                                                       | —                                                               |
 | **Tag 3** | LangGraph, State, Routing und Tool-Schleifen                   | M07–M10    | M20 Agent Security Best Practices                       | —                                                               |
-| **Tag 4** | RAG, Retrieval als Tool und erste Evaluation                   | M11–M13    | M19 Agentic RAG, M21 Agent Evaluation, M23 Advanced RAG | —                                                               |
+| **Tag 4** | RAG, Retrieval als Tool und erste Evaluation                   | M11–M13    | M19 RAG-Nachrecherche, M21 Agent Evaluation, M23 Advanced RAG | —                                                               |
 | **Tag 5** | Sessions, Freigaben, Delegation und Multi-Agent-Zusammenarbeit | M14–M18    | M27 Learning Loop nach M21                              | M24 Gradio UI, M26 Agent Skill Compliance, M51 DeepAgents Skill |
 
 Die optionalen Module sind keine Voraussetzung für die gemeinsamen Kursziele. 
@@ -113,13 +113,13 @@ timeline
         Agenten mit Zustand           : LangGraph, StateGraph, Routing, Tool-Schleifen
                                      : M07–M10
     section Wissensbasierte Agenten
-        RAG als Evidence Tool         : ChromaDB, Retrieval, RAG-Agent, erste Evaluation
+        RAG als Evidence Tool         : ChromaDB, Retrieval, RAG-Toolwahl, erste Evaluation
                                      : M11–M13
     section Kontrollierte Zusammenarbeit
         Sessions, Freigabe und Teams  : Checkpointing, Human-in-the-Loop, Memory, Multi-Agent-Patterns
                                      : M14–M18
     section Aufbau
-        Agentensysteme erweitern      : Agentic RAG, Security, Evaluation, Routing, Kosten, Advanced RAG
+        Agentensysteme erweitern      : RAG-Nachrecherche, Security, Evaluation, Routing, Kosten, Advanced RAG
                                      : M19–M23
     section Vertiefung
         Vom Agenten zum produktiven System : UI, MCP, Skills und DeepAgents

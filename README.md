@@ -128,7 +128,7 @@ Die Modul-IDs verweisen auf die Notebook-Dateien. Details stehen in der [Noteboo
 | Nr. | Modul | Thema | Beschreibung |
 | ---: |-------|-------|-------------|
 | 11 | RAG Grundlagen | RAG-Konzepte, ChromaDB & RAG-Chain | RAG-Architektur, Vektoren, Token-Limits, Chunking, Embedding, Vektordatenbank, Retriever, LCEL-Chain |
-| 12 | RAG-Agent | RAG-Agent | RAG als Tool, Agent entscheidet wann RAG |
+| 12 | RAG-Toolwahl | RAG-Agent | RAG als Tool, Agent entscheidet wann RAG |
 | 13 | LangSmith Evaluations Basics | LangSmith Evaluations Basics | Eval-Dataset, Quellen-Treffer, Out-of-Corpus-Checks |
 
 ### Block 5: Kontrollierte Zusammenarbeit
@@ -147,7 +147,7 @@ Sessions, Checkpointing und Memory sind in einem gemeinsamen Notebook zusammenge
 
 | Nr. | Modul | Thema | Beschreibung |
 | ---: |-------|-------|-------------|
-| 19 | Agentic RAG | Agentic RAG | Retrieval-Budget, Grounding und Out-of-Corpus-Stopp |
+| 19 | RAG-Nachrecherche | Agentic RAG | Retrieval-Budget, Grounding und Out-of-Corpus-Stopp |
 | 20 | Agent Security Best Practices | Agent Security & Best Practices | Prompt Injection, Tool-Gating, Audit-Log und PII-Redaktion |
 | 21 | Agent Evaluation und Testing | Agent Evaluation & Testing | Reproduzierbare Evaluation, Regression und RAGAS-Live-Lauf |
 | 22 | Model Routing und Cost Control | Model Routing & Cost Control | Fallback, Circuit Breaker, Token-/Kostenkontrolle und Budget Gate |

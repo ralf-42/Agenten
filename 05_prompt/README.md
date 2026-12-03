@@ -8,7 +8,7 @@ Wiederverwendbare Prompt-Dateien für alle Kursmodule.
 m##_beschreibung_prompt.md
 ```
 
-- Modul-ID als Präfix: `m##` ist das Modul, in dem der Prompt zuerst eingeführt wird (z.B. `m12_rag_agent_system_prompt.md`). Wird ein Prompt in mehreren Modulen genutzt, gilt das erste Modul (`m11_rag_prompt.md`, auch im Folgemodul verwendet)
+- Modul-ID als Präfix: `m##` ist das Modul, in dem der Prompt zuerst eingeführt wird (z.B. `m12_rag_tool_selection_system_prompt.md`). Wird ein Prompt in mehreren Modulen genutzt, gilt das erste Modul (`m11_rag_prompt.md`, auch im Folgemodul verwendet)
 - Ausschließlich Kleinbuchstaben und Unterstriche (`snake_case`), keine Bindestriche oder Leerzeichen
 - Das Präfix gilt auch für die GitHub-URLs in `load_prompt(...)`; Platzhalter in Beispielen heißen `mXX_...`
 - Wird ein Notebook neu nummeriert, müssen Dateiname und alle Referenzen im selben Schritt angepasst werden
@@ -101,7 +101,7 @@ result = chain.invoke({"variable1": "Wert"})
 | Multi-Tool-Agents | `m05_multi_tool_system_prompt.md`, `m05_robust_pmo_system_prompt.md` |
 | Conditional Routing | `m09_pmo_routing_prompt.md` |
 | RAG Grundlagen | `m11_query_rewrite_prompt.md`, `m11_rag_prompt.md` |
-| RAG-Agent | `m12_rag_agent_system_prompt.md` |
+| RAG-Toolwahl | `m12_rag_tool_selection_system_prompt.md` |
 | MCP Local | `m25_math_agent_prompt.md`, `m25_multi_agent_prompt.md`, `m25_notiz_agent_prompt.md` |
 
 `_backups/` enthält nicht mehr genutzte Prompts (kein Notebook lädt sie per `load_prompt`; Stand 2026-10-23: `quality_judge_prompt`, `security_gate_prompt` (früher Integration Pipeline); Stand 2026-10-06: StateGraph Basics, LangSmith Evaluations Basics, Supervisor Pattern bis Agent Security Best Practices, `agent_system`, `research_few_shot`, `research_zero_shot`, `research_query`, `format_check`, `crypto_agent` sowie ältere Varianten). Rückfall-Sicherung, nicht löschen.

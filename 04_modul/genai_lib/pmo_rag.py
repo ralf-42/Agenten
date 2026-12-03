@@ -62,7 +62,7 @@ SUPPORTED_EXTENSIONS = {
     ".txt", ".md", ".pdf", ".docx", ".doc", ".xlsx",
     ".html", ".htm", ".csv", ".json", ".xml",
 }
-IGNORED_FILENAMES = {"README.md", "KORPUS_QUALITAET.md", "metadata.json", "anforderungskatalog_pmo_assistent_v1.md"}
+IGNORED_FILENAMES = {"README.md", "KORPUS_QUALITAET.md", "metadata.json"}
 CHUNK_HEADER_PREFIX = "Dokument: "
 DEFAULT_CHUNK_SIZE = 1200
 DEFAULT_CHUNK_OVERLAP = 200

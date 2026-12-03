@@ -62,7 +62,7 @@ Die Bibliothek besteht aus drei Hauptmodulen:
 | Modul | Beschreibung | Hauptfunktionen |
 |-------|-------------|----------------|
 | **utilities.py** | Hilfsfunktionen für Environment-Setup | Environment-Checks, Paket-Installation, API-Keys, Prompt-Templates, LLM-Response-Parsing, Model-Profile, GitHub-Datei-Download |
-| **pmo_rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tabellenzugriff mit `read_table_data` |
+| **pmo_rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tabellenzugriff mit `read_pmo_table` |
 | **model_config.py** | Rollenbasierte Modell-Konfiguration | BASELINE, WORKER, JUDGE, PLANNER, ROUTER, CODING, WORKER_PREMIUM, FRONTIER, Medien-Rollen, EMBEDDINGS |
 
 ---
@@ -499,12 +499,12 @@ Das Modul `pmo_rag` bündelt die RAG-Kette des PMO-Assistenten: Dokumente laden,
 
 ```text
 pmo_rag
-├── Laden:      load_documents_from_directory (MarkItDown), load_pdf_documents (pypdf)
+├── Laden:      load_documents_from_directory (MarkItDown)
 ├── Chunking:   split_documents_by_characters (Standard 300/30, Wortgrenzen)
 ├── Vectorstore: get_pmo_vectorstore + index_pmo_corpus (Chroma, Batching)
-├── Metadaten:  load_korpus_metadata (Katalog) + korpus_metadaten (Ableitung)
-├── Kontext:    format_docs
-└── Tabellen:   read_table_data
+├── Metadaten:  load_corpus_metadata (Katalog) + korpus_metadaten (Ableitung)
+├── Kontext:    format_retrieval_context
+└── Tabellen:   read_pmo_table
 ```
 
 ### Hauptfunktionen
@@ -515,11 +515,11 @@ pmo_rag
 | `index_pmo_corpus(vectorstore, directory_path, chunk_size=1200, chunk_overlap=200, batch_size=500, force=False)` | Lädt, teilt und indexiert den Korpus; prüft Inhalt, Metadaten und Chunk-Parameter vor Wiederverwendung |
 | `load_documents_from_directory(directory_path)` | Mehrformat-Lader für PDF, Markdown/Text, CSV, XLSX, JSON, XML, HTML und Word |
 | `split_documents_by_characters(documents, chunk_size, chunk_overlap)` | Chunking mit Zeichenlängen an Wortgrenzen (`RecursiveCharacterTextSplitter`); `chunk_index` und `chunk_version` in den Metadaten |
-| `read_table_data(area, directory_path)` | Liest Budget- und Ressourcentabellen als Markdown |
-| `check_corpus(vectorstore, directory_path)` | Vergleicht Korpusdateien mit den indexierten Quellen |
-| `load_korpus_metadata(metadata_path=None)` | Lädt den Katalog `metadata.json`: Projekt, Freigabestatus, Quellenautorität (Datum nur ohne Datum im Dokument) |
+| `read_pmo_table(area, directory_path)` | Liest Budget- und Ressourcentabellen als Markdown |
+| `compare_corpus_with_index(vectorstore, directory_path)` | Vergleicht Korpusdateien mit den indexierten Quellen |
+| `load_corpus_metadata(metadata_path=None)` | Lädt den Katalog `metadata.json`: Projekt, Freigabestatus, Quellenautorität (Datum nur ohne Datum im Dokument) |
 | `korpus_metadaten.build_document_metadata(filename, text, katalog_eintrag)` | Verbindet Katalogeintrag und abgeleitete Angaben: Datum aus dem Dokumentkopf, Dokumenttyp aus dem Dateinamen, erwähnte Entscheidungs- und Risiko-IDs aus dem Text |
-| `format_docs(docs)` | Formatiert Treffer mit Quelle und Korpus-Metadaten |
+| `format_retrieval_context(docs)` | Formatiert Treffer mit Quelle und Korpus-Metadaten |
 
 ### Typischer Ablauf im Notebook
 
@@ -530,14 +530,14 @@ drive.mount("/content/drive")
 from genai_lib.pmo_rag import (
     get_pmo_vectorstore,
     index_pmo_corpus,
-    format_docs,
-    read_table_data,
+    format_retrieval_context,
+    read_pmo_table,
 )
 
 vectorstore = get_pmo_vectorstore()
 index_pmo_corpus(vectorstore, "/content/files", chunk_size=1200, chunk_overlap=200)
 
-budget = read_table_data("budget", directory_path="/content/files")
+budget = read_pmo_table("budget", directory_path="/content/files")
 retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 ```
 
@@ -550,7 +550,7 @@ Der RAG-Ablauf bleibt in drei Schritte getrennt:
 retrieved = retriever.invoke(question)
 
 # 2. Dokumente formatieren
-kontext_text = format_docs(retrieved)
+kontext_text = format_retrieval_context(retrieved)
 
 # 3. Reine Chain mit dem fertigen Dictionary aufrufen
 antwort = rag_chain.invoke(
@@ -579,8 +579,8 @@ gemischt werden.
 
 - **Typischer Fehler:** Google Drive ist nicht gemountet. Bei Drive-Pfaden bricht `get_pmo_vectorstore()` mit `RuntimeError` ab, statt einen leeren Index anzulegen.
 - **Typischer Fehler:** `force=True` am falschen Vectorstore. Der Aufruf löscht alle vorhandenen Einträge der Collection und baut sie neu auf.
-- **Metadaten:** Beim Indexieren landen Katalog- und abgeleitete Angaben in den Chunk-Metadaten. `load_korpus_metadata()` lädt `metadata.json` für `format_docs` zusätzlich von GitHub. Offline fehlen dort nur Katalogangaben zu Dokumenten, die nicht aus dem Index stammen; die Suche selbst funktioniert weiter. Nur erfolgreiche Abrufe werden zwischengespeichert, nach einem Netzfehler versucht die nächste Anfrage es erneut. Lokal hilft `metadata_path`.
-- **Chunking:** Chunks werden an Absätzen, Zeilenumbrüchen und Leerzeichen geschnitten, nicht mitten im Wort. Wer `chunk_size` oder `chunk_overlap` ändert, muss die Collection mit `force=True` neu indexieren, sonst mischen sich alte und neue Chunks.
+- **Metadaten:** Beim Indexieren landen Katalog- und abgeleitete Angaben in den Chunk-Metadaten. `load_corpus_metadata()` lädt `metadata.json` für `format_retrieval_context` zusätzlich von GitHub. Offline fehlen dort nur Katalogangaben zu Dokumenten, die nicht aus dem Index stammen; die Suche selbst funktioniert weiter. Nur erfolgreiche Abrufe werden zwischengespeichert, nach einem Netzfehler versucht die nächste Anfrage es erneut. Lokal hilft `metadata_path`.
+- **Chunking:** Chunks werden an Absätzen, Zeilenumbrüchen und Leerzeichen geschnitten, nicht mitten im Wort. Änderungen an `chunk_size` oder `chunk_overlap` lösen beim nächsten Indexaufruf automatisch einen Neuaufbau aus.
 - **Überlappung:** `chunk_overlap` greift nur, wenn ganze Zeilen oder Sätze hineinpassen. Bei kurzen Zeilen (zum Beispiel Tabellen in PDFs) fällt die tatsächliche Überlappung kleiner aus.
 - **Chunk-Kopfzeile:** Jeder Chunk beginnt mit `Dokument: <Dateiname>` (zum Beispiel `Dokument: risikoliste v1`), damit Embeddings den Dokumenttyp abbilden. `index_pmo_corpus` erkennt Collections mit älterem Chunking (ohne Kopfzeile oder `chunk_version`) und baut sie automatisch neu auf.
 
@@ -623,17 +623,17 @@ show_trace(os.environ["LANGSMITH_PROJECT"], show_steps=True)
 from genai_lib.pmo_rag import (
     get_pmo_vectorstore,
     index_pmo_corpus,
-    check_corpus,
+    compare_corpus_with_index,
 )
 
 # Lokaler Test ohne Google Drive
 vectorstore = get_pmo_vectorstore(persist_directory="./chroma_pmo_local")
 
 # Neuaufbau nach geänderten Dokumenten oder geänderter Chunk-Größe
-index_pmo_corpus(vectorstore, "./files", chunk_size=1200, chunk_overlap=200, force=True)
+index_pmo_corpus(vectorstore, "./files", chunk_size=1200, chunk_overlap=200)
 
 # Prüfen, ob alle Korpusdateien indexiert sind
-print(check_corpus(vectorstore, "./files"))
+print(compare_corpus_with_index(vectorstore, "./files"))
 ```
 
 ---
@@ -791,8 +791,8 @@ Die Module stehen unter der MIT-Lizenz und können frei für eigene Projekte ver
 
 ### Gemeinsames PMO-Chunking
 
-Die Standardwerte sind `DEFAULT_CHUNK_SIZE = 1200` und `DEFAULT_CHUNK_OVERLAP = 200` (Zeichen). Der RAG-Agent, der Learning Loop und die PMO-Referenzimplementierung verwenden diese zentralen Werte; die RAG-Grundlagen zeigen das weiterführende Chunking in einer eigenen lokalen Lern-Collection. Alte Collections werden über eine Signatur aus Dateiinhalten, Metadaten und Chunk-Konfiguration erkannt und beim nächsten Indexaufruf neu aufgebaut. Der Anforderungskatalog mit Prüffallvorgaben wird nicht indexiert; bekannte Kursanhänge werden aus den abgeleiteten Dokumenten entfernt. Originaldateien bleiben erhalten.
+Die Standardwerte sind `DEFAULT_CHUNK_SIZE = 1200` und `DEFAULT_CHUNK_OVERLAP = 200` (Zeichen). Der RAG-Agent, der Learning Loop und die PMO-Referenzimplementierung verwenden diese zentralen Werte; die RAG-Grundlagen zeigen das weiterführende Chunking in einer eigenen lokalen Lern-Collection. Alte Collections werden über eine Signatur aus Quellpfaden, Dateiinhalten, Katalog, Chunk-Konfiguration und Embedding-Modell erkannt und beim nächsten Indexaufruf neu aufgebaut. Jeder Chunk speichert die erwartete Gesamtzahl. Ein abgebrochener Aufbau wird beim nächsten Indexaufruf wiederholt. Der Anforderungskatalog mit Prüffallvorgaben wird nicht indexiert; bekannte Kursanhänge werden aus den abgeleiteten Dokumenten entfernt. Originaldateien bleiben erhalten.
 
-`format_docs(docs, max_chars=None)` übernimmt vollständige Chunks. Ein optionales Zeichenlimit wird nur bei tatsächlicher Kürzung markiert. Größere Chunks sind ein begründeter Startwert für den PMO-Korpus, kein universell optimaler Wert. Die Qualität ist mit positiven, negativen und zeitabhängigen Korpusfragen zu prüfen.
+`format_retrieval_context(docs, max_chars=None)` übernimmt vollständige Chunks. Ein optionales Zeichenlimit wird nur bei tatsächlicher Kürzung markiert. Größere Chunks sind ein begründeter Startwert für den PMO-Korpus, kein universell optimaler Wert. Die Qualität ist mit positiven, negativen und zeitabhängigen Korpusfragen zu prüfen.
 
 Die Wiederverwendung des PMO-Index prüft zusätzlich seine gespeicherten Texte auf bekannte Kursanhänge und das alte Briefing-Agenten-Label. Solche Reste erzwingen auch bei passender Indexsignatur einen Neuaufbau. Unbereinigte neu geladene Chunks ersetzen den vorhandenen Index nicht. Das RAG-Agent-Beispiel lädt das Bibliotheksmodul vor dem Indexaufruf neu und überprüft die Stakeholder-Anhänge auch nach der Indexierung; bei erfolgloser Bereinigung wird der RAG-Lauf gestoppt.

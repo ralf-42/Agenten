@@ -22,11 +22,11 @@ Installation (einmalig):
     !uv pip install --system -q git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
 
 Import im Notebook:
-    from genai_lib.pmo_rag import get_pmo_vectorstore, index_pmo_corpus, read_table_data
+    from genai_lib.pmo_rag import get_pmo_vectorstore, index_pmo_corpus, read_pmo_table
 
     vectorstore = get_pmo_vectorstore()
     index_pmo_corpus(vectorstore, CORPUS_TARGET)
-    budget = read_table_data("budget", directory_path=CORPUS_TARGET)
+    budget = read_pmo_table("budget", directory_path=CORPUS_TARGET)
 
 Lokaler Test ohne Google Drive:
     vectorstore = get_pmo_vectorstore(persist_directory="./chroma_pmo_local")
@@ -46,7 +46,6 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from pypdf import PdfReader
 
 from genai_lib.model_config import EMBEDDINGS
 from genai_lib.korpus_metadaten import build_document_metadata
@@ -74,33 +73,12 @@ def _require_drive_mounted(persist_directory: str) -> None:
     """Bricht hart ab, wenn ein Drive-Pfad verwendet wird, aber Google Drive nicht gemountet ist."""
     if not persist_directory.startswith("/content/drive"):
         return
-    if not Path("/content/drive").is_dir():
+    if not Path("/content/drive").is_mount():
         raise RuntimeError(
             "Google Drive ist nicht gemountet. Vor dem Zugriff auf die PMO-Collection "
             "muss zuerst 'from google.colab import drive; drive.mount(\"/content/drive\")' "
             "ausgeführt werden."
         )
-
-
-def load_pdf_documents(directory_path: str) -> list[Document]:
-    """Lädt alle PDF-Seiten aus einem Verzeichnis mit pypdf."""
-    documents: list[Document] = []
-    for pdf_path in sorted(Path(directory_path).glob("*.pdf")):
-        try:
-            reader = PdfReader(str(pdf_path))
-            for page_number, page in enumerate(reader.pages):
-                documents.append(
-                    Document(
-                        page_content=page.extract_text() or "",
-                        metadata={
-                            "source": str(pdf_path),
-                            "page": page_number,
-                        },
-                    )
-                )
-        except Exception as exc:
-            mprint(f"  ⚠ {pdf_path.name} übersprungen: {exc}")
-    return documents
 
 
 def _strip_course_guidance(text: str) -> str:
@@ -116,6 +94,15 @@ def _contains_course_guidance(text: str) -> bool:
     return _strip_course_guidance(text) != text.strip() or legacy_name is not None
 
 
+def _corpus_files(directory: Path) -> list[Path]:
+    """Listet die indexierbaren Quelldateien in stabiler Reihenfolge auf."""
+    files = []
+    for path in directory.rglob("*"):
+        if path.is_file() and path.suffix.lower() in SUPPORTED_EXTENSIONS and path.name not in IGNORED_FILENAMES:
+            files.append(path)
+    return sorted(files)
+
+
 def load_documents_from_directory(directory_path: str) -> list[Document]:
     """Lädt unterstützte Dokumentformate mit MarkItDown.
 
@@ -129,6 +116,11 @@ def load_documents_from_directory(directory_path: str) -> list[Document]:
     Dokument abgeleitet (``genai_lib.korpus_metadaten``). Fehlende oder abweichende
     Katalogangaben werden als Warnung ausgegeben.
     """
+    directory = Path(directory_path)
+    return _load_corpus_files(_corpus_files(directory), directory / "metadata.json")
+
+
+def _load_corpus_files(files: list[Path], metadata_path: Path) -> list[Document]:
     try:
         from markitdown import MarkItDown
     except ImportError as exc:
@@ -138,28 +130,9 @@ def load_documents_from_directory(directory_path: str) -> list[Document]:
         ) from exc
 
     converter = MarkItDown()
-    directory = Path(directory_path)
     documents: list[Document] = []
-
-    metadata_by_file: dict[str, dict] = {}
-    metadata_path = directory / "metadata.json"
-    if metadata_path.is_file():
-        try:
-            metadata_by_file = {
-                entry["file"]: entry
-                for entry in json.loads(metadata_path.read_text(encoding="utf-8"))["documents"]
-            }
-        except (KeyError, TypeError, json.JSONDecodeError) as exc:
-            mprint(f"  ⚠ Korpus-Metadaten nicht lesbar: {exc}")
-
-    for file_path in sorted(directory.rglob("*")):
-        if (
-            not file_path.is_file()
-            or file_path.suffix.lower() not in SUPPORTED_EXTENSIONS
-            or file_path.name in IGNORED_FILENAMES
-        ):
-            continue
-
+    metadata_by_file = load_corpus_metadata(str(metadata_path)) if metadata_path.is_file() else {}
+    for file_path in files:
         try:
             result = converter.convert(str(file_path))
             text = _strip_course_guidance(result.text_content or "")
@@ -240,18 +213,17 @@ def get_pmo_vectorstore(
     )
 
 
-def _corpus_fingerprint(directory_path: str, chunk_size: int, chunk_overlap: int) -> str:
-    """Erkennt auch Inhaltsänderungen bei unveränderten Dateinamen und Metadaten."""
-    directory = Path(directory_path)
-    digest = hashlib.sha256(f"{CHUNK_VERSION}:{chunk_size}:{chunk_overlap}".encode())
-    files = [path for path in directory.rglob("*") if path.is_file() and
-             ((path.suffix.lower() in SUPPORTED_EXTENSIONS and path.name not in IGNORED_FILENAMES)
-              or path.name == "metadata.json")]
-    for path in sorted(files):
-        relative = path.relative_to(directory).as_posix().encode()
-        digest.update(len(relative).to_bytes(8, "big")); digest.update(relative)
-        digest.update(hashlib.sha256(path.read_bytes()).digest())
-    return digest.hexdigest()
+def _corpus_fingerprint(directory: Path, files: list[Path], chunk_size: int, chunk_overlap: int) -> str:
+    """Signatur der Quellen, des Katalogs und der Indexkonfiguration."""
+    inputs = []
+    metadata_path = directory / "metadata.json"
+    paths = files + [metadata_path] if metadata_path.is_file() else files
+    for path in paths:
+        relative_path = path.relative_to(directory).as_posix()
+        content_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        inputs.append((relative_path, content_hash))
+    signature = [CHUNK_VERSION, EMBEDDINGS, chunk_size, chunk_overlap, inputs]
+    return hashlib.sha256(json.dumps(signature).encode()).hexdigest()
 
 
 def index_pmo_corpus(
@@ -273,28 +245,36 @@ def index_pmo_corpus(
     """
     if chunk_size <= 0 or not 0 <= chunk_overlap < chunk_size or batch_size <= 0:
         raise ValueError("Chunk-Größe, Überlappung und Batch-Größe sind ungültig.")
-    fingerprint = _corpus_fingerprint(directory_path, chunk_size, chunk_overlap)
-    count = vectorstore._collection.count()
-    if not force and count:
-        probe = vectorstore.get(limit=1, include=["metadatas"])
-        meta = (probe["metadatas"] or [{}])[0] or {}
-        if meta.get("index_fingerprint") == fingerprint and not any(check_corpus(vectorstore, directory_path).values()):
-            stored_texts = vectorstore.get(include=["documents"])["documents"]
-            if not any(_contains_course_guidance(text or "") for text in stored_texts):
-                mprint(f"Collection ist aktuell ({count} Einträge): Inhalt, Metadaten, Chunk-Konfiguration und Quellenbereinigung stimmen überein.")
-                return 0
-            mprint("Kursanhänge trotz passender Indexsignatur gefunden — Collection wird bereinigt neu aufgebaut.")
-    # Erst laden und prüfen; ein leerer/fehlerhafter Import darf den vorhandenen Index nicht löschen.
-    dokumente = load_documents_from_directory(directory_path)
-    chunks = split_documents_by_characters(dokumente, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+    directory = Path(directory_path)
+    files = _corpus_files(directory)
+    fingerprint = _corpus_fingerprint(directory, files, chunk_size, chunk_overlap)
+    existing = vectorstore.get(include=["metadatas"])
+    existing_ids = existing["ids"]
+    count = len(existing_ids)
+    if count and not force:
+        metadata = existing["metadatas"] or []
+        if len(metadata) == count and all(
+            entry and entry.get("index_fingerprint") == fingerprint and entry.get("expected_chunks") == count
+            for entry in metadata
+        ):
+            mprint(f"Collection ist aktuell und vollständig ({count} Chunks).")
+            return 0
+
+    documents = _load_corpus_files(files, directory / "metadata.json")
+    loaded = {Path(document.metadata["source"]) for document in documents}
+    missing = [str(path.relative_to(directory)) for path in files if path not in loaded]
+    if missing:
+        raise ValueError(f"Korpus unvollständig geladen: {', '.join(missing)}")
+    chunks = split_documents_by_characters(documents, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
     if not chunks:
         raise ValueError("Keine indexierbaren Dokumente; vorhandene Collection bleibt unverändert.")
     if any(_contains_course_guidance(chunk.page_content) for chunk in chunks):
         raise ValueError("Quellenbereinigung unvollständig; vorhandener Index bleibt unverändert.")
     for chunk in chunks:
         chunk.metadata["index_fingerprint"] = fingerprint
-    if count:
-        vectorstore.delete(ids=vectorstore.get()["ids"])
+        chunk.metadata["expected_chunks"] = len(chunks)
+    if existing_ids:
+        vectorstore.delete(ids=existing_ids)
     for start in range(0, len(chunks), batch_size):
         batch = chunks[start:start + batch_size]
         vectorstore.add_documents(batch)
@@ -305,7 +285,7 @@ def index_pmo_corpus(
 _KORPUS_METADATA_CACHE: dict[str | None, dict[str, dict]] = {}
 
 
-def load_korpus_metadata(metadata_path: str | None = None) -> dict[str, dict]:
+def load_corpus_metadata(metadata_path: str | None = None) -> dict[str, dict]:
     """Lädt den Dokumentkatalog des Korpus als Dict {dateiname: eintrag}.
 
     Der Katalog enthält Projekt, Freigabestatus und Quellenautorität; ein Datum nur
@@ -337,7 +317,7 @@ def load_korpus_metadata(metadata_path: str | None = None) -> dict[str, dict]:
     return ergebnis
 
 
-def _format_metadaten(eintrag: dict | None) -> str:
+def _format_document_metadata(eintrag: dict | None) -> str:
     """Formatiert Datum, Projekt, Quellenstatus und erwähnte IDs als eine Zeile."""
     if not eintrag:
         return ""
@@ -361,7 +341,7 @@ def _format_metadaten(eintrag: dict | None) -> str:
     return " | ".join(teile)
 
 
-def check_corpus(vectorstore: Chroma, directory_path: str) -> dict[str, list[str]]:
+def compare_corpus_with_index(vectorstore: Chroma, directory_path: str) -> dict[str, list[str]]:
     """Vergleicht Dateibestand und relevante Metadaten mit der Collection.
 
     Gibt zurück: {"fehlt_im_index": [...], "veraltet_im_index": [...],
@@ -370,18 +350,10 @@ def check_corpus(vectorstore: Chroma, directory_path: str) -> dict[str, list[str
     "metadaten_veraltet" nennt Quellen, deren skalare Metadaten im Index fehlen
     oder vom lokalen metadata.json-Eintrag abweichen.
     """
-    im_ordner = {
-        file_path.name
-        for file_path in Path(directory_path).rglob("*")
-        if (
-            file_path.is_file()
-            and file_path.suffix.lower() in SUPPORTED_EXTENSIONS
-            and file_path.name not in IGNORED_FILENAMES
-        )
-    }
+    im_ordner = {path.name for path in _corpus_files(Path(directory_path))}
     metadaten = vectorstore.get(include=["metadatas"])["metadatas"]
     im_index = {Path((meta or {}).get("source", "")).name for meta in metadaten} - {""}
-    aktuelle_metadaten = load_korpus_metadata(str(Path(directory_path) / "metadata.json"))
+    aktuelle_metadaten = load_corpus_metadata(str(Path(directory_path) / "metadata.json"))
     # Nur Katalogfelder; abgeleitete Angaben stehen nicht im Katalog.
     relevante_felder = ("project_id", "source_status", "source_authority", "date")
     metadaten_veraltet = set()
@@ -407,16 +379,16 @@ def check_corpus(vectorstore: Chroma, directory_path: str) -> dict[str, list[str
     return ergebnis
 
 
-def format_docs(docs: list[Document], max_chars: int | None = None) -> str:
+def format_retrieval_context(docs: list[Document], max_chars: int | None = None) -> str:
     """Formatiert vollständige Chunks; optionale Kürzung wird nur bei tatsächlicher Kürzung markiert."""
     if max_chars is not None and max_chars <= 0:
         raise ValueError("max_chars muss positiv oder None sein.")
-    metadaten = load_korpus_metadata()
+    metadaten = load_corpus_metadata()
     teile = []
     for doc in docs:
         quelle = doc.metadata.get("source", "?").split("/")[-1]
         eintrag = {**metadaten.get(quelle, {}), **doc.metadata}
-        info = _format_metadaten(eintrag)
+        info = _format_document_metadata(eintrag)
         content = doc.page_content.replace(chr(10), " ")
         truncated = max_chars is not None and len(content) > max_chars
         excerpt = content[:max_chars] if truncated else content
@@ -429,10 +401,10 @@ def format_docs(docs: list[Document], max_chars: int | None = None) -> str:
     return "\n\n---\n\n".join(teile)
 
 
-def read_table_data(area: str, directory_path: str | Path) -> str:
+def read_pmo_table(area: str, directory_path: str | Path) -> str:
     """Liest die Budget- oder Ressourcentabelle im PMO-Korpus als Markdown.
 
-    Beispiel: read_table_data("budget", directory_path="/content/files")
+    Beispiel: read_pmo_table("budget", directory_path="/content/files")
     """
     korpus_dir = Path(directory_path)
     area_clean = area.strip().lower()

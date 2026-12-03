@@ -172,12 +172,27 @@
     "id": "q19",
     "typ": "synthese",
     "frage": "Welche Mindestbestandteile sollte ein einsteigergeeigneter PMO-Assistent aus diesem Korpus ableiten?",
-    "erwartete_antwort_kurz": "Dokumenten-Ingestion, Chunking, Embeddings, Retrieval, quellengebundene Zusammenfassung von Entscheidungen und offenen Punkten, Evaluation und menschliche Freigabe bei Unsicherheit oder Konflikten.",
+    "erwartete_antwort_kurz": "Belegte Antworten mit Dokumenttitel, Datum und Fundstelle; Einordnung älterer und aktueller Stände; Briefings mit Kurzantwort, Belegen, offenen Punkten und nächstem Prüfschritt; Antworten als Entwurf mit menschlicher Prüfung bei Unsicherheit; „Nicht im Korpus“ bei fehlendem Beleg.",
     "erwartete_quelle": "anforderungskatalog_pmo_assistent_v1.md",
     "erwartete_begriffe": [
-      "retrieval",
-      "evaluation",
-      "Freigabe"
+      "Beleg",
+      "offene Punkte",
+      "Prüfung"
+    ],
+    "erwartete_begriffgruppen": [
+      [
+        "Beleg",
+        "Quelle",
+        "Fundstelle"
+      ],
+      [
+        "offene Punkte",
+        "offener Punkt"
+      ],
+      [
+        "Prüfung",
+        "prüfen"
+      ]
     ]
   },
   {

@@ -682,6 +682,9 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
         )
 
     mprint("\n".join(zeilen))
+    if any(status_text(run) == "pending" for run in runs):
+        mprint("> ⏳ Mindestens ein Lauf ist noch nicht abgeschlossen (`pending`). "
+               "Diese Zelle später erneut ausführen.")
 
     # Step-Analyse des letzten Runs
     if show_steps:

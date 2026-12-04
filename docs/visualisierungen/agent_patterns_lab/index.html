@@ -533,7 +533,7 @@
         <select id="evalMockProfile" class="mode-select"><option value="original">Ursprünglicher Lernfall: Belegfehler im kleinen Mock</option><option value="corrected">Korrektur-Lernfall: Belege vorgegeben korrekt</option><option value="regression">Regressions-Lernfall: falscher Faktenwert oder Sperrstatus</option></select>
         <div class="learning-actions"><button id="evalCandidateRunBtn" class="btn btn-primary" disabled>Kandidatenversion messen</button><button id="evalCandidateCancelBtn" class="btn btn-ghost" disabled>Nach aktuellem Aufruf stoppen</button></div>
         <p id="evalMode" class="muted-sm"></p>
-        <details><summary>Welche Varianten werden gemessen?</summary><p>Verkettung: Recherche und Antwort in zwei festen Aufrufen. ReAct: höchstens drei Modellschritte mit read_sources und finish. Sequenzielle Agenten-Pipeline: Recherche, bis zu zwei Entwürfe und ein interner Modell-Reviewer. Alle nutzen dasselbe Antwortschema und dieselben externen Prüfkriterien.</p></details>
+        <details><summary>Welche Varianten werden gemessen?</summary><p>Verkettung: Recherche und Antwort in zwei festen Aufrufen. ReAct: höchstens drei Modellschritte mit read_sources und finish. Sequenzielle Agenten-Pipeline mit Review: Recherche, bis zu zwei Entwürfe und ein interner Modell-Reviewer. Alle nutzen dasselbe Antwortschema und dieselben externen Prüfkriterien.</p></details>
       </section>
       <section class="card learning-card eval-step" aria-labelledby="evalDecisionTitle">
         <span class="layer-num">Schritt 6</span><h3 id="evalDecisionTitle">Ergebnisse beurteilen</h3>
@@ -983,7 +983,7 @@
               </tr>
               <tr>
                 <td><strong>4. Mehrere Agenten</strong></td>
-                <td><a href="#briefing_team">Sequenzielle Agenten-Pipeline</a> · <a href="#orchestrator">Orchestrator-Workers</a> · <a href="#supervisor">Supervisor / Subagents</a> · <a href="#handoff">Handoff</a> · <a href="#hierarchical">Hierarchie</a> · <a href="#swarm">Swarm</a></td>
+                <td><a href="#briefing_team">Sequenzielle Agenten-Pipeline mit Review</a> · <a href="#orchestrator">Orchestrator-Workers</a> · <a href="#supervisor">Supervisor / Subagents</a> · <a href="#handoff">Handoff</a> · <a href="#hierarchical">Hierarchie</a> · <a href="#swarm">Swarm</a></td>
                 <td>
                   <a href="https://ralf-42.github.io/Agenten/02-architekturen/multi-agent-systeme.html" target="_blank" rel="noopener">Multi-Agent-Systeme umsetzen</a> ·
                   <a href="https://ralf-42.github.io/Agenten/02-architekturen/agenten-kommunikationsprotokolle.html" target="_blank" rel="noopener">Kommunikationsprotokolle</a>

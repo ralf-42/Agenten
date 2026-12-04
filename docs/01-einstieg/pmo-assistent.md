@@ -53,7 +53,7 @@ Beispiele und Aufgaben im Kurs richten sich vor allem auf drei Kernfunktionen ei
 | Meeting-Vorbereitung | Briefing aus Projektstatus, offenen Punkten und bisherigen Entscheidungen | Sehr hoch | Prompt Engineering für Agenten, StateGraph Basics, DeepAgents Skill PMO-Assistent |
 | Protokollerstellung | Strukturierte Zusammenfassung von Besprechungsnotizen | Sehr hoch | Structured Output, LCEL Chains, DeepAgents Skill PMO-Assistent |
 | Aufgabenverfolgung | Extraktion von Aufgaben, Verantwortlichen und Terminen | Sehr hoch | KI-Agenten und Tool Use, Structured Output, Tool Loop, DeepAgents Skill PMO-Assistent |
-| Statusreporting | Erstellung eines Managementberichts aus Projektinformationen | Sehr hoch | Sequenzielle Pipeline für ein PMO-Briefing bis Reflection, Parallel, Hierarchy |
+| Statusreporting | Erstellung eines Managementberichts aus Projektinformationen | Sehr hoch | Sequenzielle Pipeline für ein PMO-Briefing bis Parallel recherchieren und Entwürfe überarbeiten |
 | Risikomanagement | Identifikation möglicher Risiken in Projektberichten | Hoch | Structured Output, Conditional Routing, Agent Security Best Practices |
 | Dokumentenmanagement | Semantische Suche in Projektunterlagen mittels RAG | Hoch | RAG Grundlagen, RAG-Toolwahl, RAG-Nachrecherche, Advanced RAG Pipeline Patterns |
 | Stakeholderkommunikation | Zielgruppenspezifische Formulierung von Projektinformationen | Hoch | Prompt Engineering für Agenten, Human in the Loop, Model Routing und Cost Control |
@@ -230,5 +230,5 @@ Der Kurs-Prototyp arbeitet bewusst mit einem kleinen, fiktiven und kuratierten K
 ---
 
 **Version:** 2.3<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

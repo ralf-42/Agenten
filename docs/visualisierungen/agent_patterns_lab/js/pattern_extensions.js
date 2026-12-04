@@ -419,7 +419,7 @@
         <p>Feste Regelchecks: ${score.passed}/${score.total}. Freier Antworttext weiterhin fachlich zu prüfen.</p>
         <pre>${escape(result?.answer || answer.text)}</pre>
         <p>
-        <a href="#briefing_team">Zur sequenziellen Agenten-Pipeline wechseln</a>
+        <a href="#briefing_team">Zur sequenziellen Agenten-Pipeline mit Review wechseln</a>
         </p>`,
     };
   }

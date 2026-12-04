@@ -304,7 +304,7 @@ Jedes Dokument braucht mindestens:
 
 ### Aufgabe 3.2: Retrieval implementieren
 
-Für eine Basisversion reicht Retrieval-Light mit einfacher Chunk-Suche. Die bessere Variante nutzt Embeddings, ChromaDB und Score-Thresholds. Mit `get_pmo_vectorstore` und `index_pmo_corpus` aus `genai_lib.pmo_rag` richtest du den Vectorstore ein. M12 zeigt, wie du die Suche als Agenten-Tool definierst.
+Für eine Basisversion reicht Retrieval-Light mit einfacher Chunk-Suche. Die bessere Variante nutzt Embeddings, ChromaDB und Score-Thresholds. Mit `get_pmo_vectorstore` und `index_pmo_corpus` aus `genai_lib.pmo_rag` richtest du den Vectorstore ein. Das Notebook **RAG-Toolwahl** zeigt, wie du die Suche als Agenten-Tool definierst.
 
 **Typischer Fehler:** zwei Skalen vermischen. Chroma liefert bei `similarity_search_with_score` eine **Distanz** (kleiner = ähnlicher). Ein `score_threshold` im Retriever arbeitet mit einem **Relevanz-Score** (höher = besser).
 
@@ -584,5 +584,5 @@ Nein. Er unterstützt ausgewählte PMO-nahe Informationsaufgaben wie Meeting-Vor
 ---
 
 **Version:** 2.1<br>
-**Stand:** Oktober 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

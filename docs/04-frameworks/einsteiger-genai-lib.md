@@ -493,7 +493,7 @@ show_trace(os.environ["LANGSMITH_PROJECT"], limit=3, show_steps=True)
 
 ### Überblick
 
-Das Modul `pmo_rag` bündelt die RAG-Kette des PMO-Assistenten: Dokumente laden, in Chunks teilen, in eine persistente Chroma-Collection indexieren. M12 definiert sein Suchtool im Notebook. Notebooks wie RAG-Toolwahl, LangSmith Evaluations Basics, Integration Pipeline, Advanced RAG Pipeline Patterns und Gradio UI für Agenten verwenden dieselbe Kette, statt sie jeweils neu aufzubauen. RAG Grundlagen baut dieselben Schritte bewusst Schritt für Schritt selbst, um die Mechanik zu zeigen.
+Das Modul `pmo_rag` bündelt die RAG-Kette des PMO-Assistenten: Dokumente laden, in Chunks teilen, in eine persistente Chroma-Collection indexieren. Das Notebook **RAG-Toolwahl** definiert sein Suchtool selbst. Notebooks wie RAG-Toolwahl, LangSmith Evaluations Basics, Integration Pipeline, Advanced RAG Pipeline Patterns und Gradio UI für Agenten verwenden dieselbe Kette, statt sie jeweils neu aufzubauen. RAG Grundlagen baut dieselben Schritte bewusst Schritt für Schritt selbst, um die Mechanik zu zeigen.
 
 ### Architektur
 
@@ -541,7 +541,7 @@ budget = read_pmo_table("budget", directory_path="/content/files")
 retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 ```
 
-M40 ruft die Tabellenfunktion direkt auf. M12 definiert im Notebook ein Suchtool, das den Retriever und die Antwort-Chain verwendet.
+**PMO-Assistent: Referenzimplementierung** ruft die Tabellenfunktion direkt auf. **RAG-Toolwahl** definiert im Notebook ein Suchtool, das den Retriever und die Antwort-Chain verwendet.
 
 Der RAG-Ablauf bleibt in drei Schritte getrennt:
 
@@ -567,7 +567,7 @@ rag_chain = prompt | llm | parser
 
 ### Retriever und Relevanz-Score
 
-Das Suchtool in M12 verwendet den normalen Retriever-Aufruf
+Das Suchtool in **RAG-Toolwahl** verwendet den normalen Retriever-Aufruf
 `retriever.invoke(question)`. Wenn in eigenen Experimenten zusätzlich Scores oder
 Schwellwerte ausgewertet werden, gilt: Ein `score_threshold` bei
 `as_retriever(search_type="similarity_score_threshold")` arbeitet mit einem

@@ -138,8 +138,8 @@ Die Modul-IDs verweisen auf die Notebook-Dateien. Details stehen in der [Noteboo
 | 14 | Sessions, Checkpointing und Memory | Sessions, Checkpointing & Memory | Thread-ID, State, InMemorySaver/SQLite, Kurzzeit-, semantisches und Per-User-Memory |
 | 15 | Human in the Loop | Human-in-the-Loop | interrupt(), Review und Freigabe vor finaler Research-Antwort |
 | 16 | Sequential Briefing Pipeline | Sequenzielle Pipeline für ein PMO-Briefing | Feste Abfolge aus Recherche, Schreiben und Beleg-Gate, Fundstellen und Prüfstatus |
-| 17 | Supervisor Pattern | Supervisor Pattern | Worker-Agents, Supervisor-Logik, Graph |
-| 18 | Reflection, Parallel, Hierarchy | Hierarchical Agent Teams | Team-Lead Patterns, 3-Ebenen-Hierarchie, Tool-Delegation |
+| 17 | Supervisor Pattern | Vom Einzelagenten zur Delegation – Supervisor Pattern | Worker nach Fragetyp, Iterationsschutz, modellgesteuerte Delegation mit Schrittbudget |
+| 18 | Reflection, Parallel, Hierarchy | Parallel recherchieren und Entwürfe überarbeiten | Reflection mit Kritiker und Limit, parallele Recherche mit Synthese, optional Teams als Subgraphen |
 
 Sessions, Checkpointing und Memory sind in einem gemeinsamen Notebook zusammengeführt.
 

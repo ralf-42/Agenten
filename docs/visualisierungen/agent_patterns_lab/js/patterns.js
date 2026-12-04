@@ -548,7 +548,7 @@
     {
       id: "briefing_team",
       group: "multiagent",
-      name: "Sequenzielle Agenten-Pipeline",
+      name: "Sequenzielle Agenten-Pipeline mit Review",
       domain: "PMO-Assistent",
       controlFlow: "Feste Pipeline + begrenzter Review-Loop (attempts ≤ 2)",
       bestUse:

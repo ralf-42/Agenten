@@ -113,7 +113,7 @@ Die Zahl zwei ist hier eine beispielhafte Grenze. Für einen realen Anwendungsfa
 | **Sessions, Checkpointing und Memory** | Zustand sichern und fortsetzen; Memory und Kontext verwalten. Ein externer Ereignistrigger ist damit nicht automatisch gegeben. |
 | **Human in the Loop** | Freigabe, Ablehnung, Korrektur und Genehmigung von Tool-Aufrufen. |
 | **Supervisor Pattern** | Routing zu spezialisierten Workern und Iterationsschutz. |
-| **Reflection, Parallelisierung und Hierarchie** | Generator und Kritiker überarbeiten ein Ergebnis wiederholt bis zur Freigabe oder zum Limit. |
+| **Parallel recherchieren und Entwürfe überarbeiten** | Generator und Kritiker überarbeiten ein Ergebnis wiederholt bis zur Freigabe oder zum Limit. |
 | **Agent Security Best Practices** | Sicherheitsprüfungen, Tool-Whitelist und Blockierung als einzelne Schutzbausteine. |
 | **Agent Evaluation und Testing** | Deterministische Metriken und Regressionstests; eine Test-Korrektur-Schleife ist davon zu unterscheiden. |
 | **Learning Loop und Agentenverbesserung** | Baseline und Variante anhand mehrerer PMO-Fälle vergleichen und eine gezielte Anweisungsänderung mit zurückgehaltenen Fällen prüfen. |
@@ -133,5 +133,5 @@ Die [Notebook-Übersicht](https://github.com/ralf-42/Agenten/blob/main/01_notebo
 ---
 
 **Version:** 1.0<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

@@ -44,7 +44,7 @@
   const eval_variants = [
     { id: "chaining", label: "Verkettung", description: "Recherche → Entwurf; zwei feste Modellaufrufe." },
     { id: "react", label: "ReAct", description: "Modell wählt read_sources oder finish; höchstens drei Modellaufrufe." },
-    { id: "team", label: "Sequenzielle Agenten-Pipeline", description: "Recherche → Schreiben → Review; höchstens zwei Entwürfe." }
+    { id: "team", label: "Sequenzielle Agenten-Pipeline mit Review", description: "Recherche → Schreiben → Review; höchstens zwei Entwürfe." }
   ];
   const check_labels = {
     format: "Ausgabeschema vollständig",

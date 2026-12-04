@@ -17,7 +17,7 @@ redirect_from: ["/06-multi-agent-erweiterungen/multi-agent-systeme.html"]
 
 Die [Architekturübersicht]({{ '/02-architekturen/agent-architekturen.html' | relative_url }}) erklärt die Auswahl zwischen Workflows, einzelnen Agenten und Agententeams. Dieses Kapitel setzt eine begründete Rollenaufteilung voraus und zeigt ihre Umsetzung am Meeting- und Research-Briefing-Agenten.
 
-**Einstieg:** Beginne mit Rollen, Übergaben und dem begrenzten Review der [sequenziellen Agenten-Pipeline im Lab]({{ '/visualisierungen/agent_patterns_lab/#briefing_team' | relative_url }}){:target="_blank" rel="noopener"} (`Recherche → Schreiben → Prüfung`, `attempts ≤ 2`). Weitere Teamformen sind Vertiefungen für konkrete Koordinationsprobleme. Die allgemeine Musterwahl bleibt in der Architekturübersicht; dieses Kapitel konzentriert sich auf die Zusammenarbeit.
+**Einstieg.** Beginne mit der festen Briefing-Pipeline in **Sequenzielle Pipeline für ein PMO-Briefing**. Die Variante mit begrenztem Review kannst du danach im [Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#briefing_team' | relative_url }}){:target="_blank" rel="noopener"} vergleichen. Weitere Muster sind in der [Kurskarte in Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html#muster-vergleichen-und-auswählen' | relative_url }}) eingeordnet.
 
 ---
 
@@ -83,66 +83,19 @@ Interaktive Übung: [State und Checkpoints im Agent Lab]({{ '/visualisierungen/a
 
 ## Durchgängiges LangGraph-Beispiel
 
-Das Beispiel verbindet drei spezialisierte LangChain-Agenten durch einen festen LangGraph-Workflow. **Die Reihenfolge ist im Code festgelegt; ein dynamisch planender Supervisor wird hier nicht benötigt.** Die Rollen erhalten keine externen Tools und arbeiten ausschließlich mit zwei bereitgestellten Beispieldokumenten. So bleibt die Koordination ohne zusätzliche Retrieval-Infrastruktur nachvollziehbar.
+Die sequenzielle Pipeline erstellt Maras Briefing zu Projekt Kompass aus zwei wörtlichen Auszügen des Statusberichts. Die Auszüge liegen im Notebook. Für den Ablauf genügt der Zugang zum Kursmodell.
 
-```mermaid
-flowchart TD
-    Q["Frage und Quellen"] --> R["Recherche"] --> W["Schreiben"] --> P["Prüfung"]
-    P --> C{"Qualität und Budget?"}
-    C -->|Akzeptiert| B["Geprüfter Entwurf"]
-    C -->|Überarbeiten, Budget frei| W
-    C -->|Budget erschöpft| H["Zur manuellen Prüfung"]
-    classDef default fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-    classDef input fill:#e0e7ff,stroke:#6366f1,stroke-width:2px,color:#1e1b4b;
-    classDef metric fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
-    classDef output fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
-    classDef stop fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d;
-    class Q input;
-    class P,C metric;
-    class B output;
-    class H stop;
-```
+1. Der Rechercheknoten erhält die Frage und die beiden Auszüge. Er ermittelt strukturierte Befunde mit Quellen-ID und wörtlichem Zitat.
+2. Der Schreibknoten erhält die Frage und die Befunde. Er formuliert das Briefing zu D1, D2 und der offenen Rechte- und Rollensteuerung.
+3. Der Prüfknoten vergleicht Zitate mit den Originalauszügen und Quellenverweise mit den geprüften Zitaten. Der Abschluss zeigt den Entwurf und den Status „Belegprüfung bestanden“ oder „zur manuellen Prüfung“.
 
-### State und Abbruchlogik im Überblick
+Der ausführbare Code steht in **Sequenzielle Pipeline für ein PMO-Briefing**, Kapitel **2 | Befunde ermitteln, Briefing schreiben und Belege prüfen** und **3 | Briefing ausführen und Prüfstatus lesen**. Kapitel 3 enthält außerdem einen Selbsttest mit gültigen Fundstellen und einem manipulierten Verweis. [Notebook auf GitHub ansehen](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M16_Sequential_Briefing_Pipeline.ipynb) · [In Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M16_Sequential_Briefing_Pipeline.ipynb)
 
-Der vollständige, ausführbare Code steht im Notebook **Multi-Agent Patterns**, Abschnitt **4.1 | Sequenzielle Agenten-Pipeline: Briefing mit begrenztem Review**: [auf GitHub ansehen](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M16_Multi_Agent_Patterns.ipynb) oder [in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M16_Multi_Agent_Patterns.ipynb).
+### Grenzen und Variante mit Review
 
-Das optionale Transferbeispiel folgt auf die Pipeline. Es benötigt nur die Umgebungszelle des Notebooks und die mitgelieferten Quellen; Drive-Mount und RAG-Index können für diesen Abschnitt übersprungen werden. Die späteren Notebooks vertiefen Supervisor-Steuerung sowie Reflection mit RAG, Parallelisierung und Hierarchie. Ein zusätzliches Kursmodul ist dafür nicht nötig.
+Das Beleg-Gate prüft die Herkunft und den Wortlaut der Zitate. Vor der Weitergabe prüft Mara, ob die Fundstellen die Aussagen tragen. Technische Modellfehler beenden den Lauf mit einer Fehlermeldung. Der feste Ablauf führt regulär zwei Modellaufrufe und anschließend die Prüfung in Python aus.
 
-Die folgenden Ausschnitte zeigen die zwei zentralen Bausteine; Imports, Rollen, Knoten, Graphaufbau, Ausführung und Kontrollprüfungen stehen im Notebook.
-
-```python
-class BriefingState(TypedDict):
-    query: str
-    sources: dict[str, str]
-    research: str
-    draft: str
-    feedback: str
-    quality: Literal["revise", "accepted"]
-    attempts: int
-    blocked: bool
-```
-
-Der State enthält Arbeitsstände und Prüfergebnis. `attempts` zählt Entwürfe; die Recherche wird beim Überarbeiten nicht wiederholt.
-
-```python
-def briefing_router(state: BriefingState) -> Literal["briefing_writer_node", "briefing_finish_node"]:
-    if state["quality"] == "accepted" or state["attempts"] >= 2:
-        return "briefing_finish_node"
-    return "briefing_writer_node"
-```
-
-Das Routing beendet den Lauf nach einer Akzeptanz oder nach zwei Entwürfen. Der Abschlussknoten setzt `blocked=True`, wenn das Review weiterhin eine Überarbeitung verlangt.
-
-### Was das Beispiel absichert und was offenbleibt
-
-Die Recherche läuft einmal. Danach entstehen höchstens zwei Entwürfe mit jeweils einer Prüfung. Die Quellen-ID-Prüfung läuft vor dem bewertenden Modell; ohne gültige Referenzen wird eine Überarbeitung verlangt. Nach höchstens zwei Entwürfen endet der Lauf; bleibt die Prüfung negativ, wird das Ergebnis gesperrt (`blocked=True`). Ein akzeptierter Entwurf bleibt auch beim zweiten Versuch akzeptiert. Das zusätzliche Rekursionslimit schützt vor unerwartet langen Graph-Läufen; es ersetzt kein Token-, Kosten- oder Zeitbudget.
-
-**Wichtig:** Eine vorhandene Quellen-ID beweist nicht, dass die zugehörige Aussage stimmt. Der Modell-Reviewer kann ebenfalls irren. Das Beispiel enthält keine Versandfunktion und keine menschliche Freigabe. Auch ein akzeptierter Entwurf ist keine Versandgenehmigung.
-
-Die feste Koordination lässt sich zunächst auch mit einfachen Modellaufrufen umsetzen. `create_agent()` macht hier die getrennten Rollen sichtbar; ohne Tools demonstrieren die Rollen keine autonome Recherche. Ergänze Recherche-Tools oder dynamische Delegation erst, wenn die Aufgabe sie erfordert.
-
-Technische Fehler eines Modellaufrufs werden im Minimalbeispiel weitergegeben und beenden den Lauf. Für den Betrieb fehlen gezielte Wiederholungen, Timeouts und ein gespeicherter Fehlerstatus. Ein Test sollte erfolgreiche Erstprüfung, erfolgreiche Überarbeitung, zweimalige Ablehnung und ungültige Quellen-IDs abdecken.
+Die [Lab-Variante mit Modell-Review]({{ '/visualisierungen/agent_patterns_lab/#briefing_team' | relative_url }}){:target="_blank" rel="noopener"} ergänzt einen Rücksprung zum Schreibschritt. Sie endet nach höchstens zwei Entwürfen und sperrt einen weiterhin beanstandeten Entwurf. Die [Kurskarte in Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html#muster-vergleichen-und-auswählen' | relative_url }}) verlinkt weitere Varianten.
 
 ## Parallel arbeiten und Ergebnisse zusammenführen
 

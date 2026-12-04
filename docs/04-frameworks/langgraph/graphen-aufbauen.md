@@ -247,7 +247,7 @@ liefern.
 
 - [StateGraph Basics](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M08_StateGraph_Basics.ipynb)
 - [Conditional Routing](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M09_Conditional_Routing.ipynb)
-- [Multi-Agent Patterns](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M16_Multi_Agent_Patterns.ipynb)
+- [Sequenzielle Pipeline für ein PMO-Briefing](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M16_Sequential_Briefing_Pipeline.ipynb)
 - [Supervisor Pattern](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M17_Supervisor_Pattern.ipynb)
 - [LangGraph Best Practices](langgraph-best-practices.html)
 

@@ -56,7 +56,7 @@ Ressourcen und Forschungsarbeiten von Anthropic zu KI-Agenten, Protokollen und g
 | [Tracing the Thoughts of a Large Language Model](https://www.anthropic.com/research/tracing-thoughts-language-model) | Interpretierbarkeit von LLM-Entscheidungen – Hintergrund zu LangSmith-Tracing (→ LangSmith Evaluations Basics/Agent Evaluation und Testing) |
 | [Disempowerment Patterns in Real-World AI Usage](https://www.anthropic.com/research/disempowerment-patterns) | Reale Missbrauchsmuster bei KI-Nutzung – Grundlage für Security Best Practices (→ Agent Security Best Practices) |
 | [Constitutional Classifiers: Defending Against Universal Jailbreaks](https://www.anthropic.com/research/constitutional-classifiers) | Technische Abwehr von Jailbreaks durch regelbasierte Klassifikatoren (→ Agent Security Best Practices) |
-| [Project Vend: Phase Two](https://www.anthropic.com/research/project-vend-2) | Anthropics autonomes Einkaufs-Experiment – Praxisbeispiel für Multi-Agent-Systeme (→ Multi-Agent Patterns bis Supervisor Pattern) |
+| [Project Vend: Phase Two](https://www.anthropic.com/research/project-vend-2) | Anthropics autonomes Einkaufs-Experiment – Praxisbeispiel für Multi-Agent-Systeme (→ Sequenzielle Pipeline für ein PMO-Briefing bis Supervisor Pattern) |
 | [Claude's New Constitution](https://www.anthropic.com/news/claude-new-constitution) | Wie Agenten-Verhalten durch Constitutional AI gesteuert wird (→ KI-Agenten und Tool Use/Agent Security Best Practices) |
 | [How AI Assistance Impacts the Formation of Coding Skills](https://www.anthropic.com/research/AI-assistance-coding-skills) | Studie zu KI-Unterstützung beim Coding-Lernen – relevant für Kurs-Kontext |
 
@@ -151,8 +151,8 @@ Orientierung im Ökosystem – für Vergleiche und weiterführende Projekte nach
 | Ressource | Beschreibung |
 |-----------|--------------|
 | [OpenCode](https://opencode.de/de) | Open-Source KI-Coding-Assistent für das Terminal – Alternative zu Claude Code |
-| [Microsoft AutoGen](https://microsoft.github.io/autogen/) | Bekannteste Alternative zu LangGraph für Multi-Agent-Systeme (→ Multi-Agent Patterns bis Supervisor Pattern) |
-| [CrewAI](https://www.crewai.com/) | Populäres High-Level-Framework für rollenbasierte Multi-Agent-Teams (→ Multi-Agent Patterns) |
+| [Microsoft AutoGen](https://microsoft.github.io/autogen/) | Bekannteste Alternative zu LangGraph für Multi-Agent-Systeme (→ Sequenzielle Pipeline für ein PMO-Briefing bis Supervisor Pattern) |
+| [CrewAI](https://www.crewai.com/) | Populäres High-Level-Framework für rollenbasierte Multi-Agent-Teams (→ Sequenzielle Pipeline für ein PMO-Briefing) |
 | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | Offizielles OpenAI-Framework für Agenten (alternatives SDK) |
 | [OpenAI Skills Repository (GitHub)](https://github.com/openai/skills) | Offizielle Skill-Sammlung von OpenAI, kompatibel mit dem SKILL.md-Standard |
 | [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) | Microsoft-Alternative mit Plugin-System und Enterprise-Fokus |

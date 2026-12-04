@@ -73,7 +73,7 @@ Die beiden Distraktoren sind absichtlich enthalten. `project_id` und `source_sta
 2. RAG Grundlagen: RAG-Chain und RAG-Agent mit Quellenpflicht auf dem gesamten Korpus, inkl. Konflikt- und Versionierungsfällen.
 3. RAG-Toolwahl/Agent Security Best Practices: Eval-Fragen gegen Retrieval- und Antwortqualität prüfen, insbesondere die Edge Cases.
 4. Sessions, Checkpointing und Memory/RAG-Nachrecherche: Unsicherheit, offene Punkte, Prompt Injection (Dokument 9) und HITL diskutieren.
-5. Multi-Agent Patterns/Supervisor Pattern: strukturierte CSV-Daten für Budget-, Status- und Kapazitätsfragen verwenden.
+5. Supervisor Pattern: strukturierte CSV-Daten für Budget-, Status- und Kapazitätsfragen verwenden.
 6. Structured Output/LCEL Chains/Human in the Loop/DeepAgents Skill PMO-Assistent: Rohnotizen in ein strukturiertes Meeting-Ergebnis überführen.
 7. DeepAgent Multi-Skill: Teilnehmer bauen eine Variante mit eigenem PMO-Korpus oder Zusatzdokumenten.
 

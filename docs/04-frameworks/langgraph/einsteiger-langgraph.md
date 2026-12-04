@@ -271,7 +271,7 @@ def research_node(state: BriefingState) -> dict:
     return {"messages": result["messages"]}
 ```
 
-> **Hinweis:** Der Agent-Node ist das Muster hinter Supervisor-Architekturen (Multi-Agent Patterns, Supervisor Pattern). Der Supervisor ruft `research_node`, `writer_node` etc. auf — jeder Node kapselt intern einen vollständigen Agenten.
+> **Hinweis:** Der Agent-Node ist das Muster hinter Supervisor-Architekturen (Supervisor Pattern). Der Supervisor ruft `research_node`, `writer_node` etc. auf — jeder Node kapselt intern einen vollständigen Agenten.
 
 ---
 

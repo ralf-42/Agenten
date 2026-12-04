@@ -71,7 +71,7 @@ Der rote Faden der Grundlagen-, Aufbau- und Vertiefungsmodule ist ein **PMO-Assi
 | ---: |-------|-------|--------|------|
 | 14 | Sessions, Checkpointing und Memory | `M14_Sessions_Checkpointing_und_Memory.ipynb` | Sessions, Checkpointing, Kurzzeit-Memory, semantisches Memory und Per-User-Memory | 🟢 Grundlagen |
 | 15 | Human in the Loop | `M15_Human_in_the_Loop.ipynb` | `interrupt()`, Approve/Reject, HITL-Patterns | 🟢 Grundlagen |
-| 16 | Multi-Agent Patterns | `M16_Multi_Agent_Patterns.ipynb` | Supervisor, Reflection und Pipeline für Briefing- und Rechercheaufgaben | 🟢 Grundlagen |
+| 16 | Sequenzielle Pipeline für ein PMO-Briefing | `M16_Sequential_Briefing_Pipeline.ipynb` | Briefing aus Projektauszügen erstellen und Belege prüfen | 🟢 Grundlagen |
 | 17 | Supervisor Pattern | `M17_Supervisor_Pattern.ipynb` | Briefing-Supervisor mit Quellen-, Kritik- und Guardrail-Gates | 🟢 Grundlagen |
 | 18 | Reflection, Parallel, Hierarchy | `M18_Reflection_Parallel_Hierarchy.ipynb` | Reflection-Schleife, Parallelisierung mit `Send` und Teams als Hierarchie | 🟢 Grundlagen |
 

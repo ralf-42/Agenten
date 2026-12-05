@@ -116,7 +116,7 @@ Die Zahl zwei ist hier eine beispielhafte Grenze. Für einen realen Anwendungsfa
 | **Parallel recherchieren und Entwürfe überarbeiten** | Generator und Kritiker überarbeiten ein Ergebnis wiederholt bis zur Freigabe oder zum Limit. |
 | **Agent Security Best Practices** | Sicherheitsprüfungen, Tool-Whitelist und Blockierung als einzelne Schutzbausteine. |
 | **Agent Evaluation und Testing** | Deterministische Metriken und Regressionstests; eine Test-Korrektur-Schleife ist davon zu unterscheiden. |
-| **Learning Loop und Agentenverbesserung** | Baseline und Variante anhand mehrerer PMO-Fälle vergleichen und eine gezielte Anweisungsänderung mit zurückgehaltenen Fällen prüfen. |
+| **Learning Loop und Agentenverbesserung** | Aus Antwortfehlern auf PMO-Fällen eine Arbeitsregel ableiten, sie testen und nur bei Erfolg in ein Lernprotokoll eintragen, das spätere Läufe laden. |
 
 Die [Notebook-Übersicht](https://github.com/ralf-42/Agenten/blob/main/01_notebook/README.md) führt die Module und ihre Dateien auf. Ein Event-Driven Loop geht über die hier genannten Beispiele hinaus.
 

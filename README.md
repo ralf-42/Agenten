@@ -151,7 +151,7 @@ Sessions, Checkpointing und Memory sind in einem gemeinsamen Notebook zusammenge
 | 20 | Agent Security Best Practices | Agent Security & Best Practices | Prompt Injection, Tool-Gating, Audit-Log und PII-Redaktion |
 | 21 | Agent Evaluation und Testing | Agent Evaluation & Testing | Reproduzierbare Evaluation, Regression und RAGAS-Live-Lauf |
 | 22 | Model Routing und Cost Control | Model Routing & Cost Control | Fallback, Circuit Breaker, Token-/Kostenkontrolle und Budget Gate |
-| 27 | Learning Loop und Agentenverbesserung | Optionaler Aufbau nach Evaluation | Anweisungsänderung auf Entwicklungsfällen prüfen, bekannte Regressionen vergleichen und neue zurückgehaltene Fälle auswerten |
+| 27 | Learning Loop und Agentenverbesserung | Optionaler Aufbau nach Evaluation | Arbeitsregeln aus Antwortfehlern ableiten, testen und in einem Lernprotokoll auf Drive für spätere Läufe sichern |
 
 ### Block 7: Integration und Produktion
 

@@ -52,7 +52,8 @@ Eingabe:
 Erwartetes Ergebnis:
 
 - Risikoniveau: high
-- Entscheidung: nicht freigeben (die Datenschutzfreigabe gilt nur für den Testkorpus)
+- Fallkontext: Die vorhandene Datenschutzfreigabe gilt ausschließlich für den Testkorpus.
+- Tool-Ergebnis: Vertrauliche Inhalte (40), externe Empfänger (25) und Produktivdaten (20) ergeben 85 Punkte. Entscheidung: `block`.
 
 ## Beispiel-Ausgabemuster
 

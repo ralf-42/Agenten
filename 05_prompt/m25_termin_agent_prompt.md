@@ -1,6 +1,6 @@
 ---
-name: m25_math_agent_prompt
-description: System-Prompt für den Termin-Agenten in MCP Local (MCP Local)
+name: m25_termin_agent_prompt
+description: System-Prompt für den Termin-Agenten in MCP Local
 variables: []
 ---
 

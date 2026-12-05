@@ -175,11 +175,12 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
 from langgraph.checkpoint.memory import InMemorySaver
 from langchain.chat_models import init_chat_model
+from genai_lib.model_config import BASELINE
 
 class BriefingState(TypedDict):
     messages: Annotated[list, add_messages]
 
-llm = init_chat_model("openai:gpt-6-luna")
+llm = init_chat_model(BASELINE)
 
 def chat_node(state: BriefingState) -> BriefingState:
     response = llm.invoke(state["messages"])

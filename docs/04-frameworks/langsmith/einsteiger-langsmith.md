@@ -145,9 +145,10 @@ Ein einfacher LLM-Call zeigt das Tracing, sofern die LangSmith-Variablen gesetzt
 
 ```python
 from langchain.chat_models import init_chat_model
+from genai_lib.model_config import BASELINE
 
 # Normaler LLM-Setup (wie gewohnt)
-llm = init_chat_model("openai:gpt-6-luna")
+llm = init_chat_model(BASELINE)
 
 # Einfacher Aufruf: Bei aktiviertem Tracing erscheint ein Trace.
 response = llm.invoke("Erkläre LangSmith in einem Satz.")
@@ -247,7 +248,7 @@ result = chain.invoke({"topic": "Vektordatenbanken"})
 graph TB
     CHAIN[Chain Run - Gesamt<br/>Latenz: 1.5s]
     PROMPT[Prompt Run<br/>Template-Formatierung<br/>0.1s]
-    LLM[LLM Run - gpt-6.1-terra<br/>Input: 'Erkläre Vektordatenbanken...'<br/>Output: 'Vektordatenbanken speichern...'<br/>Tokens: 245 in=12, out=233<br/>Latenz: 1.2s]
+    LLM[LLM Run - Modell der Rolle WORKER<br/>Input: 'Erkläre Vektordatenbanken...'<br/>Output: 'Vektordatenbanken speichern...'<br/>Tokens: 245 in=12, out=233<br/>Latenz: 1.2s]
     PARSER[Parser Run<br/>String-Extraktion<br/>0.2s]
 
     CHAIN --> PROMPT
@@ -267,7 +268,7 @@ graph TB
 ```text
 Chain Run (Gesamt)
 ├─ Prompt Run (Template-Formatierung)
-├─ LLM Run (gpt-6.1-terra Call)
+├─ LLM Run (Aufruf des WORKER-Modells)
 │  ├─ Input: "Erkläre Vektordatenbanken für Einsteiger."
 │  ├─ Output: "Vektordatenbanken speichern..."
 │  ├─ Tokens: 245 (Input: 12, Output: 233)

@@ -626,6 +626,7 @@
                 <p class="welcome-desc">
                     Fünf einfache Fragen führen zu einer personalisierten Empfehlung 
                     der Top 3 KI-Modelle von OpenAI, Anthropic, Google und Mistral.
+                    <br><small>Modellstand: Dezember 2026. Die Bewertungen sind eine redaktionelle Einschätzung, keine Benchmark-Messung.</small>
                 </p>
                 <button class="btn btn-start" onclick="startQuiz()">
                     Los geht's! →
@@ -665,8 +666,8 @@
     </div>
 
     <script>
-        // Modelldatenbank mit Bewertungsgewichten (Stand Oktober 2026)
-        // Modell-IDs: OpenAI laut genai_lib.model_config, übrige Provider laut offizieller Dokumentation.
+        // Modelldatenbank mit Bewertungsgewichten (Stand Dezember 2026)
+        // Vergleich zwischen Anbietern: konkrete Modell-IDs laut offizieller Dokumentation; die Kursrolle steht in den Tags.
         // Die Scores (0–10) sind eine redaktionelle Einschätzung für die Orientierung, keine Benchmark-Messung.
         const models = [
             {
@@ -688,8 +689,8 @@
                 scores: { creative: 7, code: 8, analysis: 7, simple: 8, complex: 6, speed: 8, quality: 7, budget: 8, vision: 8 }
             },
             {
-                id: 'gpt-6.1-sol',
-                name: 'GPT-6.1 Sol',
+                id: 'gpt-6.2-sol',
+                name: 'GPT-6.2 Sol',
                 provider: 'openai',
                 providerName: 'OpenAI',
                 desc: 'Starkes Reasoning für Bewertung, Planung und hochwertige Synthese. Gute Wahl, wenn Fehlentscheidungen teuer sind.',
@@ -697,8 +698,8 @@
                 scores: { creative: 8, code: 9, analysis: 9, simple: 6, complex: 9, speed: 6, quality: 9, budget: 6, vision: 9 }
             },
             {
-                id: 'gpt-6-astra',
-                name: 'GPT-6 Astra',
+                id: 'gpt-6.2-astra',
+                name: 'GPT-6.2 Astra',
                 provider: 'openai',
                 providerName: 'OpenAI',
                 desc: 'Das OpenAI-Flaggschiff für die schwierigsten Coding-, Judge- und Agenten-Aufgaben. Bewusst einsetzen, da teuer.',
@@ -733,8 +734,8 @@
                 scores: { creative: 10, code: 10, analysis: 9, simple: 5, complex: 9, speed: 5, quality: 10, budget: 4, vision: 9 }
             },
             {
-                id: 'claude-fable-5-1',
-                name: 'Claude Fable 5.1',
+                id: 'claude-fable-5-2',
+                name: 'Claude Fable 5.2',
                 provider: 'anthropic',
                 providerName: 'Anthropic',
                 desc: 'Das leistungsstärkste Claude-Modell für anspruchsvolles Reasoning und Aufgaben über viele Schritte.',
@@ -760,12 +761,12 @@
                 scores: { creative: 7, code: 8, analysis: 7, simple: 8, complex: 7, speed: 9, quality: 7, budget: 8, vision: 10 }
             },
             {
-                id: 'gemini-4-argon',
-                name: 'Gemini 4 Argon',
+                id: 'gemini-4-carbon',
+                name: 'Gemini 4 Carbon',
                 provider: 'google',
                 providerName: 'Google',
-                desc: 'Googles Flaggschiff für komplexes Software Engineering, Mathematik, Wissenschaft und autonome Agenten. 1M Kontext, Text, Bild, Video und Audio als Eingabe.',
-                tags: ['Flaggschiff', 'Großer Kontext', 'Video & Audio'],
+                desc: 'Googles stärkstes Reasoning-Modell für komplexe Aufgaben und autonome Agenten.',
+                tags: ['Flaggschiff', 'Reasoning', 'Multimodal'],
                 scores: { creative: 9, code: 10, analysis: 10, simple: 4, complex: 10, speed: 4, quality: 10, budget: 3, vision: 10 }
             },
             {
@@ -778,31 +779,13 @@
                 scores: { creative: 6, code: 7, analysis: 6, simple: 9, complex: 5, speed: 9, quality: 6, budget: 9, vision: 7 }
             },
             {
-                id: 'mistral-medium-3-5',
-                name: 'Mistral Medium 3.5',
+                id: 'mistral-large-4-0',
+                name: 'Mistral Large 4',
                 provider: 'mistral',
                 providerName: 'Mistral',
-                desc: 'Multimodales Modell für Agenten und Coding mit einstellbarem Reasoning über den Parameter reasoning_effort.',
-                tags: ['Agenten', 'Coding', 'Einstellbares Reasoning'],
-                scores: { creative: 7, code: 9, analysis: 8, simple: 7, complex: 8, speed: 7, quality: 8, budget: 7, vision: 8 }
-            },
-            {
-                id: 'mistral-large-4',
-                name: 'Mistral Large 4 (Preview)',
-                provider: 'mistral',
-                providerName: 'Mistral',
-                desc: 'Allzweckmodell mit offenen Gewichten für anspruchsvolle Aufgaben. Aktuell in Public Preview.',
-                tags: ['Open Weights', 'Allrounder', 'Preview'],
+                desc: 'Allzweckmodell mit offenen Gewichten für anspruchsvolle Aufgaben, auch Coding und Agenten.',
+                tags: ['Open Weights', 'Allrounder', 'Coding'],
                 scores: { creative: 8, code: 8, analysis: 8, simple: 6, complex: 8, speed: 6, quality: 8, budget: 6, vision: 8 }
-            },
-            {
-                id: 'codestral',
-                name: 'Codestral',
-                provider: 'mistral',
-                providerName: 'Mistral',
-                desc: 'Spezialist für Code-Vervollständigung, Fill-in-the-Middle, Korrekturen und Testgenerierung.',
-                tags: ['Code-Spezialist', 'Schnell', 'Nur Text'],
-                scores: { creative: 3, code: 9, analysis: 5, simple: 7, complex: 4, speed: 9, quality: 6, budget: 8, vision: 0 }
             }
         ];
 

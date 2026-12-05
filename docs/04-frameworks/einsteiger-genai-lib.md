@@ -299,12 +299,13 @@ Ruft Model-Profile von models.dev ab und zeigt die wichtigsten Capabilities eine
 
 ```python
 from genai_lib.utilities import get_model_profile
+from genai_lib.model_config import BASELINE, WORKER, JUDGE, FRONTIER
 
 # Formatierte Ausgabe aller wichtigen Capabilities
-profile = get_model_profile("openai:gpt-6-luna")
+profile = get_model_profile(BASELINE)
 
 # Output:
-# 🔍 Model Profile: openai:gpt-6-luna
+# 🔍 Model Profile: openai:<Modell der Rolle BASELINE>
 # ============================================================
 #
 # 📋 Core Capabilities:
@@ -331,10 +332,10 @@ profile = get_model_profile("openai:gpt-6-luna")
 # ============================================================
 
 # Ohne Ausgabe (nur Profile-Dict zurückgeben)
-profile = get_model_profile("openai:gpt-6.1-terra", print_profile=False)
+profile = get_model_profile(WORKER, print_profile=False)
 
 # Verschiedene Models vergleichen (mit Fehlerbehandlung)
-for model in ["openai:gpt-6-luna", "openai:gpt-6.1-terra", "openai:gpt-6.1-sol", "openai:gpt-6-astra"]:
+for model in [BASELINE, WORKER, JUDGE, FRONTIER]:
     print(f"\n{model}:")
     profile = get_model_profile(model, print_profile=False)
 
@@ -718,22 +719,24 @@ from genai_lib.model_config import BASELINE, WORKER, JUDGE, FRONTIER
 
 ### Konstanten
 
-| Konstante | Modell | Typischer Einsatz |
-|-----------|--------|------------------|
-| `BASELINE` | `gpt-6-luna` | Grundlagen, günstige Demos, kurze Modellaufrufe |
-| `ROUTER` | `gpt-6-luna` | Einfache Routing- und Auswahlentscheidungen |
-| `WORKER` | `gpt-6.1-terra` | RAG-Synthese, strukturierte Ausgaben, Tool-Agenten |
-| `CODING` | `gpt-6.1-terra` | Begrenzte Code-Generierung und Refactorings |
-| `JUDGE` | `gpt-6.1-sol` | Evaluation, Bewertung, LLM-as-Judge |
-| `PLANNER` | `gpt-6.1-sol` | Aufgabenzerlegung, Supervisor-Logik, Agentic RAG |
-| `WORKER_PREMIUM` | `gpt-6.1-sol` | Komplexe RAG, finale Reports |
-| `FRONTIER` | `gpt-6-astra` | Schwierigste Coding-, Judge- und Agenten-Aufgaben |
-| `IMAGE_GENERATION` | `gpt-image-2` | Bildgenerierung |
-| `TRANSCRIPTION` | `gpt-transcribe` | Datei-Audiotranskription |
-| `TRANSCRIPTION_SEGMENTS` | `whisper-1` | Legacy: Segment-Zeitstempel; Migration bis 26.02.2027 nötig |
-| `EMBEDDINGS` | `text-embedding-3-small` | Retrieval, Chunk-Suche, Vektorindizes |
+| Konstante | Typischer Einsatz |
+|-----------|------------------|
+| `BASELINE` | Grundlagen, günstige Demos, kurze Modellaufrufe |
+| `ROUTER` | Einfache Routing- und Auswahlentscheidungen |
+| `WORKER` | RAG-Synthese, strukturierte Ausgaben, Tool-Agenten |
+| `CODING` | Begrenzte Code-Generierung und Refactorings |
+| `JUDGE` | Evaluation, Bewertung, LLM-as-Judge |
+| `PLANNER` | Aufgabenzerlegung, Supervisor-Logik, Agentic RAG |
+| `WORKER_PREMIUM` | Komplexe RAG, finale Reports |
+| `FRONTIER` | Schwierigste Coding-, Judge- und Agenten-Aufgaben |
+| `IMAGE_GENERATION` | Bildgenerierung |
+| `TRANSCRIPTION` | Datei-Audiotranskription |
+| `TRANSCRIPTION_SEGMENTS` | Legacy: Segment-Zeitstempel; Migration bis 26.02.2027 nötig |
+| `EMBEDDINGS` | Retrieval, Chunk-Suche, Vektorindizes |
 
-GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. `whisper-1` wird am 26. Februar 2027 abgeschaltet; für Segment-Zeitstempel ist eine gesonderte Migration nötig.
+Welches Modell hinter einer Rolle steht, nennt [Modellauswahl]({{ '/03-entwicklung/modelle-zugang/modellauswahl.html' | relative_url }}).
+
+GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; für Segment-Zeitstempel ist eine gesonderte Migration nötig.
 
 
 ### Verwendung

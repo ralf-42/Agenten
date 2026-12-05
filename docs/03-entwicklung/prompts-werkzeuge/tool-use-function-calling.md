@@ -299,8 +299,9 @@ Sobald Werkzeuge definiert sind, können sie an ein Modell gebunden werden. Das 
 
 ```python
 from langchain.chat_models import init_chat_model
+from genai_lib.model_config import BASELINE
 
-llm = init_chat_model("openai:gpt-6-luna")
+llm = init_chat_model(BASELINE)
 llm_with_tools = llm.bind_tools([multiply, safe_divide])
 
 response = llm_with_tools.invoke("Was ist 15 mal 23?")

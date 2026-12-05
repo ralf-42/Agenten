@@ -26,19 +26,19 @@ Verwendung:
     # Qualitätssteuerung über reasoning.effort (nicht temperature):
     llm = init_chat_model(JUDGE, model_kwargs={"reasoning": {"effort": "high"}})
 
-Rollen (Luna → Terra → Sol → Astra):
-    BASELINE           — Baseline / Demo              (gpt-6-luna)
-    ROUTER             — Router / leichter Reasoner   (gpt-6-luna)
-    WORKER             — Worker / Synthese             (gpt-6.1-terra)
-    CODING             — Coding-Worker                 (gpt-6.1-terra)
-    JUDGE              — Judge / starker Reasoner      (gpt-6.1-sol)
-    PLANNER            — Planner / Aufgabenzerlegung   (gpt-6.1-sol)
-    WORKER_PREMIUM     — Worker / Synthese hochwertig  (gpt-6.1-sol)
-    FRONTIER           — Frontier / maximale Qualität  (gpt-6-astra)
-    IMAGE_GENERATION   — Bildgenerierung               (gpt-image-2)
-    TRANSCRIPTION      — Audio-Transkription           (gpt-transcribe)
-    TRANSCRIPTION_SEGMENTS — Zeitstempel/Segmente      (whisper-1, veraltet)
-    EMBEDDINGS         — Embeddings                    (text-embedding-3-small)
+Rollen (Luna → Terra → Sol → Astra); die Modell-ID steht jeweils nur an der Zuweisung:
+    BASELINE           — Baseline / Demo
+    ROUTER             — Router / leichter Reasoner
+    WORKER             — Worker / Synthese
+    CODING             — Coding-Worker
+    JUDGE              — Judge / starker Reasoner
+    PLANNER            — Planner / Aufgabenzerlegung
+    WORKER_PREMIUM     — Worker / Synthese hochwertig
+    FRONTIER           — Frontier / maximale Qualität
+    IMAGE_GENERATION   — Bildgenerierung
+    TRANSCRIPTION      — Audio-Transkription
+    TRANSCRIPTION_SEGMENTS — Zeitstempel/Segmente
+    EMBEDDINGS         — Embeddings
 
 Hinweis: GPT-6-Reasoning-Modelle nicht pauschal mit temperature konfigurieren.
 Stattdessen reasoning.effort und text.verbosity verwenden.
@@ -53,7 +53,8 @@ die OpenAI-API angesprochen, weil LangChain nicht alle Medien-Endpunkte abbildet
 # --- Luna-Tier: günstig, schnell, einfache Aufgaben ---
 
 # Baseline / Demo — günstiges GPT-6-Modell für einfache Beispiele und Demos.
-# reasoning.effort="none" oder "low". Deterministik über Prompts, nicht temperature.
+# reasoning.effort="none" oder "low". Kein temperature; klare Prompts machen Ausgaben
+# konsistenter, garantieren aber keine identischen Ergebnisse.
 BASELINE = "openai:gpt-6-luna"
 
 # Router / leichter Reasoner — einfache Routing- und Auswahlentscheidungen (2-3 Wege).
@@ -73,26 +74,28 @@ CODING = "openai:gpt-6.1-terra"
 # --- Sol-Tier: komplexe Aufgaben mit hohem Qualitätsanspruch ---
 
 # Judge / starker Reasoner — Supervisor, Security, Evaluation, Compliance.
+# gpt-6.2-sol seit 05.12.2026 (Nachfolger von gpt-6.1-sol); Ergebnisse im nächsten Lauf beobachten.
 # reasoning.effort="high".
-JUDGE = "openai:gpt-6.1-sol"
+JUDGE = "openai:gpt-6.2-sol"
 
 # Planner — Aufgabenzerlegung, Schritt-Planung, Agentic RAG.
 # reasoning.effort="medium" bis "high".
-PLANNER = "openai:gpt-6.1-sol"
+PLANNER = "openai:gpt-6.2-sol"
 
 # Worker / Synthese (hochwertig) — komplexe RAG, finale Reports.
 # reasoning.effort="medium" bis "high".
-WORKER_PREMIUM = "openai:gpt-6.1-sol"
+WORKER_PREMIUM = "openai:gpt-6.2-sol"
 
 # --- Astra-Tier: maximale Qualität für die schwierigsten Aufgaben ---
 # Frontier — schwierige Coding-, Judge- und Agenten-Aufgaben.
 # reasoning.effort="high" bis "max" bewusst einsetzen.
-FRONTIER = "openai:gpt-6-astra"
+FRONTIER = "openai:gpt-6.2-astra"
 
 # --- Multimodal / Medien-Endpunkte ---
 
 # Bildgenerierung — direkte OpenAI Images API, daher ohne Provider-Präfix.
-IMAGE_GENERATION = "gpt-image-2"
+# Flare ist für schnelle Iteration gedacht; gpt-image-2 wird am 2027-02-10 abgeschaltet.
+IMAGE_GENERATION = "gpt-image-2.6-flare"
 
 # Audio-Transkription — direkte OpenAI Audio API.
 # Für normale Transkription aktueller und genauer als whisper-1.

@@ -40,16 +40,16 @@ Diese Rollen stehen in `genai_lib.model_config.py`. Die Datei ist die technische
 | Router / leichter Reasoner   | `ROUTER`                                  | `openai:gpt-6-luna`                   | klare Auswahlentscheidungen mit wenigen Wegen         |
 | Worker / Synthese            | `WORKER`                                  | `openai:gpt-6.1-terra`                | RAG-Synthese, strukturierte Ausgaben, Standard-Worker |
 | Coding-Worker                | `CODING`                                  | `openai:gpt-6.1-terra`                | begrenzte Codegenerierung, Refactoring, technische Agenten |
-| Judge / starker Reasoner     | `JUDGE`                                   | `openai:gpt-6.1-sol`                  | Bewertung, Evaluation, Supervisor, Compliance         |
-| Planner                      | `PLANNER`                                 | `openai:gpt-6.1-sol`                  | Aufgabenzerlegung, Schrittplanung, Agentic RAG        |
-| Hochwertiger Worker          | `WORKER_PREMIUM`                          | `openai:gpt-6.1-sol`                  | komplexe Synthese, finale Reports                     |
-| Frontier / maximale Qualität | `FRONTIER`                                | `openai:gpt-6-astra`                  | schwierigste Coding-, Judge- und Agenten-Aufgaben     |
-| Bildgenerierung              | `IMAGE_GENERATION`                        | `gpt-image-2`                         | Bildgenerierung über die OpenAI Images API            |
+| Judge / starker Reasoner     | `JUDGE`                                   | `openai:gpt-6.2-sol`                  | Bewertung, Evaluation, Supervisor, Compliance         |
+| Planner                      | `PLANNER`                                 | `openai:gpt-6.2-sol`                  | Aufgabenzerlegung, Schrittplanung, Agentic RAG        |
+| Hochwertiger Worker          | `WORKER_PREMIUM`                          | `openai:gpt-6.2-sol`                  | komplexe Synthese, finale Reports                     |
+| Frontier / maximale Qualität | `FRONTIER`                                | `openai:gpt-6.2-astra`                  | schwierigste Coding-, Judge- und Agenten-Aufgaben     |
+| Bildgenerierung              | `IMAGE_GENERATION`                        | `gpt-image-2.6-flare`                         | Bildgenerierung über die OpenAI Images API            |
 | Audio-Transkription          | `TRANSCRIPTION`                           | `gpt-transcribe`                      | Datei-Audiotranskription                              |
 | Audio-Transkription (Legacy) | `TRANSCRIPTION_SEGMENTS`                  | `whisper-1`                           | Segment-Zeitstempel; Migration bis 26.02.2027 nötig  |
 | Embeddings                   | `EMBEDDINGS`                              | `text-embedding-3-small`              | Retrieval, Chunk-Suche, Vektorindizes                 |
 
-GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration kann `use_responses_api=True` explizit gesetzt werden. `whisper-1` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
+GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration kann `use_responses_api=True` explizit gesetzt werden. Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
 
 Diese Rollen machen die Modellwahl überprüfbar. Entwickler vergleichen nicht beliebige Modellnamen, sondern entscheiden, ob ein Schritt Baseline, Router, Worker, Planner oder Judge ist. Die konkreten Modell-IDs sind Projektkonfiguration, nicht allgemeine Marktberatung. Vor produktiven Projekten muss die aktuelle Provider-Dokumentation geprüft werden, weil Modellverfügbarkeit, Preise und API-Parameter regelmäßig wechseln.
 
@@ -58,6 +58,8 @@ Diese Rollen machen die Modellwahl überprüfbar. Entwickler vergleichen nicht b
 
 
 ## Aktueller Modellsteckbrief: GPT-6.1 Terra
+
+Modellangaben: Stand Dezember 2026, laut OpenAI-Modellseite.
 
 `gpt-6.1-terra` ist im Kurs das Standardmodell für Worker- und Coding-Aufgaben. OpenAI beschreibt es als schnelles, effizientes Modell für visuelles Reasoning, präzise Computerbedienung und klare, natürliche Texte.
 
@@ -76,7 +78,7 @@ Diese Rollen machen die Modellwahl überprüfbar. Entwickler vergleichen nicht b
 | Fine-Tuning | Nicht unterstützt |
 | Standardpreis pro 1 Mio. Tokens (27. Oktober 2026) | Input 1 USD; gecachter Input 0,05 USD; Output 5 USD |
 
-**Stärken und passende Aufgaben:** visuelle Analyse, klar umrissene Computerbedienung, Textentwürfe und -überarbeitung sowie häufige Alltags-Workflows. Im Kurs dient es außerdem als Standard-Worker und Coding-Worker. Für besonders komplexe Coding-Aufgaben empfiehlt OpenAI GPT-6.1 Sol oder GPT-6 Astra.
+**Stärken und passende Aufgaben:** visuelle Analyse, klar umrissene Computerbedienung, Textentwürfe und -überarbeitung sowie häufige Alltags-Workflows. Im Kurs dient es außerdem als Standard-Worker und Coding-Worker. Für besonders komplexe Coding-Aufgaben empfiehlt OpenAI GPT-6.2 Sol oder GPT-6.2 Astra.
 
 **Grenzen:** keine Audio- oder Videoverarbeitung und kein Fine-Tuning. Bei Anfragen mit mehr als 272.000 Input-Tokens gelten höhere Tokenpreise. Die Preise und Modellfunktionen sind eine Momentaufnahme vom 27. Oktober 2026; prüfe vor einer produktiven Nutzung die [aktuelle Modellkarte](https://developers.openai.com/api/docs/models/gpt-6.1-terra) und [Preise](https://platform.openai.com/pricing).
 
@@ -108,11 +110,11 @@ flowchart TD
     START --> W{"Worker, Code oder Synthese?"}
     START --> D{"Demo oder Grundlagen?"}
 
-    R -->|einfach| ROUTER["gpt-6-luna"]
-    R -->|kritisch| SUP["gpt-6.1-sol"]
-    J --> JUDGE["gpt-6.1-sol oder gpt-6-astra"]
-    W --> WORKER["gpt-6.1-terra"]
-    D --> BASE["gpt-6-luna"]
+    R -->|einfach| ROUTER["ROUTER"]
+    R -->|kritisch| SUP["JUDGE"]
+    J --> JUDGE["JUDGE oder FRONTIER"]
+    W --> WORKER["WORKER"]
+    D --> BASE["BASELINE"]
 
     classDef default fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
     classDef input fill:#e0e7ff,stroke:#6366f1,stroke-width:2px,color:#1e1b4b;
@@ -132,12 +134,14 @@ Für providerneutrale Architekturentscheidungen bleibt die Rollenlogik erhalten:
 | ---------------------------------- | ------------------------ | ---------------------------------------------------- | ----------------------------- | ------------------------------- | ------------------------------------------------------------------- |
 | **Baseline / Demo**                | `gpt-6-luna`             | `mistral-small-2603`                                 | `gemini-3.5-flash-lite`       | `claude-haiku-5-5`              | schnell, günstig, gut für Grundlagen                                |
 | **Router / leichter Reasoner**     | `gpt-6-luna`             | `mistral-small-2603`                                 | `gemini-3.5-flash-lite`       | `claude-haiku-5-5`              | für Routing und einfache Auswahlentscheidungen                      |
-| **Judge / starker Reasoner**       | `gpt-6.1-sol`            | `mistral-medium-3-5` (hohes `reasoning_effort`)      | `gemini-4-argon`              | `claude-opus-5-5`                 | für Supervisor, Security, Bewertung                                 |
-| **Worker / Synthese**              | `gpt-6.1-terra`          | `mistral-medium-3-5`                                 | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Standard-Worker: starke Ausgabe, kostensensitiv                     |
-| **Worker / Synthese (hochwertig)** | `gpt-6.1-sol`            | `mistral-large-4` (Preview)                          | `gemini-4-argon`              | `claude-opus-5-5`                 | hohe Qualität: komplexe RAG, finale Reports                         |
-| **Frontier / maximale Qualität**   | `gpt-6-astra`            | `mistral-large-4` (Preview)                          | `gemini-4-argon`              | `claude-fable-5-1`                | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
-| **Coding-Worker**                  | `gpt-6.1-terra`          | `mistral-medium-3-5` oder `codestral-2508`           | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Codestral für Code-Vervollständigung, Medium 3.5 für Coding-Agenten |
+| **Judge / starker Reasoner**       | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | für Supervisor, Security, Bewertung                                 |
+| **Worker / Synthese**              | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Standard-Worker: starke Ausgabe, kostensensitiv                     |
+| **Worker / Synthese (hochwertig)** | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | hohe Qualität: komplexe RAG, finale Reports                         |
+| **Frontier / maximale Qualität**   | `gpt-6.2-astra`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-fable-5-2`                | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
+| **Coding-Worker**                  | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Codestral wird am 31.12.2026 abgeschaltet; Large 4 übernimmt Coding |
 | **Embeddings**                     | `text-embedding-3-small` | `mistral-embed`                                      | `gemini-embedding-2`          | externer Provider nötig         | Anthropic bietet hier keinen direkten Standardersatz |
+
+Modellnamen: Stand Dezember 2026, geprüft am 05.12.2026 auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter.
 
 > [!NOTE] Provider-Mapping ist Planung, keine automatische Migration<br>
 > Das Mapping ist funktionsorientiert, nicht benchmark-orientiert. Ein anderes Chat-Modell ersetzt nicht automatisch Embeddings, Logging, Kostenmodell oder API-spezifische Parameter. Chat-Modell und Embedding-Modell sind **zwei getrennte Entscheidungen** — ein Wechsel des einen zieht den anderen nicht nach sich.
@@ -164,9 +168,9 @@ OpenAI ist im Projekt derzeit der **Kurs-Default**:
 
 Mistral ist besonders interessant, wenn ein **breiter Single-Provider-Pfad** angestrebt wird:
 
-- Generalmodelle (`mistral-small-2603`, `mistral-medium-3-5`, `mistral-large-4`)
-- einstellbares Reasoning über `reasoning_effort` bei `mistral-medium-3-5`; `mistral-small-2603` vereint Instruct, Reasoning und Coding; die früheren `magistral-*`-Modelle sind abgekündigt
-- Coding-Modelle (`codestral-2508` für Code-Vervollständigung), `devstral-2512` ist abgekündigt und wird durch Medium 3.5 ersetzt
+- Generalmodelle (`mistral-small-2603`, `mistral-large-4-0`); `mistral-medium-3-5` ist abgekündigt (Abschaltung 30.04.2027), Mistral nennt Large 4 als Alternative
+- `mistral-small-2603` vereint Instruct, Reasoning und Coding; die früheren `magistral-*`-Modelle sind abgekündigt
+- Coding: `codestral-2508` wird am 31.12.2026 abgeschaltet, ein Nachfolger ist nicht genannt; `devstral-2512` ist ebenfalls abgekündigt
 - Audio-Modelle
 - Embeddings (`mistral-embed`)
 
@@ -176,17 +180,17 @@ Mistral ist besonders interessant, wenn ein **breiter Single-Provider-Pfad** ang
 - man OpenAI nicht als alleinigen Standard setzen möchte
 
 **Einschränkung**
-- `mistral-large-4` ist aktuell Public Preview; Lifecycle-Angaben stehen in der [Mistral Model Lifecycle Policy](https://docs.mistral.ai/inference/model-lifecycle)
-- `-latest`-Aliase können auf wechselnde Versionen zeigen; für stabile Läufe die konkrete Versions-ID wie `mistral-medium-3-5` verwenden
+- Nach dem Wegfall von Medium 3.5 fehlt ein Modell zwischen Small und Large; Lifecycle-Angaben stehen in der [Mistral Model Lifecycle Policy](https://docs.mistral.ai/inference/model-lifecycle)
+- `-latest`-Aliase können auf wechselnde Versionen zeigen; für stabile Läufe die konkrete Versions-ID wie `mistral-large-4-0` verwenden
 
 #### Gemini
 
 Google Gemini eignet sich gut für **multimodale und skalierbare Workloads**:
 
-- Flaggschiff für komplexe Reasoning- und Agenten-Aufgaben (`gemini-4-argon`)
+- Flaggschiff für komplexe Reasoning- und Agenten-Aufgaben (`gemini-4-carbon`)
 - Flash-Modelle für günstige, schnelle Läufe (`gemini-3.8-flash`, `gemini-3.5-flash-lite`)
 - Eigene Embedding-Modelle (`gemini-embedding-2`)
-- Langer Kontext (1 Mio. Tokens bei `gemini-4-argon`) für Dokument-Handoffs
+- Langer Kontext für Dokument-Handoffs
 - Eingabe von Text, Bild, Video, Audio und PDF
 
 **Geeignet, wenn**
@@ -195,7 +199,7 @@ Google Gemini eignet sich gut für **multimodale und skalierbare Workloads**:
 - Google Cloud / Vertex AI als Deployment-Plattform geplant ist
 
 **Einschränkung**
-- kein spezialisiertes Coding-Modell (Mistral `codestral-2508` hat hier einen Vorteil)
+- kein spezialisiertes Coding-Modell
 - Preview-Modelle können sich ändern; `gemini-embedding-2` ist die stabile Version. Die [Gemini Deprecations-Seite](https://ai.google.dev/gemini-api/docs/deprecations) führt Abschaltungen und Ersatzmodelle auf.
 - ältere Modelle wie `gemini-3-pro-preview` und `gemini-2.0-flash` sind bereits abgeschaltet
 
@@ -206,9 +210,9 @@ Anthropic passt oft sehr gut auf die **Rollenlogik** des Kurses:
 - Haiku als schnelle Baseline (`claude-haiku-5-5`)
 - Sonnet als starker Standard-Worker (`claude-sonnet-5-5`)
 - Opus als Judge / Supervisor / hochwertiger Worker (`claude-opus-5-5`)
-- Fable als Frontier-Modell für anspruchsvolles Reasoning (`claude-fable-5-1`)
+- Fable als Frontier-Modell für anspruchsvolles Reasoning (`claude-fable-5-2`)
 
-Anthropic veröffentlicht Status und Retirement-Termine auf der [Model Deprecations-Seite](https://platform.claude.com/docs/en/about-claude/model-deprecations); für die hier genannten IDs nennt die Modellübersicht Retirement-Termine frühestens ab dem 1. September 2027.
+Anthropic veröffentlicht Status und Retirement-Termine auf der [Model Deprecations-Seite](https://platform.claude.com/docs/en/about-claude/model-deprecations); für die hier genannten IDs nennt die Modellübersicht Retirement-Termine frühestens ab dem 22. September 2027.
 
 **Geeignet, wenn**
 - die Modellrollen aus dem OpenAI-Setup möglichst klar nachgebildet werden sollen
@@ -237,7 +241,7 @@ Es bewertet Antworten, prüft Regelkonformität oder entscheidet zwischen Altern
 Die passenden Provider-Modelle stehen in der Mapping-Tabelle oben. Für den Judge sind Reasoning-Stärke, zuverlässige Bewertung und das Fehlerrisiko der Entscheidung ausschlaggebend.
 
 **Kurs-Default:**
-Im Kurs wird hierfür aktuell `gpt-6.1-sol` verwendet.
+Im Kurs wird hierfür die Rolle `JUDGE` verwendet.
 ```
 
 Das erlaubt eine allgemeine Beschreibung, ohne die konkreten OpenAI-Implementierungen umzuschreiben.
@@ -355,5 +359,5 @@ Wenn ein Agent mehrere Rollen umfasst, sollte jede Rolle ein Modell erhalten, da
 ---
 
 **Version:** 1.8<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

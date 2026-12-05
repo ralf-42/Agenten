@@ -2,9 +2,9 @@
 
 <table>
   <tr>
-    <td><a href="./04_modul/requirements.txt"><img src="https://img.shields.io/badge/LangGraph-%3E%3D1.2.16-brightgreen" alt="LangGraph &gt;=1.2.16"></a></td>
-    <td><a href="https://smith.langchain.com"><img src="https://img.shields.io/badge/LangSmith-%3E%3D0.14.11-blue" alt="LangSmith &gt;=0.14.11"></a></td>
-    <td><a href="./docs/04-frameworks/einsteiger-deepagents.md"><img src="https://img.shields.io/badge/DeepAgents_optional-%3E%3D0.7.29-brightgreen" alt="DeepAgents optional &gt;=0.7.29"></a></td>
+    <td><a href="./04_modul/requirements.txt"><img src="https://img.shields.io/badge/LangGraph-Workflows-brightgreen" alt="LangGraph für Workflows"></a></td>
+    <td><a href="https://smith.langchain.com"><img src="https://img.shields.io/badge/LangSmith-Tracing-blue" alt="LangSmith für Tracing"></a></td>
+    <td><a href="./docs/04-frameworks/einsteiger-deepagents.md"><img src="https://img.shields.io/badge/DeepAgents-Vertiefung-brightgreen" alt="DeepAgents-Vertiefung"></a></td>
     <td><a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License MIT"></a></td>
   </tr>
 </table>
@@ -41,7 +41,7 @@ Agenten/
 ├── 03_skript/      # Kursfolien & Intro-Präsentation
 ├── 04_modul/       # Python-Module (genai_lib)
 ├── 05_prompt/      # Prompt-Templates (Markdown-Format)
-├── 06_skill/       # Agent Skills (compliance, pmo-briefing, research)
+├── 06_skill/       # Agent Skills (compliance, pmo-briefing, dokumentenrecherche)
 ├── 07_image/       # Bilder und Visualisierungen
 ├── 08_podcast/     # Audio und Podcasts
 ├── 09_courses/     # Ergänzende Kursmaterialien
@@ -52,15 +52,19 @@ Agenten/
 
 ## 🛠️ Technologie-Stack
 
+Die Mindestversionen der Python-Pakete stehen in den [Installationsanforderungen](./04_modul/requirements.txt).
+
 ### Kernframeworks
-- **LangChain** (>=1.4.6) - Orchestrierung, Chains, Agents, RAG
-- **LangGraph** (>=1.2.16) - Zustandsbasierte Multi-Agent-Workflows, State Machines
-- **LangSmith** (>=0.14.11) - Tracing, Debugging, Evaluations
-- **OpenAI API** (>=2.0.0) - GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, Embeddings
+
+- **LangChain** – Orchestrierung, Chains, Agenten und RAG
+- **LangGraph** – zustandsbasierte Workflows und Multi-Agent-Systeme
+- **LangSmith** – Tracing, Debugging und Evaluation
+- **OpenAI API** – Modellaufrufe und Embeddings
 
 ### Spezialisierte Tools
-- **ChromaDB** (>=1.0.0) - Vektordatenbank für RAG-Systeme
-- **DeepAgents** (optional, >=0.7.29) - Harness für Planning, Filesystem und Sub-Agenten in Harness, PMO-Skills und optionaler Parameter-/Sandbox-Vertiefung
+
+- **ChromaDB** – Vektordatenbank für RAG-Systeme
+- **DeepAgents** – Framework für die optionale Vertiefungsreihe M50–M53 zu Planung, Dateisystem, Sub-Agenten und Skills. Die Installation von `genai_lib` schließt DeepAgents ein.
 - **MCP / langchain-mcp-adapters** - lokale Tool-Server in MCP Local
 - **genai_lib** (eigene Module in `04_modul/genai_lib/`) - Projektspezifische Utilities
   - `utilities.py` - `mprint()`, `mermaid()`, `setup_api_keys()`, `check_environment()`, `show_trace()`
@@ -68,24 +72,22 @@ Agenten/
 
 ### Modell-Auswahl
 
-Die Modellwahl richtet sich nach der Rolle im Workflow. Die Tabelle dient als Orientierung; maßgeblich ist die Konfiguration in [`model_config.py`](./04_modul/genai_lib/model_config.py).
+Die Notebooks wählen das Modell über seine Rolle im Workflow. Die aktuelle Zuordnung steht in [`model_config.py`](./04_modul/genai_lib/model_config.py).
 
-| Rolle (Konstante in `model_config.py`) | Modell | Einsatz |
-|-------|----------------|---------|
-| Baseline / Demo (`BASELINE`) | `gpt-6-luna` | kein `temperature`; Konzept vor Ausgabequalität |
-| Router (`ROUTER`) | `gpt-6-luna` | einfache Routing-Entscheidungen |
-| Worker / Synthese (`WORKER`) | `gpt-6.1-terra` | RAG-Synthese, strukturierte Ausgaben; `reasoning.effort` low–medium |
-| Coding-Worker (`CODING`) | `gpt-6.1-terra` | begrenzte Code-Generierung und Refactorings |
-| Judge / starker Reasoner (`JUDGE`) | `gpt-6.1-sol` | Supervisor, Security, Evaluation; `reasoning.effort` high–xhigh |
-| Planner (`PLANNER`) | `gpt-6.1-sol` | Aufgabenzerlegung, Schritt-Planung, Agentic RAG |
-| Worker Premium (`WORKER_PREMIUM`) | `gpt-6.1-sol` | komplexe RAG, finale Reports |
-| Frontier (`FRONTIER`) | `gpt-6-astra` | maximale Qualität für besonders schwierige Aufgaben |
-| Embeddings (`EMBEDDINGS`) | `text-embedding-3-small` | RAG, ChromaDB, Vektorindizes |
-| Bildgenerierung (`IMAGE_GENERATION`) | `gpt-image-2` | direkte OpenAI Images API, ohne Provider-Präfix |
-| Transkription (`TRANSCRIPTION`) | `gpt-transcribe` | Datei-Audiotranskription |
-| Transkription mit Segmenten (`TRANSCRIPTION_SEGMENTS`) | `whisper-1` | Legacy: Zeitstempel/Segmente; Ablösung bis 26.02.2027 erforderlich |
-
-GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration kann `use_responses_api=True` explizit gesetzt werden. `whisper-1` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
+| Rolle | Einsatz |
+|---|---|
+| `BASELINE` | Konzepte in einfachen Beispielen demonstrieren |
+| `ROUTER` | Den nächsten Verarbeitungsschritt auswählen |
+| `WORKER` | Rechercheergebnisse zusammenführen und strukturierte Antworten erstellen |
+| `CODING` | Code für abgegrenzte Aufgaben erzeugen oder überarbeiten |
+| `JUDGE` | Ergebnisse bewerten und Freigabeentscheidungen treffen |
+| `PLANNER` | Aufgaben zerlegen und Rechercheschritte planen |
+| `WORKER_PREMIUM` | Komplexe Rechercheergebnisse zu Abschlussberichten verdichten |
+| `FRONTIER` | Besonders anspruchsvolle Aufgaben bearbeiten |
+| `EMBEDDINGS` | Texte für die semantische Suche als Vektoren darstellen |
+| `IMAGE_GENERATION` | Bilder erzeugen |
+| `TRANSCRIPTION` | Audiodateien transkribieren |
+| `TRANSCRIPTION_SEGMENTS` | Transkripte mit Zeitstempeln pro Segment erstellen |
 
 
 ## 📚 Kursmodule
@@ -160,7 +162,7 @@ Sessions, Checkpointing und Memory sind in einem gemeinsamen Notebook zusammenge
 | 23 | Advanced RAG Pipeline Patterns | Advanced RAG – Pipeline-Patterns | Self-RAG, Reranking, Multi-Vector und CRAG |
 | 24 | Gradio UI für Agenten | Gradio UI für Agenten | ChatInterface, Blocks, Streaming und HITL-UI |
 | 25 | MCP Local | MCP Local | Lokale MCP-Server und standardisierte Tool-Integration |
-| 26 | Agent Skill Compliance | Agent Skill – Compliance | SKILL.md-Struktur, Guardrails und Mixed-Model-Pattern |
+| 26 | Agent Skill Compliance | Compliance-Prüfung mit einem Skill | Der Skill bündelt `SKILL.md`, Referenzen und Skripte. Der Gate-Agent (`JUDGE`) entscheidet über Freigabe, Ablehnung oder Eskalation. Die Writer-Chain (`WORKER`) formuliert die Ausgabe. |
 | 50 | DeepAgents Harness | DeepAgents: Autonomes Harness-Pattern | Planning, Tools und Sub-Agent Spawning |
 | 51 | DeepAgents Skill PMO-Assistent | DeepAgents Skill: PMO-Briefing | PMO-Briefing als Skill für den PMO-Assistenten |
 | 52 | DeepAgent Multi-Skill | DeepAgent Multi-Skill | Native Skills-API, Progressive Disclosure und Multi-Skill-Routing |
@@ -202,6 +204,7 @@ Am Ende steht ein eigener **PMO-Assistent** als Capstone-Variante. Der Bauplan b
 - Human-in-the-Loop für kritische Ausgaben einsetzen
 - optional Supervisor- und Worker-Rollen ergänzen
 
+Wie diese Bausteine zusammenspielen, zeigt die [PMO-Referenzimplementierung in M40](./01_notebook/M40_PMO_Assistent_Referenzimplementierung.ipynb).
 
 ## 📖 Dokumentation
 

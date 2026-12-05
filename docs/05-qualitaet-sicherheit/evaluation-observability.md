@@ -395,12 +395,13 @@ Ein einfacher Mindeststandard sieht so aus:
 5. Fehler aus dem Betrieb später in das Eval-Set aufnehmen
 
 ```python
+from genai_lib.model_config import BASELINE
 config = {
     "tags": ["support", "release_2026_04"],
     "metadata": {
         "dataset_version": "eval-v1",
         "thread_id": "thread-4711",
-        "model_version": "gpt-6-luna",
+        "model_version": BASELINE,
     },
 }
 ```

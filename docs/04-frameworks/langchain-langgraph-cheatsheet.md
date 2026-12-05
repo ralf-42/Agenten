@@ -70,7 +70,8 @@ from langgraph.types import Command, interrupt
 ## Minimaler LangChain-Baustein
 
 ```python
-llm = init_chat_model("openai:gpt-6.1-terra")
+from genai_lib.model_config import WORKER
+llm = init_chat_model(WORKER)
 
 prompt = ChatPromptTemplate([
     ("system", "Antworte kurz, konkret und auf Deutsch."),
@@ -104,6 +105,7 @@ Interaktive Demo: [LLM-Response-Caching]({{ '/visualisierungen/caching/' | relat
 ## Einfacher Agent mit Tools
 
 ```python
+from genai_lib.model_config import WORKER
 @tool
 def quellen_check(thema: str) -> str:
     """Prüft grob, ob ein Thema zum Projektkorpus passt."""
@@ -113,7 +115,7 @@ def quellen_check(thema: str) -> str:
 
 
 agent = create_agent(
-    model=init_chat_model("openai:gpt-6.1-terra"),
+    model=init_chat_model(WORKER),
     tools=[quellen_check],
     system_prompt="Du bist ein PMO-Assistent. Nutze Tools für Korpusfragen.",
 )

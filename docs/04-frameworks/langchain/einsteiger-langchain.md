@@ -98,8 +98,9 @@ graph TB
 from langchain.chat_models import init_chat_model
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
+from genai_lib.model_config import BASELINE
 
-llm = init_chat_model("openai:gpt-6-luna")
+llm = init_chat_model(BASELINE)
 prompt = ChatPromptTemplate.from_template("Erkläre {thema} in drei Sätzen.")
 chain = prompt | llm | StrOutputParser()
 
@@ -165,7 +166,7 @@ Eine stabile und provider-unabhängige Initialisierung des zugrunde liegenden Sp
 ```python
 from langchain.chat_models import init_chat_model
 
-# Kurznotation "provider:model"
+# Kurznotation "provider:model" (Modellnamen: Stand Dezember 2026; im Kurs die Rollenkonstanten verwenden)
 llm = init_chat_model("openai:gpt-6-luna")
 
 # Weitere Beispiele:
@@ -528,6 +529,7 @@ Für lange Sessions gibt es zwei komplementäre Ansätze:
 
 ```python
 from langchain.agents.middleware import SummarizationMiddleware
+from genai_lib.model_config import BASELINE
 
 # Ansatz 1: SummarizationMiddleware (provider-unabhängig)
 agent_summarize = create_agent(
@@ -544,7 +546,7 @@ agent_summarize = create_agent(
 
 # Ansatz 2: OpenAI Server-Side Compaction (nur OpenAI, wenn vom Modell unterstützt)
 llm_compact = init_chat_model(
-    "openai:gpt-6-luna",
+    BASELINE,
     context_management=[{"type": "compaction", "compact_threshold": 10_000}]
 )
 agent_compact = create_agent(model=llm_compact, tools=tools)
@@ -622,6 +624,7 @@ Embeddings repräsentieren Texte als Vektoren und bilden die Basis für semantis
 ```python
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
+from genai_lib.model_config import EMBEDDINGS
 
 ## 1. Dokumente (z.B. Ergebnis des Chunkings)
 documents = [
@@ -631,7 +634,7 @@ documents = [
 ]
 
 ## 2. Embedding-Modell
-embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
+embedding_model = OpenAIEmbeddings(model=EMBEDDINGS)
 
 ## 3. Vektorspeicher erstellen
 vectorstore = Chroma.from_texts(

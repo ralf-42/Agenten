@@ -93,7 +93,8 @@ class BriefingState(TypedDict):
 
 ```python
 from langchain.chat_models import init_chat_model
-llm = init_chat_model("openai:gpt-6-luna")
+from genai_lib.model_config import BASELINE
+llm = init_chat_model(BASELINE)
 
 def agent_node(state: BriefingState) -> dict:
     response = llm.invoke(state["messages"])

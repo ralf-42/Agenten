@@ -84,7 +84,7 @@ Die üblichen Namen der Umgebungsvariablen:
 
 ### Provider-spezifische Installation
 
-Das Präfix vor dem Doppelpunkt ist der Providername von `init_chat_model`, also `google_genai` und nicht `google`. Die Modellnamen entsprechen den Rollen aus [Modellauswahl]({{ '/03-entwicklung/modelle-zugang/modellauswahl.html' | relative_url }}).
+Das Präfix vor dem Doppelpunkt ist der Providername von `init_chat_model`, also `google_genai` und nicht `google`. Die Modellnamen in den folgenden Beispielen zeigen den Stand Dezember 2026. In den Kursnotebooks gelten stattdessen die Rollenkonstanten aus [Modellauswahl]({{ '/03-entwicklung/modelle-zugang/modellauswahl.html' | relative_url }}).
 
 **OpenAI:**
 ```python

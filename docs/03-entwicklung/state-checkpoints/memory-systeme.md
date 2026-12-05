@@ -291,8 +291,9 @@ Ein typischer technischer Weg ist semantisches Memory über eine Vektordatenbank
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 from langchain_core.tools import tool
+from genai_lib.model_config import EMBEDDINGS
 
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+embeddings = OpenAIEmbeddings(model=EMBEDDINGS)
 memory_store = Chroma(
     collection_name="agent_memory",
     embedding_function=embeddings,

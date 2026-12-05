@@ -163,8 +163,8 @@ MODEL_CONFIG = {
     "mistral": {
         "baseline": "mistralai:mistral-small-2603",
         "router": "mistralai:mistral-small-2603",
-        "judge": "mistralai:mistral-medium-3-5",
-        "worker": "mistralai:mistral-medium-3-5",
+        "judge": "mistralai:mistral-large-4-0",
+        "worker": "mistralai:mistral-large-4-0",
     },
 }
 

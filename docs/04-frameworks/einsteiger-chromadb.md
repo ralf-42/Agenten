@@ -193,13 +193,16 @@ Für produktive RAG-Systeme werden typischerweise OpenAI-Embeddings verwendet.
 | `text-embedding-3-large` | 3072 | Mittel | Höhere Qualität |
 | `text-embedding-ada-002` | 1536 | Günstig | Legacy, nicht empfohlen |
 
+Modellnamen: Stand Dezember 2026. Im Kurs gilt die Rolle `EMBEDDINGS` aus `genai_lib.model_config`.
+
 ### Embeddings erzeugen
 
 ```python
 from langchain_openai import OpenAIEmbeddings
+from genai_lib.model_config import EMBEDDINGS
 
 # Modell initialisieren
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+embeddings = OpenAIEmbeddings(model=EMBEDDINGS)
 
 # Einzelner Text (für Queries)
 query_vector = embeddings.embed_query("Was ist ein KI-Agent?")
@@ -363,6 +366,7 @@ from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
+from genai_lib.model_config import EMBEDDINGS
 
 ## 1. Dokument laden
 loader = TextLoader("dokument.txt", encoding="utf-8")
@@ -378,7 +382,7 @@ chunks = splitter.split_documents(documents)
 print(f"Dokument in {len(chunks)} Chunks aufgeteilt")
 
 ## 3. Embeddings erstellen und in ChromaDB speichern
-embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
+embedding_model = OpenAIEmbeddings(model=EMBEDDINGS)
 
 vectorstore = Chroma.from_documents(
     documents=chunks,
@@ -544,11 +548,12 @@ ChromaDB integriert sich nahtlos in LangChain für RAG-Systeme.
 ```python
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
+from genai_lib.model_config import EMBEDDINGS
 
 # Variante 1: Aus Texten
 vectorstore = Chroma.from_texts(
     texts=["Text 1", "Text 2", "Text 3"],
-    embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
+    embedding=OpenAIEmbeddings(model=EMBEDDINGS),
     collection_name="demo",
     persist_directory="./chroma_db"
 )
@@ -556,14 +561,14 @@ vectorstore = Chroma.from_texts(
 # Variante 2: Aus Documents (mit Metadaten)
 vectorstore = Chroma.from_documents(
     documents=chunks,  # Liste von Document-Objekten
-    embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
+    embedding=OpenAIEmbeddings(model=EMBEDDINGS),
     collection_name="demo"
 )
 
 # Variante 3: Bestehende Collection laden
 vectorstore = Chroma(
     collection_name="demo",
-    embedding_function=OpenAIEmbeddings(model="text-embedding-3-small"),
+    embedding_function=OpenAIEmbeddings(model=EMBEDDINGS),
     persist_directory="./chroma_db"
 )
 ```
@@ -575,9 +580,10 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 from langchain.chat_models import init_chat_model
+from genai_lib.model_config import WORKER
 
 # Komponenten vorbereiten
-llm = init_chat_model("openai:gpt-6.1-terra")
+llm = init_chat_model(WORKER)
 retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
 # Hilfsfunktion: Dokumente formatieren
@@ -769,7 +775,7 @@ for coll in client.list_collections():
 | **Offline** | ❌ | ✅ |
 | **DSGVO** | ⚠️ Prüfen | ✅ |
 
-**Empfehlung für Kurs:** `text-embedding-3-small` (beste Balance)
+**Empfehlung für Kurs:** die Rolle `EMBEDDINGS` aus `genai_lib.model_config` (beste Balance)
 
 ### Persistenz-Strategie
 
@@ -851,7 +857,7 @@ for query in test_queries:
 flowchart TB
     LOAD[1. Dokumente laden<br/>TextLoader, PyPDFLoader]
     CHUNK[2. Chunking<br/>RecursiveCharacterTextSplitter<br/>chunk_size=500, overlap=100]
-    EMBED[3. Embeddings erzeugen<br/>OpenAIEmbeddings<br/>text-embedding-3-small]
+    EMBED[3. Embeddings erzeugen<br/>OpenAIEmbeddings<br/>Rolle EMBEDDINGS]
     STORE[4. In ChromaDB speichern<br/>Chroma.from_documents]
     RETRIEVE[5. Retriever erstellen<br/>vectorstore.as_retriever]
     CHAIN[6. RAG-Chain bauen<br/>LCEL Pipeline]
@@ -896,6 +902,7 @@ flowchart TB
 # Setup (Colab)
 !pip install chromadb pysqlite3-binary
 import sys; __import__('pysqlite3'); sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
+from genai_lib.model_config import EMBEDDINGS
 
 # Imports
 from langchain_chroma import Chroma
@@ -907,7 +914,7 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100)
 chunks = splitter.split_documents(documents)
 vectorstore = Chroma.from_documents(
     documents=chunks,
-    embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
+    embedding=OpenAIEmbeddings(model=EMBEDDINGS),
     collection_name="quick_reference"
 )
 

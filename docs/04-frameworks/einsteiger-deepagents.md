@@ -163,9 +163,10 @@ def begriff_erklaeren(begriff: str) -> str:
 ```python
 from deepagents import create_deep_agent
 from langchain.chat_models import init_chat_model
+from genai_lib.model_config import BASELINE
 
 agent = create_deep_agent(
-    model=init_chat_model("openai:gpt-6-luna"),
+    model=init_chat_model(BASELINE),
     tools=[begriff_erklaeren],
     system_prompt=(
         "Ein kompakter Kurs-Assistent für agentische Systeme. "
@@ -233,9 +234,10 @@ DeepAgents wird leichter verständlich, wenn die drei Kernideen getrennt betrach
 
 ```python
 from langchain.agents.middleware import TodoListMiddleware
+from genai_lib.model_config import BASELINE
 
 agent = create_deep_agent(
-    model=init_chat_model("openai:gpt-6-luna"),
+    model=init_chat_model(BASELINE),
     middleware=[TodoListMiddleware()],   # Planning aktivieren
 )
 ```
@@ -327,8 +329,9 @@ def kurs_thema_info(thema: str) -> str:
 Anschließend wird das Tool einfach beim Agenten registriert:
 
 ```python
+from genai_lib.model_config import BASELINE
 agent = create_deep_agent(
-    model=init_chat_model("openai:gpt-6-luna"),
+    model=init_chat_model(BASELINE),
     tools=[begriff_erklaeren, kurs_thema_info],
     system_prompt="Ein deutschsprachiger Kurs-Assistent.",
 )
@@ -348,6 +351,7 @@ Bewährte Regeln:
 Sub-Agenten werden als Konfigurationsobjekte beschrieben und dem Hauptagenten übergeben.
 
 ```python
+from genai_lib.model_config import WORKER
 quellen_subagent = {
     "name": "quellen",
     "description": "Sammelt gezielt belegte Informationen aus den Projektunterlagen",
@@ -356,7 +360,7 @@ quellen_subagent = {
         "Knappe, saubere Zusammenfassungen belegter Projektfakten auf Deutsch liefern."
     ),
     "tools": [begriff_erklaeren, kurs_thema_info],
-    # "model": "openai:gpt-6-luna",  # Optional: eigenes Modell
+    # "model": WORKER,  # Optional: eigenes Modell als Rollenkonstante
 }
 ```
 
@@ -379,8 +383,9 @@ quellen_subagent = {
 Der Hauptagent erhält diesen Sub-Agenten beim Erstellen:
 
 ```python
+from genai_lib.model_config import BASELINE
 agent = create_deep_agent(
-    model=init_chat_model("openai:gpt-6-luna"),
+    model=init_chat_model(BASELINE),
     tools=[],
     subagents=[quellen_subagent],
     system_prompt=(
@@ -402,6 +407,7 @@ Eingebaute Harness-Profile gibt es für einzelne Modelle, unter anderem von Anth
 
 ```python
 from deepagents import HarnessProfile, register_harness_profile
+from genai_lib.model_config import BASELINE
 
 # Profil für alle Modelle eines Providers registrieren
 # (Schlüssel: "provider" oder "provider:modell")
@@ -412,7 +418,7 @@ register_harness_profile(
 
 # Der Agent nutzt automatisch das passende registrierte Profil
 agent = create_deep_agent(
-    model=init_chat_model("openai:gpt-6-luna"),
+    model=init_chat_model(BASELINE),
     tools=[mein_tool],
 )
 ```
@@ -441,9 +447,10 @@ Sie wird als Liste an `create_deep_agent()` oder an einzelne Sub-Agent-Dicts üb
 
 ```python
 from langchain.agents.middleware import ToolCallLimitMiddleware, ToolRetryMiddleware
+from genai_lib.model_config import BASELINE
 
 agent = create_deep_agent(
-    model=init_chat_model("openai:gpt-6-luna"),
+    model=init_chat_model(BASELINE),
     tools=[mein_tool],
     middleware=[ToolRetryMiddleware(max_retries=3), ToolCallLimitMiddleware(run_limit=20)],
 )
@@ -512,6 +519,7 @@ Bereits konfigurierte MCP-Server (z. B. Google Workspace, Notion, Slack) können
 Das Modell wird über die LangChain-Modellschnittstelle eingebunden. Welche Anbieter verfügbar sind, hängt von den installierten Integrationen und ihren APIs ab.
 
 ```python
+# Modellnamen: Stand Dezember 2026
 # OpenAI
 agent = create_deep_agent(model=init_chat_model("openai:gpt-6-luna"), ...)
 

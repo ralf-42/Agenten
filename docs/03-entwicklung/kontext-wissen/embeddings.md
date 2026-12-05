@@ -108,6 +108,8 @@ Es gibt verschiedene Einbettungsmodelle wie Word2Vec, GloVe und FastText für Wo
 | Benutzer- und Produkteinbettungen | 50-200 Dimensionen                             | Empfehlungssysteme, Personalisierung     |
 | Einbettungen aus CNNs (VGG16)     | 4096 Dimensionen (für FC-Schichten)            | Bildverarbeitung, Objekterkennung        |
 | Einbettungen aus CNNs (ResNet)    | Variiert (tiefer mit unterschiedlichen Größen) | Bildanalyse, Feature-Extraktion          |
+
+Modellnamen: Stand Dezember 2026.
 | Node2Vec                          | 64-256 Dimensionen                             | Graphenanalysen, soziale Netzwerke       |
 | LSTM-basierte Sequenzeinbettungen | 50-500 Dimensionen                             | Zeitreihen, Sprachmodellierung, NLP      |
 
@@ -159,6 +161,8 @@ Hier ist eine tabellarische Übersicht, die ausgehend vom **Embedding-Modell** z
 | `all-MiniLM-L6-v2`          | `transformers.AutoTokenizer.from_pretrained("sentence-transformers/all-MiniLM-L6-v2")` | Max. **384 Tokens** (modellabhängig) BERT-kompatible Chunking mit Overlap       |
 | `sentence-transformers/...` | `transformers.AutoTokenizer.from_pretrained(...)`                                      | Chunking nach **Max Token Length** des jeweiligen Modells (oft 384–512 Tokens)  |
 | `e5-base-v2`                | `transformers.AutoTokenizer.from_pretrained("intfloat/e5-base-v2")`                    | Max. **512 Tokens** ggf. Split mit Overlap, um Kontext zu erhalten              |
+
+Modellnamen: Stand Dezember 2026.
 
 ## Warum sind Embeddings so wichtig?
 + **Sprachverarbeitung**: Chatbots, Übersetzungen und Textanalysen basieren auf Embeddings. 

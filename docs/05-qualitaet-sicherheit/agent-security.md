@@ -160,6 +160,64 @@ for entry in audit_log.get_entries():
 > [!WARNING] Redaktion gehört vor die Persistierung<br>
 > Ein Audit-Log muss bereits beim Schreiben sauber sein. Nachträgliches Bereinigen ist zu spät und organisatorisch oft nicht mehr ausreichend.
 
+### Tool-Ergebnisse vor dem Modellaufruf schwärzen
+
+Nicht nur Logs sind ein Abflussweg. Liest ein Agent Projektdateien, wird jedes Tool-Ergebnis Teil des nächsten Modellaufrufs und damit an den Modellanbieter übertragen. Ein API-Schlüssel in einer Besprechungsnotiz verlässt so das eigene System, ohne dass jemand danach gefragt hat.
+
+Zwei Regeln im Code senken dieses Risiko: Dateien, die erkennbar Zugangsdaten enthalten, werden gar nicht gelesen. In allen anderen Dateien werden Schlüsselmuster ersetzt, bevor das Tool sein Ergebnis zurückgibt.
+
+```python
+import re
+from pathlib import Path
+from langchain_core.tools import tool
+
+BLOCKED_SUFFIXES = {".key", ".pem"}
+SECRET_PATTERN = re.compile(r"\bsk-[A-Za-z0-9_-]{16,}|(?<=API_KEY=)\S+")
+
+def is_blocked(path: Path) -> bool:
+    """Erkennt Dateien, deren Inhalt nie gelesen werden darf."""
+    name = path.name.lower()
+    return name == ".env" or name.startswith(".env.") or path.suffix.lower() in BLOCKED_SUFFIXES
+
+def redact_secrets(text: str) -> str:
+    """Ersetzt erkannte API-Schlüssel durch einen Platzhalter."""
+    return SECRET_PATTERN.sub("[GESCHWÄRZT]", text)
+
+@tool
+def read_project_file(file_path: str) -> str:
+    """Liest eine Textdatei aus dem Projektordner."""
+    path = Path(file_path).resolve()
+    if is_blocked(path):
+        return "Abgelehnt: Diese Datei enthält Zugangsdaten und darf nicht gelesen werden."
+    return redact_secrets(path.read_text(encoding="utf-8"))
+```
+
+Die Ablehnung kommt als normales Tool-Ergebnis zurück. Der Agent kann die Datei überspringen und weiterarbeiten, statt mit einem Fehler abzubrechen. Das Beispiel zeigt nur den Schutz von Zugangsdaten; die Begrenzung auf erlaubte Verzeichnisse kommt in einer Anwendung hinzu.
+
+Als zweite Schicht eignet sich die `PIIMiddleware` aus LangChain. Tool-Ergebnisse prüft sie nur, wenn `apply_to_tool_results=True` gesetzt ist:
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.middleware import PIIMiddleware
+
+agent = create_agent(
+    model=llm,
+    tools=[read_project_file],
+    middleware=[
+        PIIMiddleware(
+            "api_key",
+            detector=r"\bsk-[A-Za-z0-9_-]{16,}",
+            strategy="redact",
+            apply_to_tool_results=True,
+        )
+    ],
+)
+```
+
+Die Middleware greift erst vor dem nächsten Modellaufruf. Das ungeschwärzte Tool-Ergebnis kann zu diesem Zeitpunkt bereits in Checkpoint und Trace stehen. Die Schwärzung im Tool bleibt deshalb die erste Schicht.
+
+**Grenze:** Reguläre Ausdrücke erkennen nur bekannte Muster. Außerdem wirkt die Sperre nur in Tools, die sie verwenden: Ein zusätzliches Such- oder Shell-Tool mit Dateizugriff umgeht sie. Zugangsdaten gehören daher möglichst nicht in Verzeichnisse, auf die ein Agent zugreifen kann.
+
 ## Vertrauensstufen sauber unterscheiden
 
 Nicht alle Quellen sind gleich vertrauenswürdig. Interner Code und Konfiguration sind anders zu behandeln als authentifizierte Nutzereingaben. Noch kritischer sind anonyme Eingaben, externe Webseiten, Datei-Uploads oder Drittanbieter-APIs.
@@ -231,8 +289,8 @@ Entwickler unterschätzen oft, dass Sicherheit nicht erst bei hochkritischen Sys
 
 ---
 
-**Version:** 1.5<br>
-**Stand:** November 2026<br>
+**Version:** 1.6<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 
 

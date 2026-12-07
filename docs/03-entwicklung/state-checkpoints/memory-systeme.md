@@ -315,6 +315,67 @@ def memory_abrufen(frage: str) -> str:
 
 Der Vorteil liegt darin, dass nicht nur exakte Schlüssel gesucht werden, sondern inhaltlich ähnliche Informationen wieder auftauchen können. Das passt gut zu Präferenzen, Erfahrungswissen oder thematischen Fakten.
 
+### Präferenzen erfragen, merken und wiederverwenden
+
+Manche Präferenzen lassen sich nicht aus den Daten ableiten. Ein Statusbericht kann nach Projekten oder nach Risiken gegliedert sein; beides ist sinnvoll. Statt zu raten, fragt der Agent einmal nach, speichert die Antwort und verwendet sie in späteren Sitzungen:
+
+1. Gespeicherte Präferenzen zum Thema laden.
+2. Ist eine passende vorhanden, sie anwenden und nicht erneut fragen.
+3. Fehlt sie und sind mehrere Lösungen sinnvoll, eine kurze Auswahlfrage stellen.
+4. Die Antwort speichern, sofern sie dauerhaft und nicht nur für diesen Auftrag gilt.
+
+Für die Rückfrage eignet sich ein Interrupt, siehe [Human-in-the-Loop]({{ '/03-entwicklung/state-checkpoints/human-in-the-loop.html' | relative_url }}). Zum Speichern gehören auch Werkzeuge zum Auflisten und Löschen, damit Nutzer sehen und korrigieren können, was der Agent sich gemerkt hat:
+
+```python
+from dataclasses import dataclass
+from langchain.agents import create_agent
+from langchain.tools import ToolRuntime, tool
+from langgraph.store.memory import InMemoryStore
+
+@dataclass
+class UserContext:
+    user_id: str
+
+def preference_namespace(runtime: ToolRuntime[UserContext]) -> tuple[str, str]:
+    """Trennt die Präferenzen nach Nutzer."""
+    return ("preferences", runtime.context.user_id)
+
+@tool
+def save_preference(topic: str, value: str, runtime: ToolRuntime[UserContext]) -> str:
+    """Speichert eine dauerhafte Präferenz, die der Nutzer ausdrücklich genannt hat."""
+    runtime.store.put(preference_namespace(runtime), topic, {"value": value})
+    return f"Gespeichert: {topic} = {value}"
+
+@tool
+def list_preferences(runtime: ToolRuntime[UserContext]) -> str:
+    """Listet die gespeicherten Präferenzen des Nutzers auf."""
+    items = runtime.store.search(preference_namespace(runtime), limit=50)
+    return "\n".join(f"{i.key}: {i.value['value']}" for i in items) or "Keine Präferenzen gespeichert."
+
+@tool
+def delete_preference(topic: str, runtime: ToolRuntime[UserContext]) -> str:
+    """Löscht die gespeicherte Präferenz zu einem Thema."""
+    runtime.store.delete(preference_namespace(runtime), topic)
+    return f"Gelöscht: {topic}"
+
+agent = create_agent(
+    model=llm,
+    tools=[save_preference, list_preferences, delete_preference],
+    system_prompt=(
+        "Prüfe vor einem Bericht die gespeicherten Präferenzen. "
+        "Frage nur nach, wenn keine passende vorliegt und mehrere Gliederungen sinnvoll sind. "
+        "Verwende für die Gliederung das Thema 'report_structure'."
+    ),
+    store=InMemoryStore(),
+    context_schema=UserContext,
+)
+# Aufruf: agent.invoke({"messages": [...]}, context=UserContext(user_id="pmo_01"))
+```
+
+Das Thema dient als Schlüssel: Eine neue Antwort zum selben Thema ersetzt die alte, statt ihr als zweiter Eintrag zu widersprechen. Die Nutzerkennung kommt aus dem Laufkontext und nicht vom Modell, damit der Agent nicht auf fremde Präferenzen zugreifen kann.
+
+**Grenze:** `InMemoryStore` behält Daten nur bis zum Ende des Prozesses und eignet sich für Demos. Dauerhaftes Speichern braucht einen datenbankgestützten Store. Eine gespeicherte Präferenz ist zudem keine Freigabe: Riskante Aktionen werden weiterhin einzeln bestätigt.
+
 ## Entity Memory: wenn Informationen strukturiert bleiben sollen
 
 Manche Informationen sollen nicht nur auffindbar, sondern geordnet gespeichert werden. Genau dafür eignet sich Entity Memory. Personen, Projekte oder Orte werden als benannte Entitäten im State oder in einem Store abgelegt. Das ist besonders nützlich, wenn ein Agent mit Kundendaten, Projektnamen oder festen Objekten arbeitet.
@@ -626,6 +687,6 @@ Developer unterschätzen oft, dass Memory nicht nur eine Komfortfunktion ist. Oh
 
 ---
 
-**Version:** 1.5<br>
-**Stand:** November 2026<br>
+**Version:** 1.6<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

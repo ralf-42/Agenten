@@ -159,6 +159,23 @@ Ein Harness ist kein einzelnes Modul, sondern eine Folge von Kontrollpunkten. Ei
 
 Die Prüfung vor der Aktion und die Auswertung nach der Aktion sind beide erforderlich. Ein System, das nur die Endantwort filtert, kann unerlaubte oder teure Zwischenaktionen bereits ausgeführt haben.
 
+### Leitplanken den Kontrollpunkten zuordnen
+
+An jedem Übergang zwischen Nutzer, Modell und Werkzeug kann eine Leitplanke sitzen. Zu jeder gehört neben der Prüfung auch eine festgelegte Reaktion:
+
+| Position | Beispiel | Reaktion |
+|---|---|---|
+| Nutzereingabe | Personalnummer im Auftragstext | schwärzen |
+| Vor dem Modellaufruf | vertrauliche Daten im zusammengestellten Kontext | schwärzen oder Lauf stoppen |
+| Vor dem Tool-Aufruf | Lesen einer `.env`-Datei | ablehnen und den Grund an das Modell zurückgeben |
+| Vor dem Tool-Aufruf | Statusbericht an externe Empfänger senden | menschliche Freigabe einholen |
+| Nach dem Tool-Ergebnis | API-Schlüssel in einer Projektnotiz | schwärzen, bevor das Modell den Text erhält |
+| Vor der Ausgabe | Angaben aus einem Projekt ohne Leserecht | Ausgabe blockieren |
+
+Eine Ablehnung mit Begründung eignet sich, wenn der Agent einen anderen zulässigen Weg finden kann. Eine Freigabe ist sinnvoll, wenn die Aktion grundsätzlich erlaubt ist, ihre Folgen aber ein Mensch verantworten soll. Wiederholte Ablehnungen brauchen eine Obergrenze, sonst versucht der Agent dieselbe Aktion in immer neuen Varianten.
+
+Nicht jeder Agent braucht alle Positionen. Ausschlaggebend ist, welche Daten er sieht und welche Aktionen er auslösen kann. Ein Codebeispiel für das Sperren und Schwärzen steht in [Agenten-Sicherheit]({{ '/05-qualitaet-sicherheit/agent-security.html' | relative_url }}) im Abschnitt „Tool-Ergebnisse vor dem Modellaufruf schwärzen“.
+
 ## Minimaler Harness für einen Prototyp
 
 Für einen ersten Prototyp genügt ein begrenzter Umfang, wenn die Grenzen sichtbar bleiben. Notwendig sind ein klarer State, eine kleine Toolmenge, ein Run- und Kostenlimit, strukturierte Fehlerbehandlung, ein Trace für die wesentlichen Ereignisse sowie ein kleines Eval-Set. Schreibaktionen erhalten einen Dry-Run oder eine explizite Freigabe.
@@ -172,6 +189,7 @@ Nicht notwendig ist zu Beginn ein umfassendes Multi-Agent-System. Planning, Memo
 - [ ] Planung, Retries, Timeouts und Abbruchbedingungen sind definiert.
 - [ ] Jedes Tool besitzt ein geprüftes Schema und eine klar begrenzte Berechtigung.
 - [ ] Riskante oder irreversible Aktionen haben ein Gate, eine Freigabe oder eine sichere Blockade.
+- [ ] Tool-Ergebnisse werden vor dem Modellaufruf auf Zugangsdaten und vertrauliche Inhalte geprüft.
 - [ ] Kontext, Memory und externe Inhalte werden nach Vertrauens- und Relevanzregeln behandelt.
 - [ ] Kosten, Tokens, Latenzen, Fehler und Policy-Ereignisse sind pro Run sichtbar.
 - [ ] Ein Eval-Set enthält Standard-, Rand-, Negativ- und gegebenenfalls Angriffsfälle.
@@ -189,6 +207,6 @@ Nicht notwendig ist zu Beginn ein umfassendes Multi-Agent-System. Planning, Memo
 
 ---
 
-**Version:** 1.1<br>
-**Stand:** November 2026<br>
+**Version:** 1.2<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

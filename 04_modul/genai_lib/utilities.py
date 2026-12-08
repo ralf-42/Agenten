@@ -594,7 +594,7 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
     Hinweis:
     --------
     Nutzt ``client.runs.query()`` (langsmith >= 0.10.15). Der alte Aufruf
-    ``list_runs()`` (POST /runs/query) wird am 31.01.2027 abgeschaltet.
+    ``list_runs()`` (POST /runs/query) wird am 15.02.2027 abgeschaltet.
 
     Beispiel:
     ---------

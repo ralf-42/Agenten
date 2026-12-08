@@ -681,7 +681,7 @@ langgraph-prebuilt>=1.1.1
 langgraph-sdk>=0.4.14
 
 # LangSmith
-langsmith>=0.14.17
+langsmith>=0.16.10
 
 # Agent Harness
 deepagents>=0.7.34
@@ -702,7 +702,7 @@ requests>=2.34.2
 nbformat>=5.11.1
 ```
 
-Maßgeblich ist immer `04_modul/requirements.txt` im Repository; die Liste hier ist eine Abschrift mit Stand November 2026.
+Maßgeblich ist immer `04_modul/requirements.txt` im Repository; die Liste hier ist eine Abschrift mit Stand Dezember 2026.
 
 ---
 

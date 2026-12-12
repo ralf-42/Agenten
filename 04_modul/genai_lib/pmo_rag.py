@@ -22,14 +22,18 @@ Installation (einmalig):
     !uv pip install --system -q git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
 
 Import im Notebook:
-    from genai_lib.pmo_rag import get_pmo_vectorstore, index_pmo_corpus, read_pmo_table
+    # Aufbau und Aktualisierung (Notebook RAG Grundlagen)
+    from genai_lib.pmo_rag import build_or_update_pmo_database
+    vectorstore = build_or_update_pmo_database(CORPUS_TARGET)
 
-    vectorstore = get_pmo_vectorstore()
-    index_pmo_corpus(vectorstore, CORPUS_TARGET)
-    budget = read_pmo_table("budget", directory_path=CORPUS_TARGET)
+    # Lesende Folgemodule: nur öffnen, nichts anlegen
+    from genai_lib.pmo_rag import open_existing_pmo_database
+    vectorstore = open_existing_pmo_database()
+
+    budget = read_pmo_table_as_markdown("budget", directory_path=CORPUS_TARGET)
 
 Lokaler Test ohne Google Drive:
-    vectorstore = get_pmo_vectorstore(persist_directory="./chroma_pmo_local")
+    vectorstore = build_or_update_pmo_database(CORPUS_TARGET, persist_directory="./chroma_pmo_local")
 
 Bei einem lokalen Pfad wird kein Google-Drive-Mount vorausgesetzt. Der
 Standardpfad bleibt für die Kurs-Notebooks die persistente Google-Drive-Collection.
@@ -103,7 +107,7 @@ def _corpus_files(directory: Path) -> list[Path]:
     return sorted(files)
 
 
-def load_documents_from_directory(directory_path: str) -> list[Document]:
+def load_pmo_documents(directory_path: str) -> list[Document]:
     """Lädt unterstützte Dokumentformate mit MarkItDown.
 
     Unterstützt werden PDF, Markdown/Text, CSV, XLSX, JSON, XML, HTML und
@@ -160,7 +164,7 @@ def _load_corpus_files(files: list[Path], metadata_path: Path) -> list[Document]
     return documents
 
 
-def split_documents_by_characters(
+def split_documents_into_chunks(
     documents: list[Document], chunk_size: int = DEFAULT_CHUNK_SIZE, chunk_overlap: int = DEFAULT_CHUNK_OVERLAP
 ) -> list[Document]:
     """Teilt Dokumente in überlappende Chunks, ohne Wörter zu zerschneiden.
@@ -193,11 +197,11 @@ def split_documents_by_characters(
     return chunks
 
 
-def get_pmo_vectorstore(
+def _get_pmo_vectorstore(
     persist_directory: str = DEFAULT_PERSIST_DIRECTORY,
     collection_name: str = DEFAULT_COLLECTION_NAME,
 ) -> Chroma:
-    """Erstellt/lädt die produktive PMO-Collection.
+    """Erstellt/lädt die PMO-Collection (intern; im Kurs build_or_update_pmo_database verwenden).
 
     Bei Drive-Pfaden (Standard) muss Google Drive vorher gemountet sein,
     sonst wird ein RuntimeError ausgelöst statt eines leeren Fallback-Index.
@@ -226,7 +230,7 @@ def _corpus_fingerprint(directory: Path, files: list[Path], chunk_size: int, chu
     return hashlib.sha256(json.dumps(signature).encode()).hexdigest()
 
 
-def index_pmo_corpus(
+def _index_pmo_corpus(
     vectorstore: Chroma,
     directory_path: str,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
@@ -265,7 +269,7 @@ def index_pmo_corpus(
     missing = [str(path.relative_to(directory)) for path in files if path not in loaded]
     if missing:
         raise ValueError(f"Korpus unvollständig geladen: {', '.join(missing)}")
-    chunks = split_documents_by_characters(documents, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+    chunks = split_documents_into_chunks(documents, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
     if not chunks:
         raise ValueError("Keine indexierbaren Dokumente; vorhandene Collection bleibt unverändert.")
     if any(_contains_course_guidance(chunk.page_content) for chunk in chunks):
@@ -280,6 +284,74 @@ def index_pmo_corpus(
         vectorstore.add_documents(batch)
         mprint(f"Batch {start // batch_size + 1}: {min(start + batch_size, len(chunks))}/{len(chunks)} Chunks indexiert")
     return len(chunks)
+
+
+AUFBAU_HINWEIS = "Zuerst im Notebook RAG Grundlagen die Zelle „PMO-Datenbank aufbauen“ ausführen."
+
+
+def build_or_update_pmo_database(
+    directory_path: str,
+    persist_directory: str = DEFAULT_PERSIST_DIRECTORY,
+    collection_name: str = DEFAULT_COLLECTION_NAME,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+    chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
+    force: bool = False,
+) -> Chroma:
+    """Baut die PMO-Datenbank auf, aktualisiert sie oder überspringt einen aktuellen Bestand.
+
+    Lädt die Dokumente aus ``directory_path``, teilt sie in Chunks und indexiert sie in
+    die Collection. Eine Zeile meldet, welcher Fall eingetreten ist:
+
+    - Erstaufbau: Die Collection war leer.
+    - Aktualisierung: Quelldateien, Katalog oder Chunk-Parameter haben sich geändert.
+    - Übersprungen: Der Bestand passt zu Quellen und Parametern.
+
+    Mit ``force=True`` wird unabhängig vom Änderungsstand neu indexiert.
+    Gibt die geöffnete Collection zurück.
+    """
+    vectorstore = _get_pmo_vectorstore(persist_directory, collection_name)
+    vorher = vectorstore._collection.count()
+    neu = _index_pmo_corpus(
+        vectorstore, directory_path, chunk_size=chunk_size, chunk_overlap=chunk_overlap, force=force
+    )
+    if neu == 0:
+        mprint(f"PMO-Datenbank übersprungen: Bestand ist aktuell ({vorher} Chunks).")
+    elif vorher == 0:
+        mprint(f"PMO-Datenbank erstmals aufgebaut: {neu} Chunks.")
+    else:
+        mprint(f"PMO-Datenbank aktualisiert: {neu} Chunks neu indexiert (vorher {vorher}).")
+    return vectorstore
+
+
+def open_existing_pmo_database(
+    persist_directory: str = DEFAULT_PERSIST_DIRECTORY,
+    collection_name: str = DEFAULT_COLLECTION_NAME,
+) -> Chroma:
+    """Öffnet eine vorhandene, befüllte PMO-Collection, ohne etwas anzulegen.
+
+    Reihenfolge der Prüfungen: Google Drive gemountet (bei Drive-Pfaden), Datenbankdatei
+    vorhanden, Collection vorhanden, Collection nicht leer. Schlägt eine Prüfung fehl,
+    bricht der Aufruf mit RuntimeError und Hinweis auf den Aufbau ab.
+    """
+    _require_drive_mounted(persist_directory)
+    if not (Path(persist_directory) / "chroma.sqlite3").is_file():
+        raise RuntimeError(f"Keine PMO-Datenbank unter {persist_directory} gefunden. {AUFBAU_HINWEIS}")
+    import chromadb
+
+    client = chromadb.PersistentClient(path=persist_directory)
+    try:
+        collection = client.get_collection(collection_name)
+    except Exception as exc:
+        raise RuntimeError(
+            f"Die Collection '{collection_name}' fehlt unter {persist_directory}. {AUFBAU_HINWEIS}"
+        ) from exc
+    if collection.count() == 0:
+        raise RuntimeError(f"Die Collection '{collection_name}' ist leer. {AUFBAU_HINWEIS}")
+    return Chroma(
+        client=client,
+        collection_name=collection_name,
+        embedding_function=OpenAIEmbeddings(model=EMBEDDINGS),
+    )
 
 
 _KORPUS_METADATA_CACHE: dict[str | None, dict[str, dict]] = {}
@@ -400,10 +472,10 @@ def format_retrieval_context(docs: list[Document], max_chars: int | None = None)
     return "\n\n---\n\n".join(teile)
 
 
-def read_pmo_table(area: str, directory_path: str | Path) -> str:
+def read_pmo_table_as_markdown(area: str, directory_path: str | Path) -> str:
     """Liest die Budget- oder Ressourcentabelle im PMO-Korpus als Markdown.
 
-    Beispiel: read_pmo_table("budget", directory_path="/content/files")
+    Beispiel: read_pmo_table_as_markdown("budget", directory_path="/content/files")
     """
     korpus_dir = Path(directory_path)
     area_clean = area.strip().lower()

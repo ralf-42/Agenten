@@ -122,14 +122,17 @@ Die Gradio-Notebooks starten einen lokalen Webserver. Öffne die lokale URL, die
 
 ### Lokale RAG-Daten und Google Drive
 
-`M12_RAG_Tool_Selection.ipynb` und `M13_LangSmith_Evaluations_Basics.ipynb` verwenden standardmäßig eine Chroma-Collection im Google-Drive-Pfad. Für eine lokale Ausführung verwenden beide Notebooks denselben lokalen Persistenzpfad:
+Das Notebook RAG Grundlagen baut die gemeinsame Chroma-Collection standardmäßig im Google-Drive-Pfad auf; RAG-Toolwahl, LangSmith Evaluations Basics und die übrigen Folgemodule öffnen sie dort. Für eine lokale Ausführung verwenden alle denselben lokalen Persistenzpfad:
 
 ```python
 local_chroma_path = "./chroma_pmo_local"
-vectorstore = get_pmo_vectorstore(persist_directory=local_chroma_path)
+# Aufbau im Notebook RAG Grundlagen
+vectorstore = build_or_update_pmo_database(CORPUS_TARGET, persist_directory=local_chroma_path)
+# Öffnen in den Folgemodulen
+vectorstore = open_existing_pmo_database(persist_directory=local_chroma_path)
 ```
 
-Setze den Pfad sowohl beim Erstellen der Collection im Notebook RAG-Toolwahl als auch beim Öffnen in den Evaluationen. Der Pfad ist relativ zum aktuellen Arbeitsverzeichnis. Starte Jupyter deshalb aus dem Repository-Verzeichnis.
+Setze den Pfad sowohl beim Aufbau in RAG Grundlagen als auch beim Öffnen in den Folgemodulen. Der Pfad ist relativ zum aktuellen Arbeitsverzeichnis. Starte Jupyter deshalb aus dem Repository-Verzeichnis.
 
 Lokale Chroma-Daten bleiben in `chroma_pmo_local` erhalten. Verwende dieselbe Collection und dieselbe Embedding-Konfiguration, wenn du sie in einem weiteren Notebook öffnest.
 

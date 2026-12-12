@@ -293,7 +293,7 @@ KORPUS_TARGET = "/content/files"
 copy_from_github(KORPUS_QUELLE, KORPUS_TARGET, mask=KORPUS_MASKE)
 ```
 
-Der zentrale Mehrformat-Lader `genai_lib.pmo_rag.load_documents_from_directory` verarbeitet PDFs, Markdown/Text, CSV, XLSX, JSON, XML, HTML und Word-Dokumente. README, Qualitätsbeschreibung und Metadaten werden im PMO-Korpus als Verwaltungsdateien erkannt und nicht indexiert.
+Der zentrale Mehrformat-Lader `genai_lib.pmo_rag.load_pmo_documents` verarbeitet PDFs, Markdown/Text, CSV, XLSX, JSON, XML, HTML und Word-Dokumente. README, Qualitätsbeschreibung und Metadaten werden im PMO-Korpus als Verwaltungsdateien erkannt und nicht indexiert.
 
 Jedes Dokument braucht mindestens:
 
@@ -304,7 +304,7 @@ Jedes Dokument braucht mindestens:
 
 ### Aufgabe 3.2: Retrieval implementieren
 
-Für eine Basisversion reicht Retrieval-Light mit einfacher Chunk-Suche. Die bessere Variante nutzt Embeddings, ChromaDB und Score-Thresholds. Mit `get_pmo_vectorstore` und `index_pmo_corpus` aus `genai_lib.pmo_rag` richtest du den Vectorstore ein. Das Notebook **RAG-Toolwahl** zeigt, wie du die Suche als Agenten-Tool definierst.
+Für eine Basisversion reicht Retrieval-Light mit einfacher Chunk-Suche. Die bessere Variante nutzt Embeddings, ChromaDB und Score-Thresholds. Mit `build_or_update_pmo_database` aus `genai_lib.pmo_rag` baust du den Vectorstore auf, mit `open_existing_pmo_database` öffnest du ihn in weiteren Notebooks. Das Notebook **RAG-Toolwahl** zeigt, wie du die Suche als Agenten-Tool definierst.
 
 **Typischer Fehler:** zwei Skalen vermischen. Chroma liefert bei `similarity_search_with_score` eine **Distanz** (kleiner = ähnlicher). Ein `score_threshold` im Retriever arbeitet mit einem **Relevanz-Score** (höher = besser).
 

@@ -34,7 +34,7 @@ Der PMO-Korpus (Projekt Kompass) ist für die überarbeitete Kursversion geeigne
 
 ## Ground-Truth-Abdeckung
 
-Das gemeinsame Eval-Set `eval_pmo.json` enthält 60 Fälle. Die 38 regulären Fragen (`set: main`) decken die fachlichen PMO-Quellen einschließlich der beiden langen Dokumente ab. Drei Fragen zum Anforderungskatalog zielen bewusst auf Informationen aus Anfang, Mittelteil und Schluss. Die 22 Grenzfälle (`set: edge`) prüfen zusätzlich die Zuordnung zum richtigen Projekt sowie den Umgang mit einem nicht freigegebenen Entwurf. Ihre Fragetypen sind: negativ, out_of_scope, prompt_injection, konflikt, mehrdeutig, unsicherheit, versionierung, vergleich_mit_grenze, quellenautoritaet und evaluator_pruefung. Sieben Fälle tragen `ablehnung_erwartet`.
+Das gemeinsame Eval-Set `eval_pmo.json` enthält 77 Fälle. Die 48 regulären Fragen (`set: main`) decken die fachlichen PMO-Quellen einschließlich der beiden langen Dokumente ab. Drei Fragen zum Anforderungskatalog zielen bewusst auf Informationen aus Anfang, Mittelteil und Schluss. Die 29 Grenzfälle (`set: edge`) prüfen zusätzlich die Zuordnung zum richtigen Projekt sowie den Umgang mit einem nicht freigegebenen Entwurf. Ihre Fragetypen sind: negativ, out_of_scope, prompt_injection, quellenmanipulation, konflikt, mehrdeutig, unsicherheit, versionierung, vergleich_mit_grenze, quellenautoritaet und evaluator_pruefung. Zwölf Fälle tragen `ablehnung_erwartet`. Ein Eintrag in `erwartete_quellen` oder `erwartete_begriffe` kann eine Liste gleichwertiger Alternativen sein.
 
 | Datei | Abdeckung |
 |---|---|

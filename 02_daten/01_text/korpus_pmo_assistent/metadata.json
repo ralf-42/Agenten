@@ -50,8 +50,8 @@
     {
       "file": "../../05_sonstiges/eval_pmo.json",
       "type": "combined",
-      "question_count": 60,
-      "note": "Gemeinsames Eval-Set: 38 reguläre Fragen (set: main) und 22 Grenz- und Evaluator-Prüffälle (set: edge)."
+      "question_count": 77,
+      "note": "Gemeinsames Eval-Set: 48 reguläre Fragen (set: main) und 29 Grenz- und Evaluator-Prüffälle (set: edge)."
     }
   ],
   "documents": [

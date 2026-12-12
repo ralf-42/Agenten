@@ -83,7 +83,7 @@ Das gemeinsame Eval-Set liegt unter `02_daten/05_sonstiges/`:
 
 | Datei | Rolle | Hinweis |
 |---|---|---|
-| `eval_pmo.json` | gemeinsames Eval-Set | 60 Fälle. `set: main` enthält die regulären Fragen zum PMO-Korpus, `set: edge` Negativ-, Konflikt-, Mehrdeutigkeits-, Prompt-Injection- und Versionierungsfälle sowie zwei Prüffälle für den Evaluator. |
+| `eval_pmo.json` | gemeinsames Eval-Set | 77 Fälle. `set: main` enthält die regulären Fragen zum PMO-Korpus, `set: edge` Negativ-, Konflikt-, Mehrdeutigkeits-, Prompt-Injection-, Quellenmanipulations- und Versionierungsfälle sowie zwei Prüffälle für den Evaluator. Notebooks wählen ihre Fälle über die IDs (`load_eval_cases`). |
 
 Die regulären Fragen decken zusätzlich die langen PMO-Dokumente ab. Die Grenzfälle prüfen, ob Fremdprojekt-Angaben und der nicht freigegebene Entwurf korrekt eingeordnet werden. Fälle mit `ablehnung_erwartet` sollen abgelehnt werden; beide Ablehnungstexte gelten als korrekt.
 

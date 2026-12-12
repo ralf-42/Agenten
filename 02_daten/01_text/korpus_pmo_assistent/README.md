@@ -25,16 +25,25 @@ Der Korpus enthält **22 kuratierte Wissensartefakte**: 13 PDFs, 7 Markdown-Date
 
 ## Maschinenlesbare Metadaten
 
-Die Datei `metadata.json` ist ein schlanker Katalog. Sie enthält nur Angaben, die sich nicht verlässlich aus einem Dokument ablesen lassen; alles Übrige wird beim Laden aus dem Dokument abgeleitet:
+Projekt und Freigabestatus stehen im Ablageort: Jede Quelldatei liegt unter `<project_id>/<source_status>/`, etwa `projekt_kompass/approved_record/risikoliste_v1.pdf`. Alles Übrige wird beim Laden aus dem Dokument abgeleitet:
 
-- **Gepflegt:** `project_id` und `source_status` für Projektfilter und Quellenprüfung, `date` nur bei Dokumenten ohne eigenes Datum im Dokumentkopf, zentral `projektbeteiligte`
-- **Abgeleitet:** `date` aus dem Dokumentkopf, `document_type` aus dem Dateinamen (z. B. `meeting_protokoll`, `decision_log`, `risikoliste`), `decision_ids` und `risk_ids` aus dem Text
+- **Aus dem Ablageort:** `project_id` (`projekt_kompass`, `projekt_nordstern`) und `source_status` für Projektfilter und Quellenprüfung
+- **Aus dem Dokument:** `date` aus dem Dokumentkopf, ersatzweise aus dem Dateinamen; `document_type` aus dem Dateinamen (z. B. `meeting_protokoll`, `decision_log`, `risikoliste`); `decision_ids` und `risk_ids` aus dem Text
 
-**Was in `metadata.json` gepflegt wird:** Der Katalog ordnet jeder Quelldatei (`file`) ein Projekt (`project_id`) und einen Freigabestatus (`source_status`) zu. Unter `projektbeteiligte` sind die Personen je Projekt hinterlegt.
+| Statusordner | Inhalt |
+|---|---|
+| `approved_record` | freigegebene Aufzeichnungen wie Protokolle, Listen und Tabellen |
+| `approved_current` | freigegebene, laufend fortgeschriebene Dokumente |
+| `working_notes` | Rohnotizen |
+| `superseded_draft` | überholte Entwürfe |
+| `template` | Vorlagen |
 
-Beim Laden bestimmt `genai_lib.korpus_metadaten` den Dokumenttyp anhand des Dateinamens. Das Datum liest der Lader zuerst aus dem Dokumentkopf, ersatzweise aus dem Dateinamen. Fehlt es an beiden Stellen, verwendet er `date` aus dem Katalog. Das betrifft derzeit die Budget- und die Ressourcentabelle. Erwähnte Entscheidungs- und Risiko-IDs wie `D1` und `R2` liest er aus dem Text.
+Die Budget- und die Ressourcentabelle haben keinen Dokumentkopf und tragen ihren Stand deshalb im Dateinamen (`…_stand_2026-05-20.csv`).
 
-Jede neue Quelldatei braucht einen Katalogeintrag. Fehlt er, gibt der Lader eine Warnung aus. Das Dokument kann indexiert werden, erscheint aber bei der gefilterten Suche nach freigegebenen Projektunterlagen nicht. Für einen neuen Dokumenttyp wird eine Regel in `DOCUMENT_TYPE_RULES` ergänzt.
+Eine neue Quelldatei kommt in den passenden Projekt- und Statusordner. Liegt sie woanders oder in einem unbekannten Statusordner, gibt der Lader (`genai_lib.korpus_metadaten`) eine Warnung aus. Das Dokument kann indexiert werden, erscheint aber bei der gefilterten Suche nach freigegebenen Projektunterlagen nicht. Für einen neuen Dokumenttyp wird eine Regel in `DOCUMENT_TYPE_RULES` ergänzt.
+
+> [!NOTE]
+> `metadata.json` ist der frühere Katalog und wird nach der Abnahme des Umzugs entfernt. Der Lader braucht ihn nicht mehr.
 
 Empfehlung für den Unterricht: In Tool Loop/RAG Grundlagen zuerst mit einem Teil der Protokolle arbeiten und den Korpus erst danach vollständig verwenden.
 
@@ -56,10 +65,10 @@ Empfehlung für den Unterricht: In Tool Loop/RAG Grundlagen zuerst mit einem Tei
 | `follow_up_tracker.pdf` | Tracker | nein | ja (1 offenes Item) | alle | mittel |
 | `agenda_vorlage_steuerkreis.pdf` | Vorlage | nein | nein | Mara Vogt | niedrig |
 | `meilensteinplan_phasen_kompass.md` | Meilensteinplan | nein | ja (Gates) | alle | hoch |
-| `projektbudget_kostenstatus_q2_2026.csv` | Controlling | nein | ja (Forecast) | Sabine Holler, Jonas Reiter | hoch |
+| `projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv` | Controlling | nein | ja (Forecast) | Sabine Holler, Jonas Reiter | hoch |
 | `meeting_notizen_raw_2026-05-19.md` | Rohnotizen | nein | ja (Rechte/Rollen) | Mara Vogt, Jonas Reiter, Dr. Thomas Brandt | mittel |
 | `change_request_cr02_cloud_vektordatenbank.md` | Änderungsantrag | ja (CR-02) | nein | Jonas Reiter | hoch |
-| `ressourcen_kapazitaetsmatrix_2026.csv` | Ressourcenplanung | nein | ja (Engpässe) | alle | mittel |
+| `ressourcen_kapazitaetsmatrix_2026_stand_2026-05-20.csv` | Ressourcenplanung | nein | ja (Engpässe) | alle | mittel |
 | `anforderungskatalog_pmo_assistent_v1.md` | Langer Anforderungskatalog mit Abnahmekriterien | nein | ja (Zugriffsregeln, Anbieter) | Mara Vogt, Jonas Reiter, Dr. Thomas Brandt | hoch |
 | `statusbericht_projekt_kompass_2026-05-20.md` | Langer Projektstatusbericht mit Budget, Terminen und Abhängigkeiten | nein | ja (Pilotfreigabe) | alle | hoch |
 | `protokoll_fremdprojekt_nordstern_2026-05-14.md` | Ähnliches Protokoll eines anderen Projekts; gezielter Retrieval-Distraktor | ja (Nordstern) | ja (Support-Übergabe) | Nordstern-Team | mittel |

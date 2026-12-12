@@ -126,7 +126,7 @@
       "source_status": "approved_record"
     },
     {
-      "file": "projektbudget_kostenstatus_q2_2026.csv",
+      "file": "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv",
       "project_id": "projekt_kompass",
       "source_status": "approved_record",
       "date": "2026-05-20"
@@ -142,7 +142,7 @@
       "source_status": "approved_record"
     },
     {
-      "file": "ressourcen_kapazitaetsmatrix_2026.csv",
+      "file": "ressourcen_kapazitaetsmatrix_2026_stand_2026-05-20.csv",
       "project_id": "projekt_kompass",
       "source_status": "approved_record",
       "date": "2026-05-20"

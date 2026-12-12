@@ -17,7 +17,7 @@ Vereinfachter Auszug aus dem PMO-Korpus für Übungen ohne Dokumentensuche. Maß
 | Budgetrahmen laut Projektauftrag | mittlerer sechsstelliger Bereich, keine exakte Zahl dokumentiert |
 | Kostenstatus Q2 2026 | Budget 120.000 €, Ist 36.000 €, Forecast 124.500 €, Abweichung 4.500 € (Status gelb) |
 
-Quellen: `projektauftrag_kompass.pdf` (Stand 03.03.2026), Kostenstatus aus `projektbudget_kostenstatus_q2_2026.csv` (Zeile GESAMT).
+Quellen: `projektauftrag_kompass.pdf` (Stand 03.03.2026), Kostenstatus aus `projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv` (Zeile GESAMT).
 
 ## Beteiligte
 

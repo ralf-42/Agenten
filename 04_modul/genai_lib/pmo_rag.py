@@ -136,9 +136,14 @@ def _load_corpus_files(files: list[Path], directory: Path) -> list[Document]:
 
     converter = MarkItDown()
     documents: list[Document] = []
-    # Übergang: Katalog nur noch für flach abgelegte Dateien, bis metadata.json entfernt ist
+    # Übergang: Der Katalog gilt nur für einen noch flach abgelegten Korpus. Hat der Korpus
+    # schon <project_id>/<source_status>/-Ordner, sind flache Dateien Altbestand (z. B. auf Drive)
+    # und fallen aus den Quellenfiltern, statt doppelt als freigegeben zu erscheinen.
     metadata_path = directory / "metadata.json"
-    metadata_by_file = load_corpus_metadata(str(metadata_path)) if metadata_path.is_file() else {}
+    strukturiert = any(len(path.relative_to(directory).parts) > 1 for path in files)
+    metadata_by_file = (
+        load_corpus_metadata(str(metadata_path)) if metadata_path.is_file() and not strukturiert else {}
+    )
     for file_path in files:
         try:
             result = converter.convert(str(file_path))
@@ -306,7 +311,7 @@ def build_or_update_pmo_database(
     die Collection. Eine Zeile meldet, welcher Fall eingetreten ist:
 
     - Erstaufbau: Die Collection war leer.
-    - Aktualisierung: Quelldateien, Katalog oder Chunk-Parameter haben sich geändert.
+    - Aktualisierung: Quelldateien, ihre Ablage oder Chunk-Parameter haben sich geändert.
     - Übersprungen: Der Bestand passt zu Quellen und Parametern.
 
     Mit ``force=True`` wird unabhängig vom Änderungsstand neu indexiert.
@@ -429,7 +434,11 @@ def compare_corpus_with_index(vectorstore: Chroma, directory_path: str) -> dict[
     im_ordner = {path.name for path in dateien}
     metadaten = vectorstore.get(include=["metadatas"])["metadatas"]
     im_index = {Path((meta or {}).get("source", "")).name for meta in metadaten} - {""}
-    katalog = load_corpus_metadata(str(directory / "metadata.json")) if (directory / "metadata.json").is_file() else {}
+    strukturiert = any(len(path.relative_to(directory).parts) > 1 for path in dateien)
+    katalog = (
+        load_corpus_metadata(str(directory / "metadata.json"))
+        if (directory / "metadata.json").is_file() and not strukturiert else {}
+    )
     aktuelle_metadaten = {}
     for path in dateien:
         erwartet, _ = derive_path_metadata(path.relative_to(directory))

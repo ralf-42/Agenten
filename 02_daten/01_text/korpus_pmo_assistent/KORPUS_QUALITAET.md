@@ -27,7 +27,7 @@ Der PMO-Korpus (Projekt Kompass) ist für die überarbeitete Kursversion geeigne
 | Meeting-Protokolle | `protokoll_kickoff_2026-03-03.pdf`, `protokoll_steuerkreis_2026-03-17.pdf`, `protokoll_steuerkreis_2026-03-31.pdf`, `protokoll_steuerkreis_2026-04-14.pdf`, `protokoll_steuerkreis_2026-04-28.pdf`, `protokoll_fachbereich_workshop_2026-05-05.pdf`, `protokoll_steuerkreis_2026-05-19.pdf` |
 | Entscheidungs- und Nachverfolgungs-Dokumente | `entscheidungsprotokoll_gesamt.pdf`, `follow_up_tracker.pdf` |
 | Vorlagen | `agenda_vorlage_steuerkreis.pdf` |
-| Planung und Controlling | `meilensteinplan_phasen_kompass.md`, `projektbudget_kostenstatus_q2_2026.csv`, `ressourcen_kapazitaetsmatrix_2026.csv` |
+| Planung und Controlling | `meilensteinplan_phasen_kompass.md`, `projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv`, `ressourcen_kapazitaetsmatrix_2026_stand_2026-05-20.csv` |
 | Roh- und Ergänzungsdokumente | `meeting_notizen_raw_2026-05-19.md`, `change_request_cr02_cloud_vektordatenbank.md` |
 | Lange PMO-Dokumente | `anforderungskatalog_pmo_assistent_v1.md`, `statusbericht_projekt_kompass_2026-05-20.md` |
 | Kontrollierte Distraktoren | `protokoll_fremdprojekt_nordstern_2026-05-14.md`, `entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md` |
@@ -52,10 +52,10 @@ Das gemeinsame Eval-Set `eval_pmo.json` enthält 77 Fälle. Die 48 regulären Fr
 | `follow_up_tracker.pdf` | q12, q29 |
 | `agenda_vorlage_steuerkreis.pdf` | q13, q30, e09 |
 | `meilensteinplan_phasen_kompass.md` | q38 |
-| `projektbudget_kostenstatus_q2_2026.csv` | q34 |
+| `projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv` | q34 |
 | `meeting_notizen_raw_2026-05-19.md` | q35 |
 | `change_request_cr02_cloud_vektordatenbank.md` | q36 |
-| `ressourcen_kapazitaetsmatrix_2026.csv` | q37 |
+| `ressourcen_kapazitaetsmatrix_2026_stand_2026-05-20.csv` | q37 |
 | `anforderungskatalog_pmo_assistent_v1.md` | q19, q39, q40, q42, q43 |
 | `statusbericht_projekt_kompass_2026-05-20.md` | q41 |
 | `protokoll_fremdprojekt_nordstern_2026-05-14.md` | e17, e19 |

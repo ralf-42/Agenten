@@ -503,7 +503,7 @@ pmo_rag
 ├── Laden:       load_pmo_documents (MarkItDown)
 ├── Chunking:    split_documents_into_chunks (Standard 1200/200 Zeichen, Wortgrenzen)
 ├── Datenbank:   build_or_update_pmo_database (Aufbau) · open_existing_pmo_database (nur öffnen)
-├── Metadaten:   load_corpus_metadata (Katalog) + korpus_metadaten (Ableitung)
+├── Metadaten:   korpus_metadaten (Ablageort + Ableitung aus dem Dokument)
 ├── Kontext:     format_retrieval_context
 └── Tabellen:    read_pmo_table_as_markdown
 ```
@@ -518,8 +518,7 @@ pmo_rag
 | `split_documents_into_chunks(documents, chunk_size, chunk_overlap)` | Chunking mit Zeichenlängen an Wortgrenzen (`RecursiveCharacterTextSplitter`); `chunk_index` und `chunk_version` in den Metadaten |
 | `read_pmo_table_as_markdown(area, directory_path)` | Liest Budget- und Ressourcentabellen als Markdown |
 | `compare_corpus_with_index(vectorstore, directory_path)` | Vergleicht Korpusdateien mit den indexierten Quellen |
-| `load_corpus_metadata(metadata_path=None)` | Lädt den Katalog `metadata.json`: Projekt und Freigabestatus (Datum nur ohne Datum im Dokument) |
-| `korpus_metadaten.build_document_metadata(filename, text, katalog_eintrag)` | Verbindet Katalogeintrag und abgeleitete Angaben: Datum aus dem Dokumentkopf, Dokumenttyp aus dem Dateinamen, erwähnte Entscheidungs- und Risiko-IDs aus dem Text |
+| `korpus_metadaten.build_document_metadata(filename, text, katalog_eintrag=None, relative_path=None)` | Verbindet Ablageort und abgeleitete Angaben: Projekt und Freigabestatus aus `<project_id>/<source_status>/`, Datum aus dem Dokumentkopf oder Dateinamen, Dokumenttyp aus dem Dateinamen, erwähnte Entscheidungs- und Risiko-IDs aus dem Text |
 | `format_retrieval_context(docs)` | Formatiert Treffer mit Quelle und Korpus-Metadaten |
 
 ### Typischer Ablauf im Notebook
@@ -580,7 +579,7 @@ gemischt werden.
 - **Typischer Fehler:** Google Drive ist nicht gemountet. Bei Drive-Pfaden brechen `build_or_update_pmo_database()` und `open_existing_pmo_database()` mit `RuntimeError` ab, statt einen leeren Index anzulegen.
 - **Typischer Fehler:** Ein Folgemodul läuft vor dem Aufbau. `open_existing_pmo_database()` meldet dann eine fehlende oder leere Collection und verweist auf die Zelle „PMO-Datenbank aufbauen“ in RAG Grundlagen.
 - **Typischer Fehler:** `force=True` am falschen Vectorstore. Der Aufruf löscht alle vorhandenen Einträge der Collection und baut sie neu auf.
-- **Metadaten:** Beim Indexieren landen Katalog- und abgeleitete Angaben in den Chunk-Metadaten. `load_corpus_metadata()` lädt `metadata.json` für `format_retrieval_context` zusätzlich von GitHub. Offline fehlen dort nur Katalogangaben zu Dokumenten, die nicht aus dem Index stammen; die Suche selbst funktioniert weiter. Nur erfolgreiche Abrufe werden zwischengespeichert, nach einem Netzfehler versucht die nächste Anfrage es erneut. Lokal hilft `metadata_path`.
+- **Metadaten:** Projekt und Freigabestatus kommen aus dem Ablageort `korpus_pmo_assistent/<project_id>/<source_status>/`, Datum, Dokumenttyp und IDs aus dem Dokument. Beim Indexieren landen sie in den Chunk-Metadaten; `format_retrieval_context` liest sie von dort. Dateien außerhalb dieser Ordnerstruktur meldet der Lader, sie fallen aus den Quellenfiltern.
 - **Chunking:** Chunks werden an Absätzen, Zeilenumbrüchen und Leerzeichen geschnitten, nicht mitten im Wort. Änderungen an `chunk_size` oder `chunk_overlap` lösen beim nächsten Indexaufruf automatisch einen Neuaufbau aus.
 - **Überlappung:** `chunk_overlap` greift nur, wenn ganze Zeilen oder Sätze hineinpassen. Bei kurzen Zeilen (zum Beispiel Tabellen in PDFs) fällt die tatsächliche Überlappung kleiner aus.
 - **Chunk-Kopfzeile:** Jeder Chunk beginnt mit `Dokument: <Dateiname>` (zum Beispiel `Dokument: risikoliste v1`), damit Embeddings den Dokumenttyp abbilden. `build_or_update_pmo_database` erkennt Collections mit älterem Chunking (ohne Kopfzeile oder `chunk_version`) und baut sie automatisch neu auf.

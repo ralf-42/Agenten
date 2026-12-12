@@ -284,7 +284,7 @@ agent_builder.add_conditional_edges(
 Der Beispielkorpus liegt im Repository unter `02_daten/01_text/korpus_pmo_assistent/`. Im Notebook kann er reproduzierbar geladen werden:
 
 ```python
-from genai_lib.github import copy_from_github
+from genai_lib.utilities import copy_from_github
 
 KORPUS_QUELLE = "ralf-42/Agenten/02_daten/01_text/korpus_pmo_assistent"
 KORPUS_MASKE = "*"
@@ -293,7 +293,7 @@ KORPUS_TARGET = "/content/files"
 copy_from_github(KORPUS_QUELLE, KORPUS_TARGET, mask=KORPUS_MASKE)
 ```
 
-Der zentrale Mehrformat-Lader `genai_lib.pmo_rag.load_pmo_documents` verarbeitet PDFs, Markdown/Text, CSV, XLSX, JSON, XML, HTML und Word-Dokumente. README, Qualitätsbeschreibung und Metadaten werden im PMO-Korpus als Verwaltungsdateien erkannt und nicht indexiert.
+Der zentrale Mehrformat-Lader `genai_lib.pmo_rag.load_pmo_documents` verarbeitet PDFs, Markdown/Text, CSV, XLSX, JSON, XML, HTML und Word-Dokumente. README und Qualitätsbeschreibung werden im PMO-Korpus als Verwaltungsdateien erkannt und nicht indexiert. Die Quelldateien liegen unter `<project_id>/<source_status>/`, etwa `projekt_kompass/approved_record/`; aus diesem Ablageort liest der Lader Projekt und Freigabestatus.
 
 Jedes Dokument braucht mindestens:
 

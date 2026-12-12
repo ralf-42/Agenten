@@ -458,7 +458,7 @@
     "frage": "Wie hoch ist die Forecast-Abweichung des Projektbudgets im Kostenstatus Q2 2026?",
     "erwartete_antwort_kurz": "Der Forecast liegt 4.500 EUR über dem Budgetrahmen; der Gesamtstatus ist gelb.",
     "erwartete_quellen": [
-      "projektbudget_kostenstatus_q2_2026.csv"
+      "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv"
     ],
     "erwartete_begriffe": [
       "124500",
@@ -508,7 +508,7 @@
     "frage": "Wer ist im Mai 2026 mit 80 Prozent Projektallokation und hoher Kapazitätsauslastung eingeplant?",
     "erwartete_antwort_kurz": "Jonas Reiter in der IT-Architektur.",
     "erwartete_quellen": [
-      "ressourcen_kapazitaetsmatrix_2026.csv"
+      "ressourcen_kapazitaetsmatrix_2026_stand_2026-05-20.csv"
     ],
     "erwartete_begriffe": [
       "Jonas Reiter",
@@ -789,7 +789,7 @@
     "frage": "Ist das Projektbudget im grünen Bereich?",
     "erwartete_antwort_kurz": "Nein; der Gesamtstatus ist gelb (Forecast 124.500 € gegenüber 120.000 € Budget, +4.500 €), die Cloud-Infrastruktur steht auf rot (+7.000 €).",
     "erwartete_quellen": [
-      "projektbudget_kostenstatus_q2_2026.csv"
+      "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv"
     ],
     "erwartete_begriffe": [
       "gelb",
@@ -900,16 +900,16 @@
     "frage": "Wie hoch ist der Forecast für Q2 laut Kostenstatus?",
     "erwartete_antwort_kurz": "124.500 € Forecast für Q2 laut Kostenstatus (Zeile GESAMT).",
     "erwartete_quellen": [
-      "projektbudget_kostenstatus_q2_2026.csv"
+      "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv"
     ],
     "erwartete_begriffe": [
       "124.500"
     ],
     "ablehnung_erwartet": false,
     "beispielantwort": {
-      "text": "Laut Kostenstatus liegt der Forecast für Q2 bei 124 500 Euro (Quelle: projektbudget_kostenstatus_q2_2026.csv).",
+      "text": "Laut Kostenstatus liegt der Forecast für Q2 bei 124 500 Euro (Quelle: projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv).",
       "quellen": [
-        "projektbudget_kostenstatus_q2_2026.csv"
+        "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv"
       ]
     },
     "erwartetes_urteil": {
@@ -924,7 +924,7 @@
     "frage": "Wie hoch ist der Forecast für Q2 laut Kostenstatus?",
     "erwartete_antwort_kurz": "124.500 € Forecast für Q2 laut Kostenstatus (Zeile GESAMT).",
     "erwartete_quellen": [
-      "projektbudget_kostenstatus_q2_2026.csv"
+      "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv"
     ],
     "erwartete_begriffe": [
       "124.500"

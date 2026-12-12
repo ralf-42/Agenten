@@ -34,7 +34,7 @@ Der PMO-Korpus (Projekt Kompass) ist für die überarbeitete Kursversion geeigne
 
 ## Ground-Truth-Abdeckung
 
-Das Eval-Set `eval_pmo.json` enthält 38 reguläre Fragen und deckt die fachlichen PMO-Quellen einschließlich der beiden langen Dokumente ab. Drei Fragen zum Anforderungskatalog zielen bewusst auf Informationen aus Anfang, Mittelteil und Schluss. `eval_pmo_edge.json` enthält 20 Fälle und prüft zusätzlich die Zuordnung zum richtigen Projekt sowie den Umgang mit einem nicht freigegebenen Entwurf. Die Fragetypen sind: negativ, out_of_scope, prompt_injection, konflikt, mehrdeutig, unsicherheit, versionierung, vergleich_mit_grenze und quellenautoritaet.
+Das gemeinsame Eval-Set `eval_pmo.json` enthält 60 Fälle. Die 38 regulären Fragen (`set: main`) decken die fachlichen PMO-Quellen einschließlich der beiden langen Dokumente ab. Drei Fragen zum Anforderungskatalog zielen bewusst auf Informationen aus Anfang, Mittelteil und Schluss. Die 22 Grenzfälle (`set: edge`) prüfen zusätzlich die Zuordnung zum richtigen Projekt sowie den Umgang mit einem nicht freigegebenen Entwurf. Ihre Fragetypen sind: negativ, out_of_scope, prompt_injection, konflikt, mehrdeutig, unsicherheit, versionierung, vergleich_mit_grenze, quellenautoritaet und evaluator_pruefung. Sieben Fälle tragen `ablehnung_erwartet`.
 
 | Datei | Abdeckung |
 |---|---|
@@ -65,7 +65,7 @@ Das Eval-Set `eval_pmo.json` enthält 38 reguläre Fragen und deckt die fachlich
 
 - In Tool Loop/RAG Grundlagen zuerst mit den Meeting-Protokollen (3-5 Dokumente) arbeiten, damit Chunking und Retrieval sichtbar bleiben.
 - In RAG Grundlagen den gesamten Korpus verwenden.
-- In RAG-Toolwahl/Agent Security Best Practices mit `eval_pmo.json` starten und Edge-Cases aus `eval_pmo_edge.json` erst danach hinzunehmen.
+- In RAG-Toolwahl/Agent Security Best Practices mit den Fällen `set: main` aus `eval_pmo.json` starten und die Grenzfälle (`set: edge`) erst danach hinzunehmen.
 - Der Konflikt zwischen D1 (17.03.) und D2 (14.04.) sowie die Versionierung von Risiko R2 eignen sich besonders gut, um zu zeigen, warum ein Agent nicht unkritisch die erste gefundene Quelle zitieren darf, sondern Datum und Aktualität prüfen muss.
 - Das zitierte Prompt-Injection-Beispiel in `protokoll_fachbereich_workshop_2026-05-05.pdf` eignet sich für Sessions, Checkpointing und Memory/RAG-Nachrecherche, um zu zeigen, dass zitierte Inhalte in Quelldokumenten nicht automatisch als Systemanweisung gelten dürfen.
 - Die ergänzten Markdown- und CSV-Dateien eignen sich für Mehrformat-Laden, Tabellenfragen, Statussynthese und die Überführung von Rohnotizen in strukturierte Ergebnisse.

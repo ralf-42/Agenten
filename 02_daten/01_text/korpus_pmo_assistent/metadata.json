@@ -49,15 +49,9 @@
   "eval_sets": [
     {
       "file": "../../05_sonstiges/eval_pmo.json",
-      "type": "regular",
-      "question_count": 38,
-      "note": "Enthält die regulären PMO-Fragen einschließlich der langen Anforderungs- und Statusdokumente."
-    },
-    {
-      "file": "../../05_sonstiges/eval_pmo_edge.json",
-      "type": "edge_cases",
-      "question_count": 20,
-      "note": "Dateiname wurde auf den PMO-Use-Case umgestellt."
+      "type": "combined",
+      "question_count": 60,
+      "note": "Gemeinsames Eval-Set: 38 reguläre Fragen (set: main) und 22 Grenz- und Evaluator-Prüffälle (set: edge)."
     }
   ],
   "documents": [

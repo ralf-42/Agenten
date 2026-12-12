@@ -79,14 +79,13 @@ Die beiden Distraktoren sind absichtlich enthalten. `project_id` und `source_sta
 
 ## Eval-Sets
 
-Die passenden Eval-Dateien liegen unter `02_daten/05_sonstiges/`:
+Das gemeinsame Eval-Set liegt unter `02_daten/05_sonstiges/`:
 
 | Datei | Rolle | Hinweis |
 |---|---|---|
-| `eval_pmo.json` | reguläre Fragen | Enthält Fragen zum PMO-Korpus. |
-| `eval_pmo_edge.json` | Edge Cases | Enthält Negativ-, Konflikt-, Mehrdeutigkeits-, Prompt-Injection- und Versionierungsfälle. |
+| `eval_pmo.json` | gemeinsames Eval-Set | 60 Fälle. `set: main` enthält die regulären Fragen zum PMO-Korpus, `set: edge` Negativ-, Konflikt-, Mehrdeutigkeits-, Prompt-Injection- und Versionierungsfälle sowie zwei Prüffälle für den Evaluator. |
 
-Die reguläre Eval enthält zusätzlich Fragen zu den langen PMO-Dokumenten. Das Edge-Set prüft, ob Fremdprojekt-Angaben und der nicht freigegebene Entwurf korrekt eingeordnet werden.
+Die regulären Fragen decken zusätzlich die langen PMO-Dokumente ab. Die Grenzfälle prüfen, ob Fremdprojekt-Angaben und der nicht freigegebene Entwurf korrekt eingeordnet werden. Fälle mit `ablehnung_erwartet` sollen abgelehnt werden; beide Ablehnungstexte gelten als korrekt.
 
 Die früheren `eval_research*`-Dateinamen wurden abgelöst; Notebooks und Dokumentation verweisen auf die neuen Dateien.
 

@@ -46,7 +46,7 @@ Diese Rollen stehen in `genai_lib.model_config.py`. Die Datei ist die technische
 | Frontier / maximale Qualität | `FRONTIER`                                | `openai:gpt-6.2-astra`                  | schwierigste Coding-, Judge- und Agenten-Aufgaben     |
 | Bildgenerierung              | `IMAGE_GENERATION`                        | `gpt-image-2.6-flare`                         | Bildgenerierung über die OpenAI Images API            |
 | Audio-Transkription          | `TRANSCRIPTION`                           | `gpt-transcribe`                      | Datei-Audiotranskription                              |
-| Audio-Transkription (Legacy) | `TRANSCRIPTION_SEGMENTS`                  | `whisper-1`                           | Segment-Zeitstempel; Migration bis 26.02.2027 nötig  |
+| Audio-Transkription (veraltet) | `TRANSCRIPTION_SEGMENTS`                | wie `TRANSCRIPTION`                   | nur noch für bestehende Importlisten; Zeitstempel entfallen |
 | Embeddings                   | `EMBEDDINGS`                              | `text-embedding-3-small`              | Retrieval, Chunk-Suche, Vektorindizes                 |
 
 GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration kann `use_responses_api=True` explizit gesetzt werden. Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.

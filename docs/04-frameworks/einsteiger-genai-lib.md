@@ -728,12 +728,12 @@ from genai_lib.model_config import BASELINE, WORKER, JUDGE, FRONTIER
 | `FRONTIER` | Schwierigste Coding-, Judge- und Agenten-Aufgaben |
 | `IMAGE_GENERATION` | Bildgenerierung |
 | `TRANSCRIPTION` | Datei-Audiotranskription |
-| `TRANSCRIPTION_SEGMENTS` | Legacy: Segment-Zeitstempel; Migration bis 26.02.2027 nötig |
+| `TRANSCRIPTION_SEGMENTS` | veraltet, gleich `TRANSCRIPTION`; bleibt nur für bestehende Importlisten |
 | `EMBEDDINGS` | Retrieval, Chunk-Suche, Vektorindizes |
 
 Welches Modell hinter einer Rolle steht, nennt [Modellauswahl]({{ '/03-entwicklung/modelle-zugang/modellauswahl.html' | relative_url }}).
 
-GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; für Segment-Zeitstempel ist eine gesonderte Migration nötig.
+GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Segment- und Wortzeitstempel werden im Kurs nicht mehr verwendet; `TRANSCRIPTION_SEGMENTS` zeigt deshalb auf dasselbe Modell wie `TRANSCRIPTION`.
 
 
 ### Verwendung

@@ -37,7 +37,7 @@ Rollen (Luna → Terra → Sol → Astra); die Modell-ID steht jeweils nur an de
     FRONTIER           — Frontier / maximale Qualität
     IMAGE_GENERATION   — Bildgenerierung
     TRANSCRIPTION      — Audio-Transkription
-    TRANSCRIPTION_SEGMENTS — Zeitstempel/Segmente
+    TRANSCRIPTION_SEGMENTS — veraltet, gleich TRANSCRIPTION (Zeitstempel entfallen)
     EMBEDDINGS         — Embeddings
 
 Hinweis: GPT-6-Reasoning-Modelle nicht pauschal mit temperature konfigurieren.
@@ -101,9 +101,10 @@ IMAGE_GENERATION = "gpt-image-2.6-flare"
 # Für normale Transkription aktueller und genauer als whisper-1.
 TRANSCRIPTION = "gpt-transcribe"
 
-# Legacy: Audio-Transkription mit Segmenten/Zeitstempeln.
-# whisper-1 ist bis 2027-02-26 abgekündigt; Zeitstempel brauchen eine Migration.
-TRANSCRIPTION_SEGMENTS = "whisper-1"
+# Veraltet: Segment- und Wortzeitstempel entfallen im Kurs (whisper-1 wird am 2027-02-26
+# abgeschaltet). Die Konstante bleibt nur, damit bestehende Importlisten und ältere
+# Notebook-Kopien weiter laufen, und zeigt auf dasselbe Modell wie TRANSCRIPTION.
+TRANSCRIPTION_SEGMENTS = TRANSCRIPTION
 
 # --- Embeddings ---
 

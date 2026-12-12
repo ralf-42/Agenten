@@ -236,6 +236,37 @@ def mprint(text=""):
         print(text)
 
 
+def check(condition, label: str, detail=None) -> bool:
+    """Zeigt das Ergebnis einer Prüfung als ✅/❌ an, ohne den Lauf abzubrechen.
+
+    Für Demonstrations- und Selbstprüfzellen, von deren Ergebnis keine spätere
+    Zelle abhängt. Wo ein Abbruch gewollt ist (abhängige oder teure
+    Folgeschritte, Eingabeprüfung in Funktionen), bleibt `assert`.
+
+    Parameter:
+    ----------
+    condition : Wahrheitswert der Prüfung
+    label : str
+        Beschreibung der Erwartung, z. B. "Manipulierter Verweis erkannt"
+    detail : optional
+        Zusatzinformation, die nur bei einer verletzten Erwartung erscheint
+
+    Rückgabe:
+    ---------
+    bool : Ergebnis der Prüfung, zum Sammeln für eine Sammelauswertung
+
+    Beispiel:
+    ---------
+    >>> results = [check(score >= 0.8, "Score mindestens 0.8", detail=score)]
+    >>> if not all(results):
+    ...     print("Mindestens eine Erwartung ist verletzt.")
+    """
+    passed = bool(condition)
+    suffix = "" if passed or detail is None else f" — {detail}"
+    print(("✅ " if passed else "❌ ") + label + suffix)
+    return passed
+
+
 def mermaid(code: str, width=None, height=None):
     """
     Rendert Mermaid-Diagramme clientseitig via Mermaid CDN im Browser.

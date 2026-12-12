@@ -52,7 +52,7 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from genai_lib.model_config import EMBEDDINGS
-from genai_lib.korpus_metadaten import build_document_metadata
+from genai_lib.korpus_metadaten import build_document_metadata, derive_path_metadata
 from genai_lib.utilities import mprint
 
 DEFAULT_COLLECTION_NAME = "pmo_korpus"
@@ -115,16 +115,17 @@ def load_pmo_documents(directory_path: str) -> list[Document]:
     Wissensquellen indexiert. Die Konvertierung erzeugt pro Datei ein
     LangChain-Document mit Dateiquelle und Dateityp als Metadaten.
 
-    Projekt und Freigabestatus stammen aus ``metadata.json``;
-    Datum, Dokumenttyp und erwähnte Entscheidungs- und Risiko-IDs werden aus dem
-    Dokument abgeleitet (``genai_lib.korpus_metadaten``). Fehlende oder abweichende
-    Katalogangaben werden als Warnung ausgegeben.
+    Projekt und Freigabestatus stammen aus dem Ablageort
+    ``<project_id>/<source_status>/``; Datum, Dokumenttyp und erwähnte
+    Entscheidungs- und Risiko-IDs werden aus dem Dokument abgeleitet
+    (``genai_lib.korpus_metadaten``). Dateien außerhalb dieser Ordnerstruktur
+    werden gemeldet und fallen aus den Quellenfiltern.
     """
     directory = Path(directory_path)
-    return _load_corpus_files(_corpus_files(directory), directory / "metadata.json")
+    return _load_corpus_files(_corpus_files(directory), directory)
 
 
-def _load_corpus_files(files: list[Path], metadata_path: Path) -> list[Document]:
+def _load_corpus_files(files: list[Path], directory: Path) -> list[Document]:
     try:
         from markitdown import MarkItDown
     except ImportError as exc:
@@ -135,6 +136,8 @@ def _load_corpus_files(files: list[Path], metadata_path: Path) -> list[Document]
 
     converter = MarkItDown()
     documents: list[Document] = []
+    # Übergang: Katalog nur noch für flach abgelegte Dateien, bis metadata.json entfernt ist
+    metadata_path = directory / "metadata.json"
     metadata_by_file = load_corpus_metadata(str(metadata_path)) if metadata_path.is_file() else {}
     for file_path in files:
         try:
@@ -144,7 +147,7 @@ def _load_corpus_files(files: list[Path], metadata_path: Path) -> list[Document]
                 mprint(f"  ⚠ {file_path.name} übersprungen (kein Text)")
                 continue
             abgeleitete_metadaten, warnungen = build_document_metadata(
-                file_path.name, text, metadata_by_file.get(file_path.name)
+                file_path.name, text, metadata_by_file.get(file_path.name), file_path.relative_to(directory)
             )
             for warnung in warnungen:
                 mprint(f"  ⚠ {warnung}")
@@ -264,7 +267,7 @@ def _index_pmo_corpus(
             mprint(f"Collection ist aktuell und vollständig ({count} Chunks).")
             return 0
 
-    documents = _load_corpus_files(files, directory / "metadata.json")
+    documents = _load_corpus_files(files, directory)
     loaded = {Path(document.metadata["source"]) for document in documents}
     missing = [str(path.relative_to(directory)) for path in files if path not in loaded]
     if missing:
@@ -418,15 +421,20 @@ def compare_corpus_with_index(vectorstore: Chroma, directory_path: str) -> dict[
     Gibt zurück: {"fehlt_im_index": [...], "veraltet_im_index": [...],
     "metadaten_veraltet": [...]}.
     "veraltet_im_index" enthält Quellen, die im Ordner nicht mehr existieren.
-    "metadaten_veraltet" nennt Quellen, deren skalare Metadaten im Index fehlen
-    oder vom lokalen metadata.json-Eintrag abweichen.
+    "metadaten_veraltet" nennt Quellen, deren Projekt oder Quellenstatus im Index
+    fehlt oder vom Ablageort abweicht (Übergang: bei flacher Ablage vom Katalog).
     """
-    im_ordner = {path.name for path in _corpus_files(Path(directory_path))}
+    directory = Path(directory_path)
+    dateien = _corpus_files(directory)
+    im_ordner = {path.name for path in dateien}
     metadaten = vectorstore.get(include=["metadatas"])["metadatas"]
     im_index = {Path((meta or {}).get("source", "")).name for meta in metadaten} - {""}
-    aktuelle_metadaten = load_corpus_metadata(str(Path(directory_path) / "metadata.json"))
-    # Nur Katalogfelder; abgeleitete Angaben stehen nicht im Katalog.
-    relevante_felder = ("project_id", "source_status", "date")
+    katalog = load_corpus_metadata(str(directory / "metadata.json")) if (directory / "metadata.json").is_file() else {}
+    aktuelle_metadaten = {}
+    for path in dateien:
+        erwartet, _ = derive_path_metadata(path.relative_to(directory))
+        aktuelle_metadaten[path.name] = erwartet or katalog.get(path.name, {})
+    relevante_felder = ("project_id", "source_status")
     metadaten_veraltet = set()
     for meta in metadaten:
         meta = meta or {}
@@ -454,12 +462,11 @@ def format_retrieval_context(docs: list[Document], max_chars: int | None = None)
     """Formatiert vollständige Chunks; optionale Kürzung wird nur bei tatsächlicher Kürzung markiert."""
     if max_chars is not None and max_chars <= 0:
         raise ValueError("max_chars muss positiv oder None sein.")
-    metadaten = load_corpus_metadata()
     teile = []
     for doc in docs:
-        quelle = doc.metadata.get("source", "?").split("/")[-1]
-        eintrag = {**metadaten.get(quelle, {}), **doc.metadata}
-        info = _format_document_metadata(eintrag)
+        quelle = doc.metadata.get("source", "?").replace("\\", "/").split("/")[-1]
+        # Projekt, Status, Datum und IDs stehen seit dem Indexieren in den Chunk-Metadaten.
+        info = _format_document_metadata(doc.metadata)
         content = doc.page_content.replace(chr(10), " ")
         truncated = max_chars is not None and len(content) > max_chars
         excerpt = content[:max_chars] if truncated else content
@@ -480,21 +487,20 @@ def read_pmo_table_as_markdown(area: str, directory_path: str | Path) -> str:
     korpus_dir = Path(directory_path)
     area_clean = area.strip().lower()
     if "budget" in area_clean or "kosten" in area_clean:
-        datei = korpus_dir / "projektbudget_kostenstatus_q2_2026.csv"
+        praefix = "projektbudget_kostenstatus_q2_2026"
     elif "ressource" in area_clean or "kapazit" in area_clean or "allokation" in area_clean:
-        datei = korpus_dir / "ressourcen_kapazitaetsmatrix_2026.csv"
+        praefix = "ressourcen_kapazitaetsmatrix_2026"
     else:
         return (
             f"Unbekannter Tabellenbereich '{area}'. "
             "Verfügbare Bereiche: 'budget' (Kostenstatus) und 'ressourcen' (Kapazitätsmatrix)."
         )
 
-    if not datei.exists():
-        kandidaten = list(korpus_dir.rglob(datei.name))
-        if kandidaten:
-            datei = kandidaten[0]
-        else:
-            return f"Tabelle {datei.name} nicht im Verzeichnis {directory_path} gefunden."
+    # Der Dateiname trägt seit dem Umzug den Stand (…_stand_JJJJ-MM-TT.csv); die jüngste Fassung gilt.
+    kandidaten = sorted(korpus_dir.rglob(f"{praefix}*.csv"), key=lambda pfad: pfad.name)
+    if not kandidaten:
+        return f"Tabelle {praefix}*.csv nicht im Verzeichnis {directory_path} gefunden."
+    datei = kandidaten[-1]
 
     try:
         with open(datei, mode="r", encoding="utf-8") as f:

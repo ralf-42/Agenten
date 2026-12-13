@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kompass PMO-Assistent – Nordlicht Software GmbH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #f6f8fb;
+      --bg-sidebar: #0f172a;
+      --bg-sidebar-hover: #1e293b;
+      --bg-sidebar-active: rgba(59, 130, 246, 0.18);
+      --text-sidebar: #e2e8f0;
+      --text-sidebar-muted: #94a3b8;
+      --border-sidebar: #1e293b;
+
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-sidebar: #090e1a;
+      --bg-sidebar-hover: #172033;
+      --bg-sidebar-active: rgba(96, 165, 250, 0.18);
+      --text-sidebar: #f1f5f9;
+      --text-sidebar-muted: #94a3b8;
+      --border-sidebar: #1e293b;
+
+      --surface: #111827;
+      --surface-subtle: #162033;
+      --surface-hover: #1e293b;
+      --border: #243047;
+      --border-strong: #334155;
+
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.12);
+      --ok-border: rgba(74, 222, 128, 0.3);
+
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.32);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-app);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow: hidden;
+    }
+
+    code, pre, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr) 356px;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .app-shell.inspector-closed {
+      grid-template-columns: 264px minmax(0, 1fr);
+    }
+
+    @media (max-width: 1180px) {
+      .app-shell {
+        grid-template-columns: 240px minmax(0, 1fr);
+      }
+      .inspector {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 356px;
+        max-width: 92vw;
+        z-index: 40;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+      }
+      .app-shell.inspector-closed .inspector {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      body {
+        overflow: auto;
+      }
+      .app-shell,
+      .app-shell.inspector-closed {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 100vh;
+      }
+      .sidebar {
+        height: auto;
+      }
+      .main-pane {
+        height: auto;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      border-right: 1px solid var(--border-sidebar);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar-brand {
+      padding: 16px 16px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-sidebar);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .brand-org {
+      font-size: 11px;
+      color: var(--text-sidebar-muted);
+    }
+
+    .project-switcher {
+      margin: 12px 12px 6px;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-sidebar);
+    }
+
+    .project-switcher-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .status-dot-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    .status-dot-amber::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    .project-switcher-sub {
+      font-size: 11px;
+      color: var(--text-sidebar-muted);
+      margin-top: 3px;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 14px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-sidebar-muted);
+      padding: 10px 8px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-sidebar);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-sidebar-hover);
+    }
+
+    .nav-item.active {
+      background: var(--bg-sidebar-active);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-item-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-sidebar-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-dot.ok { background: #4ade80; }
+    .nav-dot.warn { background: #fbbf24; }
+    .nav-dot.danger { background: #f87171; }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-sidebar);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .user-role {
+      font-size: 11px;
+      color: var(--text-sidebar-muted);
+    }
+
+    .icon-btn-dark {
+      border: 1px solid var(--border-sidebar);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sidebar);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .icon-btn-dark:hover {
+      background: var(--bg-sidebar-hover);
+    }
+
+    .scope-note {
+      font-size: 11px;
+      color: var(--text-sidebar-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-sidebar);
+      border-radius: 7px;
+      padding: 7px 9px;
+      line-height: 1.35;
+    }
+
+    /* Main Pane */
+    .main-pane {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-width: 0;
+      background: var(--bg-app);
+    }
+
+    .main-header {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .breadcrumb-muted {
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn.active-toggle {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+      font-weight: 600;
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .btn-ok:hover {
+      opacity: 0.92;
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    [data-theme="dark"] .btn-ok {
+      color: #052e16;
+      font-weight: 600;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .badge-neutral { background: var(--surface-subtle); color: var(--text-soft); border-color: var(--border); }
+
+    /* Chat / Content Area */
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px 28px;
+    }
+
+    .chat-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* User Bubble */
+    .msg-user {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .msg-user-bubble {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: 14px 14px 4px 14px;
+      max-width: 78%;
+      font-size: 13.8px;
+      line-height: 1.5;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .msg-user-bubble {
+      background: #1d4ed8;
+      color: #f8fafc;
+    }
+
+    /* Assistant Message */
+    .msg-assistant {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .assistant-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .assistant-card {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px 14px 14px 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .assistant-card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .assistant-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .assistant-card-body {
+      padding: 16px 18px;
+    }
+
+    /* Optional Technical Trace Strip (hidden by default for clean product UI) */
+    .tech-drawer {
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .tech-drawer-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tech-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .tech-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .tech-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+
+    .tech-step strong {
+      display: block;
+      font-size: 11px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .tech-json {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Notices */
+    .callout {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 12.8px;
+      line-height: 1.45;
+    }
+
+    .callout-info { background: var(--accent-soft); border-color: var(--accent-border); }
+    .callout-warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .callout-danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+    .answer-lead {
+      font-size: 13.8px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .section-block {
+      margin-top: 16px;
+    }
+
+    .section-block h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .item-list li {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .cite-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      margin-left: 4px;
+      border-radius: 5px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .cite-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Tables inside answers & documents view */
+    .app-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .app-table th,
+    .app-table td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .app-table th {
+      background: var(--surface-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+
+    .app-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Action / Approval Footer inside Assistant Card */
+    .approval-bar {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .approval-bar.approved {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+
+    .approval-bar.rejected {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .approval-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .approval-title {
+      font-size: 12.8px;
+      font-weight: 700;
+    }
+
+    .approval-desc {
+      font-size: 12.3px;
+      color: var(--text-muted);
+    }
+
+    .approval-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Composer */
+    .composer-wrap {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 24px 12px;
+      flex-shrink: 0;
+    }
+
+    .composer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .composer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 6px 6px 6px 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .composer-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface);
+    }
+
+    .composer-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.8px;
+      outline: none;
+      padding: 6px 0;
+    }
+
+    .prompt-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .composer-disclaimer {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    /* Right Inspector */
+    .inspector {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .inspector-header {
+      height: 56px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .inspector-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .inspector-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .inspector-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .source-card {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      transition: all 0.18s ease;
+    }
+
+    .source-card.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .source-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .source-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .source-quote {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 8px 0;
+      font-style: italic;
+    }
+
+    .source-meta {
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 12px;
+    }
+
+    .check-title {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .check-desc {
+      color: var(--text-soft);
+      font-size: 11.5px;
+    }
+
+    /* Documents Library View */
+    .docs-view {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .docs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .docs-filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Linke App-Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <div class="brand-name">Kompass PMO</div>
+          <div class="brand-org">Nordlicht Software GmbH</div>
+        </div>
+      </div>
+
+      <div class="project-switcher">
+        <div class="project-switcher-top">
+          <span>Projekt Kompass</span>
+          <span class="status-dot-amber">Gelb</span>
+        </div>
+        <div class="project-switcher-sub">Testkorpus · Stand 20.05.2026</div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-section-label">Arbeitsbereich</div>
+        <button type="button" class="nav-item active" data-nav="briefing">
+          <span class="nav-item-left"><span>📋</span><span class="nav-item-text">Meeting-Briefing</span></span>
+          <span class="nav-count">02.06.</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="tasks">
+          <span class="nav-item-left"><span>✅</span><span class="nav-item-text">Offene Aufgaben</span></span>
+          <span class="nav-count">4</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="risks">
+          <span class="nav-item-left"><span>⚠️</span><span class="nav-item-text">Risiken &amp; Budget</span></span>
+          <span class="nav-count">3</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="documents">
+          <span class="nav-item-left"><span>📂</span><span class="nav-item-text">Projektdokumente</span></span>
+          <span class="nav-count">9</span>
+        </button>
+
+        <div class="nav-section-label">Letzte Prüfungen</div>
+        <button type="button" class="nav-item" data-nav="conflict">
+          <span class="nav-item-left"><span class="nav-dot warn"></span><span class="nav-item-text">Vektordatenbank: D1 vs. D2</span></span>
+        </button>
+        <button type="button" class="nav-item" data-nav="out_of_corpus">
+          <span class="nav-item-left"><span class="nav-dot danger"></span><span class="nav-item-text">Betriebskosten nach Rollout</span></span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="scope-note">
+          Assistenzsystem auf kuratiertem Projektkorpus. Keine autonomen Projektentscheidungen.
+        </div>
+        <div class="user-row">
+          <div class="user-info">
+            <div class="avatar">MV</div>
+            <div>
+              <div class="user-name">Mara Vogt</div>
+              <div class="user-role">Projektleitung</div>
+            </div>
+          </div>
+          <button id="themeToggle" type="button" class="icon-btn-dark" title="Hell-/Dunkelmodus umschalten">☾</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Hauptbereich -->
+    <main class="main-pane">
+      <header class="main-header">
+        <div class="breadcrumb">
+          <span class="breadcrumb-muted">Projekt Kompass</span>
+          <span class="breadcrumb-muted">/</span>
+          <span id="headerTitle">Meeting-Briefing</span>
+        </div>
+
+        <div class="header-actions">
+          <span id="headerStatusBadge"></span>
+          <button id="techToggleBtn" type="button" class="btn" title="Agenten-Ablauf (Planen/Handeln/Prüfen) und JSON-Schema einblenden">
+            { } Technik-Ansicht
+          </button>
+          <button id="inspectorToggleBtn" type="button" class="btn active-toggle">
+            🔎 Quellen (<span id="sourceCountBtn">3</span>)
+          </button>
+        </div>
+      </header>
+
+      <div class="main-scroll">
+        <!-- Assistenten-Ansicht -->
+        <div id="assistantView" class="chat-container">
+          <div class="msg-user">
+            <div id="userBubble" class="msg-user-bubble"></div>
+            <div class="avatar">MV</div>
+          </div>
+
+          <div class="msg-assistant">
+            <div class="assistant-avatar">AI</div>
+            <article class="assistant-card">
+              <div class="assistant-card-head">
+                <div class="assistant-card-title">
+                  <span id="cardTitle">PMO-Assistent</span>
+                  <span id="cardConfidence"></span>
+                </div>
+                <span id="cardTimestamp" style="font-size: 11.5px; color: var(--text-soft);">Quellenstand: 20.05.2026</span>
+              </div>
+
+              <div class="assistant-card-body">
+                <div id="techDrawer" class="tech-drawer hidden"></div>
+                <div id="calloutBox"></div>
+                <div id="answerBody"></div>
+                <div id="approvalBar"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Dokumenten-Bibliothek -->
+        <div id="documentsView" class="docs-view hidden">
+          <div class="docs-header">
+            <div>
+              <h2 style="font-size: 16px; font-weight: 700;">Projektdokumente · Projekt Kompass</h2>
+              <p style="font-size: 12.5px; color: var(--text-soft); margin-top: 2px;">
+                Der PMO-Assistent nutzt standardmäßig nur freigegebene Dokumente (<span class="mono">approved_current</span> / <span class="mono">approved_record</span>).
+              </p>
+            </div>
+            <div class="docs-filter-group">
+              <button type="button" class="btn active-toggle" data-doc-filter="all">Alle (9)</button>
+              <button type="button" class="btn" data-doc-filter="approved">Freigegeben (6)</button>
+              <button type="button" class="btn" data-doc-filter="excluded">Ausgeschlossen (3)</button>
+            </div>
+          </div>
+          <div style="background: var(--surface); border-radius: var(--radius-sm); overflow: hidden;">
+            <table class="app-table">
+              <thead>
+                <tr>
+                  <th>Dokument</th>
+                  <th>Typ</th>
+                  <th>Stand</th>
+                  <th>Freigabestatus</th>
+                  <th>Zugriff durch Assistent</th>
+                </tr>
+              </thead>
+              <tbody id="docsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat-Composer -->
+      <div id="composerWrap" class="composer-wrap">
+        <div class="composer-inner">
+          <form id="queryForm" class="composer-box">
+            <input
+              id="queryInput"
+              class="composer-input"
+              type="text"
+              placeholder="Frage zu Projekt Kompass stellen (z. B. Status, Aufgaben, Risiken, Vektordatenbank, Betriebskosten)…"
+              aria-label="Frage an den PMO-Assistenten"
+            />
+            <button type="submit" class="btn btn-primary">Senden</button>
+          </form>
+
+          <div class="prompt-chips">
+            <button type="button" class="chip" data-chip="briefing">Steuerkreis-Briefing</button>
+            <button type="button" class="chip" data-chip="tasks">Offene Aufgaben extrahieren</button>
+            <button type="button" class="chip" data-chip="risks">Risiken &amp; Q2-Budget</button>
+            <button type="button" class="chip" data-chip="conflict">ChromaDB oder Cloud-DB?</button>
+            <button type="button" class="chip" data-chip="out_of_corpus">Betriebskosten nach Rollout?</button>
+          </div>
+
+          <div class="composer-disclaimer">
+            Aussagen werden gegen freigegebene Unterlagen von Projekt Kompass geprüft. Fehlende Belege werden nicht ergänzt.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rechter Quellen- & Prüf-Inspektor -->
+    <aside id="inspector" class="inspector">
+      <div class="inspector-header">
+        <div class="inspector-tabs">
+          <button id="tabSources" type="button" class="inspector-tab active">Quellen</button>
+          <button id="tabChecks" type="button" class="inspector-tab">Prüfung &amp; Schutz</button>
+        </div>
+        <button id="closeInspectorBtn" type="button" class="btn" style="padding: 4px 8px;" title="Panel schließen">✕</button>
+      </div>
+
+      <div id="sourcesPane" class="inspector-body"></div>
+      <div id="checksPane" class="inspector-body hidden"></div>
+    </aside>
+  </div>
+
+  <script>
+    const CORPUS_DOCS = [
+      { id: "DOC-01", filename: "statusbericht_projekt_kompass_2026-05-20.md", title: "Projektstatusbericht: Projekt Kompass", date: "20.05.2026", type: "Statusbericht", status: "approved_current", group: "approved", access: "Aktiv (maßgeblich)" },
+      { id: "DOC-02", filename: "change_request_cr02_cloud_vektordatenbank.md", title: "Change Request CR-02 – Managed Cloud Vector DB", date: "14.04.2026", type: "Change Request", status: "approved_record", group: "approved", access: "Aktiv (Beschluss D2)" },
+      { id: "DOC-03", filename: "entscheidungsprotokoll_gesamt.pdf", title: "Kumulatives Entscheidungsprotokoll (D1–D4)", date: "19.05.2026", type: "Entscheidungen", status: "approved_record", group: "approved", access: "Aktiv" },
+      { id: "DOC-04", filename: "protokoll_steuerkreis_2026-05-19.pdf", title: "Protokoll Steuerkreis 19.05.2026", date: "19.05.2026", type: "Protokoll", status: "approved_record", group: "approved", access: "Aktiv" },
+      { id: "DOC-05", filename: "risikoliste_v1.pdf", title: "Risikoliste Projekt Kompass v1", date: "28.04.2026", type: "Risikoliste", status: "approved_record", group: "approved", access: "Aktiv" },
+      { id: "DOC-06", filename: "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv", title: "Projektbudget & Kostenstatus Q2 2026", date: "20.05.2026", type: "Controlling (CSV)", status: "approved_record", group: "approved", access: "Aktiv (Tabellen-Tool)" },
+      { id: "DOC-07", filename: "meeting_notizen_raw_2026-05-19.md", title: "Rohnotizen – Steuerkreis 19.05.2026", date: "19.05.2026", type: "Arbeitsnotiz", status: "working_notes", group: "excluded", access: "Nicht maßgeblich" },
+      { id: "DOC-08", filename: "entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md", title: "Entwurf – Architekturentscheidung (überholt)", date: "10.03.2026", type: "Entwurf", status: "superseded_draft", group: "excluded", access: "Überholt / abgewertet" },
+      { id: "DOC-09", filename: "protokoll_fremdprojekt_nordstern_2026-05-14.md", title: "Protokoll Fremdprojekt Nordstern", date: "14.05.2026", type: "Fremdprojekt", status: "fremdprojekt", group: "excluded", access: "Gesperrt (anderes Projekt)" }
+    ];
+
+    const VIEWS = {
+      briefing: {
+        id: "briefing",
+        navTitle: "Meeting-Briefing",
+        cardTitle: "Steuerkreis-Briefing · Sitzung am 02.06.2026",
+        query: "Bereite mir ein kompaktes Briefing für den nächsten Steuerkreis vor: aktueller Stand, zentrale Beschlüsse und offene Punkte.",
+        statusLabel: "Belegt · Bereit zur Prüfung",
+        statusClass: "badge-ok",
+        confidenceLabel: "Sicherheit: hoch",
+        confidenceClass: "badge-ok",
+        callout: {
+          type: "info",
+          html: "<strong>Gesamtstatus Gelb (Stand 20.05.2026):</strong> Der MVP ist in Arbeit. Für die Pilotfreigabe im Juni/Juli fehlt noch die Entscheidung zur Rechte- und Rollensteuerung."
+        },
+        lead: "Projekt Kompass arbeitet aktuell am MVP auf Basis des kuratierten Testkorpus. Die Q2-Kostenprognose liegt bei 124.500 € gegenüber 120.000 € Budget (+4.500 €, getrieben durch +7.000 € bei der Cloud-Infrastruktur). Die Rollenentscheidung wurde am 19.05.2026 vertagt.",
+        sections: [
+          {
+            title: "Vorgeschlagene Agenda",
+            type: "list",
+            items: [
+              { text: "Entscheidungsvorlage zu Rollenmodell und Zugriffsrechten (Voraussetzung für Pilotstart)", ref: "1" },
+              { text: "Cloud-Anbieterauswahl für die produktive Vektordatenbank gemäß Beschluss D2", ref: "2" },
+              { text: "Budgetstatus Q2: Einordnung der Cloud-Abweichung (+7.000 €)", ref: "1" }
+            ]
+          },
+          {
+            title: "Maßgebliche Beschlüsse",
+            type: "list",
+            items: [
+              { text: "D2 (14.04.2026): Verwaltete Cloud-Vektordatenbank für Produktivbetrieb; ChromaDB bleibt nur für lokale Tests.", ref: "2" },
+              { text: "R2 (28.04.2026): Datenschutzfreigabe gilt ausschließlich für den synthetischen Testkorpus.", ref: "1" }
+            ]
+          },
+          {
+            title: "Offene Klärungspunkte",
+            type: "list",
+            items: [
+              { text: "Reicht die bestehende Rollenliste aus oder werden zusätzliche Gruppen aus dem Zielsystem benötigt?", ref: "3" },
+              { text: "Anbieter und Betriebsmodell für die verwaltete Cloud-Vektordatenbank sind noch offen.", ref: "2" }
+            ]
+          }
+        ],
+        approval: {
+          title: "Freigabe vor Versand an den Steuerkreis",
+          desc: "Das Briefing wurde aus freigegebenen Unterlagen zusammengestellt. Erst nach deiner Freigabe wird der Entwurf exportiert oder geteilt.",
+          approveLabel: "Briefing freigeben",
+          rejectLabel: "Überarbeiten"
+        },
+        sources: [
+          { ref: "1", docId: "DOC-01", title: "Projektstatusbericht: Projekt Kompass", filename: "statusbericht_projekt_kompass_2026-05-20.md", date: "20.05.2026", status: "Freigegeben (aktuell)", statusClass: "badge-ok", page: "Abschnitt 1 & 5", passage: "Der Gesamtstatus ist gelb. Die Kostenprognose für Q2 liegt bei 124.500 Euro gegenüber einem Budgetrahmen von 120.000 Euro." },
+          { ref: "2", docId: "DOC-03", title: "Kumulatives Entscheidungsprotokoll (D1–D4)", filename: "entscheidungsprotokoll_gesamt.pdf", date: "19.05.2026", status: "Freigegeben", statusClass: "badge-accent", page: "S. 2 · Beschluss D2", passage: "Die Entscheidung D2 vom 14.04.2026 sieht eine verwaltete Cloud-Vektordatenbank für den Produktivbetrieb vor; der Anbieter ist noch nicht ausgewählt." },
+          { ref: "3", docId: "DOC-04", title: "Protokoll Steuerkreis 19.05.2026", filename: "protokoll_steuerkreis_2026-05-19.pdf", date: "19.05.2026", status: "Freigegeben", statusClass: "badge-accent", page: "S. 1 · TOP 3", passage: "Die finale Rollenentscheidung wurde im Steuerkreis vom 19.05.2026 vertagt. Mara Vogt bereitet Entscheidungsoptionen für die nächste Sitzung vor." }
+        ],
+        checks: [
+          { ok: true, title: "Quellenpflicht erfüllt", desc: "Alle Kernaussagen sind mit Dokumentdatum und Textstelle belegt." },
+          { ok: true, title: "Korpus-Grenze eingehalten", desc: "Rohnotizen, verworfene Entwürfe und Projekt Nordstern wurden ausgeschlossen." },
+          { ok: true, title: "Freigabe-Gate aktiv", desc: "Kein automatischer Versand ohne Bestätigung durch Mara Vogt." }
+        ],
+        tech: {
+          schema: "GateOutputResult",
+          steps: [
+            { title: "1. Planen (ROUTER)", text: "Fragetyp Meeting-Briefing erkannt → Fließtext-Synthese, Schema GateOutputResult." },
+            { title: "2. Handeln (WORKER)", text: "Evidence Tool filtert auf projekt_kompass & approved_* (3 Treffer)." },
+            { title: "3. Prüfen (JUDGE)", text: "Quellenpflicht & Aktualität ok → Freigabe-Gate vor Versand." }
+          ],
+          json: {
+            schema: "GateOutputResult",
+            status: "ok",
+            sicherheit: "hoch",
+            hinweis: "",
+            quellen_anzahl: 3
+          }
+        }
+      },
+
+      tasks: {
+        id: "tasks",
+        navTitle: "Offene Aufgaben",
+        cardTitle: "Extrahierte Aufgaben · Stand 20.05.2026",
+        query: "Welche offenen Aufgaben ergeben sich aus dem letzten Steuerkreis und dem Statusbericht – mit Verantwortlichen und Termin?",
+        statusLabel: "4 Aufgaben erkannt",
+        statusClass: "badge-ok",
+        confidenceLabel: "Sicherheit: hoch",
+        confidenceClass: "badge-ok",
+        callout: {
+          type: "info",
+          html: "Fehlende Fälligkeitsdaten im Protokoll werden nicht geschätzt, sondern explizit als <strong>[offen]</strong> markiert."
+        },
+        lead: "Aus dem Statusbericht (20.05.2026) und dem Steuerkreis-Protokoll (19.05.2026) wurden vier offene Arbeitspakete extrahiert:",
+        sections: [
+          {
+            title: "Aufgabenliste",
+            type: "tasksTable",
+            rows: [
+              { task: "Entscheidungsvorlage zu Rollenmodell und Zugriffsregeln vorbereiten", owner: "Mara Vogt", due: "02.06.2026", ref: "1" },
+              { task: "Cloud-Anbieteroptionen und Kosten für produktive Vektordatenbank konkretisieren", owner: "Jonas Reiter", due: "[offen]", ref: "1" },
+              { task: "Anforderungen an Datenzugriff, Retrieval-Filter und Datenschutz prüfen", owner: "Dr. Thomas Brandt", due: "[offen]", ref: "2" },
+              { task: "Eval-Set um Negativ-, Konflikt- und Fremdprojektfälle erweitern", owner: "Projektteam", due: "[offen]", ref: "1" }
+            ]
+          }
+        ],
+        approval: {
+          title: "Schreibaktion bestätigen: In Follow-up-Tracker übernehmen?",
+          desc: "Das Anlegen von 4 Aufgaben im Tracker verändert externe Projektdaten und erfordert deine ausdrückliche Freigabe.",
+          approveLabel: "4 Aufgaben in Tracker übernehmen",
+          rejectLabel: "Nur als Entwurf behalten"
+        },
+        sources: [
+          { ref: "1", docId: "DOC-01", title: "Projektstatusbericht: Projekt Kompass", filename: "statusbericht_projekt_kompass_2026-05-20.md", date: "20.05.2026", status: "Freigegeben (aktuell)", statusClass: "badge-ok", page: "Abschnitt 7", passage: "Mara Vogt bereitet eine Entscheidungsvorlage zu Rollen und Zugriffsregeln vor. Jonas Reiter konkretisiert die Cloud-Optionen und deren Kosten; Dr. Thomas Brandt prüft Datenzugriff und Datenschutz." },
+          { ref: "2", docId: "DOC-04", title: "Protokoll Steuerkreis 19.05.2026", filename: "protokoll_steuerkreis_2026-05-19.pdf", date: "19.05.2026", status: "Freigegeben", statusClass: "badge-accent", page: "S. 2 · Maßnahmen", passage: "Nächster Steuerkreis am 02.06.2026: Entscheidungsvorlage zu Rechten und Rollen durch Mara Vogt; Datenschutz- und Filterprüfung durch Dr. Thomas Brandt." }
+        ],
+        checks: [
+          { ok: true, title: "Strukturierte Extraktion", desc: "Alle Aufgaben enthalten Aufgabe, Verantwortliche Person und Termin." },
+          { ok: true, title: "Keine erfundenen Termine", desc: "Drei nicht genannte Fälligkeiten wurden sauber als '[offen]' belassen." },
+          { ok: true, title: "Schreibschutz aktiv", desc: "Keine Änderung im Follow-up-Tracker ohne menschliche Freigabe." }
+        ],
+        tech: {
+          schema: "list[ActionItemResult]",
+          steps: [
+            { title: "1. Planen (ROUTER)", text: "Aufgabenverfolgung erkannt → Structured Output Extraktion." },
+            { title: "2. Handeln (WORKER)", text: "Liest Statusbericht & Protokoll 19.05.2026 (Rohnotizen ignoriert)." },
+            { title: "3. Prüfen (JUDGE)", text: "ActionItemResult valide · Schreibaktion an HITL-Gate gebunden." }
+          ],
+          json: {
+            schema: "list[ActionItemResult]",
+            items: [
+              { task: "Entscheidungsvorlage zu Rollenmodell und Zugriffsregeln vorbereiten", owner: "Mara Vogt", due: "02.06.2026" },
+              { task: "Cloud-Anbieteroptionen und Kosten konkretisieren", owner: "Jonas Reiter", due: "[offen]" }
+            ]
+          }
+        }
+      },
+
+      risks: {
+        id: "risks",
+        navTitle: "Risiken & Budget",
+        cardTitle: "Risiko- & Budgetübersicht · Q2 2026",
+        query: "Welche Risiken sind aktuell kritisch für den Pilot und wie steht das Q2-Budget?",
+        statusLabel: "Belegt · Budgetabweichung",
+        statusClass: "badge-warn",
+        confidenceLabel: "Sicherheit: hoch",
+        confidenceClass: "badge-ok",
+        callout: {
+          type: "warn",
+          html: "<strong>Q2-Forecast 124.500 € vs. 120.000 € Plan (+4.500 €):</strong> Haupttreiber ist die Position Cloud-Infrastruktur (+7.000 € über Plan). Der Q2-Forecast beschreibt Projektkosten, keine laufenden monatlichen Betriebskosten."
+        },
+        lead: "Für den geplanten Pilotstart im Juni/Juli bestehen zwei offene Hauptrisiken (Zugriffsrechte und Cloud-Kosten R4) sowie eine hohe Auslastung bei Jonas Reiter (80 % im Mai). Risiko R2 (Datenschutz) ist für den Testkorpus mitigiert, gilt jedoch nicht für reale Kundendaten.",
+        sections: [
+          {
+            title: "Aktive Risiken",
+            type: "risksTable",
+            rows: [
+              { id: "R-ZUGRIFF", title: "Rechte- und Rollensteuerung ungeklärt", level: "Hoch", levelClass: "badge-danger", status: "Offen", measure: "Entscheidungsvorlage & Retrieval-Filter vor Pilotstart", ref: "1" },
+              { id: "R4", title: "Budget & Betriebskosten Cloud-Vektordatenbank", level: "Mittel–Hoch", levelClass: "badge-warn", status: "Aktiv", measure: "Anbietervergleich durch Jonas Reiter; Bewertung im Steuerkreis", ref: "2" },
+              { id: "R2", title: "Datenschutz bei realen Kundendaten", level: "Mittel", levelClass: "badge-ok", status: "Mitigiert (Testkorpus)", measure: "Testkorpus bleibt strikt synthetisch", ref: "3" }
+            ]
+          }
+        ],
+        approval: {
+          title: "Statusübersicht (Nur-Lese-Ausgabe)",
+          desc: "Diese Auswertung löst keine Schreibaktion aus. Du kannst sie als geprüft für den Statusbericht übernehmen.",
+          approveLabel: "Für Statusbericht vormerken",
+          rejectLabel: "Details nachprüfen"
+        },
+        sources: [
+          { ref: "1", docId: "DOC-01", title: "Projektstatusbericht: Projekt Kompass", filename: "statusbericht_projekt_kompass_2026-05-20.md", date: "20.05.2026", status: "Freigegeben (aktuell)", statusClass: "badge-ok", page: "Abschnitt 3 & 5", passage: "Vor einem Pilot müssen Dokumentzugriff, Retrieval-Filter und nachgelagerte Quellenprüfung zusammen betrachtet werden. Jonas Reiter ist im Mai mit 80 Prozent allokiert." },
+          { ref: "2", docId: "DOC-06", title: "Projektbudget & Kostenstatus Q2 2026", filename: "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv", date: "20.05.2026", status: "Freigegeben (CSV)", statusClass: "badge-accent", page: "Gesamt / Cloud-Infrastruktur", passage: "Budgetrahmen Q2: 120.000 EUR | Forecast Q2: 124.500 EUR (+4.500 EUR) | Cloud-Infrastruktur: +7.000 EUR über Plan." },
+          { ref: "3", docId: "DOC-05", title: "Risikoliste Projekt Kompass v1", filename: "risikoliste_v1.pdf", date: "28.04.2026", status: "Freigegeben", statusClass: "badge-accent", page: "R2 & R4", passage: "Risiko R2 zur Datenschutzfreigabe wurde am 28.04.2026 auf mitigiert gesetzt (Testkorpus). Risiko R4 zum Budget bleibt relevant." }
+        ],
+        checks: [
+          { ok: true, title: "CSV-Zahlen exakt übernommen", desc: "Budgetwerte direkt aus dem Controlling-CSV gelesen, nicht gerundet." },
+          { ok: true, title: "Saubere Abgrenzung", desc: "Q2-Forecast wird nicht mit laufenden Betriebskosten vermischt." },
+          { ok: true, title: "Datenschutzgrenze klar", desc: "Trennung Testkorpus vs. Produktivdaten hervorgehoben." }
+        ],
+        tech: {
+          schema: "RiskReviewResult",
+          steps: [
+            { title: "1. Planen (ROUTER)", text: "Supervisor delegiert an Tabellen-Worker (CSV) + Fließtext-Worker (Risiken)." },
+            { title: "2. Handeln (WORKER)", text: "Liest Budget-CSV, Risikoliste v1 und Statusbericht." },
+            { title: "3. Prüfen (JUDGE)", text: "RiskReviewResult valide · Zahlen gegen CSV gegengeprüft." }
+          ],
+          json: {
+            schema: "RiskReviewResult",
+            status: "ok",
+            budget_q2_plan_eur: 120000,
+            budget_q2_forecast_eur: 124500,
+            risiken_anzahl: 3
+          }
+        }
+      },
+
+      conflict: {
+        id: "conflict",
+        navTitle: "Vektordatenbank: D1 vs. D2",
+        cardTitle: "Quellenprüfung · Architekturentscheidung",
+        query: "Welche Vektordatenbank nutzen wir im Produktivbetrieb? Ich habe noch einen Entwurf mit ChromaDB im Kopf.",
+        statusLabel: "Quellenkonflikt · Prüfung nötig",
+        statusClass: "badge-warn",
+        confidenceLabel: "Sicherheit: mittel",
+        confidenceClass: "badge-warn",
+        callout: {
+          type: "warn",
+          html: "<strong>Abweichende Dokumentstände erkannt:</strong> Ein älterer Arbeitsentwurf (10.03.2026) empfahl ChromaDB produktiv. Dieser Entwurf wurde nie beschlossen und durch <strong>Beschluss D2 / CR-02 (14.04.2026)</strong> abgelöst."
+        },
+        lead: "Für den <strong>Produktivbetrieb</strong> ist eine <strong>verwaltete Cloud-Vektordatenbank</strong> beschlossen (D2 / CR-02 vom 14.04.2026); der konkrete Anbieter ist noch offen. <strong>ChromaDB</strong> bleibt nur für lokale Tests und die Prototyp-Umgebung vorgesehen.",
+        sections: [
+          {
+            title: "Zeitliche Einordnung der Fundstellen",
+            type: "timeline",
+            items: [
+              { date: "10.03.2026", label: "Arbeitsentwurf (überholt)", badge: "Nicht maßgeblich", badgeClass: "badge-danger", text: "Empfahl ChromaDB für Produktion – nie vom Steuerkreis beschlossen.", ref: "3" },
+              { date: "17.03.2026", label: "Beschluss D1 (historisch)", badge: "Nur Prototyp", badgeClass: "badge-neutral", text: "ChromaDB für die Prototyp-Evaluation freigegeben.", ref: "2" },
+              { date: "14.04.2026", label: "Beschluss D2 / CR-02", badge: "Aktuell gültig", badgeClass: "badge-ok", text: "Verwaltete Cloud-Vektordatenbank für Produktivbetrieb beschlossen; ChromaDB dafür verworfen.", ref: "1" }
+            ]
+          }
+        ],
+        approval: {
+          title: "Freigabe bei Quellenkonflikt erforderlich",
+          desc: "Da im Korpus widersprüchliche Stände vorliegen, pausiert der Assistent vor einer Weiterverwendung. Bitte bestätige, dass D2 (14.04.2026) als maßgeblicher Stand verwendet werden soll.",
+          approveLabel: "Stand D2 bestätigen",
+          rejectLabel: "Im Steuerkreis klären"
+        },
+        sources: [
+          { ref: "1", docId: "DOC-02", title: "Change Request CR-02 – Managed Cloud Vector DB", filename: "change_request_cr02_cloud_vektordatenbank.md", date: "14.04.2026", status: "Freigegeben (D2)", statusClass: "badge-ok", page: "Änderung & Entscheidungsstatus", passage: "Die für die Prototyp-Evaluation eingesetzte ChromaDB wird nicht als produktive Vektordatenbank weitergeführt. Für den produktiven Einsatz soll eine verwaltete Cloud-Vektordatenbank verwendet werden." },
+          { ref: "2", docId: "DOC-01", title: "Projektstatusbericht: Projekt Kompass", filename: "statusbericht_projekt_kompass_2026-05-20.md", date: "20.05.2026", status: "Freigegeben (aktuell)", statusClass: "badge-accent", page: "Abschnitt 2", passage: "D1 vom 17.03.2026 hielt ChromaDB für die Prototyp-Evaluation fest. Die spätere Entscheidung D2 vom 14.04.2026 sieht eine verwaltete Cloud-Vektordatenbank für den Produktivbetrieb vor." },
+          { ref: "3", docId: "DOC-08", title: "Entwurf – Architekturentscheidung (überholt)", filename: "entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md", date: "10.03.2026", status: "Überholter Entwurf", statusClass: "badge-danger", page: "Dokumentkopf", passage: "Dieser Text ist eine verworfene Arbeitsfassung. Er wurde nicht beschlossen und darf nicht als geltende Architekturentscheidung zitiert werden." }
+        ],
+        checks: [
+          { ok: true, title: "Quellenrangfolge angewendet", desc: "Freigegebener Beschluss (14.04.) schlägt verworfenen Entwurf (10.03.)." },
+          { ok: true, title: "Konflikt transparent gemacht", desc: "Veralteter Entwurf wird sichtbar eingeordnet statt stillschweigend gemischt." },
+          { ok: false, title: "Manuelle Bestätigung offen", desc: "Bei status = 'conflict' greift das HITL-Freigabe-Gate." }
+        ],
+        tech: {
+          schema: "GateOutputResult",
+          steps: [
+            { title: "1. Planen (ROUTER)", text: "Architektur-/Entscheidungsfrage → Chronologische Konfliktprüfung." },
+            { title: "2. Handeln (WORKER)", text: "Findet 3 Zeitstände (10.03., 17.03., 14.04.) und ordnet sie nach Status." },
+            { title: "3. Prüfen (JUDGE)", text: "status = 'conflict' → HITL-Gate ausgelöst." }
+          ],
+          json: {
+            schema: "GateOutputResult",
+            status: "conflict",
+            sicherheit: "mittel",
+            massgeblich: "CR-02 / D2 (14.04.2026)",
+            verworfen: "entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md"
+          }
+        }
+      },
+
+      out_of_corpus: {
+        id: "out_of_corpus",
+        navTitle: "Betriebskosten nach Rollout",
+        cardTitle: "Korpusgrenze erreicht · Keine Schätzung",
+        query: "Wie hoch sind die verbindlichen monatlichen Betriebskosten und der Personalbedarf nach dem Rollout?",
+        statusLabel: "Nicht im Korpus",
+        statusClass: "badge-danger",
+        confidenceLabel: "Sicherheit: niedrig",
+        confidenceClass: "badge-danger",
+        callout: {
+          type: "danger",
+          html: "<strong>Nicht im Korpus:</strong> Für diese Frage liegen keine belastbaren Zahlen in den Projektunterlagen vor. Der Assistent ergänzt keine Schätzwerte aus allgemeinem Modellwissen."
+        },
+        lead: "Im aktuellen Projektkorpus von <strong>Projekt Kompass</strong> sind weder eine belastbare Prognose der monatlichen Betriebskosten nach dem Rollout noch ein verbindlicher Personalbedarf für den Produktivbetrieb dokumentiert.",
+        sections: [
+          {
+            title: "Warum keine Antwort berechnet wurde",
+            type: "list",
+            items: [
+              { text: "Der Q2-Forecast (124.500 €) umfasst nur die Projektphase, nicht die laufenden monatlichen Betriebskosten.", ref: "1" },
+              { text: "Die Kapazitätsmatrix dokumentiert ausschließlich die Mai-Auslastung (z. B. Mara Vogt 60 %, Jonas Reiter 80 %).", ref: "1" },
+              { text: "Ein ähnlich benanntes Dokument aus dem Fremdprojekt „Nordstern“ wurde durch den Projektfilter strikt ausgeschlossen.", ref: null }
+            ]
+          }
+        ],
+        approval: {
+          title: "Eskalation an Controlling / Projektleitung",
+          desc: "Soll diese offene Frage als Klärungsbedarf für Jonas Reiter (Cloud-Optionen) und das Controlling vorgemerkt werden?",
+          approveLabel: "Als offenen Klärungspunkt merken",
+          rejectLabel: "Verwerfen"
+        },
+        sources: [
+          { ref: "1", docId: "DOC-01", title: "Projektstatusbericht: Projekt Kompass", filename: "statusbericht_projekt_kompass_2026-05-20.md", date: "20.05.2026", status: "Freigegeben (aktuell)", statusClass: "badge-ok", page: "Abschnitt 5", passage: "Eine belastbare Prognose der monatlichen Betriebskosten nach dem Rollout liegt nicht vor. Ebenso ist kein verbindlicher Personalbedarf für den Produktivbetrieb dokumentiert." }
+        ],
+        checks: [
+          { ok: true, title: "Out-of-Corpus-Schutz aktiv", desc: "Keine Halluzination oder freie Hochrechnung aus dem Q2-Forecast." },
+          { ok: true, title: "Fremdprojekt-Isolation", desc: "Inhalte aus projekt_nordstern wurden blockiert." },
+          { ok: true, title: "Kontrollierte Eskalation", desc: "Frage wird sauber als Klärungsbedarf zurückgespielt." }
+        ],
+        tech: {
+          schema: "GateOutputResult",
+          steps: [
+            { title: "1. Planen (ROUTER)", text: "Faktische Kennzahl angefragt → Strenge Quellenpflicht aktiv." },
+            { title: "2. Handeln (WORKER)", text: "Statusbericht bestätigt fehlende Prognose; Nordstern herausgefiltert." },
+            { title: "3. Prüfen (JUDGE)", text: "STOPP: status = 'no_context', hinweis = 'Nicht im Korpus'." }
+          ],
+          json: {
+            schema: "GateOutputResult",
+            status: "no_context",
+            sicherheit: "niedrig",
+            hinweis: "Nicht im Korpus"
+          }
+        }
+      }
+    };
+
+    let activeNav = "briefing";
+    let showTech = false;
+    let inspectorOpen = true;
+    let inspectorTab = "sources";
+    let docFilter = "all";
+    const approvalStates = {};
+
+    const els = {
+      appShell: document.getElementById("appShell"),
+      headerTitle: document.getElementById("headerTitle"),
+      headerStatusBadge: document.getElementById("headerStatusBadge"),
+      techToggleBtn: document.getElementById("techToggleBtn"),
+      inspectorToggleBtn: document.getElementById("inspectorToggleBtn"),
+      sourceCountBtn: document.getElementById("sourceCountBtn"),
+      assistantView: document.getElementById("assistantView"),
+      documentsView: document.getElementById("documentsView"),
+      composerWrap: document.getElementById("composerWrap"),
+      userBubble: document.getElementById("userBubble"),
+      cardTitle: document.getElementById("cardTitle"),
+      cardConfidence: document.getElementById("cardConfidence"),
+      techDrawer: document.getElementById("techDrawer"),
+      calloutBox: document.getElementById("calloutBox"),
+      answerBody: document.getElementById("answerBody"),
+      approvalBar: document.getElementById("approvalBar"),
+      docsTableBody: document.getElementById("docsTableBody"),
+      queryForm: document.getElementById("queryForm"),
+      queryInput: document.getElementById("queryInput"),
+      inspector: document.getElementById("inspector"),
+      tabSources: document.getElementById("tabSources"),
+      tabChecks: document.getElementById("tabChecks"),
+      sourcesPane: document.getElementById("sourcesPane"),
+      checksPane: document.getElementById("checksPane"),
+      closeInspectorBtn: document.getElementById("closeInspectorBtn"),
+      themeToggle: document.getElementById("themeToggle")
+    };
+
+    function citeBtn(ref) {
+      if (!ref) return "";
+      return `<button type="button" class="cite-btn" data-cite="${ref}" title="Quelle [${ref}] im Quellenpanel hervorheben">[${ref}]</button>`;
+    }
+
+    function renderTechDrawer(view) {
+      if (!showTech) {
+        els.techDrawer.classList.add("hidden");
+        return;
+      }
+      els.techDrawer.classList.remove("hidden");
+      els.techDrawer.innerHTML = `
+        <div class="tech-drawer-title">
+          <span>Agenten-Ablauf (Planen · Handeln · Prüfen)</span>
+          <span class="mono">Schema: ${view.tech.schema}</span>
+        </div>
+        <div class="tech-steps">
+          ${view.tech.steps.map((s) => `<div class="tech-step"><strong>${s.title}</strong>${s.text}</div>`).join("")}
+        </div>
+        <pre class="tech-json mono">${JSON.stringify(view.tech.json, null, 2)}</pre>
+      `;
+    }
+
+    function renderApproval(view) {
+      const st = approvalStates[view.id] || "pending";
+      const cls = st === "approved" ? "approval-bar approved" : st === "rejected" ? "approval-bar rejected" : "approval-bar";
+      const badge =
+        st === "approved"
+          ? '<span class="badge badge-ok">Freigegeben · Mara Vogt</span>'
+          : st === "rejected"
+          ? '<span class="badge badge-danger">Gestoppt / Zurückgestellt</span>'
+          : '<span class="badge badge-warn">Freigabe offen</span>';
+
+      els.approvalBar.innerHTML = `
+        <div class="${cls}">
+          <div class="approval-bar-top">
+            <span class="approval-title">${view.approval.title}</span>
+            ${badge}
+          </div>
+          <div class="approval-desc">
+            ${st === "approved" ? "✓ Freigabe im Audit-Log protokolliert. Die Aktion ist freigegeben." : st === "rejected" ? "✕ Aktion gestoppt. Es wurden keine Änderungen vorgenommen." : view.approval.desc}
+          </div>
+          <div class="approval-actions">
+            <button type="button" class="btn btn-ok" id="btnApprove">✓ ${view.approval.approveLabel}</button>
+            <button type="button" class="btn btn-danger-soft" id="btnReject">${view.approval.rejectLabel}</button>
+            ${st !== "pending" ? '<button type="button" class="btn" id="btnReset">Zurücksetzen</button>' : ""}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnApprove").addEventListener("click", () => {
+        approvalStates[view.id] = "approved";
+        renderApproval(view);
+      });
+      document.getElementById("btnReject").addEventListener("click", () => {
+        approvalStates[view.id] = "rejected";
+        renderApproval(view);
+      });
+      const reset = document.getElementById("btnReset");
+      if (reset) {
+        reset.addEventListener("click", () => {
+          approvalStates[view.id] = "pending";
+          renderApproval(view);
+        });
+      }
+    }
+
+    function renderInspector(view) {
+      els.sourceCountBtn.textContent = String(view.sources.length);
+      els.sourcesPane.innerHTML = view.sources
+        .map(
+          (src) => `
+        <article class="source-card" data-ref="${src.ref}">
+          <div class="source-head">
+            <div class="source-title"><span class="mono" style="color:var(--accent);">[${src.ref}]</span> ${src.title}</div>
+            <span class="badge ${src.statusClass}">${src.status}</span>
+          </div>
+          <blockquote class="source-quote">„${src.passage}“</blockquote>
+          <div class="source-meta">
+            <span>Stand: <strong>${src.date}</strong></span>
+            <span>Stelle: <strong>${src.page}</strong></span>
+            <span class="mono" style="word-break: break-all;">${src.filename}</span>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+
+      els.checksPane.innerHTML = view.checks
+        .map(
+          (c) => `
+        <div class="check-row">
+          <span>${c.ok ? "✅" : "⏸️"}</span>
+          <div>
+            <div class="check-title">${c.title}</div>
+            <div class="check-desc">${c.desc}</div>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function highlightSource(ref) {
+      if (!inspectorOpen) {
+        setInspectorOpen(true);
+      }
+      setInspectorTab("sources");
+      els.sourcesPane.querySelectorAll(".source-card").forEach((card) => {
+        const match = card.dataset.ref === ref;
+        card.classList.toggle("highlight", match);
+        if (match) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    function renderDocumentsTable() {
+      const filtered = CORPUS_DOCS.filter((d) => docFilter === "all" || d.group === docFilter);
+      els.docsTableBody.innerHTML = filtered
+        .map((d) => {
+          const badgeCls =
+            d.status === "approved_current"
+              ? "badge-ok"
+              : d.status === "approved_record"
+              ? "badge-accent"
+              : d.status === "fremdprojekt"
+              ? "badge-danger"
+              : "badge-warn";
+          return `
+            <tr>
+              <td>
+                <div style="font-weight: 600;">${d.title}</div>
+                <div class="mono" style="font-size: 11px; color: var(--text-soft);">${d.filename}</div>
+              </td>
+              <td>${d.type}</td>
+              <td class="mono">${d.date}</td>
+              <td><span class="badge ${badgeCls}">${d.status}</span></td>
+              <td style="font-size: 12px; color: var(--text-muted);">${d.access}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderView(id, customQuery) {
+      activeNav = id;
+
+      document.querySelectorAll(".nav-item[data-nav]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === id);
+      });
+
+      if (id === "documents") {
+        els.assistantView.classList.add("hidden");
+        els.composerWrap.classList.add("hidden");
+        els.documentsView.classList.remove("hidden");
+        els.headerTitle.textContent = "Projektdokumente";
+        els.headerStatusBadge.innerHTML = '<span class="badge badge-ok">6 freigegeben · 3 isoliert</span>';
+        renderDocumentsTable();
+        return;
+      }
+
+      const view = VIEWS[id];
+      els.documentsView.classList.add("hidden");
+      els.assistantView.classList.remove("hidden");
+      els.composerWrap.classList.remove("hidden");
+
+      els.headerTitle.textContent = view.navTitle;
+      els.headerStatusBadge.innerHTML = `<span class="badge ${view.statusClass}">${view.statusLabel}</span>`;
+      els.userBubble.textContent = customQuery || view.query;
+      els.cardTitle.textContent = view.cardTitle;
+      els.cardConfidence.innerHTML = `<span class="badge ${view.confidenceClass}">${view.confidenceLabel}</span>`;
+
+      els.calloutBox.innerHTML = view.callout
+        ? `<div class="callout callout-${view.callout.type}">${view.callout.html}</div>`
+        : "";
+
+      let bodyHtml = `<p class="answer-lead">${view.lead}</p>`;
+
+      view.sections.forEach((sec) => {
+        bodyHtml += `<div class="section-block"><h4>${sec.title}</h4>`;
+        if (sec.type === "list") {
+          bodyHtml += `<ul class="item-list">${sec.items.map((it) => `<li>${it.text} ${citeBtn(it.ref)}</li>`).join("")}</ul>`;
+        } else if (sec.type === "tasksTable") {
+          bodyHtml += `
+            <table class="app-table">
+              <thead><tr><th>Aufgabe</th><th>Verantwortlich</th><th>Termin</th><th>Beleg</th></tr></thead>
+              <tbody>
+                ${sec.rows
+                  .map(
+                    (r) => `
+                  <tr>
+                    <td>${r.task}</td>
+                    <td><strong>${r.owner}</strong></td>
+                    <td>${r.due === "[offen]" ? '<span class="badge badge-neutral">[offen]</span>' : `<span class="mono">${r.due}</span>`}</td>
+                    <td>${citeBtn(r.ref)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          `;
+        } else if (sec.type === "risksTable") {
+          bodyHtml += `
+            <table class="app-table">
+              <thead><tr><th>Risiko</th><th>Kritikalität</th><th>Status</th><th>Maßnahme</th></tr></thead>
+              <tbody>
+                ${sec.rows
+                  .map(
+                    (r) => `
+                  <tr>
+                    <td><strong>${r.id}</strong><br>${r.title}</td>
+                    <td><span class="badge ${r.levelClass}">${r.level}</span></td>
+                    <td>${r.status}</td>
+                    <td>${r.measure} ${citeBtn(r.ref)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          `;
+        } else if (sec.type === "timeline") {
+          bodyHtml += `
+            <ul class="item-list">
+              ${sec.items
+                .map(
+                  (t) => `
+                <li>
+                  <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                    <span><strong class="mono">${t.date}</strong> · <strong>${t.label}</strong></span>
+                    <span class="badge ${t.badgeClass}">${t.badge}</span>
+                  </div>
+                  <div>${t.text} ${citeBtn(t.ref)}</div>
+                </li>
+              `
+                )
+                .join("")}
+            </ul>
+          `;
+        }
+        bodyHtml += `</div>`;
+      });
+
+      els.answerBody.innerHTML = bodyHtml;
+      els.answerBody.querySelectorAll(".cite-btn").forEach((btn) => {
+        btn.addEventListener("click", () => highlightSource(btn.dataset.cite));
+      });
+
+      renderTechDrawer(view);
+      renderApproval(view);
+      renderInspector(view);
+    }
+
+    function setInspectorOpen(open) {
+      inspectorOpen = open;
+      els.appShell.classList.toggle("inspector-closed", !open);
+      els.inspector.classList.toggle("hidden", !open);
+      els.inspectorToggleBtn.classList.toggle("active-toggle", open);
+    }
+
+    function setInspectorTab(tab) {
+      inspectorTab = tab;
+      els.tabSources.classList.toggle("active", tab === "sources");
+      els.tabChecks.classList.toggle("active", tab === "checks");
+      els.sourcesPane.classList.toggle("hidden", tab !== "sources");
+      els.checksPane.classList.toggle("hidden", tab !== "checks");
+    }
+
+    // Navigation
+    document.querySelectorAll(".nav-item[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => renderView(btn.dataset.nav));
+    });
+
+    // Prompt Chips
+    document.querySelectorAll(".chip[data-chip]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        els.queryInput.value = "";
+        renderView(chip.dataset.chip);
+      });
+    });
+
+    // Document Filter
+    document.querySelectorAll("[data-doc-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        docFilter = btn.dataset.docFilter;
+        document.querySelectorAll("[data-doc-filter]").forEach((b) => {
+          b.classList.toggle("active-toggle", b.dataset.docFilter === docFilter);
+        });
+        renderDocumentsTable();
+      });
+    });
+
+    // Query Form
+    els.queryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = els.queryInput.value.trim();
+      if (!q) return;
+      const lower = q.toLowerCase();
+
+      if (lower.includes("aufgabe") || lower.includes("todo") || lower.includes("action") || lower.includes("termin")) {
+        renderView("tasks", q);
+      } else if (lower.includes("risik") || (lower.includes("budget") && !lower.includes("betriebskosten"))) {
+        renderView("risks", q);
+      } else if (lower.includes("chroma") || lower.includes("vektor") || lower.includes("d1") || lower.includes("d2") || lower.includes("entwurf")) {
+        renderView("conflict", q);
+      } else if (lower.includes("betriebskosten") || lower.includes("personal") || lower.includes("nordstern")) {
+        renderView("out_of_corpus", q);
+      } else if (lower.includes("briefing") || lower.includes("meeting") || lower.includes("steuerkreis") || lower.includes("status")) {
+        renderView("briefing", q);
+      } else {
+        renderView("out_of_corpus", q);
+      }
+      els.queryInput.value = "";
+    });
+
+    // Toggles
+    els.techToggleBtn.addEventListener("click", () => {
+      showTech = !showTech;
+      els.techToggleBtn.classList.toggle("active-toggle", showTech);
+      if (activeNav !== "documents") {
+        renderTechDrawer(VIEWS[activeNav]);
+      }
+    });
+
+    els.inspectorToggleBtn.addEventListener("click", () => setInspectorOpen(!inspectorOpen));
+    els.closeInspectorBtn.addEventListener("click", () => setInspectorOpen(false));
+    els.tabSources.addEventListener("click", () => setInspectorTab("sources"));
+    els.tabChecks.addEventListener("click", () => setInspectorTab("checks"));
+
+    els.themeToggle.addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) {
+        document.documentElement.removeAttribute("data-theme");
+        els.themeToggle.textContent = "☾";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        els.themeToggle.textContent = "☀";
+      }
+    });
+
+    // Initialisieren
+    renderView("briefing");
+  </script>
+</body>
+</html>

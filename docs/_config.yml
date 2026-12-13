@@ -94,6 +94,8 @@ defaults:
 aux_links:
   "Agent Lab öffnen ↗":
     - "https://ralf-42.github.io/Agenten/visualisierungen/agent_patterns_lab/#docs"
+  "PMO-Mockup öffnen ↗":
+    - "https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/"
   "GitHub Repository":
     - "https://github.com/ralf-42/Agenten"
 

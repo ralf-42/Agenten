@@ -141,7 +141,7 @@ Für providerneutrale Architekturentscheidungen bleibt die Rollenlogik erhalten:
 | **Coding-Worker**                  | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Codestral wird am 31.12.2026 abgeschaltet; Large 4 übernimmt Coding |
 | **Embeddings**                     | `text-embedding-3-small` | `mistral-embed`                                      | `gemini-embedding-2`          | externer Provider nötig         | Anthropic bietet hier keinen direkten Standardersatz |
 
-Modellnamen: Stand Dezember 2026, geprüft am 05.12.2026 auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter.
+Modellnamen: Stand Dezember 2026, geprüft am 13.12.2026 auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter.
 
 > [!NOTE] Provider-Mapping ist Planung, keine automatische Migration<br>
 > Das Mapping ist funktionsorientiert, nicht benchmark-orientiert. Ein anderes Chat-Modell ersetzt nicht automatisch Embeddings, Logging, Kostenmodell oder API-spezifische Parameter. Chat-Modell und Embedding-Modell sind **zwei getrennte Entscheidungen** — ein Wechsel des einen zieht den anderen nicht nach sich.

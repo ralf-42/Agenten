@@ -88,8 +88,9 @@ WORKER_PREMIUM = "openai:gpt-6.2-sol"
 
 # --- Astra-Tier: maximale Qualität für die schwierigsten Aufgaben ---
 # Frontier — schwierige Coding-, Judge- und Agenten-Aufgaben.
+# gpt-6.3-astra seit 13.12.2026 (Nachfolger von gpt-6.2-astra); Ergebnisse im nächsten Lauf beobachten.
 # reasoning.effort="high" bis "max" bewusst einsetzen.
-FRONTIER = "openai:gpt-6.2-astra"
+FRONTIER = "openai:gpt-6.3-astra"
 
 # --- Multimodal / Medien-Endpunkte ---
 

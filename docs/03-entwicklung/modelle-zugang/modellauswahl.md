@@ -43,7 +43,7 @@ Diese Rollen stehen in `genai_lib.model_config.py`. Die Datei ist die technische
 | Judge / starker Reasoner     | `JUDGE`                                   | `openai:gpt-6.2-sol`                  | Bewertung, Evaluation, Supervisor, Compliance         |
 | Planner                      | `PLANNER`                                 | `openai:gpt-6.2-sol`                  | Aufgabenzerlegung, Schrittplanung, Agentic RAG        |
 | Hochwertiger Worker          | `WORKER_PREMIUM`                          | `openai:gpt-6.2-sol`                  | komplexe Synthese, finale Reports                     |
-| Frontier / maximale Qualität | `FRONTIER`                                | `openai:gpt-6.2-astra`                  | schwierigste Coding-, Judge- und Agenten-Aufgaben     |
+| Frontier / maximale Qualität | `FRONTIER`                                | `openai:gpt-6.3-astra`                  | schwierigste Coding-, Judge- und Agenten-Aufgaben     |
 | Bildgenerierung              | `IMAGE_GENERATION`                        | `gpt-image-2.6-flare`                         | Bildgenerierung über die OpenAI Images API            |
 | Audio-Transkription          | `TRANSCRIPTION`                           | `gpt-transcribe`                      | Datei-Audiotranskription                              |
 | Audio-Transkription (veraltet) | `TRANSCRIPTION_SEGMENTS`                | wie `TRANSCRIPTION`                   | nur noch für bestehende Importlisten; Zeitstempel entfallen |
@@ -137,7 +137,7 @@ Für providerneutrale Architekturentscheidungen bleibt die Rollenlogik erhalten:
 | **Judge / starker Reasoner**       | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | für Supervisor, Security, Bewertung                                 |
 | **Worker / Synthese**              | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Standard-Worker: starke Ausgabe, kostensensitiv                     |
 | **Worker / Synthese (hochwertig)** | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | hohe Qualität: komplexe RAG, finale Reports                         |
-| **Frontier / maximale Qualität**   | `gpt-6.2-astra`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-fable-5-2`                | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
+| **Frontier / maximale Qualität**   | `gpt-6.3-astra`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-fable-5-2`                | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
 | **Coding-Worker**                  | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Codestral wird am 31.12.2026 abgeschaltet; Large 4 übernimmt Coding |
 | **Embeddings**                     | `text-embedding-3-small` | `mistral-embed`                                      | `gemini-embedding-2`          | externer Provider nötig         | Anthropic bietet hier keinen direkten Standardersatz |
 

@@ -540,7 +540,7 @@ budget = read_pmo_table_as_markdown("budget", directory_path="/content/files")
 retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 ```
 
-**PMO-Assistent: Referenzimplementierung** ruft die Tabellenfunktion direkt auf. **RAG-Toolwahl** definiert im Notebook ein Suchtool, das den Retriever und die Antwort-Chain verwendet.
+**Multi-Tool Agents**, **Supervisor Pattern** und das Abschlusskapitel von **Parallel recherchieren und Entwürfe überarbeiten** rufen die Tabellenfunktion direkt auf. **RAG-Toolwahl** definiert im Notebook ein Suchtool, das den Retriever und die Antwort-Chain verwendet.
 
 Der RAG-Ablauf bleibt in drei Schritte getrennt:
 
@@ -791,7 +791,7 @@ Die Module stehen unter der MIT-Lizenz und können frei für eigene Projekte ver
 
 ### Gemeinsames PMO-Chunking
 
-Die Standardwerte sind `DEFAULT_CHUNK_SIZE = 1200` und `DEFAULT_CHUNK_OVERLAP = 200` (Zeichen). Der Aufbau der gemeinsamen PMO-Datenbank in RAG Grundlagen und die PMO-Referenzimplementierung verwenden diese zentralen Werte; RAG Grundlagen zeigt das Chunking vorher zusätzlich in einer eigenen lokalen Lern-Collection. Alte Collections werden über eine Signatur aus Quellpfaden, Dateiinhalten, Katalog, Chunk-Konfiguration und Embedding-Modell erkannt und beim nächsten Indexaufruf neu aufgebaut. Jeder Chunk speichert die erwartete Gesamtzahl. Ein abgebrochener Aufbau wird beim nächsten Indexaufruf wiederholt. Der Anforderungskatalog mit Prüffallvorgaben wird nicht indexiert; bekannte Kursanhänge werden aus den abgeleiteten Dokumenten entfernt. Originaldateien bleiben erhalten.
+Die Standardwerte sind `DEFAULT_CHUNK_SIZE = 1200` und `DEFAULT_CHUNK_OVERLAP = 200` (Zeichen). Der Aufbau der gemeinsamen PMO-Datenbank in RAG Grundlagen verwendet diese zentralen Werte, die Folgemodule öffnen dieselbe Collection; RAG Grundlagen zeigt das Chunking vorher zusätzlich in einer eigenen lokalen Lern-Collection. Alte Collections werden über eine Signatur aus Quellpfaden, Dateiinhalten, Katalog, Chunk-Konfiguration und Embedding-Modell erkannt und beim nächsten Indexaufruf neu aufgebaut. Jeder Chunk speichert die erwartete Gesamtzahl. Ein abgebrochener Aufbau wird beim nächsten Indexaufruf wiederholt. Der Anforderungskatalog mit Prüffallvorgaben wird nicht indexiert; bekannte Kursanhänge werden aus den abgeleiteten Dokumenten entfernt. Originaldateien bleiben erhalten.
 
 `format_retrieval_context(docs, max_chars=None)` übernimmt vollständige Chunks. Ein optionales Zeichenlimit wird nur bei tatsächlicher Kürzung markiert. Größere Chunks sind ein begründeter Startwert für den PMO-Korpus, kein universell optimaler Wert. Die Qualität ist mit positiven, negativen und zeitabhängigen Korpusfragen zu prüfen.
 

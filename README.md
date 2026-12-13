@@ -204,7 +204,7 @@ Am Ende steht ein eigener **PMO-Assistent** als Capstone-Variante. Der Bauplan b
 - Human-in-the-Loop für kritische Ausgaben einsetzen
 - optional Supervisor- und Worker-Rollen ergänzen
 
-Wie diese Bausteine zusammenspielen, zeigt die [PMO-Referenzimplementierung in M40](./01_notebook/M40_PMO_Assistent_Referenzimplementierung.ipynb).
+Wie diese Bausteine zusammenspielen, zeigt das Abschlusskapitel „PMO-Assistent v1.0 im Zusammenspiel“ in [M18](./01_notebook/M18_Reflection_Parallel_Hierarchy.ipynb).
 
 ## 📖 Dokumentation
 

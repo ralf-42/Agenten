@@ -169,7 +169,7 @@ Vier Prüfschritte, die der Kurs durchgängig auseinanderhält. Sie bauen aufein
 | **Automatische Bewertung** | erwartete Quelldateien, Begriffe, erkennbare Evidenzgrenze, Regressionen gegen einen festen Testsatz | fachliche Richtigkeit |
 | **Menschliche Freigabe** | fachliche Tragfähigkeit und die Entscheidung über die Weitergabe | nichts automatisch; sie dokumentiert eine Entscheidung und ersetzt keinen Quellenbeleg |
 
-**Im Kurs:** strukturierte Ausgaben, die Nachbesserungsschleife im bedingten Routing, Quellen- und Formgate im Supervisor, Evaluationsgrundlagen und wiederholbare Tests, Human-in-the-Loop, der Compliance-Skill vor der Weitergabe sowie die Referenzimplementierung, in der alle vier Schritte zusammen vorliegen.
+**Im Kurs:** strukturierte Ausgaben, die Nachbesserungsschleife im bedingten Routing, Quellen- und Formgate im Supervisor, Evaluationsgrundlagen und wiederholbare Tests, Human-in-the-Loop, der Compliance-Skill vor der Weitergabe sowie das Abschlusskapitel „PMO-Assistent v1.0 im Zusammenspiel“ in *Parallel recherchieren und Entwürfe überarbeiten*, in dem Quellenprüfung und menschliche Freigabe in einem Graphen zusammenlaufen.
 
 ### Betrieb und Nachweis
 
@@ -227,7 +227,7 @@ Nicht jeder Baustein gehört in genau einen Verantwortungsbereich. Das ist eine 
 - Ein **Skill** bündelt Anweisungen, Referenzen und Skripte und berührt damit Steuerung, Wissen und Fähigkeiten gleichzeitig. Genau das macht ihn als wiederverwendbaren Arbeitsstandard brauchbar.
 - Ein **Server hinter einer Protokollschnittstelle** ist aus Sicht des Agenten ein Werkzeug. Als eigener Prozess ist er zugleich eine Systemgrenze mit eigenen Berechtigungen und eigener Prüfung.
 - **Strukturierte Ausgaben** legen Felder für die Steuerung fest und sind gleichzeitig der erste Schritt der Kontrollkette.
-- Die **Referenzimplementierung** des PMO-Assistenten ist das einzige Kursnotebook, in dem alle vier Verantwortungsbereiche und beide Querschnitte zusammen vorliegen. Sie prüft die Landkarte an einem Artefakt.
+- Der **PMO-Assistent v1.0** im Abschlusskapitel von *Parallel recherchieren und Entwürfe überarbeiten* verbindet Kontext und Wissen, Fähigkeiten und Aktionen, Steuerung und Ablauf sowie die Kontrollkette in einem Graphen. Er prüft die Landkarte an einem Artefakt.
 
 Wenn ein Baustein mehrere Verantwortungsbereiche verbindet, wird seine Aufgabe je Bereich getrennt betrachtet: Welchen Beitrag leistet er dort, und wer prüft das Ergebnis?
 
@@ -239,32 +239,30 @@ Jedes Kursnotebook trägt die Einordnung im Kopf, in einer eigenen Zeile über d
 
 | Badge | Bedeutung | Verlinkt auf |
 |---|---|---|
-| **Kurspfad** | Grundlagen, Aufbau, Vertiefung, Referenz oder Hilfsnotebook | Kursüberblick mit der Pfadtabelle |
+| **Kurspfad** | Grundlagen, Aufbau, Vertiefung oder Hilfsnotebook | Kursüberblick mit der Pfadtabelle |
 | **Systemarchitektur** | der Verantwortungsbereich, den das Notebook bearbeitet | diese Seite |
 | **Querschnitt** | Kontrollkette oder Betrieb und Nachweis | diese Seite, Abschnitt zu den Querschnitten |
 | **Agent Lab** | das passende Register im Agent Lab | das Lab, mit vorgewähltem Register |
 
-Drei Besonderheiten sind beabsichtigt:
+Zwei Besonderheiten sind beabsichtigt:
 
 - **Badges für zwei Verantwortungsbereiche** tragen die Notebooks, die bewusst über eine Grenze arbeiten: Sessions und Gedächtnis trennen Laufzeit-Zustand von fachlichem Wissen, und der dokumentengestützte Agent stellt den Korpus bereit und entscheidet zugleich über die Werkzeugwahl.
-- **Die Referenzimplementierung** trägt statt einer Kennfarbe ein neutrales Badge, weil in ihr alle vier Verantwortungsbereiche zusammenkommen. Ihr Kurspfad-Badge lautet „Referenz": Sie gehört zu keinem der drei Kurspfade, sondern führt sie zusammen.
 - **Vier Notebooks haben kein Agent-Lab-Badge** — Werkzeuge als Python-Funktionen, Prompt Engineering, die Gradio-Oberfläche und die Protokollschnittstelle. Für diese Themen hat das Lab kein Register. Ein Badge, das im falschen Register landet, wäre schlechter als keines.
 
 Das Register **Agenten-Architekturen** hat im Lab keinen eigenen Anker; es wird über ein Muster angesprochen. Die Badges nutzen deshalb das jeweils passende Muster, wählen damit das Register und zusätzlich die zum Notebook gehörende Architektur vor.
 
 ### Farben der Kurspfad-Badges
 
-Der Kurspfad folgt den Markern der Notebook-README: grün für die Grundlagen, blau für Aufbau, violett für Vertiefung. Zwei Werte liegen außerhalb des Lernpfads und sind deshalb neutral beziehungsweise eigenständig gehalten:
+Der Kurspfad folgt den Markern der Notebook-README: grün für die Grundlagen, blau für Aufbau, violett für Vertiefung. Ein Wert liegt außerhalb des Lernpfads und ist deshalb eigenständig gehalten:
 
 | Badge | Wert | Farbe |
 |---|---|---|
 | <img src="https://img.shields.io/badge/Kurspfad-Grundlagen-15803d" alt="Kurspfad: Grundlagen"> | Grundlagen | `#15803d` Grün |
 | <img src="https://img.shields.io/badge/Kurspfad-Aufbau-1e40af" alt="Kurspfad: Aufbau"> | Aufbau | `#1e40af` Tiefblau |
 | <img src="https://img.shields.io/badge/Kurspfad-Vertiefung-7e22ce" alt="Kurspfad: Vertiefung"> | Vertiefung | `#7e22ce` Violett |
-| <img src="https://img.shields.io/badge/Kurspfad-Referenz-1e293b" alt="Kurspfad: Referenz"> | Referenz | `#1e293b` Anthrazit |
 | <img src="https://img.shields.io/badge/Kurspfad-Hilfsnotebook-92400e" alt="Kurspfad: Hilfsnotebook"> | Hilfsnotebook | `#92400e` Amber-Braun |
 
-Die Werte „Referenz" und „Hilfsnotebook" bezeichnen keine Stufe des Lernpfads: Die Referenzimplementierung führt die drei Stufen zusammen, die beiden Hilfsnotebooks für Zugänge und Trace-Bereinigung stehen daneben.
+Der Wert „Hilfsnotebook" bezeichnet keine Stufe des Lernpfads: Die beiden Hilfsnotebooks für Zugänge und Trace-Bereinigung stehen neben den drei Stufen.
 
 ### Farben der Agent-Lab-Badges
 

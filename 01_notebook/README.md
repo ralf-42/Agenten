@@ -2,7 +2,7 @@
 
 ## Modulstruktur
 
-Dieses Verzeichnis enthält aktuell **31 reguläre Kursmodule**: M01–M27 und M50–M53. Dazu kommen eine Referenzimplementierung und zwei Hilfsnotebooks.
+Dieses Verzeichnis enthält aktuell **31 reguläre Kursmodule**: M01–M27 und M50–M53. Dazu kommen zwei Hilfsnotebooks.
 
 Der Kursweg gliedert sich in Grundlagen/Grundlagen (M01–M18), Aufbau (M19–M23 und M27) und Vertiefung (M24–M26 sowie M50–M53). Die Datei-IDs M50–M53 kennzeichnen eine optionale Vertiefungsreihe und setzen die Nummerierung M01–M27 nicht fort.
 
@@ -111,9 +111,8 @@ Diese Dateien ergänzen den Kursweg und zählen nicht zu den regulären Modulen.
 |---|---|
 | `M90_API_Keys_einrichten_und_testen.ipynb` | Secrets in Colab anlegen und OpenAI-, Hugging-Face- und LangSmith-Zugang testen |
 | `M91_LangSmith_Project_loeschen.ipynb` | Hilfsnotebook zum Löschen eines LangSmith-Projekts |
-| `M40_PMO_Assistent_Referenzimplementierung.ipynb` | Referenzimplementierung des PMO-Assistenten |
 
 
-**Version:** 3.2    
-**Stand:** Oktober 2026    
+**Version:** 3.3    
+**Stand:** Dezember 2026    
 **Kursplan-Referenz:** v5.0    

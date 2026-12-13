@@ -146,7 +146,7 @@ Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative
 | *Querschnitt* **Kontrollkette** — Schema, Gate, Bewertung, menschliche Freigabe | M04, M09, M13, M15, M17 | M20, M21, M24, M26, M53 |
 | *Querschnitt* **Betrieb und Nachweis** — Tracing, Kosten, Eval, Regression | M13, ab M02 in jedem Agentenlauf | M21, M22, M27 |
 
-Module erscheinen bewusst mehrfach: Die beiden Querschnitte greifen in mehrere Verantwortungsbereiche gleichzeitig, M12 verbindet Wissensabruf und Werkzeugwahl, M14 trennt Laufzeit-Zustand von fachlichem Gedächtnis, und Skills (M26, M51–M52) verbinden mehrere Verantwortungsbereiche. Die Referenzimplementierung M40 führt alle vier Verantwortungsbereiche und beide Querschnitte zusammen; die Hilfsnotebooks M90 und M91 unterstützen Einrichtung und Projektpflege außerhalb der regulären Kursmodule.
+Module erscheinen bewusst mehrfach: Die beiden Querschnitte greifen in mehrere Verantwortungsbereiche gleichzeitig, M12 verbindet Wissensabruf und Werkzeugwahl, M14 trennt Laufzeit-Zustand von fachlichem Gedächtnis, und Skills (M26, M51–M52) verbinden mehrere Verantwortungsbereiche. Das Abschlusskapitel von M18 („PMO-Assistent v1.0 im Zusammenspiel“) führt die Bausteine des Grundlagenpfads zusammen; die Hilfsnotebooks M90 und M91 unterstützen Einrichtung und Projektpflege außerhalb der regulären Kursmodule.
 
 
 ## Vorbereitung
@@ -230,6 +230,6 @@ Statt der gestellten Aufgaben lässt sich bei Bedarf auch eine **eigene** Proble
 
 ---
 
-**Version:** 1.3<br>
-**Stand:** November 2026<br>
+**Version:** 1.4<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

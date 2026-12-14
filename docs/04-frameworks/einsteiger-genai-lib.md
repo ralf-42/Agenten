@@ -644,10 +644,10 @@ Das Paket `genai_lib.pmo_assistent` enthält die Teile des PMO-Assistenten, die 
 | Untermodul | Inhalt | Zusatzpakete |
 |---|---|---|
 | `tools` | Hilfsfunktionen `days_until_appointment`, `format_task`, `report_risk_status`, `find_project_source` | keine; ohne übergebene Daten wird der Steckbrief über `load_project_facts` geladen |
-| `evidence` | Zitatprüfung `validate_evidence`, Ablehnungstexte `rejection_text`, `NO_CORPUS`, `NO_EVIDENCE` | keine |
+| `evidence` | Zitatprüfung `check_citations`, Ablehnungsantwort `build_rejection_answer` mit den Texten `NO_CORPUS` und `NO_EVIDENCE` | keine |
 | `schemas` | Pydantic-Modelle `CitationResult`, `EvidenceResult`, `DecisionResult`, `RiskResult`, `ActionItemResult`, `RequestTypeResult`, `QualityResult`, `PMOBriefingResult` | `pydantic` |
 | `state` | TypedDict-Hierarchie von `PMOCoreState` bis `PMOFullState` | keine |
-| `report` | `render_briefing` (Markdown-Darstellung), `export_briefing` (Export nur nach Freigabe) | keine |
+| `report` | `render_briefing` (Markdown-Darstellung), `export_approved_briefing` (Export nur nach Freigabe) | keine |
 
 ### tools – Hilfsfunktionen und das Importmuster `pmo_helpers`
 
@@ -685,13 +685,13 @@ Das Muster hat drei Gründe:
 
 ### evidence – Zitatprüfung
 
-`validate_evidence(result, documents)` prüft, ob jedes Zitat eines Befunds wörtlich in einer abgerufenen Quelle steht, und liefert `{'valid': bool, 'reason': str, 'checked': list[dict]}`. Die fachliche Schlussfolgerung bleibt Modellarbeit; geprüft wird nur, ob Quelle und Zitat belegbar sind. `rejection_text(reason)` macht aus einem Ablehnungsgrund den Antworttext: `NO_CORPUS` („Nicht im Korpus.“), wenn keine Dokumente abgerufen wurden, sonst `NO_EVIDENCE`.
+`check_citations(result, documents)` prüft, ob jedes Zitat eines Befunds wörtlich in einer abgerufenen Quelle steht, und liefert `{'valid': bool, 'reason': str, 'checked': list[dict]}`. Die fachliche Schlussfolgerung bleibt Modellarbeit; geprüft wird nur, ob Quelle und Zitat belegbar sind. `build_rejection_answer(reason)` macht aus einem Ablehnungsgrund den Antworttext: `NO_CORPUS` („Nicht im Korpus.“), wenn keine Dokumente abgerufen wurden, sonst `NO_EVIDENCE`.
 
 ```python
-from genai_lib.pmo_assistent.evidence import validate_evidence, rejection_text
+from genai_lib.pmo_assistent.evidence import check_citations, build_rejection_answer
 
-check = validate_evidence(result, documents)
-finding = result.finding if check['valid'] else rejection_text(check['reason'])
+check = check_citations(result, documents)
+finding = result.finding if check['valid'] else build_rejection_answer(check['reason'])
 ```
 
 `NO_EVIDENCE` heißt nur, dass die abgerufenen Quellen nicht reichen, nicht, dass die Information im Korpus fehlt.
@@ -714,7 +714,7 @@ Jede Stufe erbt die Felder der vorigen und wird in dem Notebook eingeführt, das
 
 ### report – Briefing darstellen und exportieren
 
-`render_briefing(briefing)` stellt ein Briefing (`PMOBriefingResult.model_dump()`) als Markdown dar; fehlende Werte erscheinen als `[offen]`. `export_briefing(briefing, approval_status=..., approval_reason='', query='')` schreibt es als Markdown-Datei nach `EXPORT_VERZEICHNIS` (`/content/drive/MyDrive/Agenten/pmo_assistent/berichte`). Ohne `approval_status='approved'` bricht der Export mit `PermissionError` ab; ein nicht eingebundenes Google Drive führt zu `RuntimeError`.
+`render_briefing(briefing)` stellt ein Briefing (`PMOBriefingResult.model_dump()`) als Markdown dar; fehlende Werte erscheinen als `[offen]`. `export_approved_briefing(briefing, approval_status=..., approval_reason='', query='')` schreibt es als Markdown-Datei nach `EXPORT_VERZEICHNIS` (`/content/drive/MyDrive/Agenten/pmo_assistent/berichte`). Ohne `approval_status='approved'` bricht der Export mit `PermissionError` ab; ein nicht eingebundenes Google Drive führt zu `RuntimeError`.
 
 ### Grenzen und typische Fehler
 

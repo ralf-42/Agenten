@@ -142,7 +142,7 @@ def _load_corpus_files(files: list[Path], directory: Path) -> list[Document]:
     metadata_path = directory / "metadata.json"
     strukturiert = any(len(path.relative_to(directory).parts) > 1 for path in files)
     metadata_by_file = (
-        load_corpus_metadata(str(metadata_path)) if metadata_path.is_file() and not strukturiert else {}
+        load_document_catalog(str(metadata_path)) if metadata_path.is_file() and not strukturiert else {}
     )
     for file_path in files:
         try:
@@ -365,7 +365,7 @@ def open_existing_pmo_database(
 _KORPUS_METADATA_CACHE: dict[str | None, dict[str, dict]] = {}
 
 
-def load_corpus_metadata(metadata_path: str | None = None) -> dict[str, dict]:
+def load_document_catalog(metadata_path: str | None = None) -> dict[str, dict]:
     """Lädt den Dokumentkatalog des Korpus als Dict {dateiname: eintrag}.
 
     Der Katalog enthält Projekt und Freigabestatus; ein Datum nur
@@ -436,7 +436,7 @@ def compare_corpus_with_index(vectorstore: Chroma, directory_path: str) -> dict[
     im_index = {Path((meta or {}).get("source", "")).name for meta in metadaten} - {""}
     strukturiert = any(len(path.relative_to(directory).parts) > 1 for path in dateien)
     katalog = (
-        load_corpus_metadata(str(directory / "metadata.json"))
+        load_document_catalog(str(directory / "metadata.json"))
         if (directory / "metadata.json").is_file() and not strukturiert else {}
     )
     aktuelle_metadaten = {}

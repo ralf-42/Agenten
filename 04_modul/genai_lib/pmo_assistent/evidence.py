@@ -5,7 +5,7 @@ Prüft, ob jedes Zitat eines Befunds wörtlich in einer abgerufenen Quelle steht
 Die fachliche Schlussfolgerung bleibt Modellarbeit; geprüft wird nur, ob Quelle
 und Zitat belegbar sind.
 
-Rückgabe von validate_evidence():
+Rückgabe von check_citations():
     {'valid': bool, 'reason': str, 'checked': list[dict]}
 
     reason                         Bedeutung
@@ -19,7 +19,7 @@ Rückgabe von validate_evidence():
     checked enthält die geprüften Belege ({'source', 'quote'}) und ist bei einer
     Ablehnung leer.
 
-Ablehnungstexte (rejection_text):
+Ablehnungstexte (build_rejection_answer):
     no_hits          -> NO_CORPUS   ('Nicht im Korpus.')
     übrige Gründe    -> NO_EVIDENCE ('Keine ausreichend belegte Antwort in den abgerufenen Quellen.')
 
@@ -32,10 +32,10 @@ citations mit source und quote; jedes Dokument braucht page_content und
 metadata['source'].
 
 Import im Notebook:
-    from genai_lib.pmo_assistent.evidence import validate_evidence, rejection_text
+    from genai_lib.pmo_assistent.evidence import check_citations, build_rejection_answer
 
-    check = validate_evidence(result, documents)
-    finding = result.finding if check['valid'] else rejection_text(check['reason'])
+    check = check_citations(result, documents)
+    finding = result.finding if check['valid'] else build_rejection_answer(check['reason'])
 '''
 
 NO_CORPUS = 'Nicht im Korpus.'
@@ -53,19 +53,19 @@ REASONS = (
 _REJECTION_TEXTS = {NO_CORPUS.casefold(), NO_EVIDENCE.casefold()}
 
 
-def normalize_text(text) -> str:
+def normalize_whitespace(text) -> str:
     '''Vereinheitlicht Leerraum, damit Zeilenumbrüche den Zitatvergleich nicht stören.'''
     return ' '.join(str(text or '').split())
 
 
-def source_name(source) -> str:
+def source_filename(source) -> str:
     '''Liefert den Dateinamen ohne Pfad aus einem Pfad oder aus metadata['source'] eines Dokuments.'''
     if hasattr(source, 'metadata'):
         source = source.metadata.get('source', '')
     return str(source or '').strip().replace('\\', '/').rsplit('/', 1)[-1]
 
 
-def rejection_text(reason: str) -> str:
+def build_rejection_answer(reason: str) -> str:
     '''Liefert den Ablehnungstext zu einem Prüfgrund; validated und unbekannte Gründe sind ein Fehler.'''
     if reason == 'no_hits':
         return NO_CORPUS
@@ -74,12 +74,12 @@ def rejection_text(reason: str) -> str:
     raise ValueError(f'Kein Ablehnungsgrund: {reason!r}')
 
 
-def is_rejection_text(text) -> bool:
+def is_rejection_answer(text) -> bool:
     '''Erkennt, ob ein Text einer der beiden Ablehnungstexte ist.'''
-    return normalize_text(text).casefold() in _REJECTION_TEXTS
+    return normalize_whitespace(text).casefold() in _REJECTION_TEXTS
 
 
-def validate_evidence(result, documents) -> dict:
+def check_citations(result, documents) -> dict:
     '''Zitatprüfung: gibt einen Befund nur frei, wenn jede Quelle abgerufen wurde und jedes Zitat wörtlich darin steht.'''
     documents = list(documents or [])
     finding = getattr(result, 'finding', None)
@@ -93,21 +93,21 @@ def validate_evidence(result, documents) -> dict:
 
     if not documents:
         return rejected('no_hits')
-    if not getattr(result, 'supported', False) or is_rejection_text(finding):
+    if not getattr(result, 'supported', False) or is_rejection_answer(finding):
         return rejected('model_unsupported')
-    if not normalize_text(finding) or not citations:
+    if not normalize_whitespace(finding) or not citations:
         return rejected('missing_finding_or_citations')
 
     # Jede Quelle muss abgerufen sein und jedes Zitat wörtlich darin stehen
     checked = []
     for citation in citations:
-        source = source_name(getattr(citation, 'source', ''))
-        quote = normalize_text(getattr(citation, 'quote', ''))
+        source = source_filename(getattr(citation, 'source', ''))
+        quote = normalize_whitespace(getattr(citation, 'quote', ''))
         matches = [doc for doc in documents
-                   if source not in ('', '?') and source_name(doc) == source]
+                   if source not in ('', '?') and source_filename(doc) == source]
         if not matches:
             return rejected('unknown_source')
-        if not quote or not any(quote in normalize_text(doc.page_content) for doc in matches):
+        if not quote or not any(quote in normalize_whitespace(doc.page_content) for doc in matches):
             return rejected('quote_not_found')
         checked.append({'source': source, 'quote': citation.quote})
     return {'valid': True, 'reason': 'validated', 'checked': checked}

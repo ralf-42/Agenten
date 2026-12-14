@@ -139,9 +139,14 @@ flowchart LR
 ### Ausführen
 
 ```python
-from langchain_core.messages import HumanMessage
+from langchain_core.prompts import ChatPromptTemplate
 
-initial_state = {"messages": [HumanMessage(content="Was ist LangGraph?")], "step": 0}
+
+request_prompt = ChatPromptTemplate([
+    ('user', 'Was ist LangGraph?'),
+])
+messages = request_prompt.format_messages()
+initial_state = {"messages": messages, "step": 0}
 result = briefing_agent.invoke(initial_state)
 result
 ```
@@ -429,8 +434,14 @@ result1 = briefing_agent.invoke(initial_state, config)
 Später:
 
 ```python
+from langchain_core.prompts import ChatPromptTemplate
+
+request_prompt = ChatPromptTemplate([
+    ('user', 'Fahre mit der nächsten Frage fort.'),
+])
+messages = request_prompt.format_messages()
 new_input = {
-    "messages": [HumanMessage(content="Fahre mit der nächsten Frage fort.")],
+    "messages": messages,
     "step": 0,
 }
 result2 = briefing_agent.invoke(new_input, config)

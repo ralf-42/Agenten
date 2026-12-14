@@ -575,7 +575,7 @@ node_return = {
       {
         badge: 'agent_node (Sprachmodell aufrufen)',
         cls: 'badge-purple',
-        text: '<code>agent_node(state)</code> schickt <code>state["messages"]</code> an das LLM. Über <code>.bind_tools(tools)</code> weiß das LLM, dass es bei Bedarf das Werkzeug <code>check_project_document</code> anfordern darf.'
+        text: '<code>agent_node(state)</code> schickt <code>state["messages"]</code> an das LLM. Über <code>.bind_tools(tools)</code> weiß das LLM, dass es bei Bedarf das Werkzeug <code>find_project_source</code> anfordern darf.'
       },
       {
         badge: 'tool_node (Werkzeug ausführen)',
@@ -592,12 +592,12 @@ node_return = {
       { t: '' },
       { t: '<span class="cm"># ① Normale Python-Funktion mit @tool als Werkzeug markieren</span>', c: 'hl-teal' },
       { t: '@<span class="fn">tool</span>', c: 'hl-teal' },
-      { t: '<span class="kw">def</span> <span class="fn">check_project_document</span>(topic: str) -> str:', c: 'hl-teal' },
+      { t: '<span class="kw">def</span> <span class="fn">find_project_source</span>(topic: str) -> str:', c: 'hl-teal' },
       { t: '    <span class="st">"""Prüft, ob zu einem Thema ein Projektdokument vorliegt, und nennt die Fundstelle."""</span>', c: 'hl-teal' },
       { t: '    <span class="kw">return</span> <span class="fn">f</span><span class="st">"Fundstelle zu {topic}: risikoliste_v1.pdf, protokoll_steuerkreis.pdf"</span>', c: 'hl-teal' },
       { t: '' },
       { t: '<span class="cm"># ② Sprachmodell initialisieren und Werkzeug bekannt machen</span>', c: 'hl-purple' },
-      { t: 'tools = [check_project_document]', c: 'hl-purple' },
+      { t: 'tools = [find_project_source]', c: 'hl-purple' },
       { t: 'llm_with_tools = <span class="fn">init_chat_model</span>(BASELINE).<span class="fn">bind_tools</span>(tools)', c: 'hl-purple' },
       { t: '' },
       { t: '<span class="cm"># ③ Node 1: Nimmt state entgegen und gibt geänderte Felder als dict zurück</span>', c: 'hl-purple' },
@@ -730,11 +730,11 @@ checkpoint_store[<span class="sv">"pmo_session_1"</span>] = {
       { t: '    step: int' },
       { t: '' },
       { t: '@<span class="fn">tool</span>', id: 'c-tool' },
-      { t: '<span class="kw">def</span> <span class="fn">check_project_document</span>(topic: str) -> str:', id: 'c-tool2' },
+      { t: '<span class="kw">def</span> <span class="fn">find_project_source</span>(topic: str) -> str:', id: 'c-tool2' },
       { t: '    <span class="st">"""Prüft, ob zu einem Thema ein Projektdokument vorliegt, und nennt die Fundstelle."""</span>' },
       { t: '    <span class="kw">return</span> <span class="fn">f</span><span class="st">"Fundstelle zu {topic}: risikoliste_v1.pdf, protokoll_steuerkreis.pdf"</span>', id: 'c-tool3' },
       { t: '' },
-      { t: 'tools = [check_project_document]' },
+      { t: 'tools = [find_project_source]' },
       { t: 'llm_with_tools = <span class="fn">init_chat_model</span>(BASELINE).<span class="fn">bind_tools</span>(tools)' },
       { t: '' },
       { t: '<span class="kw">def</span> <span class="fn">agent_node</span>(state: <span class="cl2">BriefingState</span>) -> dict:', id: 'c-chat1' },
@@ -1007,12 +1007,12 @@ state = {
   {
     node: 'agent',
     lines: ['c-chat1', 'c-chat2', 'c-chat3', 'c-route1', 'c-route2'],
-    status: '▶ Phase 2/5 (agent → router): agent_node erhöht step auf 1 und fordert check_project_document an → router wählt "tools".',
+    status: '▶ Phase 2/5 (agent → router): agent_node erhöht step auf 1 und fordert find_project_source an → router wählt "tools".',
     stateHtml: `<span class="sc"># Phase 2/5 – State nach agent_node (Runde 1):</span>
 state = {
   <span class="sk">"messages"</span>: [
     <span class="sv">HumanMessage("Welchen Status hat Risiko R2?")</span>,
-    <span class="sv">AIMessage(tool_calls=[check_project_document("Risiko R2")])</span>
+    <span class="sv">AIMessage(tool_calls=[find_project_source("Risiko R2")])</span>
   ],
   <span class="sk">"step"</span>: <span class="sn">1</span>  <span class="sc"># ← überschrieben (0 → 1)</span>
 }`

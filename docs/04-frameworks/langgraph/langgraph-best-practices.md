@@ -10,6 +10,8 @@ redirect_from: ["/05-frameworks/langgraph-best-practices.html"]
 ---
 
 # LangGraph Best Practices
+
+Im Agenten-Kurs definieren wir neue Textanfragen mit `ChatPromptTemplate([...])` und der Rolle `"user"`. In einem eigenen Schritt erzeugt `messages = prompt.format_messages(...)` die Nachrichtenliste. Der Agent erhält sie mit `agent.invoke({"messages": messages})`. Für asynchrone Agenten gilt derselbe Ablauf mit `await agent.ainvoke(...)`. Bereits aufgebaute Nachrichtenverläufe werden direkt übergeben. Bei Graphen mit eigenem Eingabeschema bestimmt der State die Eingabefelder.
 {: .no_toc }
 
 LangGraph beschreibt Workflows mit **State**, **Nodes** und **Edges**. Verwende einen expliziten Graphen, wenn Abläufe verzweigen, pausieren, fortgesetzt oder in Teilgraphen organisiert werden sollen.

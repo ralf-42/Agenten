@@ -63,14 +63,20 @@ Im Trace lassen sich Eingaben, Ausgaben, verschachtelte Runs, Laufzeiten und Feh
 Projekt-, Run-, Experiment-, Dataset- und Prompt-Namen folgen im Kurs dem Muster m##_snake_case. Verwende die Modul-ID des jeweiligen Notebooks. Tags und Metadaten ergänzen fachliche Filter.
 
 ~~~python
+from langchain_core.prompts import ChatPromptTemplate
+
 run_config = {
     "run_name": "m05_support_agent_trace",
     "tags": ["support", "demo"],
     "metadata": {"module": "m05"},
 }
 
+request_prompt = ChatPromptTemplate([
+    ('user', 'Wie ist der Status meiner Anfrage?'),
+])
+messages = request_prompt.format_messages()
 result = agent.invoke(
-    {"messages": [{"role": "user", "content": "Wie ist der Status meiner Anfrage?"}]},
+    {"messages": messages},
     config=run_config,
 )
 ~~~

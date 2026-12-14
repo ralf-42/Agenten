@@ -51,7 +51,7 @@ def report_risk_status(risk_id: str, status: str, risks: dict | None = None) -> 
     return f'{risk_normalized} ({risks[risk_normalized]}): {status_normalized}'
 
 
-def check_project_document(topic: str, sources: dict | None = None) -> str:
+def find_project_source(topic: str, sources: dict | None = None) -> str:
     '''Prüft, ob zu einem Thema ein Projektdokument von Projekt Kompass vorliegt, und nennt die Fundstelle.'''
     sources = sources if sources is not None else _steckbrief('fundstellen')
     for keyword, source in sources.items():

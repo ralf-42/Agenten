@@ -93,6 +93,8 @@ except ModelRefusalError:
 Für Agenten kann das Schema direkt über `response_format` angegeben werden. Die strukturierte Antwort steht im Ergebnis unter `structured_response`.
 
 ~~~python
+from langchain_core.prompts import ChatPromptTemplate
+
 from langchain.agents import create_agent
 
 agent = create_agent(
@@ -101,8 +103,12 @@ agent = create_agent(
     response_format=AnswerResult,
 )
 
+request_prompt = ChatPromptTemplate([
+    ('user', 'Nenne die Hauptstadt von Frankreich.'),
+])
+messages = request_prompt.format_messages()
 result = agent.invoke({
-    "messages": [{"role": "user", "content": "Nenne die Hauptstadt von Frankreich."}]
+    "messages": messages
 })
 answer = result["structured_response"]
 ~~~
@@ -125,6 +131,8 @@ def get_order_status(order_id: str) -> str:
 Ein Agent verbindet Modell, Tools und Systemanweisung zu einem Werkzeug-Loop.
 
 ~~~python
+from langchain_core.prompts import ChatPromptTemplate
+
 from langchain.agents import create_agent
 
 agent = create_agent(
@@ -133,10 +141,12 @@ agent = create_agent(
     system_prompt="Beantworte Bestellfragen mithilfe des passenden Tools.",
 )
 
+request_prompt = ChatPromptTemplate([
+    ('user', 'Wie ist der Stand der Bestellung A-1042?'),
+])
+messages = request_prompt.format_messages()
 result = agent.invoke({
-    "messages": [
-        {"role": "user", "content": "Wie ist der Stand der Bestellung A-1042?"}
-    ]
+    "messages": messages
 })
 antwort = result["messages"][-1].text
 ~~~

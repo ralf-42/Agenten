@@ -281,14 +281,20 @@ Chain Run (Gesamt)
 Ein **Thread** verknüpft mehrere Traces zu einer Gesprächs-Sequenz — z.B. alle Nachrichten einer Chat-Session. Die Verknüpfung erfolgt über `session_id` oder `conversation_id` in den Metadaten.
 
 ```python
+from langchain_core.prompts import ChatPromptTemplate
+
 # Thread-ID in den Metadaten setzen
 config = {
     "configurable": {"thread_id": "session-42"},
     "metadata": {"session_id": "session-42"},  # → LangSmith gruppiert Traces als Thread
 }
 
+request_prompt = ChatPromptTemplate([
+    ('user', 'Hallo!'),
+])
+messages = request_prompt.format_messages()
 response = agent.invoke(
-    {"messages": [{"role": "human", "content": "Hallo!"}]},
+    {"messages": messages},
     config=config,
 )
 ```
@@ -303,6 +309,8 @@ response = agent.invoke(
 Tools und Agents profitieren besonders von LangSmith, da ihre Entscheidungswege oft komplex sind.
 
 ```python
+from langchain_core.prompts import ChatPromptTemplate
+
 from langchain_core.tools import tool
 from langchain.agents import create_agent
 
@@ -326,8 +334,12 @@ agent = create_agent(
 )
 
 # Agent ausführen - komplexe Frage
+request_prompt = ChatPromptTemplate([
+    ('user', 'Berechne (5 * 8) + 3'),
+])
+messages = request_prompt.format_messages()
 response = agent.invoke({
-    "messages": [{"role": "human", "content": "Berechne (5 * 8) + 3"}]
+    "messages": messages
 })
 ```
 
@@ -406,12 +418,18 @@ client.create_examples(
 ### Agent gegen Dataset evaluieren
 
 ```python
+from langchain_core.prompts import ChatPromptTemplate
+
 from langsmith.evaluation import evaluate
 
 def predict(inputs: dict) -> dict:
     """Wrapper für Agent-Aufruf"""
+    request_prompt = ChatPromptTemplate([
+        ('user', '{text}'),
+    ])
+    messages = request_prompt.format_messages(text=inputs['question'])
     response = agent.invoke({
-        "messages": [{"role": "human", "content": inputs["question"]}]
+        "messages": messages
     })
     # Antwort aus letzter Message extrahieren
     return {"answer": response["messages"][-1].text}
@@ -447,6 +465,8 @@ In der LangSmith-UI kann jeder Run bewertet werden:
 Run-IDs über `@traceable` mit `run_tree`-Injection ermitteln – der moderne Weg (kein `response["__run"].id` mehr, da veraltet und unzuverlässig):
 
 ```python
+from langchain_core.prompts import ChatPromptTemplate
+
 from langsmith import traceable, Client
 
 client = Client(api_url=os.environ["LANGSMITH_ENDPOINT"])
@@ -454,8 +474,12 @@ client = Client(api_url=os.environ["LANGSMITH_ENDPOINT"])
 @traceable(run_type="chain", name="AgentRun")
 def agent_ausfuehren(frage: str, run_tree=None) -> str:
     """Agent-Ausführung – run_tree wird automatisch injiziert."""
+    request_prompt = ChatPromptTemplate([
+        ('user', '{frage}'),
+    ])
+    messages = request_prompt.format_messages(frage=frage)
     response = agent.invoke({
-        "messages": [{"role": "human", "content": frage}]
+        "messages": messages
     })
     return response["messages"][-1].text
 
@@ -537,6 +561,8 @@ results = evaluate(
 Bei aktiviertem Tracing werden unterstützte LangGraph-Runs ebenfalls erfasst.
 
 ```python
+from langchain_core.prompts import ChatPromptTemplate
+
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 from typing import TypedDict, Annotated
@@ -561,8 +587,12 @@ agent = agent_builder.compile(checkpointer=checkpointer)
 
 # Ausführen: Bei aktiviertem Tracing erscheint ein Trace.
 config = {"configurable": {"thread_id": "demo-session"}}
+request_prompt = ChatPromptTemplate([
+    ('user', 'Hallo!'),
+])
+messages = request_prompt.format_messages()
 result = agent.invoke(
-    {"messages": [{"role": "human", "content": "Hallo!"}]},
+    {"messages": messages},
     config=config,
 )
 ```

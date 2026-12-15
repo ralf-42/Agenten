@@ -1075,6 +1075,14 @@
           <span class="nav-item-left"><span>📋</span><span class="nav-item-text">Meeting-Briefing</span></span>
           <span class="nav-count">02.06.</span>
         </button>
+        <button type="button" class="nav-item" data-nav="statusreport">
+          <span class="nav-item-left"><span>📊</span><span class="nav-item-text">Statusreporting</span></span>
+          <span class="nav-count">Gelb</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="minutes">
+          <span class="nav-item-left"><span>📝</span><span class="nav-item-text">Protokollerstellung</span></span>
+          <span class="nav-count">Entwurf</span>
+        </button>
         <button type="button" class="nav-item" data-nav="tasks">
           <span class="nav-item-left"><span>✅</span><span class="nav-item-text">Offene Aufgaben</span></span>
           <span class="nav-count">4</span>
@@ -1085,7 +1093,7 @@
         </button>
         <button type="button" class="nav-item" data-nav="documents">
           <span class="nav-item-left"><span>📂</span><span class="nav-item-text">Projektdokumente</span></span>
-          <span class="nav-count">9</span>
+          <span class="nav-count">10</span>
         </button>
 
         <div class="nav-section-label">Letzte Prüfungen</div>
@@ -1173,8 +1181,8 @@
               </p>
             </div>
             <div class="docs-filter-group">
-              <button type="button" class="btn active-toggle" data-doc-filter="all">Alle (9)</button>
-              <button type="button" class="btn" data-doc-filter="approved">Freigegeben (6)</button>
+              <button type="button" class="btn active-toggle" data-doc-filter="all">Alle (10)</button>
+              <button type="button" class="btn" data-doc-filter="approved">Freigegeben (7)</button>
               <button type="button" class="btn" data-doc-filter="excluded">Ausgeschlossen (3)</button>
             </div>
           </div>
@@ -1203,7 +1211,7 @@
               id="queryInput"
               class="composer-input"
               type="text"
-              placeholder="Frage zu Projekt Kompass stellen (z. B. Status, Aufgaben, Risiken, Vektordatenbank, Betriebskosten)…"
+              placeholder="Frage zu Projekt Kompass stellen (z. B. Statusbericht, Protokoll, Aufgaben, Risiken, Vektordatenbank)…"
               aria-label="Frage an den PMO-Assistenten"
             />
             <button type="submit" class="btn btn-primary">Senden</button>
@@ -1211,6 +1219,8 @@
 
           <div class="prompt-chips">
             <button type="button" class="chip" data-chip="briefing">Steuerkreis-Briefing</button>
+            <button type="button" class="chip" data-chip="statusreport">Statusbericht erstellen</button>
+            <button type="button" class="chip" data-chip="minutes">Protokoll aus Rohnotizen</button>
             <button type="button" class="chip" data-chip="tasks">Offene Aufgaben extrahieren</button>
             <button type="button" class="chip" data-chip="risks">Risiken &amp; Q2-Budget</button>
             <button type="button" class="chip" data-chip="conflict">ChromaDB oder Cloud-DB?</button>
@@ -1247,7 +1257,8 @@
       { id: "DOC-04", filename: "protokoll_steuerkreis_2026-05-19.pdf", title: "Protokoll Steuerkreis 19.05.2026", date: "19.05.2026", type: "Protokoll", status: "approved_record", group: "approved", access: "Aktiv" },
       { id: "DOC-05", filename: "risikoliste_v1.pdf", title: "Risikoliste Projekt Kompass v1", date: "28.04.2026", type: "Risikoliste", status: "approved_record", group: "approved", access: "Aktiv" },
       { id: "DOC-06", filename: "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv", title: "Projektbudget & Kostenstatus Q2 2026", date: "20.05.2026", type: "Controlling (CSV)", status: "approved_record", group: "approved", access: "Aktiv (Tabellen-Tool)" },
-      { id: "DOC-07", filename: "meeting_notizen_raw_2026-05-19.md", title: "Rohnotizen – Steuerkreis 19.05.2026", date: "19.05.2026", type: "Arbeitsnotiz", status: "working_notes", group: "excluded", access: "Nicht maßgeblich" },
+      { id: "DOC-10", filename: "meilensteinplan_phasen_kompass.md", title: "Meilenstein- und Phasenplan Projekt Kompass", date: "20.05.2026", type: "Meilensteinplan", status: "approved_record", group: "approved", access: "Aktiv" },
+      { id: "DOC-07", filename: "meeting_notizen_raw_2026-05-19.md", title: "Rohnotizen – Steuerkreis 19.05.2026", date: "19.05.2026", type: "Arbeitsnotiz", status: "working_notes", group: "excluded", access: "Nur explizit für Protokollentwurf" },
       { id: "DOC-08", filename: "entwurf_architekturentscheidung_pmo_2026-03-10_ueberholt.md", title: "Entwurf – Architekturentscheidung (überholt)", date: "10.03.2026", type: "Entwurf", status: "superseded_draft", group: "excluded", access: "Überholt / abgewertet" },
       { id: "DOC-09", filename: "protokoll_fremdprojekt_nordstern_2026-05-14.md", title: "Protokoll Fremdprojekt Nordstern", date: "14.05.2026", type: "Fremdprojekt", status: "fremdprojekt", group: "excluded", access: "Gesperrt (anderes Projekt)" }
     ];
@@ -1323,6 +1334,161 @@
             sicherheit: "hoch",
             hinweis: "",
             quellen_anzahl: 3
+          }
+        }
+      },
+
+      statusreport: {
+        id: "statusreport",
+        navTitle: "Statusreporting",
+        cardTitle: "Projektstatusbericht · Zeitraum 01.05.–20.05.2026",
+        query: "Erstelle einen kompakten Projektstatusbericht für den Steuerkreis: Ampelstatus, Meilensteine, Fortschritt und Budgetlage.",
+        statusLabel: "Entwurf · Ampel Gelb",
+        statusClass: "badge-warn",
+        confidenceLabel: "Sicherheit: hoch",
+        confidenceClass: "badge-ok",
+        callout: {
+          type: "warn",
+          html: "<strong>Gesamtstatus Gelb (Stand 20.05.2026):</strong> Der MVP ist in Arbeit (Soll 31.05.2026), die Pilotfreigabe steht aus. Der Q2-Forecast liegt mit 124.500 € um +4.500 € über dem Budgetrahmen von 120.000 €."
+        },
+        lead: "Projekt Kompass entwickelt den internen Recherche- und Wissensassistenten im MVP auf Basis des kuratierten Testkorpus. Der Testkorpus ist vervollständigt und die Retrieval-Evaluation läuft. Für den geplanten Pilotstart im Juni/Juli fehlen noch die MVP-Abnahme sowie die vertagte Entscheidung zur Rechte- und Rollensteuerung.",
+        sections: [
+          {
+            title: "Ampel- & Steuerungsübersicht",
+            type: "statusTable",
+            rows: [
+              { area: "Gesamtprojekt", amp: "Gelb", ampClass: "badge-warn", summary: "MVP in Arbeit; Pilotfreigabe abhängig von Rollenmodell und Abnahme", ref: "1" },
+              { area: "Termine / MVP", amp: "Gelb", ampClass: "badge-warn", summary: "Soll-Termin MVP 31.05.2026; noch kein Ist-Abschluss dokumentiert", ref: "2" },
+              { area: "Budget Q2", amp: "Gelb", ampClass: "badge-warn", summary: "Forecast 124.500 € vs. 120.000 € Plan (+4.500 €; Cloud +7.000 €)", ref: "3" },
+              { area: "Datenschutz (R2)", amp: "Grün", ampClass: "badge-ok", summary: "Für synthetischen Testkorpus mitigiert; keine Freigabe für Kundendaten", ref: "1" }
+            ]
+          },
+          {
+            title: "Meilensteine (Soll vs. Ist)",
+            type: "milestonesTable",
+            rows: [
+              { milestone: "Vorbereitung & Kickoff", due: "03.03.2026", state: "Abgeschlossen", stateClass: "badge-ok", gate: "Projektauftrag und Rollen geklärt (Ist: 03.03.2026)", ref: "2" },
+              { milestone: "Architekturentscheidung D2", due: "14.04.2026", state: "Abgeschlossen", stateClass: "badge-ok", gate: "Managed Cloud Vector DB beschlossen (Ist: 14.04.2026)", ref: "2" },
+              { milestone: "MVP (Korpus, Retrieval, Belege)", due: "31.05.2026", state: "In Arbeit", stateClass: "badge-warn", gate: "R2 mitigiert; Rechte- und Rollensteuerung noch offen", ref: "2" },
+              { milestone: "Pilotbetrieb", due: "31.07.2026", state: "Geplant", stateClass: "badge-neutral", gate: "MVP-Abnahme und Freigabe der Zugriffsregeln", ref: "2" },
+              { milestone: "Rollout-Entscheidung", due: "07.08.2026", state: "Geplant", stateClass: "badge-neutral", gate: "Pilot-Evaluation und Datenschutzprüfung", ref: "2" }
+            ]
+          },
+          {
+            title: "Fortschritt im Berichtszeitraum & nächste Schritte",
+            type: "list",
+            items: [
+              { text: "Fiktiver Projektkorpus vervollständigt; Retrieval-Vergleich zwischen Schlüsselwortsuche und semantischer Suche läuft.", ref: "1" },
+              { text: "Vertriebsanforderungen im Workshop (05.05.2026) aufgenommen – begründen keine Freigabe für reale Kundendaten.", ref: "1" },
+              { text: "Nächste Schritte: Entscheidungsvorlage zu Rollen & Zugriffsregeln (Mara Vogt) sowie Konkretisierung der Cloud-Optionen (Jonas Reiter).", ref: "1" }
+            ]
+          }
+        ],
+        approval: {
+          title: "Freigabe vor Versand des Statusberichts",
+          desc: "Der Berichtsentwurf konsolidiert Statusbericht, Meilensteinplan und Q2-Budget-CSV. Erst nach deiner Freigabe wird der Bericht an den Steuerkreis verteilt.",
+          approveLabel: "Statusbericht freigeben",
+          rejectLabel: "Überarbeiten"
+        },
+        sources: [
+          { ref: "1", docId: "DOC-01", title: "Projektstatusbericht: Projekt Kompass", filename: "statusbericht_projekt_kompass_2026-05-20.md", date: "20.05.2026", status: "Freigegeben (aktuell)", statusClass: "badge-ok", page: "Abschnitt 1, 2 & 5", passage: "Der Gesamtstatus ist gelb. Die Kostenprognose für Q2 liegt bei 124.500 Euro gegenüber einem Budgetrahmen von 120.000 Euro. Die rote Einzelposition führt nicht automatisch zu einem roten Projektstatus." },
+          { ref: "2", docId: "DOC-10", title: "Meilenstein- und Phasenplan Projekt Kompass", filename: "meilensteinplan_phasen_kompass.md", date: "20.05.2026", status: "Freigegeben", statusClass: "badge-accent", page: "Phasenplan", passage: "MVP (April–Mai 2026): Soll-Termin 31.05.2026, Ist-Termin —, Status: in Arbeit. Pilotbetrieb (Juni–Juli 2026): geplant, Gate: MVP-Abnahme und Freigabe der Zugriffsregeln." },
+          { ref: "3", docId: "DOC-06", title: "Projektbudget & Kostenstatus Q2 2026", filename: "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv", date: "20.05.2026", status: "Freigegeben (CSV)", statusClass: "badge-accent", page: "Gesamt / Cloud-Infrastruktur", passage: "Budgetrahmen Q2: 120.000 EUR | Forecast Q2: 124.500 EUR (+4.500 EUR) | Cloud-Infrastruktur: +7.000 EUR über Plan." }
+        ],
+        checks: [
+          { ok: true, title: "Ampellogik konsistent", desc: "Einzelposition Cloud (rot) wird sauber vom Gesamtstatus (gelb) getrennt." },
+          { ok: true, title: "Soll-/Ist-Termine exakt", desc: "Meilensteindaten direkt aus dem Phasenplan übernommen, keine Ist-Daten geschätzt." },
+          { ok: true, title: "Freigabe-Gate aktiv", desc: "Kein automatischer Versand an den Steuerkreis ohne Bestätigung durch Mara Vogt." }
+        ],
+        tech: {
+          schema: "StatusReportResult",
+          steps: [
+            { title: "1. Planen (ROUTER)", text: "Aufgabenbereich Statusreporting erkannt → Konsolidierung Text + Meilensteine + CSV." },
+            { title: "2. Handeln (WORKER)", text: "Liest Statusbericht, Meilensteinplan und Q2-Budget-CSV (3 freigegebene Quellen)." },
+            { title: "3. Prüfen (JUDGE)", text: "StatusReportResult valide · Kennzahlen und Ampellogik gegen Quellen bestätigt." }
+          ],
+          json: {
+            schema: "StatusReportResult",
+            berichtsstand: "2026-05-20",
+            gesamtstatus: "gelb",
+            budget_q2_plan_eur: 120000,
+            budget_q2_forecast_eur: 124500,
+            meilensteine_anzahl: 5
+          }
+        }
+      },
+
+      minutes: {
+        id: "minutes",
+        navTitle: "Protokollerstellung",
+        cardTitle: "Protokollentwurf · Steuerkreis vom 19.05.2026",
+        query: "Erstelle aus den Rohnotizen vom Steuerkreis am 19.05.2026 einen strukturierten Protokollentwurf mit Beschlüssen, offenen Fragen und Maßnahmen.",
+        statusLabel: "Entwurf · Freigabe nötig",
+        statusClass: "badge-warn",
+        confidenceLabel: "Sicherheit: mittel",
+        confidenceClass: "badge-warn",
+        callout: {
+          type: "warn",
+          html: "<strong>Grundlage sind unredigierte Rohnotizen (<span class='mono'>working_notes</span>):</strong> Dieser Entwurf ist noch <em>keine</em> freigegebene Niederschrift. Unvollständige Stichpunkte wurden nicht eigenmächtig zu Beschlüssen umformuliert."
+        },
+        lead: "Strukturierter Protokollentwurf für den Steuerkreis vom <strong>19.05.2026</strong> (Teilnehmende laut Rohnotiz: Mara Vogt, Dr. Thomas Brandt, Jonas Reiter). Schwerpunkt der Sitzung war die Reichweite der Rechte- und Rollensteuerung vor einem Pilotbetrieb.",
+        sections: [
+          {
+            title: "Diskussionspunkte (aus Rohnotizen strukturiert)",
+            type: "list",
+            items: [
+              { text: "Rechte- und Rollensteuerung: Grundsatzfrage, wer welche Projektunterlagen sehen darf – keine finale Entscheidung getroffen.", ref: "1" },
+              { text: "Dr. Thomas Brandt: Zugriffsschutz nicht erst nachgelagert in der Antwort prüfen, sondern möglichst schon beim Dokumentzugriff oder Retrieval.", ref: "1" },
+              { text: "Jonas Reiter: Drei Schutzebenen technisch vergleichen – Dokumentzugriff, Retrieval-Filter und Quellenprüfung nach der Antwort.", ref: "1" },
+              { text: "Datenschutzgrenze bestätigt: Aus der Diskussion wird keine Freigabe für produktive Kundendaten abgeleitet.", ref: "1" }
+            ]
+          },
+          {
+            title: "Beschlusslage & offene Fragen",
+            type: "list",
+            items: [
+              { text: "Beschlusslage: Die finale Rollenentscheidung wird auf den nächsten Steuerkreis am 02.06.2026 vertagt.", ref: "2" },
+              { text: "Offene Frage: Reicht die bestehende Rollenliste als Grundlage aus oder werden zusätzlich Gruppen aus dem Zielsystem benötigt?", ref: "1" }
+            ]
+          },
+          {
+            title: "Abgeleitete Maßnahmen",
+            type: "tasksTable",
+            rows: [
+              { task: "Entscheidungsoptionen und Auswirkungen zu Rechten & Rollen für den nächsten Steuerkreis vorbereiten", owner: "Mara Vogt", due: "02.06.2026", ref: "1" },
+              { task: "Drei Schutzebenen (Dokumentzugriff, Retrieval-Filter, Quellenprüfung) vergleichen", owner: "Jonas Reiter", due: "[offen]", ref: "1" },
+              { task: "Anforderungen an Datenschutz und frühe Zugriffsprüfung verifizieren", owner: "Dr. Thomas Brandt", due: "[offen]", ref: "2" }
+            ]
+          }
+        ],
+        approval: {
+          title: "Freigabe: Protokollentwurf als Niederschrift übernehmen?",
+          desc: "Erst nach deiner inhaltlichen Prüfung und Freigabe wird der Entwurf als verbindliches Protokoll (approved_record) abgelegt.",
+          approveLabel: "Protokoll freigeben & ablegen",
+          rejectLabel: "Entwurf überarbeiten"
+        },
+        sources: [
+          { ref: "1", docId: "DOC-07", title: "Rohnotizen – Steuerkreis 19.05.2026", filename: "meeting_notizen_raw_2026-05-19.md", date: "19.05.2026", status: "Rohnotiz (working_notes)", statusClass: "badge-warn", page: "Volltext", passage: "Thomas: Zugriffsschutz nicht nur hinten in der Antwort prüfen. Wenn möglich schon beim Dokumentzugriff oder Retrieval. Jonas: drei Ebenen vergleichen – Dokumentzugriff, Retrieval-Filter, Quellenprüfung nach der Antwort. Mara: für den nächsten Steuerkreis Entscheidungsoptionen und Auswirkungen vorbereiten." },
+          { ref: "2", docId: "DOC-04", title: "Protokoll Steuerkreis 19.05.2026", filename: "protokoll_steuerkreis_2026-05-19.pdf", date: "19.05.2026", status: "Freigegeben (Abgleich)", statusClass: "badge-accent", page: "S. 1–2 · TOP 3", passage: "Die finale Rollenentscheidung wurde im Steuerkreis vom 19.05.2026 vertagt. Nächster Steuerkreis am 02.06.2026." }
+        ],
+        checks: [
+          { ok: true, title: "Rohnotiz explizit gekennzeichnet", desc: "Arbeitsmaterial (working_notes) wird sichtbar vom freigegebenen Protokoll getrennt." },
+          { ok: true, title: "Keine erfundenen Beschlüsse", desc: "Vertagung, offene Fragen und Maßnahmen bleiben strikt voneinander getrennt." },
+          { ok: false, title: "Freigabe vor Archivierung offen", desc: "Aufwertung zu 'approved_record' erfordert Bestätigung durch Mara Vogt." }
+        ],
+        tech: {
+          schema: "MeetingMinutesResult",
+          steps: [
+            { title: "1. Planen (ROUTER)", text: "Protokollerstellung erkannt → Expliziter Zugriff auf working_notes freigeschaltet." },
+            { title: "2. Handeln (WORKER)", text: "Strukturiert Rohnotizen in TOPs, Beschlusslage, offene Fragen und Maßnahmen." },
+            { title: "3. Prüfen (JUDGE)", text: "Keine ungedeckten Beschlüsse · HITL-Gate vor Ablage als approved_record." }
+          ],
+          json: {
+            schema: "MeetingMinutesResult",
+            sitzung_datum: "2026-05-19",
+            quellstatus: "working_notes",
+            zielstatus: "approved_record (nach Freigabe)",
+            massnahmen_anzahl: 3
           }
         }
       },
@@ -1748,7 +1914,7 @@
         els.composerWrap.classList.add("hidden");
         els.documentsView.classList.remove("hidden");
         els.headerTitle.textContent = "Projektdokumente";
-        els.headerStatusBadge.innerHTML = '<span class="badge badge-ok">6 freigegeben · 3 isoliert</span>';
+        els.headerStatusBadge.innerHTML = '<span class="badge badge-ok">7 freigegeben · 3 isoliert</span>';
         renderDocumentsTable();
         return;
       }
@@ -1807,6 +1973,46 @@
                     <td><span class="badge ${r.levelClass}">${r.level}</span></td>
                     <td>${r.status}</td>
                     <td>${r.measure} ${citeBtn(r.ref)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          `;
+        } else if (sec.type === "statusTable") {
+          bodyHtml += `
+            <table class="app-table">
+              <thead><tr><th>Bereich</th><th>Ampel</th><th>Aktueller Stand</th><th>Beleg</th></tr></thead>
+              <tbody>
+                ${sec.rows
+                  .map(
+                    (r) => `
+                  <tr>
+                    <td><strong>${r.area}</strong></td>
+                    <td><span class="badge ${r.ampClass}">${r.amp}</span></td>
+                    <td>${r.summary}</td>
+                    <td>${citeBtn(r.ref)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          `;
+        } else if (sec.type === "milestonesTable") {
+          bodyHtml += `
+            <table class="app-table">
+              <thead><tr><th>Meilenstein</th><th>Soll-Termin</th><th>Status</th><th>Gate / Hinweis</th></tr></thead>
+              <tbody>
+                ${sec.rows
+                  .map(
+                    (r) => `
+                  <tr>
+                    <td><strong>${r.milestone}</strong></td>
+                    <td><span class="mono">${r.due}</span></td>
+                    <td><span class="badge ${r.stateClass}">${r.state}</span></td>
+                    <td>${r.gate} ${citeBtn(r.ref)}</td>
                   </tr>
                 `
                   )
@@ -1892,7 +2098,11 @@
       if (!q) return;
       const lower = q.toLowerCase();
 
-      if (lower.includes("aufgabe") || lower.includes("todo") || lower.includes("action") || lower.includes("termin")) {
+      if (lower.includes("protokoll") || lower.includes("niederschrift") || lower.includes("rohnotiz") || lower.includes("mitschrift")) {
+        renderView("minutes", q);
+      } else if (lower.includes("statusbericht") || lower.includes("statusreport") || lower.includes("reporting") || lower.includes("meilenstein") || lower.includes("ampel")) {
+        renderView("statusreport", q);
+      } else if (lower.includes("aufgabe") || lower.includes("todo") || lower.includes("action") || lower.includes("termin")) {
         renderView("tasks", q);
       } else if (lower.includes("risik") || (lower.includes("budget") && !lower.includes("betriebskosten"))) {
         renderView("risks", q);
@@ -1900,8 +2110,10 @@
         renderView("conflict", q);
       } else if (lower.includes("betriebskosten") || lower.includes("personal") || lower.includes("nordstern")) {
         renderView("out_of_corpus", q);
-      } else if (lower.includes("briefing") || lower.includes("meeting") || lower.includes("steuerkreis") || lower.includes("status")) {
+      } else if (lower.includes("briefing") || lower.includes("meeting") || lower.includes("steuerkreis")) {
         renderView("briefing", q);
+      } else if (lower.includes("status")) {
+        renderView("statusreport", q);
       } else {
         renderView("out_of_corpus", q);
       }

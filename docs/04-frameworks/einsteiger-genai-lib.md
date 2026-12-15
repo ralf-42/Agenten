@@ -15,7 +15,7 @@ redirect_from: ["/05-frameworks/einsteiger-genai-lib.html"]
 
 ---
 
-Die `genai_lib` ist eine projektspezifische Python-Bibliothek, die speziell für die Anforderungen dieses Kurses entwickelt wurde. Sie bündelt die PMO-RAG-Kette, die Bausteine des PMO-Assistenten, Modellrollen und allgemeine Hilfsfunktionen.
+Die Kursbibliothek besteht aus zwei Python-Paketen, die gemeinsam installiert werden: `genai_lib` mit Modellrollen und allgemeinen Hilfsfunktionen, `pmo_assistent` mit der PMO-RAG-Kette und den Bausteinen des PMO-Assistenten.
 
 ## Inhaltsverzeichnis
 {: .no_toc .text-delta }
@@ -27,7 +27,12 @@ Die `genai_lib` ist eine projektspezifische Python-Bibliothek, die speziell für
 
 ## Kurzüberblick: Was ist GenAI_Lib?
 
-Die `genai_lib` bündelt wiederkehrende Hilfsfunktionen für den Agenten-Kurs: Environment-Checks, API-Key-Setup, Modellprofile, Rollenmodelle, die PMO-RAG-Kette und die gemeinsamen Bausteine des PMO-Assistenten (Hilfsfunktionen, Zitatprüfung, Schemas, States, Briefing-Export). Sie ist keine externe Produktbibliothek, sondern die gemeinsame Kursbibliothek für Notebooks und Beispiele.
+Die Kursbibliothek trennt allgemeine Werkzeuge vom Fallbeispiel:
+
+- **`genai_lib`** enthält, was jedes Kursnotebook unabhängig vom Anwendungsfall braucht: Environment-Checks, API-Key-Setup, Modellprofile, Modellrollen, Prompt-Loader und Trace-Analyse.
+- **`pmo_assistent`** enthält alles, was zum durchgehenden Fallbeispiel gehört: Projektsteckbrief und Eval-Set, PMO-RAG-Kette, Korpus-Metadaten, Hilfsfunktionen für Tools, Zitatprüfung, Schemas, States und Briefing-Export.
+
+Die Abhängigkeit läuft nur in eine Richtung: `pmo_assistent` nutzt `genai_lib` (zum Beispiel `EMBEDDINGS` aus `model_config`), `genai_lib` importiert nie aus `pmo_assistent`. Am Import ist damit erkennbar, ob ein Notebook ein allgemeines Werkzeug oder einen Baustein des Fallbeispiels verwendet. Beide Pakete sind keine externen Produktbibliotheken, sondern die gemeinsame Kursbibliothek für Notebooks und Beispiele.
 
 ---
 
@@ -35,11 +40,11 @@ Die `genai_lib` bündelt wiederkehrende Hilfsfunktionen für den Agenten-Kurs: E
 
 | Konzept | Bedeutung |
 |---|---|
-| `utilities.py` | Setup-, Diagnose- und Komfortfunktionen für Notebooks |
-| `pmo_rag.py` | Laden, Chunking, Chroma-Indexierung und Tabellenzugriff für den PMO-Korpus |
-| `pmo_assistent/` | Gemeinsame Bausteine des PMO-Assistenten: Hilfsfunktionen, Zitatprüfung, Schemas, States und Briefing-Export |
-| Projektsteckbrief | Vereinfachter Auszug aus dem PMO-Korpus, den Notebooks ohne Dokumentensuche mit `load_project_facts()` laden |
-| `model_config.py` | Rollenbasierte Modellwahl für Agenten-Komponenten |
+| `genai_lib.utilities` | Setup-, Diagnose- und Komfortfunktionen für Notebooks |
+| `genai_lib.model_config` | Rollenbasierte Modellwahl für Agenten-Komponenten |
+| `pmo_assistent.rag` | Laden, Chunking, Chroma-Indexierung und Tabellenzugriff für den PMO-Korpus |
+| `pmo_assistent` (übrige Module) | Gemeinsame Bausteine des PMO-Assistenten: Hilfsfunktionen, Zitatprüfung, Schemas, States und Briefing-Export |
+| Projektsteckbrief | Vereinfachter Auszug aus dem PMO-Korpus, den Notebooks ohne Dokumentensuche mit `load_project_facts()` aus `pmo_assistent.data` laden |
 | Environment-Setup | Reproduzierbare Colab- und lokale Laufzeitumgebung |
 | Model Roles | Trennung von Baseline, Worker, Judge, Planner und Router |
 
@@ -47,7 +52,7 @@ Die `genai_lib` bündelt wiederkehrende Hilfsfunktionen für den Agenten-Kurs: E
 
 ## Quickstart: Installation
 
-Die `genai_lib` kann direkt aus dem GitHub-Repository installiert werden:
+Ein Aufruf installiert beide Pakete direkt aus dem GitHub-Repository:
 
 ```bash
 # Mit pip
@@ -59,15 +64,27 @@ uv pip install --system git+https://github.com/ralf-42/Agenten.git#subdirectory=
 
 ## Grundaufbau: Module im Überblick
 
-Die Bibliothek besteht aus vier Modulen und dem Paket `pmo_assistent`:
+```text
+04_modul/
+├── genai_lib/        allgemeine Kurswerkzeuge
+└── pmo_assistent/    Fallbeispiel PMO-Assistent, nutzt genai_lib
+```
+
+**Paket `genai_lib`**
 
 | Modul | Beschreibung | Hauptfunktionen |
 |-------|-------------|----------------|
-| **utilities.py** | Hilfsfunktionen für Environment-Setup | Environment-Checks, Paket-Installation, API-Keys, Prompt-Templates, LLM-Response-Parsing, Model-Profile, GitHub-Datei-Download, Projektsteckbrief und Eval-Set laden |
-| **pmo_rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tabellenzugriff mit `read_pmo_table_as_markdown` |
-| **korpus_metadaten.py** | Metadaten der Korpusdokumente | Projekt und Freigabestatus aus dem Ablageort, Datum, Dokumenttyp und IDs aus dem Dokument; aufgerufen von `pmo_rag` |
-| **pmo_assistent/** | Gemeinsame Bausteine des PMO-Assistenten | `tools`, `evidence`, `schemas`, `state`, `report` |
+| **utilities.py** | Hilfsfunktionen für Environment-Setup | Environment-Checks, Paket-Installation, API-Keys, Prompt-Templates, LLM-Response-Parsing, Model-Profile, GitHub-Datei-Download, Trace-Analyse |
 | **model_config.py** | Rollenbasierte Modell-Konfiguration | BASELINE, WORKER, JUDGE, PLANNER, ROUTER, CODING, WORKER_PREMIUM, FRONTIER, Medien-Rollen, EMBEDDINGS |
+
+**Paket `pmo_assistent`**
+
+| Modul | Beschreibung | Hauptfunktionen |
+|-------|-------------|----------------|
+| **data.py** | Projektdaten laden | `load_project_facts` (Projektsteckbrief), `load_eval_cases` (gemeinsames Eval-Set) |
+| **rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tabellenzugriff mit `read_pmo_table_as_markdown` |
+| **korpus_metadaten.py** | Metadaten der Korpusdokumente | Projekt und Freigabestatus aus dem Ablageort, Datum, Dokumenttyp und IDs aus dem Dokument; aufgerufen von `rag` |
+| **tools.py**, **evidence.py**, **schemas.py**, **state.py**, **report.py** | Gemeinsame Bausteine des PMO-Assistenten | Hilfsfunktionen, Zitatprüfung, Pydantic-Schemas, States, Briefing-Export |
 
 ---
 
@@ -494,61 +511,16 @@ show_trace(os.environ["LANGSMITH_PROJECT"], limit=3, show_steps=True)
 
 ---
 
-#### . `load_project_facts(section=None, as_dict=False, path=None)` 🆕
-Lädt den Projektsteckbrief Kompass (`02_daten/05_sonstiges/projekt_kompass_steckbrief.md`). Der Steckbrief ist ein vereinfachter Auszug aus dem PMO-Korpus für Notebooks ohne Dokumentensuche; maßgeblich bleiben die Korpusdokumente. Notebooks laden Risiken, Fundstellen oder Beteiligte von dort, statt dieselben Angaben als Inline-Daten zu wiederholen.
-
-```python
-from genai_lib.utilities import load_project_facts
-
-# Ganzer Steckbrief als Markdown-Text, z. B. als Kontext für ein Modell
-kontext = load_project_facts()
-
-# Zweispaltige Tabelle als Dict: Stichwort → Quelldateien
-fundstellen = load_project_facts('fundstellen', as_dict=True)
-
-# Breitere Tabelle als Liste von Zeilen-Dicts
-risks = {risk['id']: risk['thema'] for risk in load_project_facts('risiken', as_dict=True)}
-```
-
-**Parameter:**
-- `section` (str, optional): Abschnitt des Steckbriefs, z. B. `projekt`, `beteiligte`, `entscheidungen`, `risiken`, `offene punkte`, `termine` oder `fundstellen`. Groß- und Kleinschreibung spielt keine Rolle, der Anfang der Überschrift genügt. Ohne Angabe: ganzer Steckbrief.
-- `as_dict` (bool): Tabelle des Abschnitts als Daten statt als Text. Zweispaltige Tabellen (Projekt, Beteiligte, Fundstellen) ergeben ein Dict erste Spalte → zweite Spalte, alle anderen eine Liste von Dicts mit kleingeschriebenen Spaltennamen (`id`, `status`, `quelle` …).
-- `path` (str, optional): Lokaler Pfad statt GitHub, z. B. für Tests.
-
-**Rückgabe:** `str`, `dict` oder `list[dict]`. Ein nicht eindeutiger Abschnitt oder `as_dict=True` ohne `section` löst `ValueError` aus.
-
-**Hinweis:** Ohne `path` liest die Funktion den Steckbrief aus dem `main`-Zweig auf GitHub; lokale Änderungen am Steckbrief wirken in Colab erst nach dem Push. Jeder Aufruf lädt neu. Ein Notebook lädt einen Abschnitt deshalb einmal in eine Variable und verwendet diese weiter, auch in Tools.
-
----
-
-#### . `load_eval_cases(ids=None, path=None)` 🆕
-Lädt Testfälle aus dem gemeinsamen Eval-Set `02_daten/05_sonstiges/eval_pmo.json`. Evaluations-Notebooks verwenden so dieselben Fragen und Erwartungen, statt eigene Testfälle inline zu pflegen.
-
-```python
-from genai_lib.utilities import load_eval_cases
-
-# Ausgewählte Fälle in der angegebenen Reihenfolge
-test_cases = load_eval_cases(['q46', 'q47', 'e24'])
-```
-
-**Parameter:**
-- `ids` (list[str], optional): Fall-IDs in der gewünschten Reihenfolge. Ohne Angabe: alle Fälle.
-- `path` (str, optional): Lokaler Pfad statt GitHub, z. B. für Tests.
-
-**Rückgabe:** Liste von Fall-Dicts mit `id`, `set` (`main`/`edge`), `typ`, `frage`, `erwartete_antwort_kurz`, `erwartete_quellen`, `erwartete_begriffe` und `ablehnung_erwartet`; optional `verbotene_quellen`, `beispielantwort` und `erwartetes_urteil`. Ein Eintrag in `erwartete_quellen` oder `erwartete_begriffe` ist ein Wert oder eine Liste gleichwertiger Alternativen. Fehlt eine angefragte ID im Eval-Set, löst die Funktion `ValueError` aus.
-
----
-
-## pmo_rag.py - PMO-RAG-Kette
+## pmo_assistent.rag – PMO-RAG-Kette
 
 ### Überblick
 
-Das Modul `pmo_rag` bündelt die RAG-Kette des PMO-Assistenten: Dokumente laden, in Chunks teilen, in eine persistente Chroma-Collection indexieren. Das Notebook **RAG Grundlagen** zeigt die Schritte zuerst einzeln und baut am Ende mit `build_or_update_pmo_database()` die gemeinsame PMO-Datenbank auf Google Drive auf. Folgemodule wie RAG-Toolwahl, LangSmith Evaluations Basics, Advanced RAG Pipeline Patterns und Gradio UI für Agenten öffnen sie nur noch mit `open_existing_pmo_database()`. Das Notebook **RAG-Toolwahl** definiert sein Suchtool selbst.
+Das Modul `pmo_assistent.rag` bündelt die RAG-Kette des PMO-Assistenten: Dokumente laden, in Chunks teilen, in eine persistente Chroma-Collection indexieren. Das Notebook **RAG Grundlagen** zeigt die Schritte zuerst einzeln und baut am Ende mit `build_or_update_pmo_database()` die gemeinsame PMO-Datenbank auf Google Drive auf. Folgemodule wie RAG-Toolwahl, LangSmith Evaluations Basics, Advanced RAG Pipeline Patterns und Gradio UI für Agenten öffnen sie nur noch mit `open_existing_pmo_database()`. Das Notebook **RAG-Toolwahl** definiert sein Suchtool selbst.
 
 ### Architektur
 
 ```text
-pmo_rag
+pmo_assistent.rag
 ├── Laden:       load_pmo_documents (MarkItDown)
 ├── Chunking:    split_documents_into_chunks (Standard 1200/200 Zeichen, Wortgrenzen)
 ├── Datenbank:   build_or_update_pmo_database (Aufbau) · open_existing_pmo_database (nur öffnen)
@@ -576,7 +548,7 @@ pmo_rag
 from google.colab import drive
 drive.mount("/content/drive")
 
-from genai_lib.pmo_rag import (
+from pmo_assistent.rag import (
     format_retrieval_context,
     open_existing_pmo_database,
     read_pmo_table_as_markdown,
@@ -635,27 +607,76 @@ gemischt werden.
 
 ---
 
-## pmo_assistent – Bausteine des PMO-Assistenten
+## pmo_assistent – weitere Bausteine des PMO-Assistenten
 
 ### Überblick
 
-Das Paket `genai_lib.pmo_assistent` enthält die Teile des PMO-Assistenten, die mehrere Notebooks gleich brauchen: Hilfsfunktionen für Tools, die Zitatprüfung, die Pydantic-Schemas für Structured Output, die State-Hierarchie für LangGraph und den Briefing-Export. Ein Baustein wird meist zuerst in einem Notebook ausgeschrieben eingeführt; die folgenden Notebooks importieren ihn von hier. So bleiben Schemas, States und Prüfregeln im ganzen Kurs gleich.
+Das Paket `pmo_assistent` liegt neben `genai_lib` und enthält neben der RAG-Kette die Teile des PMO-Assistenten, die mehrere Notebooks gleich brauchen: Projektsteckbrief und Eval-Set, Hilfsfunktionen für Tools, die Zitatprüfung, die Pydantic-Schemas für Structured Output, die State-Hierarchie für LangGraph und den Briefing-Export. Ein Baustein wird meist zuerst in einem Notebook ausgeschrieben eingeführt; die folgenden Notebooks importieren ihn von hier. So bleiben Schemas, States und Prüfregeln im ganzen Kurs gleich.
 
 | Untermodul | Inhalt | Zusatzpakete |
 |---|---|---|
+| `data` | `load_project_facts` (Projektsteckbrief), `load_eval_cases` (Eval-Set) | `requests` |
+| `rag` | PMO-RAG-Kette (Abschnitt oben) | Chroma, OpenAI-Embeddings, MarkItDown |
+| `korpus_metadaten` | Metadaten aus Ablageort und Dokument | keine |
 | `tools` | Hilfsfunktionen `days_until_appointment`, `format_task`, `report_risk_status`, `find_project_source` | keine; ohne übergebene Daten wird der Steckbrief über `load_project_facts` geladen |
 | `evidence` | Zitatprüfung `check_citations`, Ablehnungsantwort `build_rejection_answer` mit den Texten `NO_CORPUS` und `NO_EVIDENCE` | keine |
 | `schemas` | Pydantic-Modelle `CitationResult`, `EvidenceResult`, `DecisionResult`, `RiskResult`, `ActionItemResult`, `RequestTypeResult`, `QualityResult`, `PMOBriefingResult` | `pydantic` |
 | `state` | TypedDict-Hierarchie von `PMOCoreState` bis `PMOFullState` | keine |
 | `report` | `render_briefing` (Markdown-Darstellung), `export_approved_briefing` (Export nur nach Freigabe) | keine |
 
+### data – Projektsteckbrief und Eval-Set
+
+Beide Funktionen laden Projektdaten aus `02_daten/05_sonstiges/` im GitHub-Repository. Sie gehören zum Fallbeispiel und liegen deshalb in `pmo_assistent`, nicht in `genai_lib.utilities`.
+
+#### . `load_project_facts(section=None, as_dict=False, path=None)` 🆕
+Lädt den Projektsteckbrief Kompass (`02_daten/05_sonstiges/projekt_kompass_steckbrief.md`). Der Steckbrief ist ein vereinfachter Auszug aus dem PMO-Korpus für Notebooks ohne Dokumentensuche; maßgeblich bleiben die Korpusdokumente. Notebooks laden Risiken, Fundstellen oder Beteiligte von dort, statt dieselben Angaben als Inline-Daten zu wiederholen.
+
+```python
+from pmo_assistent.data import load_project_facts
+
+# Ganzer Steckbrief als Markdown-Text, z. B. als Kontext für ein Modell
+kontext = load_project_facts()
+
+# Zweispaltige Tabelle als Dict: Stichwort → Quelldateien
+fundstellen = load_project_facts('fundstellen', as_dict=True)
+
+# Breitere Tabelle als Liste von Zeilen-Dicts
+risks = {risk['id']: risk['thema'] for risk in load_project_facts('risiken', as_dict=True)}
+```
+
+**Parameter:**
+- `section` (str, optional): Abschnitt des Steckbriefs, z. B. `projekt`, `beteiligte`, `entscheidungen`, `risiken`, `offene punkte`, `termine` oder `fundstellen`. Groß- und Kleinschreibung spielt keine Rolle, der Anfang der Überschrift genügt. Ohne Angabe: ganzer Steckbrief.
+- `as_dict` (bool): Tabelle des Abschnitts als Daten statt als Text. Zweispaltige Tabellen (Projekt, Beteiligte, Fundstellen) ergeben ein Dict erste Spalte → zweite Spalte, alle anderen eine Liste von Dicts mit kleingeschriebenen Spaltennamen (`id`, `status`, `quelle` …).
+- `path` (str, optional): Lokaler Pfad statt GitHub, z. B. für Tests.
+
+**Rückgabe:** `str`, `dict` oder `list[dict]`. Ein nicht eindeutiger Abschnitt oder `as_dict=True` ohne `section` löst `ValueError` aus.
+
+**Hinweis:** Ohne `path` liest die Funktion den Steckbrief aus dem `main`-Zweig auf GitHub; lokale Änderungen am Steckbrief wirken in Colab erst nach dem Push. Jeder Aufruf lädt neu. Ein Notebook lädt einen Abschnitt deshalb einmal in eine Variable und verwendet diese weiter, auch in Tools.
+
+
+#### . `load_eval_cases(ids=None, path=None)` 🆕
+Lädt Testfälle aus dem gemeinsamen Eval-Set `02_daten/05_sonstiges/eval_pmo.json`. Evaluations-Notebooks verwenden so dieselben Fragen und Erwartungen, statt eigene Testfälle inline zu pflegen.
+
+```python
+from pmo_assistent.data import load_eval_cases
+
+# Ausgewählte Fälle in der angegebenen Reihenfolge
+test_cases = load_eval_cases(['q46', 'q47', 'e24'])
+```
+
+**Parameter:**
+- `ids` (list[str], optional): Fall-IDs in der gewünschten Reihenfolge. Ohne Angabe: alle Fälle.
+- `path` (str, optional): Lokaler Pfad statt GitHub, z. B. für Tests.
+
+**Rückgabe:** Liste von Fall-Dicts mit `id`, `set` (`main`/`edge`), `typ`, `frage`, `erwartete_antwort_kurz`, `erwartete_quellen`, `erwartete_begriffe` und `ablehnung_erwartet`; optional `verbotene_quellen`, `beispielantwort` und `erwartetes_urteil`. Ein Eintrag in `erwartete_quellen` oder `erwartete_begriffe` ist ein Wert oder eine Liste gleichwertiger Alternativen. Fehlt eine angefragte ID im Eval-Set, löst die Funktion `ValueError` aus.
+
 ### tools – Hilfsfunktionen und das Importmuster `pmo_helpers`
 
 Die Funktionen in `tools.py` sind gewöhnliches Python ohne LangChain. Das Notebook **KI-Agenten und Tool Use** schreibt `days_until_appointment`, `format_task` und `report_risk_status` zunächst selbst aus; spätere Notebooks importieren das Modul unter dem Namen `pmo_helpers` und machen daraus mit `@tool` ein Werkzeug:
 
 ```python
-from genai_lib.pmo_assistent import tools as pmo_helpers
-from genai_lib.utilities import load_project_facts
+from pmo_assistent import tools as pmo_helpers
+from pmo_assistent.data import load_project_facts
 from langchain_core.tools import tool
 
 # Fundstellen einmal aus dem Projektsteckbrief laden
@@ -670,7 +691,7 @@ def find_project_source(topic: str) -> str:
 
 Das Muster hat drei Gründe:
 
-- **Gleicher Name, sichtbare Herkunft:** Tool und Bibliotheksfunktion heißen gleich, das Präfix `pmo_helpers.` zeigt, dass der Aufruf in die Bibliothek geht. Ein direkter Import mit `from genai_lib.pmo_assistent.tools import find_project_source` würde vom gleichnamigen Tool überdeckt; das Tool riefe dann sich selbst auf und scheiterte.
+- **Gleicher Name, sichtbare Herkunft:** Tool und Bibliotheksfunktion heißen gleich, das Präfix `pmo_helpers.` zeigt, dass der Aufruf in die Bibliothek geht. Ein direkter Import mit `from pmo_assistent.tools import find_project_source` würde vom gleichnamigen Tool überdeckt; das Tool riefe dann sich selbst auf und scheiterte.
 - **Schmale Tool-Schnittstelle:** `@tool` übernimmt alle Parameter einer Funktion in das Tool-Schema. Direkt auf die Bibliotheksfunktion gesetzt, sähe das Modell auch `sources` und könnte eigene Fundstellen mitschicken. Die Hülle gibt nur `topic` frei und setzt die geladenen Daten fest ein.
 - **Tool-Beschreibung im Notebook:** Der Docstring der Hülle ist die Tool-Beschreibung, nach der das Modell ein Tool auswählt. Er bleibt im Notebook sichtbar.
 
@@ -688,7 +709,7 @@ Das Muster hat drei Gründe:
 `check_citations(result, documents)` prüft, ob jedes Zitat eines Befunds wörtlich in einer abgerufenen Quelle steht, und liefert `{'valid': bool, 'reason': str, 'checked': list[dict]}`. Die fachliche Schlussfolgerung bleibt Modellarbeit; geprüft wird nur, ob Quelle und Zitat belegbar sind. `build_rejection_answer(reason)` macht aus einem Ablehnungsgrund den Antworttext: `NO_CORPUS` („Nicht im Korpus.“), wenn keine Dokumente abgerufen wurden, sonst `NO_EVIDENCE`.
 
 ```python
-from genai_lib.pmo_assistent.evidence import check_citations, build_rejection_answer
+from pmo_assistent.evidence import check_citations, build_rejection_answer
 
 check = check_citations(result, documents)
 finding = result.finding if check['valid'] else build_rejection_answer(check['reason'])
@@ -721,7 +742,8 @@ Jede Stufe erbt die Felder der vorigen und wird in dem Notebook eingeführt, das
 - **Typischer Fehler:** Die Bibliotheksfunktion wird direkt importiert und das Tool erhält denselben Namen. Das Tool überdeckt die Funktion und ruft sich selbst auf. Abhilfe ist der Modulimport `tools as pmo_helpers`.
 - **Typischer Fehler:** `@tool` direkt auf eine Funktion mit Datenparameter (`sources`, `risks`). Das Modell sieht den Parameter im Schema und kann Daten mitschicken.
 - **Steckbrief statt Korpus:** Antworten aus dem Steckbrief sind ein vereinfachter Auszug. Belege mit Zitat liefert nur die Suche im PMO-Korpus.
-- **Änderungen an der Bibliothek:** Colab installiert `genai_lib` in jeder Sitzung frisch von GitHub. Umbenennungen in `pmo_assistent` und die Notebooks, die sie verwenden, müssen deshalb gemeinsam gepusht werden.
+- **Änderungen an der Bibliothek:** Colab installiert `genai_lib` und `pmo_assistent` in jeder Sitzung frisch von GitHub. Umbenennungen in `pmo_assistent` und die Notebooks, die sie verwenden, müssen deshalb gemeinsam gepusht werden.
+- **Paketgrenze:** Ein neuer Baustein, der nur für das Fallbeispiel gebraucht wird, gehört nach `pmo_assistent`, nicht nach `genai_lib.utilities`. `genai_lib` importiert nie aus `pmo_assistent`; der Helfertest `test_genai_lib_helpers.py` prüft das.
 
 ---
 
@@ -759,7 +781,7 @@ show_trace(os.environ["LANGSMITH_PROJECT"], show_steps=True)
 
 ### . PMO-RAG-Kette
 ```python
-from genai_lib.pmo_rag import (
+from pmo_assistent.rag import (
     build_or_update_pmo_database,
     compare_corpus_with_index,
 )
@@ -805,7 +827,7 @@ langchain-text-splitters>=1.1.3
 langchain-chroma>=1.1.0
 langchain-ollama>=1.1.0
 
-# Dokumente laden (pmo_rag)
+# Dokumente laden (pmo_assistent.rag)
 pypdf>=7.0.0
 markitdown[all]>=0.1.9
 
@@ -901,7 +923,7 @@ frontier_llm = init_chat_model(FRONTIER)
 
 ## Zusammenfassung
 
-GenAI_Lib ist die gemeinsame technische Basis für Kurs-Notebooks im Agenten-Projekt. Für Einsteiger sind zuerst Installation, Environment-Check und API-Key-Setup wichtig; danach folgen Modellrollen und die PMO-RAG-Kette als fortgeschrittene Bausteine. Das Paket `pmo_assistent` hält Schemas, States und Prüfregeln des PMO-Assistenten über alle Notebooks gleich.
+`genai_lib` ist die gemeinsame technische Basis für Kurs-Notebooks im Agenten-Projekt. Für Einsteiger sind zuerst Installation, Environment-Check und API-Key-Setup wichtig; danach folgen die Modellrollen. Das Nachbarpaket `pmo_assistent` enthält das Fallbeispiel: die PMO-RAG-Kette, Projektdaten sowie Schemas, States und Prüfregeln, die über alle Notebooks gleich bleiben.
 
 ---
 
@@ -922,7 +944,7 @@ Die Module stehen unter der MIT-Lizenz und können frei für eigene Projekte ver
 
 ---
 
-**Version:** 3.7<br>
+**Version:** 3.8<br>
 **Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 

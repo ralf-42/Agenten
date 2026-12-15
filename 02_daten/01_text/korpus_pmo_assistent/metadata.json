@@ -10,7 +10,7 @@
   "pflegehinweis": [
     "Je Dokument werden nur file, project_id und source_status gepflegt: Projektzugehörigkeit und Freigabestatus lassen sich nicht verlässlich aus dem Text ablesen.",
     "date steht nur bei Dokumenten ohne eigenes Datum im Dokumentkopf (zurzeit die beiden CSV-Tabellen).",
-    "Datum, Dokumenttyp sowie erwähnte Entscheidungs- und Risiko-IDs leitet genai_lib.korpus_metadaten beim Laden aus dem Dokument ab.",
+    "Datum, Dokumenttyp sowie erwähnte Entscheidungs- und Risiko-IDs leitet pmo_assistent.korpus_metadaten beim Laden aus dem Dokument ab.",
     "Ein neues Dokument braucht einen Eintrag in documents; ein neuer Dokumenttyp zusätzlich eine Regel in DOCUMENT_TYPE_RULES. Fehlt der Eintrag, fällt das Dokument mit einer Warnung aus den Quellenfiltern.",
     "projektbeteiligte listet die Personen je Projekt; sie dienen der Erkennung von Aufgabenzuweisungen."
   ],

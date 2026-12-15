@@ -40,7 +40,7 @@ Projekt und Freigabestatus stehen im Ablageort: Jede Quelldatei liegt unter `<pr
 
 Die Budget- und die Ressourcentabelle haben keinen Dokumentkopf und tragen ihren Stand deshalb im Dateinamen (`…_stand_2026-05-20.csv`).
 
-Eine neue Quelldatei kommt in den passenden Projekt- und Statusordner. Liegt sie woanders oder in einem unbekannten Statusordner, gibt der Lader (`genai_lib.korpus_metadaten`) eine Warnung aus. Das Dokument kann indexiert werden, erscheint aber bei der gefilterten Suche nach freigegebenen Projektunterlagen nicht. Für einen neuen Dokumenttyp wird eine Regel in `DOCUMENT_TYPE_RULES` ergänzt.
+Eine neue Quelldatei kommt in den passenden Projekt- und Statusordner. Liegt sie woanders oder in einem unbekannten Statusordner, gibt der Lader (`pmo_assistent.korpus_metadaten`) eine Warnung aus. Das Dokument kann indexiert werden, erscheint aber bei der gefilterten Suche nach freigegebenen Projektunterlagen nicht. Für einen neuen Dokumenttyp wird eine Regel in `DOCUMENT_TYPE_RULES` ergänzt.
 
 > [!NOTE]
 > `metadata.json` ist der frühere Katalog und wird nach der Abnahme des Umzugs entfernt. Der Lader braucht ihn nicht mehr.

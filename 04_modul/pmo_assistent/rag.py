@@ -1,5 +1,5 @@
 """
-pmo_rag.py — Wiederverwendbare Chroma-RAG-Kette für den PMO-Assistenten
+rag.py — Wiederverwendbare Chroma-RAG-Kette für den PMO-Assistenten
 
 Extrahiert aus der in M12_RAG_Tool_Selection.ipynb final genutzten Implementierung
 (Dokumentladen, Zeichen-Chunking, Chroma-Erstellung/Indexierung),
@@ -23,11 +23,11 @@ Installation (einmalig):
 
 Import im Notebook:
     # Aufbau und Aktualisierung (Notebook RAG Grundlagen)
-    from genai_lib.pmo_rag import build_or_update_pmo_database
+    from pmo_assistent.rag import build_or_update_pmo_database
     vectorstore = build_or_update_pmo_database(CORPUS_TARGET)
 
     # Lesende Folgemodule: nur öffnen, nichts anlegen
-    from genai_lib.pmo_rag import open_existing_pmo_database
+    from pmo_assistent.rag import open_existing_pmo_database
     vectorstore = open_existing_pmo_database()
 
     budget = read_pmo_table_as_markdown("budget", directory_path=CORPUS_TARGET)
@@ -52,7 +52,7 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from genai_lib.model_config import EMBEDDINGS
-from genai_lib.korpus_metadaten import build_document_metadata, derive_path_metadata
+from pmo_assistent.korpus_metadaten import build_document_metadata, derive_path_metadata
 from genai_lib.utilities import mprint
 
 DEFAULT_COLLECTION_NAME = "pmo_korpus"
@@ -118,7 +118,7 @@ def load_pmo_documents(directory_path: str) -> list[Document]:
     Projekt und Freigabestatus stammen aus dem Ablageort
     ``<project_id>/<source_status>/``; Datum, Dokumenttyp und erwähnte
     Entscheidungs- und Risiko-IDs werden aus dem Dokument abgeleitet
-    (``genai_lib.korpus_metadaten``). Dateien außerhalb dieser Ordnerstruktur
+    (``pmo_assistent.korpus_metadaten``). Dateien außerhalb dieser Ordnerstruktur
     werden gemeldet und fallen aus den Quellenfiltern.
     """
     directory = Path(directory_path)

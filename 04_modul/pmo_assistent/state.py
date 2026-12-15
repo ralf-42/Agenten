@@ -17,7 +17,7 @@ ein Notebook mit anderen Node-Namen kommentiert seinen eigenen State entsprechen
 Nur Standardbibliothek, damit Prüfskripte das Modul ohne LangGraph laden können.
 
 Import im Notebook:
-    from genai_lib.pmo_assistent.state import PMOCoreState
+    from pmo_assistent.state import PMOCoreState
 '''
 
 from typing import TypedDict

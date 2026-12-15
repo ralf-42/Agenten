@@ -32,7 +32,7 @@ citations mit source und quote; jedes Dokument braucht page_content und
 metadata['source'].
 
 Import im Notebook:
-    from genai_lib.pmo_assistent.evidence import check_citations, build_rejection_answer
+    from pmo_assistent.evidence import check_citations, build_rejection_answer
 
     check = check_citations(result, documents)
     finding = result.finding if check['valid'] else build_rejection_answer(check['reason'])

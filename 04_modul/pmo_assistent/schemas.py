@@ -12,7 +12,7 @@ und Drive-Stand“). Erstmals verwendet:
     PMOBriefingResult                                               Sequential Briefing Pipeline
 
 Import im Notebook:
-    from genai_lib.pmo_assistent.schemas import CitationResult, EvidenceResult
+    from pmo_assistent.schemas import CitationResult, EvidenceResult
 
     structured_llm = llm.with_structured_output(EvidenceResult)
 '''

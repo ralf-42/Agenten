@@ -10,7 +10,7 @@ Für Tests lassen sie sich als Dict übergeben. Nur Standardbibliothek, solange
 kein Steckbrief geladen werden muss.
 
 Import im Notebook:
-    from genai_lib.pmo_assistent.tools import days_until_appointment, report_risk_status
+    from pmo_assistent.tools import days_until_appointment, report_risk_status
 '''
 
 from datetime import datetime
@@ -24,7 +24,7 @@ def _steckbrief(abschnitt: str):
 
     Zweispaltige Tabellen kommen als Dict, breitere als Liste von Zeilen-Dicts.
     '''
-    from genai_lib.utilities import load_project_facts
+    from pmo_assistent.data import load_project_facts
     return load_project_facts(abschnitt, as_dict=True)
 
 

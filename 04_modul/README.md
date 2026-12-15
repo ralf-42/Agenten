@@ -28,10 +28,36 @@ from genai_lib.utilities import (
 
 ## 2. Architektur und Module
 
-Die Bibliothek besteht aus modularen Hilfsdateien im `genai_lib/` Verzeichnis:
+Eine Installation liefert zwei Pakete nebeneinander:
+
+| Paket | Inhalt | darf importieren |
+|---|---|---|
+| `genai_lib` | allgemeine Kurswerkzeuge, unabhängig vom Fallbeispiel | nur externe Pakete |
+| `pmo_assistent` | Bausteine des durchgehenden Fallbeispiels PMO-Assistent | `genai_lib` und externe Pakete |
+
+Die Abhängigkeit läuft nur in eine Richtung: `pmo_assistent` nutzt `genai_lib`, `genai_lib` importiert nie aus `pmo_assistent`.
+
+**`genai_lib/`**
 
 - **`utilities.py`** - Kernfunktionen: Markdown-Ausgabe, Mermaid-Diagramme, API-Key-Verwaltung, LangSmith Trace-Analyse, Model-Profile, Thinking-Parser, Prompt-Loader
 - **`model_config.py`** - Rollenbasierte Modell-Konstanten (`BASELINE`, `ROUTER`, `WORKER`, `CODING`, `JUDGE`, `PLANNER`, `WORKER_PREMIUM`, `FRONTIER`, `EMBEDDINGS`)
+
+**`pmo_assistent/`**
+
+- **`data.py`** - `load_project_facts()` (Projektsteckbrief Kompass) und `load_eval_cases()` (gemeinsames Eval-Set `eval_pmo.json`)
+- **`rag.py`** - PMO-Datenbank auf Google Drive aufbauen und öffnen, Retrieval-Kontext formatieren, Korpustabellen lesen
+- **`korpus_metadaten.py`** - Metadaten des PMO-Korpus aus Ablageort und Dokument (nur Standardbibliothek)
+- **`evidence.py`** - Zitatprüfung und Ablehnungsantworten
+- **`schemas.py`** - Pydantic-Modelle für strukturierte Ausgaben
+- **`state.py`** - gemeinsame LangGraph-States
+- **`report.py`** - Briefing rendern und freigegebene Briefings exportieren
+- **`tools.py`** - deterministische PMO-Helfer (Termine, Aufgaben, Risikostatus, Fundstellen)
+
+```python
+from pmo_assistent.data import load_project_facts
+from pmo_assistent.rag import open_existing_pmo_database, format_retrieval_context
+from pmo_assistent.evidence import check_citations
+```
 
 ## 3. Abhängigkeiten
 
@@ -93,7 +119,9 @@ show_trace("m##_agent_evaluation", limit=5, show_steps=True)
 ```python
 from genai_lib.utilities import get_model_profile
 
-profile = get_model_profile("openai:gpt-5.6-luna")
+from genai_lib.model_config import WORKER
+
+profile = get_model_profile(WORKER)
 ```
 
 - `get_model_profile(model, print_profile=True, **kwargs)` - Ruft Model-Capabilities von models.dev ab (Structured Output, Vision, Token-Limits, etc.)
@@ -152,7 +180,8 @@ check_environment()
 
 # 2. LLM initialisieren (LangChain 1.0+)
 from langchain.chat_models import init_chat_model
-llm = init_chat_model("openai:gpt-5.6-luna")
+from genai_lib.model_config import BASELINE
+llm = init_chat_model(BASELINE)
 
 # 3. Agent mit LangGraph erstellen
 from langgraph.graph import StateGraph, START, END, MessagesState
@@ -183,10 +212,20 @@ python -m genai_lib.utilities
 
 ```
 04_modul/
-├── genai_lib/
-│   ├── __init__.py          # Package-Exports
+├── genai_lib/               # allgemeine Kursbibliothek
+│   ├── __init__.py
 │   ├── utilities.py         # Kernfunktionen (mprint, mermaid, setup_api_keys, show_trace, ...)
 │   └── model_config.py      # Rollenbasierte Modell-Konstanten (BASELINE, ROUTER, WORKER, FRONTIER, ...)
+├── pmo_assistent/           # Fallbeispiel PMO-Assistent, nutzt genai_lib
+│   ├── __init__.py
+│   ├── data.py              # Projektsteckbrief und Eval-Set laden
+│   ├── rag.py               # PMO-Datenbank, Retrieval-Kontext, Korpustabellen
+│   ├── korpus_metadaten.py  # Metadaten aus Ablageort und Dokument
+│   ├── evidence.py          # Zitatprüfung, Ablehnungsantworten
+│   ├── schemas.py           # Pydantic-Modelle
+│   ├── state.py             # LangGraph-States
+│   ├── report.py            # Briefing rendern und exportieren
+│   └── tools.py             # deterministische PMO-Helfer
 ├── README.md
 ├── requirements.txt
 └── setup.py
@@ -198,4 +237,4 @@ MIT License - Copyright (c) 2025 Ralf
 
 ---
 
-**Stand:** Juli 2026
+**Stand:** Dezember 2026

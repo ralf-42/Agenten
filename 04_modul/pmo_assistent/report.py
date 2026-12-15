@@ -9,7 +9,7 @@ wird nichts geschrieben.
 Nur Standardbibliothek; das Briefing kommt als dict (PMOBriefingResult.model_dump()).
 
 Import im Notebook:
-    from genai_lib.pmo_assistent.report import render_briefing, export_approved_briefing
+    from pmo_assistent.report import render_briefing, export_approved_briefing
 '''
 
 from datetime import datetime, timezone

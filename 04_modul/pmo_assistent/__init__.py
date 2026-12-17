@@ -4,7 +4,7 @@
 # genai_lib importiert nie aus pmo_assistent.
 #
 # Untermodule:
-#   from pmo_assistent.data             import load_project_facts, load_eval_cases
+#   from pmo_assistent.data             import load_project_facts, load_project_documents, load_eval_cases
 #   from pmo_assistent.demo             import build_demo_scenario, collect_documents
 #   from pmo_assistent.ui               import build_pmo_mockup, render_approval_html
 #   from pmo_assistent.rag              import build_or_update_pmo_database, open_existing_pmo_database, read_pmo_table_as_markdown

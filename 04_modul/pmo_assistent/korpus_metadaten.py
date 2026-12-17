@@ -23,6 +23,13 @@ RAG-Abhängigkeiten laden können.
 import re
 from pathlib import Path
 
+# Dokumentenansicht und Index berücksichtigen dieselben Quelldateien.
+SUPPORTED_EXTENSIONS = {
+    ".txt", ".md", ".pdf", ".docx", ".doc", ".xlsx",
+    ".html", ".htm", ".csv", ".json", ".xml",
+}
+IGNORED_FILENAMES = {"README.md", "KORPUS_QUALITAET.md", "metadata.json"}
+
 KATALOG_PFLICHTFELDER = ("project_id", "source_status")
 KATALOG_OPTIONALE_FELDER = ("date",)
 

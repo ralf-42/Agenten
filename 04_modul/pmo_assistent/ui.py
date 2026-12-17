@@ -184,17 +184,22 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
         '''Zeigt die Dokumentliste des eingestellten Modus.'''
         try:
             rows, headers, label = documents_view()
+            status = f'{label} · {len(rows)} Dokumente'
+            level = 'ok'
+            button = f'Projektdokumente ({len(rows)})'
         except Exception as exc:
             rows, headers = [], document_headers
-            label = f'Katalog nicht verfügbar ({type(exc).__name__})'
+            status = f'Dateiliste nicht verfügbar ({type(exc).__name__}). Projektdokumente erneut öffnen.'
+            level = 'warn'
+            button = 'Projektdokumente'
         header = (
             f"<div class='pmo-header'>"
             f"<div><span class='pmo-muted'>{html.escape(project_info['Name'])} / </span><strong>Projektdokumente</strong></div>"
-            f"<span class='pmo-badge pmo-badge-ok'>{html.escape(label)} · {len(rows)} Dokumente</span></div>"
+            f"<span class='pmo-badge pmo-badge-{level}'>{html.escape(status)}</span></div>"
         )
         return (header, gr.update(visible=False), gr.update(visible=True),
                 gr.update(value=rows, headers=headers), '', '',
-                gr.update(value=f'Projektdokumente ({len(rows)})'))
+                gr.update(value=button))
 
 
     with gr.Blocks(title='PMO-Assistent – Nordlicht Software GmbH') as demo:

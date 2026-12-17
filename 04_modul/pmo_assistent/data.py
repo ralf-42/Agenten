@@ -1,10 +1,10 @@
 """
-data.py — Projektsteckbrief und gemeinsames Eval-Set des PMO-Assistenten
+data.py — Projektsteckbrief, Dokumentenverzeichnis und Eval-Set des PMO-Assistenten
 
-Beide Datenquellen liegen im GitHub-Repository unter 02_daten/05_sonstiges/:
+Zwei Datenquellen liegen im GitHub-Repository unter 02_daten/05_sonstiges/:
 der Projektsteckbrief Kompass (projekt_kompass_steckbrief.md) für Module ohne
 Dokumentensuche und das gemeinsame Eval-Set (eval_pmo.json) für Tests und
-Evaluationen.
+Evaluationen. Das Dokumentenverzeichnis nutzt die Pfade unter 02_daten/01_text/.
 
 Import im Notebook:
     from pmo_assistent.data import load_project_facts, load_eval_cases
@@ -12,8 +12,60 @@ Import im Notebook:
 
 import json
 import re
+from functools import lru_cache
+from pathlib import Path
 
 import requests
+
+from pmo_assistent.korpus_metadaten import (
+    IGNORED_FILENAMES, SUPPORTED_EXTENSIONS, derive_document_type, derive_path_metadata,
+)
+
+
+@lru_cache(maxsize=1)
+def _github_document_paths() -> tuple[Path, ...]:
+    """Merkt sich die relativen Pfade der GitHub-Dateiliste für die laufende Sitzung."""
+    from genai_lib.utilities import copy_from_github
+
+    root = Path('korpus_pmo_assistent')
+    paths = copy_from_github(
+        'ralf-42/Agenten/02_daten/01_text/korpus_pmo_assistent',
+        target=str(root), branch='main', dry_run=True,
+    )
+    if not paths:
+        raise ValueError('GitHub hat keine Korpusdateien geliefert.')
+    return tuple(Path(path).relative_to(root) for path in paths)
+
+
+def load_project_documents(directory_path: str | Path | None = None) -> list[dict]:
+    """Listet freigegebene Kompass-Dokumente anhand der Korpuspfade auf.
+
+    Ohne lokalen Korpusordner werden nur die Dateipfade von GitHub abgerufen.
+    Beispiel: load_project_documents('../02_daten/01_text/korpus_pmo_assistent')
+    """
+    if directory_path is None:
+        paths = _github_document_paths()
+    else:
+        root = Path(directory_path)
+        if not root.is_dir():
+            raise FileNotFoundError(f'Korpusordner fehlt: {root}')
+        paths = (path.relative_to(root) for path in root.glob('*/*/*') if path.is_file())
+
+    documents = []
+    for path in paths:
+        if path.suffix.lower() not in SUPPORTED_EXTENSIONS or path.name in IGNORED_FILENAMES:
+            continue
+        metadata, _ = derive_path_metadata(path)
+        if metadata.get('project_id') != 'projekt_kompass':
+            continue
+        if metadata['source_status'] not in ('approved_record', 'approved_current'):
+            continue
+        documents.append({
+            'filename': path.name,
+            'document_type': derive_document_type(path.name) or 'unbekannt',
+            **metadata,
+        })
+    return sorted(documents, key=lambda doc: (doc['filename'], doc['source_status']))
 
 
 # ============================================================================

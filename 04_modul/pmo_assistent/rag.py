@@ -52,7 +52,9 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from genai_lib.model_config import EMBEDDINGS
-from pmo_assistent.korpus_metadaten import build_document_metadata, derive_path_metadata
+from pmo_assistent.korpus_metadaten import (
+    IGNORED_FILENAMES, SUPPORTED_EXTENSIONS, build_document_metadata, derive_path_metadata,
+)
 from genai_lib.utilities import mprint
 
 DEFAULT_COLLECTION_NAME = "pmo_korpus"
@@ -62,11 +64,6 @@ KORPUS_METADATA_URL = (
     "02_daten/01_text/korpus_pmo_assistent/metadata.json"
 )
 
-SUPPORTED_EXTENSIONS = {
-    ".txt", ".md", ".pdf", ".docx", ".doc", ".xlsx",
-    ".html", ".htm", ".csv", ".json", ".xml",
-}
-IGNORED_FILENAMES = {"README.md", "KORPUS_QUALITAET.md", "metadata.json"}
 CHUNK_HEADER_PREFIX = "Dokument: "
 DEFAULT_CHUNK_SIZE = 1200
 DEFAULT_CHUNK_OVERLAP = 200

@@ -102,6 +102,8 @@ Der Kurs unterscheidet die Notebook-Stufe vom Anspruch einzelner Aufgaben. In de
 | **Aufbau** | M19–M23 und M27 | Optionale Erweiterungen im Kurs, wenn die Grundlagenziele erreicht sind und Zeit bleibt. |
 | **Vertiefung** | M24–M26 und M50–M53 | Optionale Impulse, Wahlaufgaben oder Nachbereitung. M50 ist der Einstieg in das Vertiefungsthema DeepAgents. |
 
+**Begleitnotebook zum Leitprojekt:** [M40 · PMO-Assistent in Gradio](01_notebook/M40_pmo_mockup.ipynb). Sechs Arbeitsbereiche als Demo erkunden und einzelne Bereiche mit eigenem Code verbinden. [Online-Mockup ansehen](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/).
+
 Die Modul-IDs verweisen auf die Notebook-Dateien. Details stehen in der [Notebook-Übersicht](./01_notebook/README.md); Tagesablauf und optionale Module sind im [Kursplan](./docs/01-einstieg/kursueberblick.md) beschrieben.
 
 ### Block 1: Agenten-Grundlagen

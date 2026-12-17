@@ -5,6 +5,8 @@
 #
 # Untermodule:
 #   from pmo_assistent.data             import load_project_facts, load_eval_cases
+#   from pmo_assistent.demo             import build_demo_scenario, collect_documents
+#   from pmo_assistent.ui               import build_pmo_mockup, render_approval_html
 #   from pmo_assistent.rag              import build_or_update_pmo_database, open_existing_pmo_database, read_pmo_table_as_markdown
 #   from pmo_assistent.korpus_metadaten import build_document_metadata, derive_path_metadata
 #   from pmo_assistent.evidence         import check_citations, build_rejection_answer, NO_CORPUS, NO_EVIDENCE
@@ -16,4 +18,4 @@
 # Bewusst ohne Importe: Jedes Untermodul lädt nur seine eigenen Abhängigkeiten.
 # evidence.py, state.py, report.py, tools.py und korpus_metadaten.py kommen ohne
 # Zusatzpakete aus; schemas.py benötigt pydantic, data.py requests, rag.py die
-# RAG-Pakete (Chroma, OpenAI-Embeddings).
+# RAG-Pakete (Chroma, OpenAI-Embeddings). Nur ui.py benötigt Gradio.

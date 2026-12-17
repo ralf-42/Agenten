@@ -82,6 +82,8 @@ Das Agent Lab läuft im Mock-Modus ohne Modellaufruf. Der Start-Reiter zeigt die
 
 Der Kurs umfasst die Kursmodule M01–M27 (Grundlagen, Aufbau, Vertiefung) und die optionale Vertiefungsreihe M50–M53. Der gemeinsame Grundlagenpfad umfasst M01–M18. In diesen Notebooks sind die Grundlagenaufgaben das gemeinsame Mindestziel; Aufbau- und Vertiefungsaufgaben sind Wahlangebote.
 
+**Begleitnotebook zum Leitprojekt:** [M40 · PMO-Assistent in Gradio](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M40_pmo_mockup.ipynb). Sechs Arbeitsbereiche als Demo erkunden und einzelne Bereiche mit eigenem Code verbinden. [Online-Mockup ansehen](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/).
+
 | Kurstag   | Schwerpunkt                                                    | Grundlagen | Aufbau (optional)                                       | Vertiefung (optional)                                           |
 | --------- | -------------------------------------------------------------- | ---------- | ------------------------------------------------------- | --------------------------------------------------------------- |
 | **Tag 1** | Agentenbegriff, erste Tools und erster Agent                   | M01–M02    | —                                                       | —                                                               |

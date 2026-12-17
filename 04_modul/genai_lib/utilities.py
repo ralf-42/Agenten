@@ -298,10 +298,16 @@ def show_class(cls):
         return c.__dict__.get("__orig_bases__", c.__bases__)
 
     def type_name(typ):
+        # Annotated[list, add_messages]: Reducer-Funktionen nur mit Namen statt <function … at 0x…>;
+        # LangGraph liefert add_messages als innere Funktion _add_messages, der Unterstrich entfällt
+        if hasattr(typ, "__metadata__"):
+            meta = [getattr(m, "__name__", repr(m)).lstrip("_") if callable(m) else repr(m)
+                    for m in typ.__metadata__]
+            return f"Annotated[{type_name(typ.__origin__)}, {', '.join(meta)}]"
         if isinstance(typ, type) and not hasattr(typ, "__origin__"):
             return typ.__name__
         text = repr(typ).replace("typing.", "")
-        return re.sub(r"<function (\w+) at 0x[0-9a-fA-F]+>", r"\1", text)
+        return re.sub(r"<function (?:[\w<>]+\.)*_*(\w+) at 0x[0-9a-fA-F]+>", r"\1", text)
 
     chain = []
     while isinstance(cls, type) and cls.__module__.split(".")[0] not in library:

@@ -9,6 +9,7 @@ import sys
 import warnings
 import subprocess
 import importlib
+import inspect
 import json
 import re
 from typing import Tuple, Any
@@ -266,6 +267,65 @@ def check(condition, label: str, detail=None) -> bool:
     suffix = "" if passed or detail is None else f" — {detail}"
     print(("✅ " if passed else "❌ ") + label + suffix)
     return passed
+
+
+def show_class(cls):
+    """Zeigt die Definition einer Klasse samt eigener Basisklassen, damit geerbte Felder sichtbar werden.
+
+    Gedacht für States und Schemas, die auf einer Basisklasse aus einem Paket
+    aufbauen: Nach der eigenen Definition zeigt der Aufruf die Klasse
+    vollständig, von der obersten Basisklasse bis zur eigenen. Klassen aus
+    Python, typing und pydantic (TypedDict, dict, BaseModel) werden nicht
+    gezeigt. Ist der Quellcode einer Klasse nicht verfügbar (z. B. für
+    Klassen aus einer Notebook-Zelle), erscheint eine nachgebaute Definition
+    mit ihren eigenen Feldern und Typen, ohne Kommentare.
+
+    Parameter:
+    ----------
+    cls : type
+        Die anzuzeigende Klasse, z. B. ein TypedDict-State oder ein Pydantic-Modell
+
+    Beispiel:
+    ---------
+    >>> class QualityState(PMOCoreState):
+    ...     draft: str
+    >>> show_class(QualityState)   # zeigt PMOCoreState, dann QualityState
+    """
+    library = ("builtins", "typing", "typing_extensions", "pydantic", "abc")
+
+    def bases_of(c):
+        # TypedDict-Unterklassen nennen ihre Basis nur in __orig_bases__, __bases__ ist dort (dict,)
+        return c.__dict__.get("__orig_bases__", c.__bases__)
+
+    def type_name(typ):
+        if isinstance(typ, type) and not hasattr(typ, "__origin__"):
+            return typ.__name__
+        text = repr(typ).replace("typing.", "")
+        return re.sub(r"<function (\w+) at 0x[0-9a-fA-F]+>", r"\1", text)
+
+    chain = []
+    while isinstance(cls, type) and cls.__module__.split(".")[0] not in library:
+        chain.append(cls)
+        own_bases = [b for b in bases_of(cls) if isinstance(b, type)]
+        cls = own_bases[0] if own_bases else None
+    for c in reversed(chain):
+        try:
+            print(inspect.getsource(c))
+            continue
+        except (OSError, TypeError):
+            pass
+        # Ersatz ohne Quellcode: Kopfzeile und eigene Felder, geerbte stehen schon in der Basisklasse
+        inherited = set()
+        for b in bases_of(c):
+            inherited |= set(getattr(b, "__annotations__", {}))
+        fields = {k: v for k, v in inspect.get_annotations(c).items() if k not in inherited}
+        names = ", ".join(getattr(b, "__name__", str(b)) for b in bases_of(c))
+        print(f"class {c.__name__}({names}):   # nachgebaut, Quellcode nicht verfügbar")
+        for name, typ in fields.items():
+            print(f"    {name}: {type_name(typ)}")
+        if not fields:
+            print("    pass")
+        print()
 
 
 def mermaid(code: str, width=None, height=None):

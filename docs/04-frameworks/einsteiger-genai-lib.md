@@ -193,6 +193,21 @@ from genai_lib.utilities import mprint
 mprint("# Überschrift\n**Fett** und *kursiv*")
 ```
 
+#### . `show_class(cls)`
+Zeigt eine Klasse vollständig an, die auf einer Basisklasse aus dem Paket aufbaut: erst die geerbten Stufen, dann die eigene Definition. So lässt sich nach der Definition prüfen, welche Felder ein State insgesamt hat.
+
+```python
+from genai_lib.utilities import show_class
+from pmo_assistent.state import PMOCoreState
+
+class QualityState(PMOCoreState):
+    draft: str
+
+show_class(QualityState)   # zeigt PMOCoreState, dann QualityState
+```
+
+Klassen aus einer Notebook-Zelle haben in Colab nicht immer abrufbaren Quellcode. Dann erscheint eine nachgebaute Definition mit den eigenen Feldern und Typen, ohne Kommentare.
+
 #### . `mermaid(code, width=None, height=None)`
 Rendert Mermaid-Diagramme direkt im Notebook mit anpassbarer Größe.
 

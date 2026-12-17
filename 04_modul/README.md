@@ -52,6 +52,8 @@ Die Abhängigkeit läuft nur in eine Richtung: `pmo_assistent` nutzt `genai_lib`
 - **`state.py`** - gemeinsame LangGraph-States
 - **`report.py`** - Briefing rendern und freigegebene Briefings exportieren
 - **`tools.py`** - deterministische PMO-Helfer (Termine, Aufgaben, Risikostatus, Fundstellen)
+- **`demo.py`** - Demo-Szenarien und Quellenkarten für das Gradio-Mockup des PMO-Assistenten
+- **`ui.py`** - Gradio-Oberfläche des Mockups (`build_pmo_mockup`); einziges Modul, das Gradio braucht
 
 ```python
 from pmo_assistent.data import load_project_facts
@@ -226,7 +228,9 @@ python -m genai_lib.utilities
 │   ├── schemas.py           # Pydantic-Modelle
 │   ├── state.py             # LangGraph-States
 │   ├── report.py            # Briefing rendern und exportieren
-│   └── tools.py             # deterministische PMO-Helfer
+│   ├── tools.py             # deterministische PMO-Helfer
+│   ├── demo.py              # Demo-Szenarien für das Gradio-Mockup
+│   └── ui.py                # Gradio-Oberfläche des Mockups (braucht Gradio)
 ├── README.md
 ├── requirements.txt
 └── setup.py

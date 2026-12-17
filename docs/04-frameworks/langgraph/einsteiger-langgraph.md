@@ -219,6 +219,7 @@ Prinzipien:
 - Nur speichern, was später benötigt wird.
 - Typisierung unterstützt Verständnis und Fehlersuche.
 - Reducer sorgen dafür, dass Listen (z. B. Nachrichten) korrekt gemergt werden.
+- Der Start-State setzt alle Felder, auch spätere und geerbte (`""`, `[]`, `0`, `False`). LangGraph übergibt einem Node nur Felder mit Wert; ein nie gesetztes Feld führt bei `state["feld"]` zu einem `KeyError`.
 
 ---
 
@@ -613,6 +614,7 @@ Mögliche Erweiterungen:
 ## Best Practices
 
 - State klein und explizit halten.
+- Beim Start alle Felder des States setzen, auch die geerbten.
 - Nodes nach fachlicher Verantwortung trennen.
 - Routing als Funktion modellieren statt in Prompt-Text zu verstecken.
 - Graph nach dem Kompilieren visualisieren.
@@ -675,6 +677,6 @@ LangGraph wird dann sinnvoll, wenn ein LLM-Workflow echten Zustand, Routing oder
 ---
 
 **Version:** 2.3<br>
-**Stand:** November 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 

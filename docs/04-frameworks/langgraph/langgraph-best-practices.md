@@ -38,9 +38,9 @@ from typing import Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 
-class SupportState(TypedDict, total=False):
+class SupportState(TypedDict):
     query: str
-    category: Literal["billing", "general"]
+    category: str  # classify_node: "billing" oder "general"
     answer: str
 
 
@@ -78,7 +78,10 @@ support_builder.add_edge("billing_node", END)
 support_builder.add_edge("general_node", END)
 
 support_agent = support_builder.compile()
-result = support_agent.invoke({"query": "Frage zu meiner Rechnung"})
+
+# Start-State mit allen Feldern; die Frage kommt beim Aufruf dazu
+support_initial_state = {"query": "", "category": "", "answer": ""}
+result = support_agent.invoke({**support_initial_state, "query": "Frage zu meiner Rechnung"})
 ~~~
 
 Für ein neues Beispiel gelten im Projekt diese Namen:
@@ -106,6 +109,29 @@ class ConversationState(TypedDict):
     messages: Annotated[list[AnyMessage], add_messages]
 ~~~
 
+### Start-State vollständig setzen
+
+Das Start-Dict eines Laufs setzt alle Felder des States, auch Felder, die erst ein späterer Node füllt, und Felder, die der State von einer Basisklasse erbt. Leere Werte richten sich nach dem Typ: `""`, `[]`, `{}`, `0`, `False`, `None` für Pydantic-Objekte. Zwei Gründe sprechen dafür: Der vollständige Arbeitszustand ist an einer Stelle sichtbar. Und LangGraph übergibt einem Node nur Felder, die bereits einen Wert haben; liest ein Node ein nie gesetztes Feld mit `state["context"]`, bricht der Lauf mit `KeyError` ab. `TypedDict` füllt zur Laufzeit keine Standardwerte ein, und `total=False` verschiebt den Fehler nur von der Typprüfung in den Lauf.
+
+~~~python
+from pmo_assistent.state import PMOCoreState
+
+
+class QualityState(PMOCoreState):
+    draft: str
+    step: int
+
+
+initial_state: QualityState = {
+    # geerbt aus PMOCoreState
+    "query": "Welche Entscheidung gilt?", "context": "", "answer": "", "log": [],
+    # eigene Felder
+    "draft": "", "step": 0,
+}
+~~~
+
+Bei mehreren Läufen wird der Start-State einmal definiert und je Lauf überschrieben, etwa `{**initial_state, "query": frage}`. `show_class(QualityState)` aus `genai_lib.utilities` zeigt die Klasse samt geerbter Felder.
+
 ## Checkpointing und Wiederaufnahme
 
 Ein Checkpointer speichert Zwischenstände eines Threads. Die thread_id bezeichnet die Unterhaltung, die fortgesetzt werden soll.
@@ -118,7 +144,7 @@ support_agent = support_builder.compile(checkpointer=checkpointer)
 
 config = {"configurable": {"thread_id": "support-001"}}
 result = support_agent.invoke(
-    {"query": "Frage zu meiner Rechnung"},
+    {**support_initial_state, "query": "Frage zu meiner Rechnung"},
     config=config,
 )
 ~~~
@@ -137,7 +163,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 
-class ReviewState(TypedDict, total=False):
+class ReviewState(TypedDict):
     draft: str
     approved: bool
 
@@ -154,7 +180,7 @@ approval_builder.add_edge("approval_node", END)
 
 approval_agent = approval_builder.compile(checkpointer=InMemorySaver())
 approval_config = {"configurable": {"thread_id": "review-001"}}
-approval_agent.invoke({"draft": "Entwurf zur Prüfung"}, config=approval_config)
+approval_agent.invoke({"draft": "Entwurf zur Prüfung", "approved": False}, config=approval_config)
 
 # Fortsetzen, nachdem der Lauf für diese thread_id unterbrochen wurde:
 result = approval_agent.invoke(
@@ -178,7 +204,7 @@ Mit Streaming lassen sich Updates während eines Laufs beobachten:
 
 ~~~python
 for update in support_agent.stream(
-    {"query": "Frage zu meiner Rechnung"},
+    {**support_initial_state, "query": "Frage zu meiner Rechnung"},
     stream_mode="updates",
 ):
     print(update)
@@ -189,6 +215,7 @@ Für eine Auswertung des gesamten Ablaufs können LangSmith-Traces und Datasets 
 ## Praxischeck
 
 - State enthält die Daten, die Nodes tatsächlich gemeinsam benötigen.
+- Das Start-Dict setzt alle Felder des States, auch die geerbten.
 - Nodes übernehmen klar benannte Aufgaben und geben State-Updates zurück.
 - Router liefern ausschließlich registrierte Node-IDs oder END.
 - Threads erhalten eine stabile thread_id, wenn Läufe fortgesetzt werden sollen.
@@ -216,5 +243,5 @@ Für eine Auswertung des gesamten Ablaufs können LangSmith-Traces und Datasets 
 ---
 
 **Version:** 2.0<br>
-**Stand:** Oktober 2026<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

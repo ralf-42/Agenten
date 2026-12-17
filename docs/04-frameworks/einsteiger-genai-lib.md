@@ -85,6 +85,7 @@ uv pip install --system git+https://github.com/ralf-42/Agenten.git#subdirectory=
 | **rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tabellenzugriff mit `read_pmo_table_as_markdown` |
 | **korpus_metadaten.py** | Metadaten der Korpusdokumente | Projekt und Freigabestatus aus dem Ablageort, Datum, Dokumenttyp und IDs aus dem Dokument; aufgerufen von `rag` |
 | **tools.py**, **evidence.py**, **schemas.py**, **state.py**, **report.py** | Gemeinsame Bausteine des PMO-Assistenten | Hilfsfunktionen, Zitatprüfung, Pydantic-Schemas, States, Briefing-Export |
+| **demo.py**, **ui.py** | Gradio-Mockup des PMO-Assistenten | Demo-Szenarien und Quellenkarten, Oberfläche mit `build_pmo_mockup` (nur `ui.py` braucht Gradio) |
 
 ---
 

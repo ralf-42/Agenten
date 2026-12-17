@@ -62,12 +62,16 @@ from typing import Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 
-class SupervisorState(TypedDict, total=False):
+class SupervisorState(TypedDict):
     query: str
     route: str
     attempts: int
     answer: str
 ```
+
+Beim Start setzt das Eingabe-Dict alle Felder, auch die, die erst ein Node
+füllt (siehe Schritt 7). LangGraph übergibt einem Node nur Felder mit Wert;
+ein nie gesetztes Feld führt bei `state["route"]` zu einem `KeyError`.
 
 ### 2. Node-Funktionen fachlich trennen
 
@@ -177,7 +181,7 @@ from IPython.display import display, Image
 supervisor_agent = supervisor_builder.compile()
 
 result = supervisor_agent.invoke(
-    {"query": "Welche Entscheidung wurde getroffen?", "attempts": 0},
+    {"query": "Welche Entscheidung wurde getroffen?", "route": "", "attempts": 0, "answer": ""},
     config={"recursion_limit": 15},
 )
 
@@ -241,6 +245,7 @@ liefern.
 - `START → supervisor` explizit definieren.
 - Router-Rückgaben auf registrierte Node-IDs oder `END` begrenzen.
 - State-Zähler und `recursion_limit` gegen Endlosschleifen verwenden.
+- Beim Start alle Felder des States setzen, auch die geerbten.
 - Nach `compile()` den Graph visualisieren und die Route-Funktionen separat testen.
 
 ## Bezug zu den Kursnotebooks
@@ -253,4 +258,4 @@ liefern.
 
 ---
 
-**Stand:** Oktober 2026
+**Stand:** Dezember 2026

@@ -22,6 +22,46 @@
       --radius-2xl: 24px;
     }
 
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-alt: #ffffff;
+      --card: #ffffff;
+      --card-alt: #f8fafc;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-strong: rgba(2, 132, 199, 0.28);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #059669;
+      --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="light"] body {
+      background: linear-gradient(180deg, #f4f7fb 0%, #e9eff8 100%);
+    }
+
+    .theme-toggle-btn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .theme-toggle-btn:hover { border-color: var(--accent); }
+
     * {
       box-sizing: border-box;
     }
@@ -475,6 +515,7 @@
   </style>
 </head>
 <body>
+<button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">☀️</span><span id="theme-label">Hell</span></button>
 <div class="app">
   <header>
     <h1>
@@ -1083,6 +1124,22 @@
   updateScenarioDescription();
   updateProgress();
   setStatus("Agent wartet auf Ziel …", "idle");
+</script>
+<script>
+(function(){
+  const KEY = 'ki_agenten_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'light' ? '🌙' : '☀️'; l.textContent = t === 'light' ? 'Dunkel' : 'Hell'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
+  let saved = 'dark';
+  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
+  apply(saved === 'light' ? 'light' : 'dark');
+})();
 </script>
 </body>
 </html>

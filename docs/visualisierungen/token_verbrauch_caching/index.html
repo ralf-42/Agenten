@@ -24,16 +24,22 @@
     --red:  #E24B4A; --green: #5DCAA5; --amber: #EF9F27;
     --purple: #AFA9EC; --gray: #D3D1C7; --blue: #85B7EB;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg0: #1c1c1a; --bg1: #252523; --bg2: #2e2e2b;
-      --tx0: #e8e6de; --tx1: #9c9a92; --tx2: #6b6a63;
-      --bd0: rgba(255,255,255,0.10); --bd1: rgba(255,255,255,0.18); --bd2: rgba(255,255,255,0.28);
-      --hit-bg:  #085041; --hit-tx:  #9FE1CB; --hit-tx2: #5DCAA5;
-      --miss-bg: #633806; --miss-tx: #FAC775; --miss-tx2:#EF9F27;
-      --gw-bg:   #2A2040; --gw-tx:   #BBA8F5; --gw-tx2:  #9B83EE;
-    }
+  html[data-theme="dark"] {
+    --bg0: #1c1c1a; --bg1: #252523; --bg2: #2e2e2b;
+    --tx0: #e8e6de; --tx1: #9c9a92; --tx2: #6b6a63;
+    --bd0: rgba(255,255,255,0.10); --bd1: rgba(255,255,255,0.18); --bd2: rgba(255,255,255,0.28);
+    --hit-bg:  #085041; --hit-tx:  #9FE1CB; --hit-tx2: #5DCAA5;
+    --miss-bg: #633806; --miss-tx: #FAC775; --miss-tx2:#EF9F27;
+    --gw-bg:   #2A2040; --gw-tx:   #BBA8F5; --gw-tx2:  #9B83EE;
   }
+  .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .theme-toggle-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg1); border: 1px solid var(--bd1); color: var(--tx0);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit; flex-shrink: 0;
+  }
+  .theme-toggle-btn:hover { border-color: var(--bd2); }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: var(--font); background: var(--bg0); color: var(--tx0);
@@ -168,8 +174,13 @@
 </head>
 <body>
 
-<h1>Caching — vollständige Pipeline</h1>
-<p class="sub">Pipeline · Inference Gateway · Kontextfenster · Token-Verbrauch — alles auf einen Blick</p>
+<div class="top-row">
+  <div>
+    <h1>Caching — vollständige Pipeline</h1>
+    <p class="sub">Pipeline · Inference Gateway · Kontextfenster · Token-Verbrauch — alles auf einen Blick</p>
+  </div>
+  <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
+</div>
 
 <!-- Feedback -->
 <div id="fb" class="fb fb-idle">
@@ -472,6 +483,22 @@ function resetAll() {
 }
 
 renderButtons(); renderCache(); renderLog(); renderStats();
+</script>
+<script>
+(function(){
+  const KEY = 'token_caching_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
+})();
 </script>
 </body>
 </html>

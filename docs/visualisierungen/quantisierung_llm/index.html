@@ -1,17 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM-Quantisierung – Bit-Formate, VRAM &amp; Qualitäts-Trade-off</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
 
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  </body>
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); min-height: 100vh; line-height: 1.5; }
+
+    header {
+      background: var(--bg-header); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    @media (max-width: 760px) { header { position: static; } }
+
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main);
+      padding: 6px 11px; border-radius: 10px; font-family: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--indigo); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 44px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 8px 15px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .fmt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .fmt-btn {
+      text-align: left; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 12px; color: var(--text-main); cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .fmt-btn:hover { border-color: var(--border-strong); }
+    .fmt-btn.active { border-color: var(--indigo); background: var(--indigo-soft); }
+    .fmt-name { font-family: var(--font-mono); font-size: 1rem; font-weight: 800; }
+    .fmt-bits { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .fmt-badge { display: inline-block; margin-top: 6px; font-size: 0.67rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+
+    .bit-bar { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0; }
+    .bit-cell {
+      width: 24px; height: 28px; border-radius: 5px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: #0f172a;
+    }
+    .bit-sign { background: #fb7185; }
+    .bit-exp { background: #60a5fa; }
+    .bit-mant { background: #34d399; }
+    .bit-pad { background: var(--bg-subtle); border: 1px dashed var(--border-strong); color: var(--text-dim); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 14px; }
+    .leg-item { display: flex; align-items: center; gap: 6px; }
+    .leg-sw { width: 12px; height: 12px; border-radius: 3px; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .meta-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+    .meta-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .meta-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 800; margin-top: 3px; }
+
+    .param-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .param-btn {
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main);
+      padding: 7px 14px; border-radius: 9px; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .param-btn.active { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+
+    .bar-list { display: flex; flex-direction: column; gap: 11px; }
+    .bar-row { display: grid; grid-template-columns: 74px 1fr 110px 155px; gap: 12px; align-items: center; font-size: 0.8rem; }
+    @media (max-width: 720px) { .bar-row { grid-template-columns: 60px 1fr 80px; } .hw-tag { display: none; } }
+    .bar-track { height: 18px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .hw-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-align: center; border: 1px solid var(--border); }
+    .hw-ok { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+    .hw-mid { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .hw-big { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--bg-subtle); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>📉 LLM-Quantisierung – Speicher, Speed &amp; Qualität</h1>
+        <p>Wie FP32, BF16, FP16, INT8, INT4 und INT2 den VRAM-Bedarf und die Antwortqualität lokaler Sprachmodelle beeinflussen</p>
+      </div>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+        <span id="theme-icon">☀️</span><span id="theme-text">Hell</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" type="button" onclick="selectTab('bits', this)">1. Bit-Formate</button>
+        <button class="tab-btn" type="button" onclick="selectTab('vram', this)">2. Modellgröße &amp; VRAM</button>
+        <button class="tab-btn" type="button" onclick="selectTab('tradeoff', this)">3. Qualitäts-Trade-off</button>
+      </div>
+    </section>
+
+    <!-- Tab 1 -->
+    <section id="tab-bits" class="card tab-panel active">
+      <div id="fmt-grid" class="fmt-grid"></div>
+      <h2 id="bit-title" style="font-size:0.95rem; margin-bottom:4px;"></h2>
+      <p id="bit-desc" style="font-size:0.8rem; color:var(--text-muted);"></p>
+      <div id="bit-bar" class="bit-bar"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-sw" style="background:#fb7185;"></span>Vorzeichen (Sign)</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#60a5fa;"></span>Exponent (Wertebereich)</span>
+        <span class="leg-item"><span class="leg-sw" style="background:#34d399;"></span>Mantisse / Ganzzahl-Bits (Genauigkeit)</span>
+        <span class="leg-item"><span class="leg-sw" style="background:transparent; border:1px dashed var(--border-strong);"></span>Eingesparte Bits gegenüber FP32</span>
+      </div>
+      <div id="bit-meta" class="meta-grid"></div>
+    </section>
+
+    <!-- Tab 2 -->
+    <section id="tab-vram" class="card tab-panel">
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">Wähle eine Modellgröße (Milliarden Parameter) und vergleiche den reinen Gewichts-Speicherbedarf (zzgl. ~15–25 % KV-Cache/Overhead):</p>
+      <div id="param-row" class="param-row"></div>
+      <div id="vram-bars" class="bar-list"></div>
+    </section>
+
+    <!-- Tab 3 -->
+    <section id="tab-tradeoff" class="card tab-panel">
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Richtwerte für relative Qualität, Durchsatz und typischen Einsatz (modellhafte Orientierungswerte):</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Format</th><th>Bits</th><th>Speicher vs. FP32</th><th>Rel. Qualität</th><th>Rel. Speed</th><th>Typischer Einsatz</th></tr>
+          </thead>
+          <tbody id="tradeoff-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FORMATS = [
+      { id: 'fp32', name: 'FP32', bits: 32, sign: 1, exp: 8, mant: 23, bytes: 4, quality: 100, speed: 100, badge: 'Baseline', use: 'Training, Referenz-Präzision', color: '#3b82f6' },
+      { id: 'bf16', name: 'BF16', bits: 16, sign: 1, exp: 8, mant: 7, bytes: 2, quality: 99, speed: 185, badge: 'Empfohlen', use: 'Training & GPU-Inferenz', color: '#8b5cf6' },
+      { id: 'fp16', name: 'FP16', bits: 16, sign: 1, exp: 5, mant: 10, bytes: 2, quality: 99, speed: 185, badge: 'Standard GPU', use: 'GPU-Inferenz', color: '#6366f1' },
+      { id: 'int8', name: 'INT8', bits: 8, sign: 1, exp: 0, mant: 7, bytes: 1, quality: 97, speed: 220, badge: 'Guter Kompromiss', use: 'CPU & GPU Inferenz', color: '#10b981' },
+      { id: 'int4', name: 'INT4', bits: 4, sign: 1, exp: 0, mant: 3, bytes: 0.5, quality: 91, speed: 300, badge: 'Populär (GGUF/AWQ)', use: 'Laptop & Consumer-GPU', color: '#f59e0b' },
+      { id: 'int2', name: 'INT2', bits: 2, sign: 1, exp: 0, mant: 1, bytes: 0.25, quality: 72, speed: 380, badge: 'Qualitätsverlust!', use: 'Experimentell / Edge', color: '#f43f5e' }
+    ];
+
+    const PARAMS = [
+      { label: '1B', b: 1 },
+      { label: '7B', b: 7 },
+      { label: '13B', b: 13 },
+      { label: '70B', b: 70 },
+      { label: '405B', b: 405 }
+    ];
+
+    let selFmt = 'int4';
+    let selParam = 7;
+
+    function renderBits() {
+      document.getElementById('fmt-grid').innerHTML = FORMATS.map(f => `
+        <button class="fmt-btn ${f.id === selFmt ? 'active' : ''}" type="button" onclick="selFmt='${f.id}'; renderBits();">
+          <div class="fmt-name">${f.name}</div>
+          <div class="fmt-bits">${f.bits} Bit · ${f.bytes} Byte/Gewicht</div>
+          <span class="fmt-badge">${f.badge}</span>
+        </button>
+      `).join('');
+
+      const f = FORMATS.find(x => x.id === selFmt);
+      document.getElementById('bit-title').textContent = `${f.name} – Aufbau pro Gewicht (${f.bits} Bit statt 32 Bit)`;
+      document.getElementById('bit-desc').textContent = `${f.sign} Vorzeichen-Bit, ${f.exp} Exponent-Bits, ${f.mant} Mantissen-/Wert-Bits. Speicherersparnis gegenüber FP32: ${Math.round((1 - f.bits / 32) * 100)} %.`;
+
+      let cells = '';
+      for (let i = 0; i < f.sign; i++) cells += '<div class="bit-cell bit-sign">S</div>';
+      for (let i = 0; i < f.exp; i++) cells += '<div class="bit-cell bit-exp">E</div>';
+      for (let i = 0; i < f.mant; i++) cells += '<div class="bit-cell bit-mant">M</div>';
+      for (let i = f.bits; i < 32; i++) cells += '<div class="bit-cell bit-pad">·</div>';
+      document.getElementById('bit-bar').innerHTML = cells;
+
+      document.getElementById('bit-meta').innerHTML = `
+        <div class="meta-box"><div class="meta-label">Speicherfaktor</div><div class="meta-val">${(32 / f.bits).toFixed(0)}× kleiner</div></div>
+        <div class="meta-box"><div class="meta-label">Relative Qualität</div><div class="meta-val">${f.quality} %</div></div>
+        <div class="meta-box"><div class="meta-label">Relativer Speed</div><div class="meta-val">${(f.speed / 100).toFixed(2)}×</div></div>
+        <div class="meta-box"><div class="meta-label">Einsatz</div><div class="meta-val" style="font-size:0.84rem;">${f.use}</div></div>
+      `;
+    }
+
+    function renderVram() {
+      document.getElementById('param-row').innerHTML = PARAMS.map(p => `
+        <button class="param-btn ${p.b === selParam ? 'active' : ''}" type="button" onclick="selParam=${p.b}; renderVram();">${p.label}</button>
+      `).join('');
+
+      const maxGb = selParam * 4;
+      document.getElementById('vram-bars').innerHTML = FORMATS.map(f => {
+        const gb = selParam * f.bytes;
+        const pct = Math.max(3, Math.round((gb / maxGb) * 100));
+        let hw = 'Multi-GPU Server', hwCls = 'hw-big';
+        if (gb <= 10) { hw = '16 GB Laptop'; hwCls = 'hw-ok'; }
+        else if (gb <= 20) { hw = '24 GB GPU'; hwCls = 'hw-mid'; }
+        else if (gb <= 70) { hw = '80 GB GPU'; hwCls = 'hw-mid'; }
+        return `
+          <div class="bar-row">
+            <strong style="font-family:var(--font-mono);">${f.name}</strong>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${f.color};"></div></div>
+            <strong style="font-family:var(--font-mono); text-align:right;">${gb < 10 ? gb.toFixed(1) : Math.round(gb)} GB</strong>
+            <span class="hw-tag ${hwCls}">${hw}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTradeoff() {
+      document.getElementById('tradeoff-body').innerHTML = FORMATS.map(f => `
+        <tr>
+          <td><strong style="font-family:var(--font-mono);">${f.name}</strong></td>
+          <td>${f.bits} Bit</td>
+          <td>${Math.round((f.bits / 32) * 100)} %</td>
+          <td><strong>${f.quality} %</strong></td>
+          <td>${(f.speed / 100).toFixed(2)}×</td>
+          <td>${f.use}</td>
+        </tr>
+      `).join('');
+    }
+
+    function selectTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('quantisierung_llm_theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); }
+
+    (function init() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('quantisierung_llm_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      renderBits();
+      renderVram();
+      renderTradeoff();
+    })();
+  </script>
+</body>
 </html>

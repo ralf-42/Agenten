@@ -1,871 +1,415 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Embeddings 3D - Fahrzeuge</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        
-        .header p {
-            font-size: 1.1em;
-            opacity: 0.9;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
-        .section {
-            margin-bottom: 30px;
-        }
-        
-        .section h2 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.8em;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 10px;
-        }
-        
-        #canvas-container {
-            width: 100%;
-            height: 700px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 20px 0;
-            position: relative;
-        }
-        
-        canvas {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            cursor: move;
-            background: white;
-        }
-        
-        .controls {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 15px 0;
-            padding: 15px;
-            background: white;
-            border-radius: 8px;
-            align-items: center;
-        }
-        
-        .controls button {
-            padding: 10px 20px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1em;
-            transition: background 0.3s;
-        }
-        
-        .controls button:hover {
-            background: #5568d3;
-        }
-        
-        .controls label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .info-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .info-card h3 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.3em;
-        }
-        
-        .vector-list {
-            list-style: none;
-            font-family: 'Courier New', monospace;
-            line-height: 1.8;
-        }
-        
-        .vector-list li {
-            background: white;
-            padding: 8px;
-            margin: 5px 0;
-            border-radius: 5px;
-            border: 1px solid #e0e0e0;
-        }
-        
-        .similarity-list {
-            list-style: none;
-            line-height: 1.8;
-        }
-        
-        .similarity-list li {
-            background: white;
-            padding: 10px;
-            margin: 5px 0;
-            border-radius: 5px;
-            border: 1px solid #e0e0e0;
-            display: flex;
-            justify-content: space-between;
-        }
-        
-        .distance {
-            background: #667eea;
-            color: white;
-            padding: 2px 10px;
-            border-radius: 15px;
-            font-weight: bold;
-        }
-        
-        .analogy-box {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 15px 0;
-        }
-        
-        .analogy-box h4 {
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
-        
-        .analogy-formula {
-            font-family: 'Courier New', monospace;
-            font-size: 1.1em;
-            background: rgba(255,255,255,0.2);
-            padding: 10px;
-            border-radius: 5px;
-            margin: 10px 0;
-        }
-        
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-        
-        .category-card {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .category-card h4 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 1.1em;
-        }
-        
-        .category-card ul {
-            list-style: none;
-            padding-left: 0;
-        }
-        
-        .category-card li {
-            padding: 5px 0;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        
-        .category-card li:last-child {
-            border-bottom: none;
-        }
-        
-        .highlight {
-            background: #fff3cd;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #ffc107;
-            margin: 15px 0;
-        }
-        
-        .highlight h4 {
-            color: #856404;
-            margin-bottom: 10px;
-        }
-        
-        .emoji {
-            font-size: 1.5em;
-        }
-        
-        #tooltip {
-            position: absolute;
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 5px;
-            font-size: 14px;
-            pointer-events: none;
-            display: none;
-            z-index: 1000;
-        }
-        
-        .legend {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 10px;
-            background: white;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-        
-        .legend-gradient {
-            width: 200px;
-            height: 20px;
-            background: linear-gradient(to right, #d73027, #fee08b, #1a9850);
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embeddings 3D – Fahrzeuge &amp; Kosinus-Ähnlichkeit</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.1);
+      --amber: #b45309;
+      --cyan: #0e7490;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); min-height: 100vh; line-height: 1.5; }
+
+    header {
+      background: var(--bg-header); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    @media (max-width: 760px) { header { position: static; } }
+    .header-inner { max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .theme-toggle, .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main);
+      padding: 6px 11px; border-radius: 9px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .theme-toggle:hover, .btn:hover { border-color: var(--indigo); }
+    .btn.active { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+
+    main { max-width: 1220px; margin: 0 auto; padding: 18px 20px 44px; display: grid; grid-template-columns: 1.38fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-size: 0.78rem; }
+    select {
+      background: var(--bg-subtle); border: 1px solid var(--border-strong); color: var(--text-main);
+      padding: 6px 9px; border-radius: 8px; font-family: inherit; font-size: 0.78rem; font-weight: 600;
+    }
+
+    .canvas-wrap {
+      position: relative; width: 100%; border-radius: 10px; overflow: hidden;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+    }
+    canvas { display: block; width: 100%; height: 460px; cursor: grab; touch-action: none; }
+    canvas:active { cursor: grabbing; }
+    .canvas-hint {
+      position: absolute; bottom: 8px; left: 10px; font-size: 0.7rem; color: var(--text-muted);
+      background: var(--bg-header); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); pointer-events: none;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .kpi { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; margin-top: 2px; color: var(--indigo); }
+
+    .axes-note {
+      font-size: 0.74rem; color: var(--text-muted); background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; margin-bottom: 14px;
+    }
+
+    .nn-list { display: flex; flex-direction: column; gap: 7px; }
+    .nn-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.8rem;
+    }
+    .nn-row.highlight { border-color: var(--emerald); background: var(--emerald-soft); }
+    .bar-mini { width: 88px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-mini-fill { height: 100%; background: var(--emerald); }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🚗 Embeddings 3D</h1>
-            <p>Interaktive 3D-Darstellung von Fahrzeugtypen im Embedding-Raum</p>
-        </div>
-        
-        <div class="content">
-            <!-- Visualisierung -->
-            <div class="section">
-                <h2>📊 3D Canvas Visualisierung</h2>
-                <div id="canvas-container">
-                    <canvas id="embeddingCanvas" width="1000" height="650"></canvas>
-                    <div id="tooltip"></div>
-                </div>
-                <div class="legend">
-                    <strong>Umweltfreundlichkeit:</strong>
-                    <div class="legend-gradient"></div>
-                    <span style="font-size: 0.9em;">Rot (niedriger) → Gelb → Grün (höher)</span>
-                </div>
-                <div class="controls">
-                    <button id="resetView">🔄 Ansicht zurücksetzen</button>
-                    <button id="rotateAuto">▶️ Auto-Rotation</button>
-                    <label>
-                        <input type="checkbox" id="showAxes" checked> Achsen anzeigen
-                    </label>
-                    <label>
-                        <input type="checkbox" id="showGrid" checked> Gitter anzeigen
-                    </label>
-                </div>
-                <p style="color: #666; margin-top: 10px;">
-                    <em>💡 Tipp: Klicken und ziehen zum Rotieren der 3D-Ansicht</em>
-                </p>
-            </div>
-            
-            <!-- Embedding-Vektoren -->
-            <div class="section">
-                <h2>🔢 3D-Embedding-Vektoren</h2>
-                <div class="info-grid">
-                    <div class="info-card">
-                        <h3>Fahrzeug-Koordinaten</h3>
-                        <ul class="vector-list" id="vectorList"></ul>
-                    </div>
-                    
-                    <div class="info-card">
-                        <h3>Drei Dimensionen</h3>
-                        <p><strong>X-Achse (Geschwindigkeit):</strong><br>
-                        0.0 = sehr langsam<br>
-                        1.0 = sehr schnell</p>
-                        <br>
-                        <p><strong>Y-Achse (Größe):</strong><br>
-                        0.0 = sehr klein<br>
-                        1.0 = sehr groß</p>
-                        <br>
-                        <p><strong>Z-Achse (Umwelt):</strong><br>
-                        0.0 = hoher CO₂-Ausstoß<br>
-                        1.0 = sehr umweltfreundlich</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ähnlichkeiten -->
-            <div class="section">
-                <h2>🔍 Ähnlichkeitsanalyse (3D-Distanz)</h2>
-                <div class="info-card">
-                    <h3>Top-5 Ähnlichste Fahrzeugpaare</h3>
-                    <ul class="similarity-list" id="similarityList"></ul>
-                    <p style="margin-top: 15px; color: #666;">
-                        <em>Je kleiner die Distanz, desto ähnlicher sind die Fahrzeuge im 3D-Embedding-Raum.</em>
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Kategorien -->
-            <div class="section">
-                <h2>📋 Analyse nach Kategorien</h2>
-                <div class="category-grid" id="categoriesGrid"></div>
-            </div>
-            
-            <!-- Interessante Kombinationen -->
-            <div class="section">
-                <h2>💎 Interessante Kombinationen</h2>
-                <div class="highlight">
-                    <h4><span class="emoji">⚡🌱</span> Schnell UND Umweltfreundlich</h4>
-                    <div id="schnellUmwelt"></div>
-                </div>
-                <div class="highlight">
-                    <h4><span class="emoji">📦🌱</span> Groß UND Umweltfreundlich</h4>
-                    <div id="grossUmwelt"></div>
-                </div>
-            </div>
-            
-            <!-- Semantische Analogien -->
-            <div class="section">
-                <h2>💡 Semantische Analogie (3D)</h2>
-                <div class="analogy-box">
-                    <h4>Vektorarithmetik im 3D-Embedding-Raum:</h4>
-                    <div class="analogy-formula" id="analogyFormula"></div>
-                    <div id="analogyResult"></div>
-                </div>
-            </div>
-        </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🧊 Embeddings 3D – Fahrzeuge &amp; Kosinus-Ähnlichkeit</h1>
+        <p>Frei drehbarer 3D-Vektorraum: Wie eine zusätzliche Dimension (Langstrecke/Medium) Ähnlichkeiten feiner trennt</p>
+      </div>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+        <span id="theme-icon">☀️</span><span id="theme-text">Hell</span>
+      </button>
     </div>
+  </header>
 
-    <script>
-        // 3D-Embedding-Daten
-        const embeddings_data = {
-            'Fahrrad': { coords: [0.2, 0.1, 1.0], color: null },
-            'Motorrad': { coords: [0.9, 0.2, 0.3], color: null },
-            'PKW': { coords: [0.6, 0.4, 0.4], color: null },
-            'LKW': { coords: [0.4, 1.0, 0.1], color: null },
-            'Sportwagen': { coords: [1.0, 0.3, 0.2], color: null },
-            'Bus': { coords: [0.5, 0.9, 0.5], color: null },
-            'E-Auto': { coords: [0.7, 0.4, 0.9], color: null },
-            'E-Bike': { coords: [0.4, 0.15, 0.95], color: null }
-        };
+  <main>
+    <section class="card">
+      <div class="controls">
+        <label>Vektor A: <select id="sel-a" onchange="onSelect()"></select></label>
+        <label>Vektor B: <select id="sel-b" onchange="onSelect()"></select></label>
+        <button id="btn-rot" class="btn active" type="button" onclick="toggleAutoRotate()">🔄 Auto-Rotation</button>
+        <button class="btn" type="button" onclick="resetView()">↺ Ansicht</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas3d"></canvas>
+        <div class="canvas-hint">Ziehen zum Drehen · Punkt anklicken zum Auswählen</div>
+      </div>
+    </section>
 
-        // Farbe basierend auf Umweltfreundlichkeit (z-Wert)
-        function getColorFromValue(value) {
-            // Rot-Gelb-Grün Farbverlauf
-            if (value < 0.5) {
-                // Rot zu Gelb
-                const ratio = value * 2;
-                const r = 215;
-                const g = Math.floor(48 + ratio * (224 - 48));
-                const b = Math.floor(39 + ratio * (139 - 39));
-                return `rgb(${r}, ${g}, ${b})`;
-            } else {
-                // Gelb zu Grün
-                const ratio = (value - 0.5) * 2;
-                const r = Math.floor(254 - ratio * (254 - 26));
-                const g = Math.floor(224 + ratio * (152 - 224));
-                const b = Math.floor(139 - ratio * (139 - 80));
-                return `rgb(${r}, ${g}, ${b})`;
-            }
+    <aside class="card">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">3D Kosinus-Ähnlichkeit</div>
+          <div id="kpi-cos" class="kpi-val">0.000</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">3D Winkel θ</div>
+          <div id="kpi-deg" class="kpi-val">0°</div>
+        </div>
+      </div>
+
+      <p id="pair-explain" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;"></p>
+
+      <div class="axes-note">
+        <strong>3 Dimensionen:</strong><br>
+        <strong>X</strong> = Motorisierung / Geschwindigkeit ·
+        <strong>Y</strong> = Größe / Nutzlast ·
+        <strong>Z</strong> = Langstrecke / Spezial-Infrastruktur (Schiene/Luft)
+      </div>
+
+      <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700; margin-bottom:8px;">
+        Nächste Nachbarn zu <span id="nn-anchor">Auto</span> (3D)
+      </div>
+      <div id="nn-list" class="nn-list"></div>
+    </aside>
+  </main>
+
+  <script>
+    const VEHICLES = [
+      { id: 'auto', name: '🚗 Auto', x: 0.72, y: 0.42, z: 0.30, color: '#6366f1' },
+      { id: 'suv', name: '🚙 SUV', x: 0.76, y: 0.56, z: 0.34, color: '#818cf8' },
+      { id: 'lkw', name: '🚚 LKW', x: 0.62, y: 0.88, z: 0.45, color: '#f59e0b' },
+      { id: 'motorrad', name: '🏍️ Motorrad', x: 0.82, y: 0.22, z: 0.24, color: '#06b6d4' },
+      { id: 'fahrrad', name: '🚲 Fahrrad', x: 0.18, y: 0.14, z: 0.08, color: '#10b981' },
+      { id: 'scooter', name: '🛴 E-Scooter', x: 0.28, y: 0.16, z: 0.10, color: '#34d399' },
+      { id: 'zug', name: '🚆 Zug', x: 0.84, y: 0.92, z: 0.88, color: '#ec4899' },
+      { id: 'flugzeug', name: '✈️ Flugzeug', x: 0.96, y: 0.78, z: 0.98, color: '#f43f5e' }
+    ];
+
+    let idA = 'auto';
+    let idB = 'flugzeug';
+    let nextPickIsA = false;
+    let rotY = -0.62;
+    let rotX = 0.38;
+    let autoRotate = true;
+    let dragging = false;
+    let dragMoved = false;
+    let lastX = 0, lastY = 0;
+    let projectedPoints = [];
+
+    const canvas = document.getElementById('canvas3d');
+    const ctx = canvas.getContext('2d');
+
+    function cosine3D(a, b) {
+      const dot = a.x * b.x + a.y * b.y + a.z * b.z;
+      const mA = Math.hypot(a.x, a.y, a.z);
+      const mB = Math.hypot(b.x, b.y, b.z);
+      return Math.max(-1, Math.min(1, dot / (mA * mB)));
+    }
+
+    function populateSelects() {
+      const opts = VEHICLES.map(v => `<option value="${v.id}">${v.name} [${v.x.toFixed(2)}, ${v.y.toFixed(2)}, ${v.z.toFixed(2)}]</option>`).join('');
+      document.getElementById('sel-a').innerHTML = opts;
+      document.getElementById('sel-b').innerHTML = opts;
+      document.getElementById('sel-a').value = idA;
+      document.getElementById('sel-b').value = idB;
+    }
+
+    function onSelect() {
+      idA = document.getElementById('sel-a').value;
+      idB = document.getElementById('sel-b').value;
+      updateInfo();
+    }
+
+    function updateInfo() {
+      const a = VEHICLES.find(v => v.id === idA);
+      const b = VEHICLES.find(v => v.id === idB);
+      const cos = cosine3D(a, b);
+      const deg = (Math.acos(cos) * 180 / Math.PI).toFixed(1);
+
+      document.getElementById('kpi-cos').textContent = cos.toFixed(3);
+      document.getElementById('kpi-deg').textContent = deg + '°';
+      document.getElementById('nn-anchor').textContent = a.name;
+
+      const verdict = cos > 0.96 ? 'Sehr hohe 3D-Ähnlichkeit – fast gleicher Richtungsvektor im Raum.'
+        : cos > 0.86 ? 'Mittlere bis hohe Ähnlichkeit (verwandte Eigenschaften).'
+        : 'Deutlicher Abstand in mindestens einer Dimension (z. B. Langstrecke/Medium).';
+      document.getElementById('pair-explain').textContent = `${a.name} ↔ ${b.name}: ${verdict}`;
+
+      const neighbors = VEHICLES
+        .filter(v => v.id !== a.id)
+        .map(v => ({ ...v, sim: cosine3D(a, v) }))
+        .sort((x, y) => y.sim - x.sim);
+
+      document.getElementById('nn-list').innerHTML = neighbors.map(v => `
+        <div class="nn-row ${v.id === b.id ? 'highlight' : ''}">
+          <span>${v.name}</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="bar-mini"><div class="bar-mini-fill" style="width:${Math.round(v.sim * 100)}%;"></div></div>
+            <strong style="font-family:var(--font-mono); width:44px; text-align:right;">${v.sim.toFixed(2)}</strong>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function project(x, y, z, w, h) {
+      // Center unit cube [0..1]^3 around (0.5, 0.5, 0.5)
+      const cx = x - 0.5, cy = y - 0.5, cz = z - 0.5;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      const x1 = cx * cosY - cz * sinY;
+      const z1 = cx * sinY + cz * cosY;
+      const y2 = cy * cosX - z1 * sinX;
+      const z2 = cy * sinX + z1 * cosX;
+
+      const dist = 3.1;
+      const scale = Math.min(w, h) * 0.72 * (dist / (dist - z2));
+      return { sx: w / 2 + x1 * scale, sy: h / 2 - y2 * scale, depth: z2 };
+    }
+
+    function draw() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(300, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isLight = document.documentElement.dataset.theme === 'light';
+      ctx.fillStyle = isLight ? '#f8fafc' : '#0a101d';
+      ctx.fillRect(0, 0, w, h);
+
+      const gridCol = isLight ? 'rgba(100,116,139,0.22)' : 'rgba(148,163,184,0.16)';
+      const axisCol = isLight ? '#475569' : '#94a3b8';
+      const txtCol = isLight ? '#0f172a' : '#f1f5f9';
+
+      // Draw floor grid (y = 0)
+      ctx.strokeStyle = gridCol;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const t = i / 5;
+        let p1 = project(t, 0, 0, w, h), p2 = project(t, 0, 1, w, h);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+        p1 = project(0, 0, t, w, h); p2 = project(1, 0, t, w, h);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+      }
+
+      // Draw 3 axes from origin (0,0,0)
+      const orig = project(0, 0, 0, w, h);
+      const axX = project(1.12, 0, 0, w, h);
+      const axY = project(0, 1.12, 0, w, h);
+      const axZ = project(0, 0, 1.12, w, h);
+
+      ctx.strokeStyle = axisCol;
+      ctx.lineWidth = 2;
+      [[axX, 'X: Speed'], [axY, 'Y: Größe'], [axZ, 'Z: Langstrecke']].forEach(([end, label]) => {
+        ctx.beginPath(); ctx.moveTo(orig.sx, orig.sy); ctx.lineTo(end.sx, end.sy); ctx.stroke();
+        ctx.fillStyle = axisCol;
+        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.fillText(label, end.sx + 5, end.sy + 4);
+      });
+
+      // Draw Vectors A and B
+      const vA = VEHICLES.find(v => v.id === idA);
+      const vB = VEHICLES.find(v => v.id === idB);
+      const pA = project(vA.x, vA.y, vA.z, w, h);
+      const pB = project(vB.x, vB.y, vB.z, w, h);
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#6366f1';
+      ctx.beginPath(); ctx.moveTo(orig.sx, orig.sy); ctx.lineTo(pA.sx, pA.sy); ctx.stroke();
+
+      ctx.strokeStyle = '#10b981';
+      ctx.beginPath(); ctx.moveTo(orig.sx, orig.sy); ctx.lineTo(pB.sx, pB.sy); ctx.stroke();
+
+      // Project & depth-sort all vehicles
+      projectedPoints = VEHICLES.map(v => ({ ...v, ...project(v.x, v.y, v.z, w, h) }))
+        .sort((p1, p2) => p1.depth - p2.depth);
+
+      for (const p of projectedPoints) {
+        const isA = p.id === idA, isB = p.id === idB;
+        const r = 6.5 + (p.depth + 0.8) * 1.6;
+        if (isA || isB) {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r + 5, 0, Math.PI * 2);
+          ctx.strokeStyle = isA ? '#6366f1' : '#10b981';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
         }
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
 
-        // Farben initialisieren
-        for (const [vehicle, data] of Object.entries(embeddings_data)) {
-            data.color = getColorFromValue(data.coords[2]);
+        ctx.fillStyle = txtCol;
+        ctx.font = (isA || isB ? '800 ' : '600 ') + '12px system-ui, sans-serif';
+        ctx.fillText(p.name, p.sx + r + 5, p.sy + 4);
+      }
+    }
+
+    function tick() {
+      if (autoRotate && !dragging) rotY += 0.0045;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      dragMoved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.hypot(dx, dy) > 3) dragMoved = true;
+      rotY += dx * 0.008;
+      rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (!dragMoved) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        let closest = null, bestD = 26;
+        for (const p of projectedPoints) {
+          const d = Math.hypot(p.sx - mx, p.sy - my);
+          if (d < bestD) { bestD = d; closest = p; }
         }
-
-        // Canvas-Setup
-        const canvas = document.getElementById('embeddingCanvas');
-        const ctx = canvas.getContext('2d');
-        const tooltip = document.getElementById('tooltip');
-        
-        // 3D-Rotationswinkel
-        let rotationX = 0.5;
-        let rotationY = 0.5;
-        let rotationZ = 0;
-        let scale = 300;
-        let autoRotate = false;
-        let showAxes = true;
-        let showGrid = true;
-        
-        // Maus-Interaktion
-        let isDragging = false;
-        let lastMouseX = 0;
-        let lastMouseY = 0;
-
-        // 3D nach 2D Projektion
-        function project3D(x, y, z) {
-            // Rotation um Y-Achse
-            let tempX = x * Math.cos(rotationY) - z * Math.sin(rotationY);
-            let tempZ = x * Math.sin(rotationY) + z * Math.cos(rotationY);
-            x = tempX;
-            z = tempZ;
-            
-            // Rotation um X-Achse
-            let tempY = y * Math.cos(rotationX) - z * Math.sin(rotationX);
-            tempZ = y * Math.sin(rotationX) + z * Math.cos(rotationX);
-            y = tempY;
-            z = tempZ;
-            
-            // Rotation um Z-Achse
-            tempX = x * Math.cos(rotationZ) - y * Math.sin(rotationZ);
-            tempY = x * Math.sin(rotationZ) + y * Math.cos(rotationZ);
-            x = tempX;
-            y = tempY;
-            
-            // Perspektivische Projektion
-            const perspective = 600;
-            const scaleProj = perspective / (perspective + z * scale);
-            
-            return {
-                x: canvas.width / 2 + x * scale * scaleProj,
-                y: canvas.height / 2 - y * scale * scaleProj,
-                z: z,
-                scale: scaleProj
-            };
+        if (closest) {
+          if (nextPickIsA) idA = closest.id;
+          else idB = closest.id;
+          nextPickIsA = !nextPickIsA;
+          document.getElementById('sel-a').value = idA;
+          document.getElementById('sel-b').value = idB;
+          updateInfo();
         }
+      }
+    });
 
-        // Zeichne 3D-Achsen
-        function drawAxes() {
-            if (!showAxes) return;
-            
-            ctx.lineWidth = 2;
-            
-            // X-Achse (Rot)
-            ctx.strokeStyle = '#ff0000';
-            let start = project3D(0, 0, 0);
-            let end = project3D(1.2, 0, 0);
-            ctx.beginPath();
-            ctx.moveTo(start.x, start.y);
-            ctx.lineTo(end.x, end.y);
-            ctx.stroke();
-            ctx.fillStyle = '#ff0000';
-            ctx.font = 'bold 14px Arial';
-            ctx.fillText('X (Geschwindigkeit)', end.x + 5, end.y);
-            
-            // Y-Achse (Grün)
-            ctx.strokeStyle = '#00ff00';
-            end = project3D(0, 1.2, 0);
-            ctx.beginPath();
-            ctx.moveTo(start.x, start.y);
-            ctx.lineTo(end.x, end.y);
-            ctx.stroke();
-            ctx.fillStyle = '#00ff00';
-            ctx.fillText('Y (Größe)', end.x + 5, end.y);
-            
-            // Z-Achse (Blau)
-            ctx.strokeStyle = '#0000ff';
-            end = project3D(0, 0, 1.2);
-            ctx.beginPath();
-            ctx.moveTo(start.x, start.y);
-            ctx.lineTo(end.x, end.y);
-            ctx.stroke();
-            ctx.fillStyle = '#0000ff';
-            ctx.fillText('Z (Umwelt)', end.x + 5, end.y);
-        }
+    function toggleAutoRotate() {
+      autoRotate = !autoRotate;
+      document.getElementById('btn-rot').classList.toggle('active', autoRotate);
+    }
 
-        // Zeichne 3D-Gitter
-        function drawGrid() {
-            if (!showGrid) return;
-            
-            ctx.strokeStyle = '#e0e0e0';
-            ctx.lineWidth = 0.5;
-            
-            // XY-Ebene
-            for (let i = 0; i <= 10; i++) {
-                const val = i / 10;
-                // Parallel zur X-Achse
-                let p1 = project3D(0, val, 0);
-                let p2 = project3D(1, val, 0);
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
-                
-                // Parallel zur Y-Achse
-                p1 = project3D(val, 0, 0);
-                p2 = project3D(val, 1, 0);
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
-            }
-            
-            // XZ-Ebene (leicht transparent)
-            ctx.globalAlpha = 0.3;
-            for (let i = 0; i <= 10; i++) {
-                const val = i / 10;
-                // Parallel zur X-Achse
-                let p1 = project3D(0, 0, val);
-                let p2 = project3D(1, 0, val);
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
-                
-                // Parallel zur Z-Achse
-                p1 = project3D(val, 0, 0);
-                p2 = project3D(val, 0, 1);
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
-            }
-            ctx.globalAlpha = 1.0;
-        }
+    function resetView() {
+      rotY = -0.62;
+      rotX = 0.38;
+    }
 
-        // Zeichne 3D-Visualisierung
-        function draw3D() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            // Hintergrund
-            ctx.fillStyle = '#f8f9fa';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            drawGrid();
-            drawAxes();
-            
-            // Sortiere Punkte nach Z-Tiefe für korrektes Rendering
-            const sortedVehicles = Object.entries(embeddings_data)
-                .map(([vehicle, data]) => {
-                    const proj = project3D(data.coords[0], data.coords[1], data.coords[2]);
-                    return { vehicle, data, proj };
-                })
-                .sort((a, b) => a.proj.z - b.proj.z);
-            
-            // Zeichne Datenpunkte
-            sortedVehicles.forEach(({ vehicle, data, proj }) => {
-                const size = 10 * proj.scale;
-                
-                // Punkt
-                ctx.fillStyle = data.color;
-                ctx.beginPath();
-                ctx.arc(proj.x, proj.y, size, 0, 2 * Math.PI);
-                ctx.fill();
-                
-                ctx.strokeStyle = '#333';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-                
-                // Label
-                ctx.fillStyle = '#000';
-                ctx.font = `bold ${Math.max(12, 14 * proj.scale)}px Arial`;
-                ctx.textAlign = 'center';
-                ctx.fillText(vehicle, proj.x, proj.y - size - 10);
-            });
-        }
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('embedding_3d_theme', theme); } catch (_) {}
+      draw();
+    }
 
-        // Maus-Events
-        canvas.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            lastMouseX = e.clientX;
-            lastMouseY = e.clientY;
-        });
+    function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); }
 
-        canvas.addEventListener('mousemove', (e) => {
-            if (isDragging) {
-                const deltaX = e.clientX - lastMouseX;
-                const deltaY = e.clientY - lastMouseY;
-                
-                rotationY += deltaX * 0.01;
-                rotationX += deltaY * 0.01;
-                
-                lastMouseX = e.clientX;
-                lastMouseY = e.clientY;
-                
-                draw3D();
-            }
-            
-            // Tooltip
-            const rect = canvas.getBoundingClientRect();
-            const mouseX = e.clientX - rect.left;
-            const mouseY = e.clientY - rect.top;
-            
-            let found = false;
-            for (const [vehicle, data] of Object.entries(embeddings_data)) {
-                const proj = project3D(data.coords[0], data.coords[1], data.coords[2]);
-                const distance = Math.sqrt(Math.pow(mouseX - proj.x, 2) + Math.pow(mouseY - proj.y, 2));
-                
-                if (distance < 15) {
-                    tooltip.style.display = 'block';
-                    tooltip.style.left = (e.clientX + 10) + 'px';
-                    tooltip.style.top = (e.clientY + 10) + 'px';
-                    tooltip.innerHTML = `<strong>${vehicle}</strong><br>` +
-                        `X: ${data.coords[0].toFixed(2)}<br>` +
-                        `Y: ${data.coords[1].toFixed(2)}<br>` +
-                        `Z: ${data.coords[2].toFixed(2)}`;
-                    found = true;
-                    break;
-                }
-            }
-            
-            if (!found) {
-                tooltip.style.display = 'none';
-            }
-        });
-
-        canvas.addEventListener('mouseup', () => {
-            isDragging = false;
-        });
-
-        canvas.addEventListener('mouseleave', () => {
-            isDragging = false;
-            tooltip.style.display = 'none';
-        });
-
-        // Buttons
-        document.getElementById('resetView').addEventListener('click', () => {
-            rotationX = 0.5;
-            rotationY = 0.5;
-            rotationZ = 0;
-            draw3D();
-        });
-
-        document.getElementById('rotateAuto').addEventListener('click', (e) => {
-            autoRotate = !autoRotate;
-            e.target.textContent = autoRotate ? '⏸️ Auto-Rotation' : '▶️ Auto-Rotation';
-        });
-
-        document.getElementById('showAxes').addEventListener('change', (e) => {
-            showAxes = e.target.checked;
-            draw3D();
-        });
-
-        document.getElementById('showGrid').addEventListener('change', (e) => {
-            showGrid = e.target.checked;
-            draw3D();
-        });
-
-        // Auto-Rotation
-        function animate() {
-            if (autoRotate) {
-                rotationY += 0.01;
-                draw3D();
-            }
-            requestAnimationFrame(animate);
-        }
-
-        // Euklidische Distanz (3D)
-        function euclideanDistance(point1, point2) {
-            return Math.sqrt(
-                Math.pow(point1[0] - point2[0], 2) + 
-                Math.pow(point1[1] - point2[1], 2) +
-                Math.pow(point1[2] - point2[2], 2)
-            );
-        }
-
-        // Vektor-Liste ausgeben
-        function displayVectors() {
-            const list = document.getElementById('vectorList');
-            list.innerHTML = '';
-            
-            for (const [vehicle, data] of Object.entries(embeddings_data)) {
-                const li = document.createElement('li');
-                li.textContent = `${vehicle.padEnd(12)} : [${data.coords[0].toFixed(1)}, ${data.coords[1].toFixed(1)}, ${data.coords[2].toFixed(1)}]`;
-                list.appendChild(li);
-            }
-        }
-
-        // Ähnlichkeiten berechnen
-        function displaySimilarities() {
-            const vehicles = Object.keys(embeddings_data);
-            const distances = [];
-            
-            for (let i = 0; i < vehicles.length; i++) {
-                for (let j = i + 1; j < vehicles.length; j++) {
-                    const dist = euclideanDistance(
-                        embeddings_data[vehicles[i]].coords, 
-                        embeddings_data[vehicles[j]].coords
-                    );
-                    distances.push({
-                        v1: vehicles[i],
-                        v2: vehicles[j],
-                        distance: dist
-                    });
-                }
-            }
-            
-            distances.sort((a, b) => a.distance - b.distance);
-            
-            const list = document.getElementById('similarityList');
-            list.innerHTML = '';
-            
-            for (let i = 0; i < 5; i++) {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <span>${i + 1}. ${distances[i].v1} ↔ ${distances[i].v2}</span>
-                    <span class="distance">${distances[i].distance.toFixed(3)}</span>
-                `;
-                list.appendChild(li);
-            }
-        }
-
-        // Kategorien anzeigen
-        function displayCategories() {
-            const categories = [
-                {
-                    title: '🌱 Umweltfreundlich',
-                    emoji: '🌱',
-                    filter: (v, coords) => coords[2] > 0.7,
-                    desc: 'Z-Wert > 0.7'
-                },
-                {
-                    title: '⚡ Schnelle Fahrzeuge',
-                    emoji: '⚡',
-                    filter: (v, coords) => coords[0] > 0.7,
-                    desc: 'X-Wert > 0.7'
-                },
-                {
-                    title: '📦 Große Fahrzeuge',
-                    emoji: '📦',
-                    filter: (v, coords) => coords[1] > 0.7,
-                    desc: 'Y-Wert > 0.7'
-                },
-                {
-                    title: '🚲 Kompakte Fahrzeuge',
-                    emoji: '🚲',
-                    filter: (v, coords) => coords[1] < 0.3,
-                    desc: 'Y-Wert < 0.3'
-                }
-            ];
-            
-            const grid = document.getElementById('categoriesGrid');
-            grid.innerHTML = '';
-            
-            categories.forEach(cat => {
-                const card = document.createElement('div');
-                card.className = 'category-card';
-                
-                const filtered = Object.entries(embeddings_data)
-                    .filter(([v, data]) => cat.filter(v, data.coords))
-                    .map(([v, data]) => v);
-                
-                card.innerHTML = `
-                    <h4>${cat.emoji} ${cat.title}</h4>
-                    <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">${cat.desc}</p>
-                    <ul>
-                        ${filtered.length > 0 
-                            ? filtered.map(v => `<li>${v}</li>`).join('') 
-                            : '<li style="color: #999;">Keine</li>'}
-                    </ul>
-                `;
-                
-                grid.appendChild(card);
-            });
-        }
-
-        // Interessante Kombinationen
-        function displayCombinations() {
-            const schnellUmwelt = Object.entries(embeddings_data)
-                .filter(([v, data]) => data.coords[0] > 0.6 && data.coords[2] > 0.7)
-                .map(([v, data]) => `<p><strong>${v}:</strong> Geschw.=${data.coords[0].toFixed(1)}, Umwelt=${data.coords[2].toFixed(1)}</p>`)
-                .join('');
-            
-            document.getElementById('schnellUmwelt').innerHTML = 
-                schnellUmwelt || '<p style="color: #999;">Keine gefunden</p>';
-            
-            const grossUmwelt = Object.entries(embeddings_data)
-                .filter(([v, data]) => data.coords[1] > 0.7 && data.coords[2] > 0.4)
-                .map(([v, data]) => `<p><strong>${v}:</strong> Größe=${data.coords[1].toFixed(1)}, Umwelt=${data.coords[2].toFixed(1)}</p>`)
-                .join('');
-            
-            document.getElementById('grossUmwelt').innerHTML = 
-                grossUmwelt || '<p style="color: #999;">Keine gefunden</p>';
-        }
-
-        // Semantische Analogie
-        function displayAnalogy() {
-            const pkw = embeddings_data['PKW'].coords;
-            const sportwagen = embeddings_data['Sportwagen'].coords;
-            const e_auto = embeddings_data['E-Auto'].coords;
-            
-            const vektor_diff = [
-                sportwagen[0] - pkw[0],
-                sportwagen[1] - pkw[1],
-                sportwagen[2] - pkw[2]
-            ];
-            
-            const result = [
-                e_auto[0] + vektor_diff[0],
-                e_auto[1] + vektor_diff[1],
-                e_auto[2] + vektor_diff[2]
-            ];
-            
-            let minDist = Infinity;
-            let nearest = '';
-            
-            for (const [vehicle, data] of Object.entries(embeddings_data)) {
-                const dist = euclideanDistance(result, data.coords);
-                if (dist < minDist) {
-                    minDist = dist;
-                    nearest = vehicle;
-                }
-            }
-            
-            document.getElementById('analogyFormula').innerHTML = `
-                <strong>PKW → Sportwagen</strong> entspricht <strong>E-Auto → ?</strong><br><br>
-                Vektor-Differenz: [${vektor_diff[0].toFixed(2)}, ${vektor_diff[1].toFixed(2)}, ${vektor_diff[2].toFixed(2)}]<br>
-                Ergebnis: [${result[0].toFixed(2)}, ${result[1].toFixed(2)}, ${result[2].toFixed(2)}]
-            `;
-            
-            document.getElementById('analogyResult').innerHTML = `
-                <p style="margin-top: 10px;">
-                    <strong>Nächstes Fahrzeug:</strong> ${nearest} (Distanz: ${minDist.toFixed(3)})<br>
-                    <strong>Interpretation:</strong> Ein schnelles, kompaktes Fahrzeug mit guter Umweltbilanz
-                </p>
-            `;
-        }
-
-        // Initialisierung
-        window.addEventListener('load', () => {
-            draw3D();
-            animate();
-            displayVectors();
-            displaySimilarities();
-            displayCategories();
-            displayCombinations();
-            displayAnalogy();
-        });
-    </script>
+    (function init() {
+      populateSelects();
+      let saved = 'light';
+      try { saved = localStorage.getItem('embedding_3d_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      updateInfo();
+      requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>

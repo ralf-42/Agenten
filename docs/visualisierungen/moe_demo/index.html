@@ -26,6 +26,38 @@
             --glow: rgba(255, 107, 53, 0.3);
         }
 
+        html[data-theme="light"] {
+            --bg-dark: #f4f7fb;
+            --bg-card: #ffffff;
+            --bg-elevated: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-inactive: #cbd5e1;
+            --border: #cbd5e1;
+            --glow: rgba(255, 107, 53, 0.16);
+        }
+        html[data-theme="light"] .panel { box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
+
+        .theme-toggle-btn {
+            position: fixed;
+            top: 14px;
+            right: 16px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent-router); }
+
         * {
             margin: 0;
             padding: 0;
@@ -571,6 +603,7 @@
     </style>
 </head>
 <body>
+    <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">☀️</span><span id="theme-label">Hell</span></button>
     <div class="container">
         <header>
             <h1>Mixture of Experts</h1>
@@ -960,5 +993,21 @@
             updateTopK();
         });
     </script>
+<script>
+(function(){
+  const KEY = 'moe_demo_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'light' ? '🌙' : '☀️'; l.textContent = t === 'light' ? 'Dunkel' : 'Hell'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
+  let saved = 'dark';
+  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
+  apply(saved === 'light' ? 'light' : 'dark');
+})();
+</script>
 </body>
 </html>

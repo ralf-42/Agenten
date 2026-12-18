@@ -22,6 +22,55 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            position: relative;
+        }
+
+        .theme-toggle-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e0e0e0;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { border-color: #4fc3f7; }
+
+        html[data-theme="light"] body {
+            background: linear-gradient(135deg, #f4f7fb 0%, #e9eff8 100%);
+            color: #1e293b;
+        }
+        html[data-theme="light"] h1,
+        html[data-theme="light"] .card h2 { color: #0369a1; border-bottom-color: rgba(3, 105, 161, 0.25); }
+        html[data-theme="light"] .subtitle,
+        html[data-theme="light"] .slider-label { color: #475569; }
+        html[data-theme="light"] .card {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+        html[data-theme="light"] .slider-value { background: #0284c7; color: #ffffff; }
+        html[data-theme="light"] .theme-toggle-btn {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+        html[data-theme="light"] .preset-btn,
+        html[data-theme="light"] .prompt-btn,
+        html[data-theme="light"] .info-box,
+        html[data-theme="light"] .token-bar-bg,
+        html[data-theme="light"] .output-box {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
         }
         
         h1 {
@@ -450,6 +499,7 @@
 </head>
 <body>
     <div class="container">
+        <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">☀️</span><span id="theme-label">Hell</span></button>
         <h1>🎰 LLM Sampling Simulator</h1>
         <p class="subtitle">Interaktive Visualisierung von Temperatur, Top-k und Top-p Sampling</p>
         
@@ -967,5 +1017,21 @@
         
         updateDisplay();
     </script>
+<script>
+(function(){
+  const KEY = 'llm_parameter_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'light' ? '🌙' : '☀️'; l.textContent = t === 'light' ? 'Dunkel' : 'Hell'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
+  let saved = 'dark';
+  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
+  apply(saved === 'light' ? 'light' : 'dark');
+})();
+</script>
 </body>
 </html>

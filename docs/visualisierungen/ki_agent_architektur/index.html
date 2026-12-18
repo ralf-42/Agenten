@@ -1,12 +1,786 @@
 <!DOCTYPE html>
 <html lang="de">
-  <head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
-    <meta charset="utf-8" />
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KI-Agenten-Architektur – Interaktive Visualisierung</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.14);
+      --orange: #f97316;
+      --orange-soft: rgba(249, 115, 22, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --blue: #0969da;
+      --blue-soft: rgba(9, 105, 218, 0.08);
+      --green: #1a7f37;
+      --green-soft: rgba(26, 127, 55, 0.08);
+      --purple: #8250df;
+      --purple-soft: rgba(130, 80, 223, 0.08);
+      --orange: #bc4c00;
+      --orange-soft: rgba(188, 76, 0, 0.08);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 760px) { header { position: static; } }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .badge-blue { color: var(--blue); border-color: var(--blue); background: var(--blue-soft); }
+    .badge-green { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--blue); }
+
+    .main-layout {
+      flex: 1;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .section-block {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-block:last-child { border-bottom: none; }
+
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .preset-buttons { display: flex; flex-direction: column; gap: 7px; }
+
+    .preset-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .preset-btn:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+    .preset-btn.active { border-color: var(--blue); background: var(--blue-soft); }
+    .preset-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .component {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 9px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .component:last-child { margin-bottom: 0; }
+    .component.active-llm { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-soft); }
+    .component.active-weather { border-color: var(--green); box-shadow: 0 0 0 2px var(--green-soft); }
+    .component.active-calc { border-color: var(--purple); box-shadow: 0 0 0 2px var(--purple-soft); }
+    .component.active-kb { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange-soft); }
+
+    .comp-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .comp-title { font-weight: 700; font-size: 0.83rem; }
+    .comp-sub { font-size: 0.7rem; color: var(--text-muted); }
+    .comp-status { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+    .comp-status.active-llm { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+    .comp-status.active-weather { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .comp-status.active-calc { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+    .comp-status.active-kb { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+
+    .comp-body { padding: 8px 11px; font-size: 0.74rem; color: var(--text-muted); }
+    .live-val {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .trace-header {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+    }
+    .trace-header h2 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    #run-status { font-family: var(--font-mono); font-size: 0.74rem; color: var(--blue); font-weight: 600; }
+
+    .run-btn {
+      margin-left: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .run-btn:hover { border-color: var(--green); color: var(--green); }
+
+    .trace-area {
+      min-height: 460px;
+      max-height: 680px;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .idle-msg {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 40px 20px;
+      gap: 10px;
+    }
+    .idle-msg .big { font-size: 2.4rem; }
+
+    .step { display: flex; gap: 11px; }
+    .step-line { display: flex; flex-direction: column; align-items: center; }
+    .step-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-dot-agent { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+    .step-dot-weather { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+    .step-dot-calc { border-color: var(--purple); color: var(--purple); background: var(--purple-soft); }
+    .step-dot-kb { border-color: var(--orange); color: var(--orange); background: var(--orange-soft); }
+
+    .step-vline { flex: 1; width: 2px; background: var(--border); margin-top: 4px; min-height: 20px; }
+    .step-content { flex: 1; padding-bottom: 6px; }
+
+    .agent-command {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .step-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.81rem;
+    }
+
+    .thinking {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-left: 3px solid var(--blue);
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 6px;
+      white-space: pre-wrap;
+    }
+
+    .token-stream { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .token {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .tool-call {
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .tool-call.calc { background: var(--purple-soft); border-color: var(--purple); }
+    .tool-call.kb { background: var(--orange-soft); border-color: var(--orange); }
+    .tool-name.weather { color: var(--green); font-weight: 700; }
+    .tool-name.calc { color: var(--purple); font-weight: 700; }
+    .tool-name.kb { color: var(--orange); font-weight: 700; }
+
+    .result-box {
+      margin-top: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .result-box.calc { color: var(--purple); }
+    .result-box.kb { color: var(--orange); }
+
+    .answer-final {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .legend {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .leg-item { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 50%; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🤖 KI-Agenten-Architektur – Interaktive Visualisierung</h1>
+        <p>Der Agent steuert den Ablauf. Das Sprachmodell erzeugt Textbausteine auf Basis statistischer Wahrscheinlichkeiten.</p>
+      </div>
+      <div class="header-right">
+        <span class="badge badge-green">Steuerungsebene (Agent)</span>
+        <span class="badge badge-blue">Statistische Generierung (LLM)</span>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">Hell</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <aside class="panel">
+      <div class="section-block">
+        <div class="section-title">Szenario-Auswahl</div>
+        <div class="preset-buttons">
+          <button class="preset-btn" data-id="weather" onclick="startScenario('weather', this)">🌤 Wetter-Szenario (Linearer Ablauf)</button>
+          <button class="preset-btn" data-id="calc" onclick="startScenario('calc', this)">🔢 Rechner-Szenario (Mathematisch exakt)</button>
+          <button class="preset-btn" data-id="knowledge" onclick="startScenario('knowledge', this)">📚 Wissensbasis-Szenario (mehrstufig)</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-title">Architektur-Komponenten</div>
+
+        <div class="component" id="comp-llm">
+          <div class="comp-header">
+            <span>🧠</span>
+            <div>
+              <div class="comp-title">LLM (Sprachmodell)</div>
+              <div class="comp-sub">Wird vom Agenten abgefragt</div>
+            </div>
+            <div class="comp-status" id="status-llm"></div>
+          </div>
+          <div class="comp-body">
+            Besitzt keine eigene Handlungslogik. Erzeugt Textbausteine auf Basis statistischer Wahrscheinlichkeiten.
+            <div class="live-val" id="live-llm">–</div>
+          </div>
+        </div>
+
+        <div class="component" id="comp-weather">
+          <div class="comp-header">
+            <span>🌤</span>
+            <div>
+              <div class="comp-title">Tool: Wetter-API</div>
+              <div class="comp-sub">Wird vom Agenten ausgeführt</div>
+            </div>
+            <div class="comp-status" id="status-weather"></div>
+          </div>
+          <div class="comp-body">
+            Liefert dem System verifizierte Echtzeit-Wetterdaten der Außenwelt.
+            <div class="live-val" id="live-weather">–</div>
+          </div>
+        </div>
+
+        <div class="component" id="comp-calc">
+          <div class="comp-header">
+            <span>🔢</span>
+            <div>
+              <div class="comp-title">Tool: Kalkulator</div>
+              <div class="comp-sub">Wird vom Agenten ausgeführt</div>
+            </div>
+            <div class="comp-status" id="status-calc"></div>
+          </div>
+          <div class="comp-body">
+            Führt mathematisch exakte Operationen aus, um Rechenfehler des LLMs zu verhindern.
+            <div class="live-val" id="live-calc">–</div>
+          </div>
+        </div>
+
+        <div class="component" id="comp-kb">
+          <div class="comp-header">
+            <span>📚</span>
+            <div>
+              <div class="comp-title">Wissensbasis (RAG)</div>
+              <div class="comp-sub">Wird vom Agenten durchsucht</div>
+            </div>
+            <div class="comp-status" id="status-kb"></div>
+          </div>
+          <div class="comp-body">
+            Ermöglicht den gezielten Abruf interner Dokumentenfragmente.
+            <div class="live-val" id="live-kb">–</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="panel">
+      <div class="trace-header">
+        <h2>Agenten-Protokoll (Kontrollfluss)</h2>
+        <span id="run-status"></span>
+        <button class="run-btn" type="button" onclick="resetAll()">↺ Zurücksetzen</button>
+      </div>
+
+      <div class="trace-area" id="trace"></div>
+
+      <div class="legend">
+        <div class="leg-item"><span class="leg-dot" style="background:var(--amber);"></span>Aktion der Steuerungsebene (Agent)</div>
+        <div class="leg-item"><span class="leg-dot" style="background:var(--blue);"></span>Statistischer Vorschlag (LLM)</div>
+        <div class="leg-item"><span class="leg-dot" style="background:var(--green);"></span>Resultat der Werkzeug-Ausführung</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SCENARIOS = {
+      weather: [
+        { type: 'user', content: 'Wie ist das Wetter in Berlin und wie warm in °F?' },
+        {
+          type: 'llm',
+          agentCmd: '⚙️ AGENT: Fragt das Sprachmodell nach dem nächsten logischen Schritt',
+          thinking: 'Aus Prompt-Kontext abgeleitete Struktur:\n- Kontext-Lücke: Echtzeitdaten für Berlin fehlen.\n- Vorschlag der Textvervollständigung: Werkzeug get_weather aufrufen.',
+          tokens: ['Aktion:', 'Abruf', 'get_weather', 'Parameter:', 'city="Berlin"'],
+          liveVal: 'Hole LLM-Vorschlag ein…'
+        },
+        {
+          type: 'weather',
+          agentCmd: '⚙️ AGENT: Wertet Textstruktur aus und führt die API-Aktion autonom durch',
+          toolName: 'get_weather',
+          toolClass: 'weather',
+          args: 'city="Berlin"',
+          result: 'Temp: 17 °C | Bedingung: Leicht bewölkt | Luftfeuchtigkeit: 62%',
+          liveVal: 'Führe API-Call aus…'
+        },
+        {
+          type: 'llm',
+          agentCmd: '⚙️ AGENT: Spiegelt API-Ergebnisse zurück ins Kontextfenster und bittet um Synthese',
+          thinking: 'Aus Prompt-Kontext abgeleitete Struktur:\n- API-Daten liegen im Kontext vor (17 °C).\n- Fahrenheit-Umrechnung: (17 × 9/5) + 32 = 62,6 °F.\n- Erzeuge finalen Fließtext.',
+          tokens: ['Synthese:', 'In', 'Berlin', 'beträgt', 'die', 'Temperatur', '17°C', 'bzw.', '62,6°F.'],
+          liveVal: 'Hole LLM-Vorschlag ein…'
+        },
+        {
+          type: 'answer',
+          agentCmd: '⚙️ AGENT: Nimmt den finalen Text entgegen, beendet die Schleife und gibt die Antwort aus',
+          content: '🌤 In <strong>Berlin</strong> wird aktuell eine Temperatur von <strong>17 °C</strong> (= <strong>62,6 °F</strong>) gemessen. Die Bedingung ist leicht bewölkt bei einer Luftfeuchtigkeit von 62 %.'
+        }
+      ],
+      calc: [
+        { type: 'user', content: 'Berechnung von 1.250 € × 12 Monate abzüglich 15 % Großkunden-Rabatt.' },
+        {
+          type: 'llm',
+          agentCmd: '⚙️ AGENT: Fragt das Sprachmodell nach der passenden Lösungsstrategie',
+          thinking: 'Aus Prompt-Kontext abgeleitete Struktur:\n- Mathematischer Ausdruck erkannt.\n- Statistische Arithmetik im LLM ist fehleranfällig.\n- Vorschlag: Rechner-Tool nutzen.',
+          tokens: ['Aktion:', 'calculate', 'Ausdruck:', '"(1250 * 12) * 0.85"'],
+          liveVal: 'Hole LLM-Vorschlag ein…'
+        },
+        {
+          type: 'calc',
+          agentCmd: '⚙️ AGENT: Liest Textstruktur aus und delegiert die Rechenoperation an das Tool',
+          toolName: 'calculate',
+          toolClass: 'calc',
+          args: 'expression="(1250 * 12) * 0.85"',
+          result: '(1250 × 12) = 15.000 € → abzüglich 15 % Rabatt (× 0,85) = 12.750,00 €',
+          liveVal: 'Führe Berechnung aus…'
+        },
+        {
+          type: 'llm',
+          agentCmd: '⚙️ AGENT: Bettet das mathematisch exakte Ergebnis in den Prompt ein',
+          thinking: 'Aus Prompt-Kontext abgeleitete Struktur:\n- Verifizierter Wert liegt im Kontext vor (12.750,00 €).\n- Erzeuge verständlichen Antwortsatz.',
+          tokens: ['Ergebnis:', 'Der', 'Netto-Jahresbetrag', 'nach', 'Abzug', 'beträgt', '12.750,00', 'Euro.'],
+          liveVal: 'Hole LLM-Vorschlag ein…'
+        },
+        {
+          type: 'answer',
+          agentCmd: '⚙️ AGENT: Schließt die Kontrollschleife und gibt den Text aus',
+          content: '💶 Der Jahresbetrag vor Rabatt beläuft sich auf <strong>15.000 €</strong> (1.250 € × 12 Monate). Nach Abzug von 15 % Großkunden-Rabatt ergibt sich ein finaler Betrag von <strong>12.750,00 €</strong>.'
+        }
+      ],
+      knowledge: [
+        { type: 'user', content: 'Welche Datenschutzrichtlinien gelten für firmeninterne KI-Modelle laut Handbuch?' },
+        {
+          type: 'llm',
+          agentCmd: '⚙️ AGENT: Fragt Sprachmodell nach benötigtem Kontext (Iterativer Aufruf #1)',
+          thinking: 'Aus Prompt-Kontext abgeleitete Struktur:\n- Interne Firmenklausel abgefragt (nicht im allgemeinen Trainingswissen).\n- Vorschlag: Lokalen Dokumenten-Index durchsuchen.',
+          tokens: ['Aktion:', 'query_knowledge_base', 'Query:', '"Datenschutz KI Modelle"'],
+          liveVal: 'Hole LLM-Vorschlag ein…'
+        },
+        {
+          type: 'kb',
+          agentCmd: '⚙️ AGENT: Startet die semantische Suche (RAG) im lokalen Dokumenten-Speicher',
+          toolName: 'query_knowledge_base',
+          toolClass: 'kb',
+          args: 'topic="Datenschutz KI"',
+          result: 'Dokument Ref-412: Lokales Hosting zwingend erforderlich. Keine Datenübertragung an Dritte.',
+          liveVal: 'Durchsuche Wissensbasis…'
+        },
+        {
+          type: 'llm',
+          agentCmd: '⚙️ AGENT: Spiegelt Teil-Ergebnis zurück und holt Bewertung ein (Iterativer Aufruf #2)',
+          thinking: 'Aus Prompt-Kontext abgeleitete Struktur:\n- Dokument Ref-412 liefert Hosting-Regeln. Angaben zu Speicherfristen fehlen noch.\n- Vorschlag: Folge-Abruf für Speicherfristen starten.',
+          tokens: ['Aktion:', 'query_knowledge_base', 'Query:', '"Speicherfrist Prompts"'],
+          liveVal: 'Hole LLM-Vorschlag ein…'
+        },
+        {
+          type: 'kb',
+          agentCmd: '⚙️ AGENT: Führt den zweiten, präzisierten Datenbank-Abruf aus',
+          toolName: 'query_knowledge_base',
+          toolClass: 'kb',
+          args: 'topic="Speicherfrist Prompts"',
+          result: 'Zusatzklausel Handbuch S. 12: Eingegebene Prompts werden nach maximal 30 Tagen gelöscht.',
+          liveVal: 'Durchsuche Wissensbasis…'
+        },
+        {
+          type: 'llm',
+          agentCmd: '⚙️ AGENT: Führt alle Fragmente im Kontextfenster zusammen (Iterativer Aufruf #3)',
+          thinking: 'Aus Prompt-Kontext abgeleitete Struktur:\n- Alle notwendigen Fakten (Hosting + Fristen) liegen validiert vor.\n- Synthetisiere finale Zusammenfassung.',
+          tokens: ['Synthese:', 'Lokales', 'Hosting', 'und', 'Löschung', 'nach', '30', 'Tagen', 'vorgeschrieben.'],
+          liveVal: 'Hole LLM-Vorschlag ein…'
+        },
+        {
+          type: 'answer',
+          agentCmd: '⚙️ AGENT: Beendet die Iteration und gibt die generierte Antwort aus',
+          content: '📚 Gemäß dem internen Mitarbeiterhandbuch (Referenz <strong>Ref-412</strong>) gelten folgende Kernvorgaben:<br><br>1. <strong>Lokales Hosting</strong>: Sämtliche Modelle müssen auf firmeneigener Infrastruktur betrieben werden.<br>2. <strong>Speicherfristen</strong>: Eingegebene Prompts werden nach maximal 30 Tagen automatisiert gelöscht.'
+        }
+      ]
+    };
+
+    let runToken = 0;
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    function setActiveComponent(id) {
+      ['llm', 'weather', 'calc', 'kb'].forEach(c => {
+        const comp = document.getElementById('comp-' + c);
+        const st = document.getElementById('status-' + c);
+        comp.classList.remove('active-llm', 'active-weather', 'active-calc', 'active-kb');
+        st.classList.remove('active-llm', 'active-weather', 'active-calc', 'active-kb');
+      });
+      if (id) {
+        document.getElementById('comp-' + id).classList.add('active-' + id);
+        document.getElementById('status-' + id).classList.add('active-' + id);
+      }
+    }
+
+    function clearLiveValues() {
+      ['llm', 'weather', 'calc', 'kb'].forEach(c => {
+        document.getElementById('live-' + c).textContent = '–';
+      });
+    }
+
+    function setButtonsDisabled(disabled) {
+      document.querySelectorAll('.preset-btn').forEach(b => { b.disabled = disabled; });
+    }
+
+    function scrollTrace() {
+      const trace = document.getElementById('trace');
+      trace.scrollTop = trace.scrollHeight;
+    }
+
+    function appendStep(html) {
+      const trace = document.getElementById('trace');
+      const div = document.createElement('div');
+      div.className = 'step';
+      div.innerHTML = html;
+      trace.appendChild(div);
+      scrollTrace();
+      return div;
+    }
+
+    async function startScenario(id, btn) {
+      const myRun = ++runToken;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.getElementById('trace').innerHTML = '';
+      setActiveComponent(null);
+      clearLiveValues();
+      setButtonsDisabled(true);
+      document.getElementById('run-status').textContent = '⏳ Ausführung läuft…';
+
+      const steps = SCENARIOS[id] || [];
+      for (const step of steps) {
+        if (myRun !== runToken) return;
+
+        if (step.type === 'user') {
+          appendStep(`
+            <div class="step-line"><div class="step-dot step-dot-agent">▶</div><div class="step-vline"></div></div>
+            <div class="step-content">
+              <div class="agent-command">⚙️ AGENT: Eingabe registriert – Kontrollschleife initialisiert</div>
+              <div class="step-card"><span style="color:var(--text-muted)">Anweisung an das System:</span> ${step.content}</div>
+            </div>
+          `);
+          await sleep(650);
+        } else if (step.type === 'llm') {
+          setActiveComponent('llm');
+          document.getElementById('live-llm').textContent = step.liveVal;
+          const node = appendStep(`
+            <div class="step-line"><div class="step-dot step-dot-agent">⚙️</div><div class="step-vline"></div></div>
+            <div class="step-content">
+              <div class="agent-command">${step.agentCmd}</div>
+              <div class="step-card">
+                <div style="font-size:0.68rem; text-transform:uppercase; color:var(--blue); font-weight:700; margin-bottom:4px;">📥 Vom Sprachmodell erzeugter Vorschlag:</div>
+                <div class="thinking">${step.thinking}</div>
+                <div class="token-stream"></div>
+              </div>
+            </div>
+          `);
+          const streamEl = node.querySelector('.token-stream');
+          await sleep(280);
+          for (const tok of step.tokens) {
+            if (myRun !== runToken) return;
+            const span = document.createElement('span');
+            span.className = 'token';
+            span.textContent = tok;
+            streamEl.appendChild(span);
+            scrollTrace();
+            await sleep(75);
+          }
+          setActiveComponent(null);
+          document.getElementById('live-llm').textContent = '–';
+          await sleep(650);
+        } else if (['weather', 'calc', 'kb'].includes(step.type)) {
+          setActiveComponent(step.type);
+          document.getElementById('live-' + step.type).textContent = step.liveVal;
+          const node = appendStep(`
+            <div class="step-line"><div class="step-dot step-dot-${step.type}">⚙️</div><div class="step-vline"></div></div>
+            <div class="step-content">
+              <div class="agent-command">${step.agentCmd}</div>
+              <div class="step-card">
+                <div style="font-size:0.68rem; text-transform:uppercase; color:var(--green); font-weight:700; margin-bottom:4px;">💻 Externe Funktionsausführung:</div>
+                <div class="tool-call ${step.toolClass}">
+                  <span class="tool-name ${step.toolClass}">${step.toolName}</span>(${step.args})
+                </div>
+                <div class="res-container"></div>
+              </div>
+            </div>
+          `);
+          await sleep(650);
+          if (myRun !== runToken) return;
+          const resBox = document.createElement('div');
+          resBox.className = `result-box ${step.type}`;
+          resBox.textContent = `⚙️ Agent verbucht Tool-Antwort: ${step.result}`;
+          node.querySelector('.res-container').appendChild(resBox);
+          document.getElementById('live-' + step.type).textContent = step.result.slice(0, 46) + '…';
+          setActiveComponent(null);
+          scrollTrace();
+          await sleep(700);
+        } else if (step.type === 'answer') {
+          appendStep(`
+            <div class="step-line"><div class="step-dot step-dot-agent">■</div></div>
+            <div class="step-content">
+              <div class="agent-command">${step.agentCmd}</div>
+              <div class="step-card"><div class="answer-final">${step.content}</div></div>
+            </div>
+          `);
+        }
+      }
+
+      if (myRun === runToken) {
+        document.getElementById('run-status').textContent = '✓ Bereit';
+        setButtonsDisabled(false);
+      }
+    }
+
+    function resetAll() {
+      runToken++;
+      setActiveComponent(null);
+      clearLiveValues();
+      setButtonsDisabled(false);
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('run-status').textContent = '';
+      document.getElementById('trace').innerHTML = `
+        <div class="idle-msg">
+          <div class="big">⚙️</div>
+          <p>Wähle links ein Szenario aus. Der Agent übernimmt anschließend Schritt für Schritt die Kontrolle über Sprachmodell und Werkzeuge.</p>
+        </div>
+      `;
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('agent_arch_theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+    }
+
+    (function init() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('agent_arch_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      resetAll();
+    })();
+  </script>
+</body>
 </html>

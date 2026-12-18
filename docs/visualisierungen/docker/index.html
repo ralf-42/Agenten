@@ -1,17 +1,244 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker-Architektur – Vom Dockerfile zum laufenden Container</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
 
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  </body>
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.1);
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.1);
+      --amber: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-main); min-height: 100vh; line-height: 1.5; }
+
+    header {
+      background: var(--bg-header); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+    }
+    @media (max-width: 760px) { header { position: static; } }
+    .header-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-main);
+      padding: 6px 11px; border-radius: 10px; font-family: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--blue); }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 18px 20px 44px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+
+    .flow-grid { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px; align-items: stretch; }
+    @media (max-width: 860px) { .flow-grid { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); } }
+
+    .stage-card {
+      background: var(--bg-subtle); border: 2px solid var(--border); border-radius: 12px; padding: 15px;
+      display: flex; flex-direction: column; gap: 10px; transition: all 0.2s ease;
+    }
+    .stage-card.active-blue { border-color: var(--blue); background: var(--blue-soft); }
+    .stage-card.active-indigo { border-color: var(--indigo); background: var(--indigo-soft); }
+    .stage-card.active-emerald { border-color: var(--emerald); background: var(--emerald-soft); }
+    .stage-card.dim { opacity: 0.55; }
+
+    .stage-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .stage-title { font-size: 1rem; font-weight: 800; }
+    .code-snippet {
+      font-family: var(--font-mono); font-size: 0.74rem; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; white-space: pre-line; color: var(--text-main);
+    }
+    .arrow { display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--text-muted); }
+
+    .btn {
+      margin-top: auto; background: var(--bg-card); border: 1px solid var(--border-strong); color: var(--text-main);
+      padding: 8px 12px; border-radius: 9px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.9; color: #ffffff; }
+
+    .host-bar {
+      margin-top: 14px; padding: 11px 14px; border-radius: 10px; background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong); text-align: center; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);
+    }
+
+    .status-box { padding: 13px 15px; border-radius: 10px; background: var(--bg-subtle); border-left: 4px solid var(--blue); font-size: 0.84rem; }
+    .terminal {
+      background: #060a12; color: #e2e8f0; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-family: var(--font-mono); font-size: 0.76rem; min-height: 92px; white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🐳 Docker-Architektur: Vom Bauplan zur isolierten Instanz</h1>
+        <p>Wie KI-Agenten reproduzierbar verpackt (Image) und isoliert betrieben (Container) werden</p>
+      </div>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+        <span id="theme-icon">☀️</span><span id="theme-text">Hell</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="flow-grid">
+        <div id="card-file" class="stage-card active-blue">
+          <div class="stage-tag">1 · Bauplan (Textdatei)</div>
+          <div class="stage-title">Dockerfile</div>
+          <div class="code-snippet">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["python", "agent_app.py"]</div>
+          <button id="btn-build" class="btn btn-primary" type="button" onclick="runBuild()">▶ docker build -t pmo-agent .</button>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div id="card-image" class="stage-card dim">
+          <div class="stage-tag">2 · Unveränderliches Artefakt</div>
+          <div class="stage-title">Docker Image</div>
+          <div id="image-body" class="code-snippet">Noch nicht gebaut.
+Starte links „docker build“, um alle Schichten (Python, Pakete, Code) einzufrieren.</div>
+          <button id="btn-run" class="btn" type="button" disabled onclick="runContainer()">▶ docker run -p 7860:7860 pmo-agent</button>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div id="card-container" class="stage-card dim">
+          <div class="stage-tag">3 · Laufende Instanz</div>
+          <div class="stage-title">Docker Container</div>
+          <div id="container-body" class="code-snippet">Keine aktive Instanz.
+Ein Image kann beliebig oft als isolierter Container gestartet werden.</div>
+          <button id="btn-reset" class="btn" type="button" onclick="resetAll()">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="host-bar">HOST-SYSTEM / DOCKER ENGINE (teilt sich den Betriebssystem-Kernel, isoliert Prozesse, Dateisystem &amp; Ports)</div>
+    </section>
+
+    <section class="card" style="display:flex; flex-direction:column; gap:12px;">
+      <div id="status-box" class="status-box"></div>
+      <div id="terminal" class="terminal"></div>
+    </section>
+  </main>
+
+  <script>
+    let step = 0; // 0 = Dockerfile, 1 = Building, 2 = Image ready, 3 = Container running
+    let instances = 0;
+
+    function render() {
+      const cFile = document.getElementById('card-file');
+      const cImg = document.getElementById('card-image');
+      const cCont = document.getElementById('card-container');
+
+      cFile.className = 'stage-card ' + (step === 0 ? 'active-blue' : '');
+      cImg.className = 'stage-card ' + (step >= 2 ? 'active-indigo' : (step === 1 ? 'active-blue' : 'dim'));
+      cCont.className = 'stage-card ' + (step === 3 ? 'active-emerald' : 'dim');
+
+      document.getElementById('btn-build').disabled = step >= 1;
+      document.getElementById('btn-run').disabled = step < 2;
+
+      const status = document.getElementById('status-box');
+      if (step === 0) {
+        status.innerHTML = '<strong>Schritt 1 – Bauplan:</strong> Das <code>Dockerfile</code> beschreibt exakt, welche Python-Version, Bibliotheken und Skripte dein Agent benötigt.';
+      } else if (step === 1) {
+        status.innerHTML = '<strong>Build läuft…</strong> Docker erzeugt Schicht für Schicht (Layer) ein reproduzierbares Image.';
+      } else if (step === 2) {
+        status.innerHTML = '<strong>Schritt 2 – Image bereit:</strong> Das unveränderliche Image <code>pmo-agent:latest</code> enthält alle Abhängigkeiten und kann überall identisch gestartet werden.';
+      } else {
+        status.innerHTML = `<strong>Schritt 3 – Container aktiv (${instances} Instanz${instances > 1 ? 'en' : ''}):</strong> Der Agent läuft isoliert auf dem Host und ist über Port <code>7860</code> erreichbar. Du kannst über „docker run“ weitere Instanzen aus demselben Image starten.`;
+      }
+    }
+
+    function runBuild() {
+      if (step !== 0) return;
+      step = 1;
+      document.getElementById('terminal').textContent = '$ docker build -t pmo-agent .\n[1/4] FROM python:3.12-slim\n[2/4] RUN pip install -r requirements.txt ...';
+      render();
+      setTimeout(() => {
+        step = 2;
+        document.getElementById('image-body').textContent = 'Image: pmo-agent:latest\nLayer 1: python:3.12-slim\nLayer 2: langchain + langgraph\nLayer 3: agent_app.py\nStatus: Read-Only & bereit';
+        document.getElementById('terminal').textContent += '\n[3/4] COPY . .\n[4/4] exporting to image → sha256:9a4f2c (fertig!)';
+        render();
+      }, 650);
+    }
+
+    function runContainer() {
+      if (step < 2) return;
+      step = 3;
+      instances++;
+      const port = 7860 + (instances - 1);
+      document.getElementById('container-body').textContent = `Aktive Instanzen: ${instances}\nPort-Mapping: localhost:${port} → 7860\nStatus: RUNNING (isoliert)\nSecrets: per .env zur Laufzeit injiziert`;
+      document.getElementById('terminal').textContent += `\n$ docker run -d -p ${port}:7860 --env-file .env pmo-agent\n→ Container #${instances} gestartet (http://localhost:${port})`;
+      render();
+    }
+
+    function resetAll() {
+      step = 0;
+      instances = 0;
+      document.getElementById('image-body').textContent = 'Noch nicht gebaut.\nStarte links „docker build“, um alle Schichten (Python, Pakete, Code) einzufrieren.';
+      document.getElementById('container-body').textContent = 'Keine aktive Instanz.\nEin Image kann beliebig oft als isolierter Container gestartet werden.';
+      document.getElementById('terminal').textContent = '$ # Bereit. Klicke auf „docker build“, um den Ablauf zu starten.';
+      render();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('docker_viz_theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); }
+
+    (function init() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('docker_viz_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      resetAll();
+    })();
+  </script>
+</body>
 </html>

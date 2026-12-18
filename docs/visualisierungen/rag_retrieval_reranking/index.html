@@ -264,6 +264,51 @@
       padding: 8px 14px;
     }
 
+    .custom-bm25-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .custom-bm25-input {
+      flex: 1;
+      min-width: 210px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
+    .custom-bm25-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .bm25-hits {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .hit-chip {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-weight: 700;
+    }
+
     .workspace {
       display: grid;
       grid-template-columns: 385px 1fr;
@@ -933,7 +978,7 @@
 
   <main>
     <div class="sim-notice">
-      <span><strong>Didaktische Simulation:</strong> Alle Dokument-Scores sind modellhafte Beispielwerte zur Veranschaulichung (kein echtes Embedding- oder Reranker-Modell im Browser).</span>
+      <span><strong>Transparenz-Hinweis:</strong> <strong>BM25 (Okapi, k₁=1,5, b=0,75)</strong> wird live im Browser auf den Chunk-Texten berechnet. Vektor- und Reranker-Scores sind modellhafte Beispielwerte zur Veranschaulichung.</span>
       <span class="badge badge-slate">Reihenfolge: Retrieval → Reranker → MMR → Top-K</span>
     </div>
 
@@ -1107,6 +1152,10 @@
             <div class="badge badge-indigo" style="margin-bottom:5px;">Aktive Suchanfrage</div>
             <div id="active-query" class="query-text"></div>
             <div id="active-challenge" class="query-hint"></div>
+            <div class="custom-bm25-row">
+              <input id="custom-bm25-input" class="custom-bm25-input" type="text" placeholder="Eigene Suchbegriffe live mit echtem BM25 testen (z. B. ERR-4092, Minibar, Homeoffice)…" oninput="onCustomQueryInput()">
+              <button id="btn-clear-custom" class="preset-btn" type="button" style="display:none; padding:7px 11px;" onclick="clearCustomQuery()">✕ Zurück zur Szenario-Frage</button>
+            </div>
           </div>
 
           <!-- Dynamische Auswertung -->
@@ -1355,14 +1404,14 @@
           },
           {
             id: 'c10',
-            title: 'Übersicht: Fehlercodes 4090–4099 & Einmal-Token',
+            title: 'Übersicht: Fehlercode ERR-4092 & 409x-Reihe (Einmal-Token)',
             source: 'Troubleshooting_Codes.pdf · S. 6',
             topic: 'Fehlercode',
             cluster: 'err4092_overview',
             relevant: 'true',
             dense: 0.78, bm25: 0.76, cross: 0.88,
-            text: 'Die Fehlerreihe 409x kennzeichnet Zertifikatsfehler im VPN-Gateway. ERR-4092 bedeutet abgelaufenes Geräte-Zertifikat; die Re-Signierung erfolgt per Einmal-Token.',
-            why: 'Verbindet semantischen Kontext und Fehlercode – liegt in Vektor- und BM25-Suche im oberen Mittelfeld und wird per Hybrid (RRF) nach vorn gezogen.'
+            text: 'Die Fehlerreihe 409x kennzeichnet Zertifikatsfehler im VPN-Gateway. Fehlercode ERR-4092 bedeutet abgelaufenes Geräte-Zertifikat; die Re-Signierung erfolgt per Einmal-Token.',
+            why: 'Verbindet semantischen Kontext und Fehlercode – liegt in Vektor- und BM25-Suche weit vorn und wird per Hybrid (RRF) sicher in Top-3 gezogen.'
           },
           {
             id: 'c3',
@@ -1529,7 +1578,7 @@
           },
           {
             id: 'n9',
-            title: 'Einreichung in der Reisekosten-App',
+            title: 'Beleg-Einreichung in der Spesen-App',
             source: 'Prozess_Guide.md · §2',
             topic: 'Prozess',
             cluster: 'prozess',
@@ -1681,9 +1730,80 @@
       lambda: 0.55,
       topN: 8,
       topK: 3,
+      customQuery: '',
       expandedIds: new Set(),
       solvedExperiments: new Set()
     };
+
+    const BM25_STOPWORDS = new Set([
+      'der','die','das','den','dem','des','ein','eine','einem','einen','einer',
+      'und','oder','bei','beim','mit','für','von','vom','im','in','am','an','auf',
+      'aus','zu','zum','zur','ist','sind','wird','werden','hat','haben','was','tun',
+      'welche','wie','wer','wo','es','sich','als','auch','nur','noch','nach','vor',
+      'über','unter','bis','durch','sie','ihr','ihre','ihren','wir','du','ich','man',
+      'dass','wenn','dann','so','aber','doch','alle','allem','allen','bzw','ggf'
+    ]);
+
+    function tokenizeBM25(text, expandHyphens = false) {
+      const raw = (text || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9äöüß\-]+/g, ' ')
+        .split(/\s+/)
+        .map(t => t.replace(/^-+|-+$/g, ''))
+        .filter(t => t.length >= 2 && !BM25_STOPWORDS.has(t));
+      if (!expandHyphens) return raw;
+      const out = [];
+      for (const t of raw) {
+        out.push(t);
+        if (t.includes('-')) {
+          for (const part of t.split('-')) {
+            if (part.length >= 3 && !BM25_STOPWORDS.has(part) && !/^\d+$/.test(part)) {
+              out.push(part);
+            }
+          }
+        }
+      }
+      return out;
+    }
+
+    function computeRealBM25(query, chunks) {
+      const qTerms = [...new Set(tokenizeBM25(query, false))];
+      const docs = chunks.map(c => tokenizeBM25(c.title + ' ' + c.text, true));
+      const N = docs.length;
+      const avgdl = docs.reduce((s, d) => s + d.length, 0) / Math.max(1, N);
+      const k1 = 1.5;
+      const b = 0.75;
+
+      const df = new Map();
+      for (const t of qTerms) {
+        let cnt = 0;
+        for (const d of docs) if (d.includes(t)) cnt++;
+        df.set(t, cnt);
+      }
+
+      const raw = docs.map((d) => {
+        const dl = d.length || 1;
+        let score = 0;
+        const matched = [];
+        for (const t of qTerms) {
+          const tf = d.filter(w => w === t).length;
+          if (tf > 0) {
+            matched.push(t);
+            const n = df.get(t);
+            const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+            score += idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + b * (dl / avgdl))));
+          }
+        }
+        return { score, matched };
+      });
+
+      const maxScore = Math.max(...raw.map(r => r.score), 0);
+      return raw.map(r => ({
+        raw: r.score,
+        norm: maxScore > 0 ? r.score / maxScore : 0,
+        matched: r.matched
+      }));
+    }
 
     function getScenario() {
       return SCENARIOS.find(s => s.id === state.scenarioId) || SCENARIOS[0];
@@ -1692,10 +1812,24 @@
     function computePipeline() {
       const scenario = getScenario();
       const chunks = scenario.chunks.map(c => ({ ...c }));
+      const isCustom = state.customQuery.trim().length > 0;
+      const effectiveQuery = isCustom ? state.customQuery.trim() : scenario.query;
+
+      // Live Okapi BM25 calculation over chunk titles + texts
+      const bm25Results = computeRealBM25(effectiveQuery, chunks);
+      chunks.forEach((c, i) => {
+        c.bm25Raw = bm25Results[i].raw;
+        c.bm25 = bm25Results[i].norm;
+        c.bm25Hits = bm25Results[i].matched;
+      });
+
+      const effectiveMode = isCustom ? 'bm25' : state.retrievalMode;
+      const effectiveRerank = isCustom ? false : state.useRerank;
+      const effectiveMMR = isCustom ? false : state.useMMR;
 
       // Stage 1: Dense & BM25 ranks (1-based) and RRF with k = 60
       const denseOrder = [...chunks].sort((a, b) => b.dense - a.dense);
-      const bm25Order = [...chunks].sort((a, b) => b.bm25 - a.bm25);
+      const bm25Order = [...chunks].sort((a, b) => (b.bm25Raw - a.bm25Raw) || (b.dense - a.dense));
       const denseRankMap = new Map(denseOrder.map((c, i) => [c.id, i + 1]));
       const bm25RankMap = new Map(bm25Order.map((c, i) => [c.id, i + 1]));
 
@@ -1708,12 +1842,12 @@
         const rrfRaw = state.alpha * (1 / (RRF_K + c.denseRank)) + (1 - state.alpha) * (1 / (RRF_K + c.bm25Rank));
         c.rrf = Math.min(1, rrfRaw / maxRrf);
 
-        if (state.retrievalMode === 'dense') c.stage1Score = c.dense;
-        else if (state.retrievalMode === 'bm25') c.stage1Score = c.bm25;
+        if (effectiveMode === 'dense') c.stage1Score = c.dense;
+        else if (effectiveMode === 'bm25') c.stage1Score = c.bm25;
         else c.stage1Score = c.rrf;
       });
 
-      const stage1Ranked = [...chunks].sort((a, b) => b.stage1Score - a.stage1Score);
+      const stage1Ranked = [...chunks].sort((a, b) => (b.stage1Score - a.stage1Score) || (b.bm25Raw - a.bm25Raw));
       stage1Ranked.forEach((c, idx) => {
         c.stage1Rank = idx + 1;
         c.mmrPenalized = false;
@@ -1724,7 +1858,7 @@
       const outsidePool = stage1Ranked.slice(state.topN);
 
       // Stage 2: Reranker (Cross-Encoder) on Top-N pool
-      if (state.useRerank) {
+      if (effectiveRerank) {
         pool = [...pool].sort((a, b) => b.cross - a.cross);
         pool.forEach((c, idx) => {
           c.stage2Score = c.cross;
@@ -1738,7 +1872,7 @@
       }
 
       // Stage 3: MMR Diversification on Top-N pool (using Min-Max normalized stage2Score on 0..1)
-      if (state.useMMR) {
+      if (effectiveMMR) {
         const poolScores = pool.map(c => c.stage2Score);
         const minS = Math.min(...poolScores);
         const maxS = Math.max(...poolScores);
@@ -1755,7 +1889,7 @@
             const cand = remaining[i];
             let maxSim = 0;
             for (const sel of selected) {
-              const sim = cand.cluster === sel.cluster ? 0.92 : (cand.topic === sel.topic ? 0.35 : 0.08);
+              const sim = cand.cluster === sel.cluster ? 0.92 : 0.08;
               if (sim > maxSim) maxSim = sim;
             }
             const normRel = spread > 1e-6 ? (cand.stage2Score - minS) / spread : 1;
@@ -1925,12 +2059,16 @@
 
     function render() {
       const scenario = getScenario();
+      const isCustom = state.customQuery.trim().length > 0;
       const ranked = computePipeline();
       const contextChunks = ranked.slice(0, state.topK);
 
       // Query banner
-      document.getElementById('active-query').textContent = `„${scenario.query}“`;
-      document.getElementById('active-challenge').textContent = scenario.challenge;
+      document.getElementById('active-query').textContent = `„${isCustom ? state.customQuery.trim() : scenario.query}“`;
+      document.getElementById('active-challenge').textContent = isCustom
+        ? 'Freier BM25-Live-Modus: Okapi BM25 rechnet in Echtzeit auf den 10 Chunks. Vektorsuche, Reranker und Relevanz-Urteil sind pausiert, da sie nur für die Szenario-Frage kalibriert sind.'
+        : scenario.challenge;
+      document.getElementById('btn-clear-custom').style.display = isCustom ? 'inline-block' : 'none';
 
       // Controls UI
       ['dense', 'bm25', 'hybrid'].forEach(m => {
@@ -2013,7 +2151,14 @@
       const allFound = relevantCount === totalRelevantAvailable;
       const noIrrelevant = irrelevantCount === 0 && partialCount === 0;
 
-      if (allFound && noIrrelevant) {
+      if (isCustom) {
+        const hitDocs = ranked.filter(c => c.bm25Raw > 0).length;
+        verdictBox.className = 'verdict-box verdict-good';
+        verdictTitle.textContent = `🔎 BM25-Live-Suche: ${hitDocs} von ${ranked.length} Chunks enthalten mindestens einen Suchbegriff`;
+        verdictBody.textContent = hitDocs > 0
+          ? `Die Rangfolge entsteht live aus Term Frequency (TF), Inverse Document Frequency (IDF) und Chunk-Länge (k₁ = 1,5, b = 0,75).`
+          : `Kein exakter Worttreffer im Korpus – typische Grenze rein lexikalischer Suche (Synonyme oder Tippfehler bleiben bei BM25 auf 0).`;
+      } else if (allFound && noIrrelevant) {
         verdictBox.className = 'verdict-box verdict-good';
         verdictTitle.textContent = `✅ Präzise & vollständig (${relevantCount}/${totalRelevantAvailable} Kern-Chunks, 0 Rauschen)`;
         verdictBody.textContent = `Optimale Kontextqualität: Precision@${state.topK} = ${precisionPct}%, Recall@${state.topK} = ${recallPct}%, ${uniqueClusters} eindeutige Aspekte.`;
@@ -2106,23 +2251,29 @@
                 <div class="score-track"><div class="score-fill" style="width:${Math.round(c.dense * 100)}%; background:#6366f1;"></div></div>
               </div>
 
-              <div class="score-cell ${bm25Primary ? 'primary' : ''}">
-                <div class="score-head"><span>BM25 (Keywords)</span><span>${c.bm25.toFixed(2)}</span></div>
+              <div class="score-cell ${bm25Primary || isCustom ? 'primary' : ''}">
+                <div class="score-head"><span>BM25 (Live)</span><span>${c.bm25.toFixed(2)} (raw ${c.bm25Raw.toFixed(2)})</span></div>
                 <div class="score-track"><div class="score-fill" style="width:${Math.round(c.bm25 * 100)}%; background:#06b6d4;"></div></div>
               </div>
 
-              ${state.retrievalMode === 'hybrid' ? `
+              ${!isCustom && state.retrievalMode === 'hybrid' ? `
               <div class="score-cell ${rrfPrimary ? 'primary' : ''}">
                 <div class="score-head"><span>Hybrid (RRF)</span><span>${c.rrf.toFixed(2)}</span></div>
                 <div class="score-track"><div class="score-fill" style="width:${Math.round(c.rrf * 100)}%; background:#8b5cf6;"></div></div>
               </div>` : ''}
 
-              ${state.useRerank && c.inPool ? `
+              ${!isCustom && state.useRerank && c.inPool ? `
               <div class="score-cell primary-rerank">
                 <div class="score-head"><span>Reranker</span><span>${c.cross.toFixed(2)}</span></div>
                 <div class="score-track"><div class="score-fill" style="width:${Math.round(c.cross * 100)}%; background:#10b981;"></div></div>
               </div>` : ''}
             </div>
+
+            ${c.bm25Hits && c.bm25Hits.length ? `
+            <div class="bm25-hits">
+              <span>BM25-Treffer:</span>
+              ${c.bm25Hits.map(t => `<span class="hit-chip">${t}</span>`).join('')}
+            </div>` : ''}
 
             <div class="chunk-why">
               <strong>Analyse:</strong> ${c.why}
@@ -2136,8 +2287,21 @@
       renderExperiments({ precisionPct, recallPct, uniqueClusters });
     }
 
+    function onCustomQueryInput() {
+      state.customQuery = document.getElementById('custom-bm25-input').value;
+      render();
+    }
+
+    function clearCustomQuery() {
+      state.customQuery = '';
+      document.getElementById('custom-bm25-input').value = '';
+      render();
+    }
+
     function selectScenario(id) {
       state.scenarioId = id;
+      state.customQuery = '';
+      document.getElementById('custom-bm25-input').value = '';
       state.expandedIds.clear();
       renderScenarios();
       render();

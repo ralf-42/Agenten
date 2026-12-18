@@ -1,17 +1,520 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trimming &amp; Summary – Memory-Strategien für KI-Agenten</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.94);
+      --bg-card: #0f172a;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+    }
 
-  </head>
-  <body>
-    <main>
-    </main>
-    <script src="sketch.js"></script>
-  </body>
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --cyan: #0e7490;
+      --cyan-soft: rgba(14, 116, 144, 0.1);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 760px) { header { position: static; } }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand p { font-size: 0.77rem; color: var(--text-muted); }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .stats-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--indigo); }
+
+    main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-soft); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--indigo); border-color: var(--indigo); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; background: var(--indigo); }
+    .btn.active { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo); }
+
+    .sliders {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .slider-item { display: flex; align-items: center; gap: 8px; }
+    .slider-item code { font-family: var(--font-mono); color: var(--indigo); font-weight: 700; }
+
+    .strategy-banner {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .strategy-banner strong { color: var(--text-main); }
+
+    .facts-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .fact-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .fact-known { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+    .fact-lost { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); text-decoration: line-through; }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) { .columns { grid-template-columns: 1fr; } }
+
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .col-head h2 { font-size: 0.88rem; font-weight: 800; }
+    .col-head span { font-family: var(--font-mono); font-size: 0.73rem; color: var(--text-muted); }
+
+    .msg-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .msg-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      transition: opacity 0.2s ease;
+    }
+    .msg-user { background: var(--indigo-soft); border-color: rgba(99, 102, 241, 0.35); }
+    .msg-ai { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.35); }
+    .msg-dropped { opacity: 0.45; background: var(--bg-subtle); border-style: dashed; border-color: var(--border-strong); }
+
+    .msg-status { font-size: 0.9rem; flex-shrink: 0; }
+    .msg-role { font-weight: 800; min-width: 58px; font-size: 0.76rem; color: var(--text-muted); }
+    .msg-text { flex: 1; }
+
+    .summary-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      margin-bottom: 10px;
+    }
+    .summary-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .summary-body { font-family: var(--font-mono); font-size: 0.78rem; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🧠 Trimming &amp; Summary – Memory-Strategien</h1>
+        <p>Wie LangGraph-Agenten lange Dialogverläufe innerhalb begrenzter Kontextfenster verwalten</p>
+      </div>
+      <div class="header-right">
+        <div class="stats-pill">
+          <span>Gesamt: <strong id="stat-total">0</strong></span>
+          <span>|</span>
+          <span>Im Kontext: <strong id="stat-active">0</strong></span>
+        </div>
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">Hell</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button id="btn-add" class="btn btn-primary" type="button" onclick="addNextMessage()">➕ Nachricht hinzufügen</button>
+          <button id="btn-all" class="btn" type="button" onclick="addAllMessages()">⏩ Alle laden</button>
+          <button id="btn-trim" class="btn active" type="button" onclick="setStrategy('trimming')">✂️ Trimming</button>
+          <button id="btn-sum" class="btn" type="button" onclick="setStrategy('summary')">📋 Rolling Summary</button>
+          <button class="btn" type="button" onclick="resetSimulation()">🧹 Reset</button>
+        </div>
+
+        <div class="sliders">
+          <label class="slider-item">
+            Max. Kontext:
+            <input id="max-slider" type="range" min="3" max="8" value="5" oninput="onSliderChange()">
+            <code id="max-val">5</code>
+          </label>
+          <label id="keep-wrap" class="slider-item" style="display:none;">
+            Live behalten:
+            <input id="keep-slider" type="range" min="1" max="4" value="2" oninput="onSliderChange()">
+            <code id="keep-val">2</code>
+          </label>
+        </div>
+      </div>
+
+      <div id="strategy-banner" class="strategy-banner"></div>
+    </section>
+
+    <section class="card">
+      <div class="facts-bar" id="facts-bar"></div>
+    </section>
+
+    <section class="columns">
+      <div class="card">
+        <div class="col-head">
+          <h2>Vollständiger Gesprächsverlauf</h2>
+          <span id="left-count">0 Nachrichten</span>
+        </div>
+        <div id="left-list" class="msg-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="col-head">
+          <h2>Effektives LLM-Kontextfenster</h2>
+          <span id="right-count">0 Einträge</span>
+        </div>
+        <div id="summary-slot"></div>
+        <div id="right-list" class="msg-list"></div>
+      </div>
+    </section>
+
+    <div class="legend">
+      <span>✅ Aktiv im LLM-Kontext</span>
+      <span>❌ Hart verworfen (Trimming – Fakten gehen verloren)</span>
+      <span>📋 In Summary verdichtet (Fakten bleiben erhalten)</span>
+    </div>
+  </main>
+
+  <script>
+    const POOL = [
+      { role: 'user', text: 'Mein Name ist Max.', fact: 'Name: Max' },
+      { role: 'ai', text: 'Hallo Max! Freut mich, dich kennenzulernen.' },
+      { role: 'user', text: 'Ich bin 30 Jahre alt.', fact: 'Alter: 30' },
+      { role: 'ai', text: 'Super, 30 ist ein tolles Alter.' },
+      { role: 'user', text: 'Ich komme aus München.', fact: 'Ort: München' },
+      { role: 'ai', text: 'München ist eine schöne Stadt!' },
+      { role: 'user', text: 'Ich arbeite als Data Scientist.', fact: 'Beruf: Data Scientist' },
+      { role: 'ai', text: 'Spannend – Data Science passt perfekt zu KI-Agenten.' },
+      { role: 'user', text: 'Mein Hobby ist Fotografie.', fact: 'Hobby: Fotografie' },
+      { role: 'ai', text: 'Fotografie ist ein toller Ausgleich.' },
+      { role: 'user', text: 'Ich mag italienisches Essen.', fact: 'Essen: Italienisch' },
+      { role: 'ai', text: 'Pasta und Pizza gehen immer!' }
+    ];
+
+    const state = {
+      strategy: 'trimming',
+      maxMessages: 5,
+      keepRecent: 2,
+      count: 2
+    };
+
+    function compute() {
+      const msgs = POOL.slice(0, state.count);
+      let archiveCount = 0;
+      let summaryFacts = [];
+
+      if (state.strategy === 'trimming') {
+        const cutoff = Math.max(0, msgs.length - state.maxMessages);
+        return {
+          msgs,
+          isInWindow: (i) => i >= cutoff,
+          summaryText: '',
+          knownFacts: new Set(msgs.slice(cutoff).map(m => m.fact).filter(Boolean))
+        };
+      } else {
+        // Rolling summary triggers whenever active messages exceed maxMessages
+        for (let len = 1; len <= msgs.length; len++) {
+          if (len - archiveCount > state.maxMessages) {
+            archiveCount = Math.max(0, len - state.keepRecent);
+          }
+        }
+        summaryFacts = msgs.slice(0, archiveCount).map(m => m.fact).filter(Boolean);
+        const liveFacts = msgs.slice(archiveCount).map(m => m.fact).filter(Boolean);
+        return {
+          msgs,
+          isInWindow: (i) => i >= archiveCount,
+          summaryText: archiveCount > 0 ? ('Fakten: ' + (summaryFacts.length ? summaryFacts.join(' | ') : 'Konversation gestartet')) : '',
+          knownFacts: new Set([...summaryFacts, ...liveFacts])
+        };
+      }
+    }
+
+    function render() {
+      const { msgs, isInWindow, summaryText, knownFacts } = compute();
+      const activeMsgs = msgs.filter((_, i) => isInWindow(i));
+
+      document.getElementById('btn-trim').classList.toggle('active', state.strategy === 'trimming');
+      document.getElementById('btn-sum').classList.toggle('active', state.strategy === 'summary');
+      document.getElementById('btn-add').disabled = state.count >= POOL.length;
+      document.getElementById('btn-all').disabled = state.count >= POOL.length;
+
+      document.getElementById('max-val').textContent = state.maxMessages;
+      document.getElementById('keep-val').textContent = state.keepRecent;
+      document.getElementById('keep-wrap').style.display = state.strategy === 'summary' ? 'flex' : 'none';
+
+      document.getElementById('stat-total').textContent = msgs.length;
+      document.getElementById('stat-active').textContent = activeMsgs.length + (summaryText ? ' + Summary' : '');
+      document.getElementById('left-count').textContent = `${msgs.length} / ${POOL.length} Nachrichten`;
+      document.getElementById('right-count').textContent = `${activeMsgs.length} Live${summaryText ? ' + 1 Summary' : ''}`;
+
+      const banner = document.getElementById('strategy-banner');
+      if (state.strategy === 'trimming') {
+        banner.innerHTML = `<span><strong>Trimming (Sliding Window):</strong> Maximal ${state.maxMessages} Nachrichten im Kontext. Ältere Nachrichten fallen hart heraus (❌).</span><span>Vorteil: 0 Extra-LLM-Kosten · Nachteil: Frühe Fakten gehen verloren</span>`;
+      } else {
+        banner.innerHTML = `<span><strong>Rolling Summary:</strong> Bei mehr als ${state.maxMessages} Live-Nachrichten werden ältere Einträge in eine Zusammenfassung komprimiert und die letzten ${state.keepRecent} live behalten.</span><span>Vorteil: Fakten bleiben erhalten · Nachteil: Zusätzlicher Summary-Aufruf</span>`;
+      }
+
+      // Facts bar
+      const mentionedFacts = msgs.map(m => m.fact).filter(Boolean);
+      const factsBar = document.getElementById('facts-bar');
+      factsBar.innerHTML = `<strong>Dem LLM bekannte Nutzer-Fakten:</strong> ` + (mentionedFacts.length
+        ? mentionedFacts.map(f => `<span class="fact-pill ${knownFacts.has(f) ? 'fact-known' : 'fact-lost'}">${knownFacts.has(f) ? '✓' : '✕'} ${f}</span>`).join('')
+        : '<span style="color:var(--text-muted)">Noch keine Fakten genannt</span>');
+
+      // Left column
+      document.getElementById('left-list').innerHTML = msgs.map((m, i) => {
+        const active = isInWindow(i);
+        const icon = active ? '✅' : (state.strategy === 'trimming' ? '❌' : '📋');
+        const cls = active ? (m.role === 'user' ? 'msg-user' : 'msg-ai') : 'msg-dropped';
+        return `
+          <div class="msg-item ${cls}">
+            <span class="msg-status">${icon}</span>
+            <span class="msg-role">${m.role === 'user' ? 'Mensch' : 'KI'}</span>
+            <span class="msg-text">${m.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Right column
+      document.getElementById('summary-slot').innerHTML = summaryText ? `
+        <div class="summary-box">
+          <div class="summary-title">📋 System-Prompt (Bisherige Zusammenfassung)</div>
+          <div class="summary-body">${summaryText}</div>
+        </div>
+      ` : '';
+
+      document.getElementById('right-list').innerHTML = activeMsgs.map(m => `
+        <div class="msg-item ${m.role === 'user' ? 'msg-user' : 'msg-ai'}">
+          <span class="msg-status">✅</span>
+          <span class="msg-role">${m.role === 'user' ? 'Mensch' : 'KI'}</span>
+          <span class="msg-text">${m.text}</span>
+        </div>
+      `).join('');
+    }
+
+    function addNextMessage() {
+      if (state.count < POOL.length) {
+        state.count++;
+        render();
+      }
+    }
+
+    function addAllMessages() {
+      state.count = POOL.length;
+      render();
+    }
+
+    function setStrategy(s) {
+      state.strategy = s;
+      render();
+    }
+
+    function onSliderChange() {
+      state.maxMessages = parseInt(document.getElementById('max-slider').value, 10);
+      state.keepRecent = parseInt(document.getElementById('keep-slider').value, 10);
+      if (state.keepRecent >= state.maxMessages) {
+        state.keepRecent = Math.max(1, state.maxMessages - 1);
+        document.getElementById('keep-slider').value = String(state.keepRecent);
+      }
+      render();
+    }
+
+    function resetSimulation() {
+      state.count = 2;
+      render();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-text').textContent = theme === 'light' ? 'Dunkel' : 'Hell';
+      try { localStorage.setItem('trimming_summary_theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+    }
+
+    (function init() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('trimming_summary_theme') || 'light'; } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      render();
+    })();
+  </script>
+</body>
 </html>

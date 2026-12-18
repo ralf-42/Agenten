@@ -18,6 +18,23 @@
     --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
   }
+  html[data-theme="dark"] {
+    --bg: #0b1120; --surface: #0f172a; --surface2: #1e293b;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+    --text: #f1f5f9; --muted: #94a3b8; --hint: #64748b;
+    --purple: #a5b4fc; --purple-light: rgba(99,102,241,0.18); --purple-mid: #818cf8;
+    --teal: #5eead4; --teal-light: rgba(20,184,166,0.16); --teal-mid: #2dd4bf;
+    --coral: #fda4af; --coral-light: rgba(244,63,94,0.16); --coral-mid: #fb7185;
+    --amber: #fcd34d; --amber-light: rgba(245,158,11,0.16); --amber-mid: #f59e0b;
+    --blue: #7dd3fc; --blue-light: rgba(56,189,248,0.16);
+    --code-bg: #0f172a; --code-border: #1e293b;
+  }
+  .theme-toggle-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--surface); border: 1px solid var(--border2); color: var(--text);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .theme-toggle-btn:hover { border-color: var(--purple-mid); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body { font-family: var(--font-ui); font-size: 14px; color: var(--text); background: var(--bg); }
@@ -160,6 +177,7 @@
     <div class="logo">LLM TRAINING <span>// Vom Textkorpus zum Assistenten</span></div>
     <a class="video-link" href="https://www.youtube.com/watch?v=JRArFxEfyQU" target="_blank" rel="noopener">▶ Video: How are large language models trained? (Google for Developers)</a>
     <div class="counter" id="counter"></div>
+    <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
   </header>
   <div class="main">
     <nav class="sidebar" id="sidebar" aria-label="Schritte"></nav>
@@ -514,6 +532,22 @@
   }
   const h = (location.hash || "").slice(1), hi = steps.findIndex(s => s.id === h);
   go(hi >= 0 ? hi : 0);
+})();
+</script>
+<script>
+(function(){
+  const KEY = 'llm_training_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
 })();
 </script>
 </body>

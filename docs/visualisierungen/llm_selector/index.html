@@ -25,6 +25,46 @@
             --glow: rgba(99, 102, 241, 0.3);
         }
 
+        html[data-theme="light"] {
+            --bg-primary: #f4f7fb;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --glow: rgba(99, 102, 241, 0.16);
+        }
+
+        html[data-theme="light"] .bg-gradient,
+        html[data-theme="light"] .floating-orb { opacity: 0.18; }
+        html[data-theme="light"] .option-card,
+        html[data-theme="light"] .question-card,
+        html[data-theme="light"] .result-card,
+        html[data-theme="light"] .model-card {
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+
+        .theme-toggle-btn {
+            position: fixed;
+            top: 14px;
+            right: 16px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { border-color: var(--accent-1); }
+
         * {
             margin: 0;
             padding: 0;
@@ -595,6 +635,7 @@
     </style>
 </head>
 <body>
+    <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">☀️</span><span id="theme-label">Hell</span></button>
     <div class="bg-gradient"></div>
     <div class="floating-orb orb-1"></div>
     <div class="floating-orb orb-2"></div>
@@ -1007,5 +1048,21 @@
         // Initialize
         document.getElementById('progressContainer').classList.add('hidden');
     </script>
+<script>
+(function(){
+  const KEY = 'llm_selector_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'light' ? '🌙' : '☀️'; l.textContent = t === 'light' ? 'Dunkel' : 'Hell'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
+  let saved = 'dark';
+  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
+  apply(saved === 'light' ? 'light' : 'dark');
+})();
+</script>
 </body>
 </html>

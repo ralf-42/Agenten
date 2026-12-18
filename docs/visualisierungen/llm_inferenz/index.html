@@ -41,6 +41,49 @@
   --radius-lg: 12px;
 }
 
+html[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #0f172a;
+  --surface2: #1e293b;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --hint: #64748b;
+  --purple: #a5b4fc;
+  --purple-light: rgba(99,102,241,0.18);
+  --purple-mid: #818cf8;
+  --teal: #5eead4;
+  --teal-light: rgba(20,184,166,0.16);
+  --teal-mid: #2dd4bf;
+  --coral: #fda4af;
+  --coral-light: rgba(244,63,94,0.16);
+  --coral-mid: #fb7185;
+  --amber: #fcd34d;
+  --amber-light: rgba(245,158,11,0.16);
+  --amber-mid: #f59e0b;
+  --blue: #7dd3fc;
+  --blue-light: rgba(56,189,248,0.16);
+  --code-bg: #0f172a;
+  --code-border: #1e293b;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.theme-toggle-btn:hover { border-color: var(--purple-mid); }
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -506,6 +549,7 @@ input[type="text"]:focus {
       ▶ Video: What Is LLM Inference? (IBM Technology)
     </a>
     <div class="step-counter" id="stepCounter">Schritt 1 / 6</div>
+    <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
   </header>
 
   <div class="main">
@@ -1447,6 +1491,22 @@ function renderStep6(s, left, right) {
 // Initialize
 renderSidebar();
 renderCurrentStep();
+</script>
+<script>
+(function(){
+  const KEY = 'llm_inferenz_theme';
+  function apply(t){
+    document.documentElement.dataset.theme = t;
+    const i = document.getElementById('theme-icon');
+    const l = document.getElementById('theme-label');
+    if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+    try { localStorage.setItem(KEY, t); } catch(_) {}
+  }
+  window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
+})();
 </script>
 </body>
 </html>

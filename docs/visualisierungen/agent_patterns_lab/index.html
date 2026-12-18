@@ -673,8 +673,19 @@
           </div>
         </article>
 
+        <article class="card" aria-labelledby="context_retrieval_title">
+          <h3 id="context_retrieval_title">5. Treffer auswählen und neu ordnen</h3>
+          <p>Wann hilft ein Reranker und wann muss der Agent mehr Kandidaten abrufen?</p>
+          <p><strong>Beobachtungsauftrag:</strong> Lade Experiment 2 im RAG Retrieval &amp; Reranking Explorer. Erhöhe Top-N von 4 auf 6 und lasse Top-K bei 3. Welcher Beleg zum VPN-Fehler kommt hinzu und wie verändert sich der Recall@3?</p>
+          <p class="muted-sm">Die Demo simuliert die Suche und das Reranking mit vorgegebenen Bewertungen.</p>
+          <div class="context-demo-actions">
+            <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/rag_retrieval_reranking/" target="_blank" rel="noopener">Retrieval &amp; Reranking Explorer öffnen ↗</a>
+            <a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/rag-konzepte.html" target="_blank" rel="noopener">Fachartikel ↗</a>
+          </div>
+        </article>
+
         <article class="card" aria-labelledby="context_history_title">
-          <h3 id="context_history_title">5. Gesprächsverlauf kürzen oder zusammenfassen</h3>
+          <h3 id="context_history_title">6. Gesprächsverlauf kürzen oder zusammenfassen</h3>
           <p>Welche Informationen bleiben bei Trimming und Rolling Summary im Kontext erhalten?</p>
           <p><strong>Beobachtungsauftrag:</strong> Zusätzliche Nachrichten und ein Wechsel der Strategie zeigen, welche älteren Fakten verfügbar bleiben und welche Nachrichten entfallen.</p>
           <p class="muted-sm">Die Demo nutzt einen festgelegten Nachrichtenpool und feste Zusammenfassungsregeln. Es wird keine echte Modellzusammenfassung erzeugt.</p>
@@ -785,7 +796,7 @@
               <p>Belege für nachvollziehbare Antworten: kuratierter Projektkorpus, Chunking, Embeddings, Suche sowie ausgewählte Informationen für spätere Sitzungen — fachlich getrennt vom kurzlebigen Ausführungszustand eines Laufs.</p>
               <div class="system-layer-links">
                 <span class="system-layer-label">Im Lab:</span>
-                <a class="map-chip" href="#context">Kontext &amp; Wissen (5 Demos)</a>
+                <a class="map-chip" href="#context">Kontext &amp; Wissen (6 Demos)</a>
                 <a class="map-chip" href="#harness">Seiten-Memory &amp; Kontextübergabe</a>
               </div>
               <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> ChromaDB-Vektorsuche, Retrieval als Werkzeug, erweiterte RAG-Pipelines und sitzungsübergreifendes Gedächtnis.</p>
@@ -868,7 +879,7 @@
               </tr>
               <tr>
                 <td><a href="#context"><strong>Kontext &amp; Wissen</strong></a><p class="muted-sm"><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/" target="_blank" rel="noopener">Entwicklung → Kontext &amp; Wissen</a></p></td>
-                <td><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/context-engineering.html" target="_blank" rel="noopener">Context Engineering</a><p class="muted-sm">Fünf Demos zeigen, welche Informationen ein Agent erhält und wie er Wissen aus Dokumenten nutzt.</p></td>
+                <td><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/context-engineering.html" target="_blank" rel="noopener">Context Engineering</a><p class="muted-sm">Sechs Demos zeigen, welche Informationen ein Agent erhält und wie er Wissen aus Dokumenten nutzt.</p></td>
                 <td><details><summary>Bei Bedarf: RAG und Wissensstrategien</summary><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/rag-konzepte.html" target="_blank" rel="noopener">RAG-Konzepte</a> · <a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/long-context-cag.html" target="_blank" rel="noopener">Long Context, RAG &amp; CAG</a></details></td>
               </tr>
               <tr>
@@ -934,7 +945,7 @@
       <details class="card course-details">
         <summary id="sisterDemosTitle">Weitere Visualisierungen</summary>
         <div class="result-body">
-        <p>Die Demos zu RAG, Chunking, Embeddings und Gesprächsverlauf sind im Reiter <a href="#context">Kontext &amp; Wissen</a> gebündelt. Der LangGraph Explainer ergänzt die Umsetzung von Abläufen.</p>
+        <p>Die Demos zu RAG, Chunking, Embeddings, Reranking und Gesprächsverlauf sind im Reiter <a href="#context">Kontext &amp; Wissen</a> gebündelt. Der LangGraph Explainer ergänzt die Umsetzung von Abläufen.</p>
         <ul>
           <li><a href="https://ralf-42.github.io/Agenten/visualisierungen/langgraph_explainer/" target="_blank" rel="noopener">LangGraph Explainer</a> – Zustände, Knoten und Übergänge eines Ablaufs nachvollziehen.</li>
         </ul>

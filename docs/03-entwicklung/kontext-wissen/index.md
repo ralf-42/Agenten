@@ -26,4 +26,4 @@ Agenten benötigen die passenden Informationen zum richtigen Zeitpunkt. Der Eins
 
 ## Weiterführend
 
-**Im Agent Lab erkunden:** [Kontext & Wissen]({{ '/visualisierungen/agent_patterns_lab/#context' | relative_url }}){:target="_blank" rel="noopener"} bündelt fünf vorhandene Visualisierungen mit Beobachtungsaufträgen zu Kontextauswahl, RAG, Chunking, Embeddings und Gesprächsverlauf  .
+**Im Agent Lab erkunden:** [Kontext & Wissen]({{ '/visualisierungen/agent_patterns_lab/#context' | relative_url }}){:target="_blank" rel="noopener"} bündelt sechs Demos zu Kontextauswahl, RAG, Chunking, Embeddings, Reranking und Gesprächsverlauf. Im [RAG Retrieval & Reranking Explorer]({{ '/visualisierungen/rag_retrieval_reranking/' | relative_url }}){:target="_blank" rel="noopener"} kannst du untersuchen, welche Belege in den Modellkontext gelangen.

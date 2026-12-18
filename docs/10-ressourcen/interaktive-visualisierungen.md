@@ -22,16 +22,6 @@ has_toc: true
 
 ---
 
-## 🧭 Grundlagen & Einordnung
-
-Einordnung von KI-Systemen, Lernparadigmen und Anwendungsbereichen
-
-| Thema                    | Beschreibung                                                                                          | Link                                                                              |
-| ------------------------ | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| **Taxonomie AI-System**  | Mehrdimensionale Einordnung von KI-Systemen nach Lernparadigma, Funktion, Repräsentation und Anwendungsbereich | [Taxonomie AI-System]({{ '/visualisierungen/taxonomy_ai_system/' | relative_url }}){:target="_blank" rel="noopener"} |
-
----
-
 ## 🧠 Transformer & Architektur
 
 Transformer-Architektur, neuronale Netze und Modellvarianten
@@ -40,9 +30,6 @@ Transformer-Architektur, neuronale Netze und Modellvarianten
 | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | **Transformer**           | Interaktive Visualisierung der Transformer-Architektur | [Transformer]({{ '/visualisierungen/transformer/' | relative_url }}){:target="_blank" rel="noopener"}                        |
 | **Transformer Explainer** | GPT-2 Transformer interaktiv erklärt (Georgia Tech)    | [Transformer Explainer](https://poloclub.github.io/transformer-explainer/)                  |
-| **Self-Attention**        | Transformer Self-Attention Simulator                   | [Self-Attention Simulator]({{ '/visualisierungen/self_attention/' | relative_url }}){:target="_blank" rel="noopener"}          |
-| **Architektur-Explainer** | Transformer-Architektur interaktiv erklärt             | [Architektur-Explainer]({{ '/visualisierungen/transformer_architecture/' | relative_url }}){:target="_blank" rel="noopener"}             |
-| **Neuronales Netz**       | Training eines neuronalen Netzes                       | [NN - Training]({{ '/visualisierungen/nn_training_neu/' | relative_url }}){:target="_blank" rel="noopener"}                      |
 | **Mixture of Experts**    | MoE-Architektur für effiziente LLM-Skalierung          | [Mixture of Experts]({{ '/visualisierungen/moe_demo/' | relative_url }}){:target="_blank" rel="noopener"}                 |
 | **LLM-Inferenz**          | Tokenisierung, Continuous Batching, Prefill & KV-Cache, Decode-Loop sowie TTFT/ITL-Latenz interaktiv erklärt | [LLM-Inferenz]({{ '/visualisierungen/llm_inferenz/' | relative_url }}){:target="_blank" rel="noopener"} |
 
@@ -58,7 +45,6 @@ Tokenisierung, Kontextfenster und Token-Kosten
 | **Tokenizer Playground**      | Token-Visualisierung mit Kontextfenster              | [GPT Tokenizer Playground – Visualize Tokens for OpenAI Models](https://gpt-tokenizer.dev/) |
 | **Kontext-Management**        | Beispiel Kontext-Management                          | [Kontextfenster]({{ '/visualisierungen/kontextfenster/' | relative_url }}){:target="_blank" rel="noopener"}                     |
 | **Token-Verbrauch & Caching** | Token-Kosten und Prompt Caching visualisiert         | [Token-Verbrauch & Caching]({{ '/visualisierungen/token_verbrauch_caching/' | relative_url }}){:target="_blank" rel="noopener"}          |
-| **Caching**                   | LLM-Response-Caching (InMemory, SQLite) visualisiert | [Caching]({{ '/visualisierungen/caching/' | relative_url }}){:target="_blank" rel="noopener"}                            |
 
 ---
 
@@ -79,12 +65,10 @@ Steuerung, Parametrierung und Anpassung von Sprachmodellen
 
 | Thema                  | Beschreibung                                    | Link                                                                             |
 | ---------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| **Modellsteuerung**    | Möglichkeiten der Modellsteuerung               | [Modellsteuerung]({{ '/visualisierungen/modellsteuerung_optimierung/' | relative_url }}){:target="_blank" rel="noopener"}         |
 | **Entscheidungshilfe** | Entscheidungshilfe Modellsteuerung              | [Modellsteuerung]({{ '/visualisierungen/modellsteuerung/' | relative_url }}){:target="_blank" rel="noopener"}         |
 | **LLM-Parameter**      | Bedeutung und Einstellung LLM-Parameter         | [LLM_Parameter]({{ '/visualisierungen/llm_parameter/' | relative_url }}){:target="_blank" rel="noopener"}           |
 | **Quantisierung LLM**  | Quantisierung von Sprachmodellen visualisiert   | [Quantisierung LLM]({{ '/visualisierungen/quantisierung_llm/' | relative_url }}){:target="_blank" rel="noopener"}       |
 | **LLM-Training**       | Pre-Training, SFT, RL und Evaluation im Überblick | [LLM-Training]({{ '/visualisierungen/llm_training/' | relative_url }}){:target="_blank" rel="noopener"}               |
-| **Fine Tuning**        | Fine-Tuning von Sprachmodellen visualisiert     | [Fine Tuning]({{ '/visualisierungen/fine_tune_sftconfig/' | relative_url }}){:target="_blank" rel="noopener"}             |
 | **Fine-Tuning LoRA**   | Low-Rank Adaptation für effizientes Fine-Tuning | [LoRA]({{ '/visualisierungen/lora_fine_tuning/' | relative_url }}){:target="_blank" rel="noopener"}                    |
 
 ---
@@ -115,16 +99,6 @@ Entscheidungshilfen für die richtige Modellwahl
 
 ---
 
-## 🎧 Multimodal - Audio
-
-Audioverarbeitung und Visualisierung
-
-| Thema | Beschreibung | Link |
-|-------|--------------|------|
-| **Quantisierung Audio** | Quantisierung von Audiosignalen visualisiert | [Quantisierung Audio]({{ '/visualisierungen/quantisierung_audio/' | relative_url }}){:target="_blank" rel="noopener"} |
-
----
-
 ## 📚 RAG (Retrieval Augmented Generation)
 
 Retrieval Augmented Generation - Wissensabruf und Anreicherung
@@ -138,6 +112,7 @@ Retrieval Augmented Generation - Wissensabruf und Anreicherung
 | **Tokenizer**            | OpenAI Tokenizer - Token-Visualisierung                | [OpenAI Tokenizer](https://platform.openai.com/tokenizer)                                   |
 | **Tokenizer Playground** | Token-Visualisierung mit Kontextfenster                | [GPT Tokenizer Playground – Visualize Tokens for OpenAI Models](https://gpt-tokenizer.dev/) |
 | **RAG Chunking Explorer** | Chunking-Strategien für RAG im Vergleich | [RAG Chunking Explorer]({{ '/visualisierungen/rag_chunking_explorer/' | relative_url }}){:target="_blank" rel="noopener"} |
+| **Retrieval & Reranking** | Vektorsuche, BM25 und hybride Suche vergleichen und den Einfluss von Reranking und MMR auf Precision@K und Recall@K testen | [RAG Retrieval & Reranking Explorer]({{ '/visualisierungen/rag_retrieval_reranking/' | relative_url }}){:target="_blank" rel="noopener"} |
 
 ---
 

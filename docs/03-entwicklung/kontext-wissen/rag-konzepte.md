@@ -188,6 +188,8 @@ Metadaten-Filter schränken die Suche auf passende Dokumente ein, etwa nach Quel
 
 Reranking verbessert die Qualität der gefundenen Dokumente durch einen zweiten Bewertungsschritt.
 
+Lade im [RAG Retrieval & Reranking Explorer]({{ '/visualisierungen/rag_retrieval_reranking/' | relative_url }}){:target="_blank" rel="noopener"} Experiment 2. Erhöhe Top-N von 4 auf 6 und lasse Top-K bei 3. Welcher Beleg erreicht jetzt die ersten drei Plätze? Prüfe im Vorher-nachher-Vergleich, wo er bei der Vektorsuche stand.
+
 ### Warum Reranking?
 
 Die initiale Vektorsuche ist schnell, aber nicht perfekt. Reranking verwendet ein präziseres (aber langsameres) Modell, um die Top-Ergebnisse neu zu ordnen.

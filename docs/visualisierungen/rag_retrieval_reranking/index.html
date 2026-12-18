@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Retrieval &amp; Reranking Explorer</title>
+  <style>
+    :root {
+      --bg-page: #080c14;
+      --bg-header: rgba(12, 18, 32, 0.92);
+      --bg-card: #0f172a;
+      --bg-card-elevated: #131e36;
+      --bg-subtle: #0a101d;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --violet: #8b5cf6;
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.15);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.09), transparent 34%),
+        var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 20px;
+    }
+
+    @media (max-width: 760px) {
+      header { position: static; padding: 10px 14px; }
+    }
+
+    .header-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-indigo { background: var(--indigo-soft); color: #a5b4fc; border-color: rgba(99, 102, 241, 0.35); }
+    .badge-cyan { background: var(--cyan-soft); color: #67e8f9; border-color: rgba(6, 182, 212, 0.35); }
+    .badge-emerald { background: var(--emerald-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .badge-rose { background: var(--rose-soft); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+    .badge-slate { background: rgba(148, 163, 184, 0.1); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.25); }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .metrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .metric-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: help;
+    }
+
+    .metric-label { color: var(--text-dim); border-bottom: 1px dotted var(--border-strong); }
+    .metric-val { font-weight: 700; }
+    .metric-sep { color: #293548; }
+
+    .val-emerald { color: #6ee7b7; }
+    .val-cyan { color: #67e8f9; }
+    .val-indigo { color: #a5b4fc; }
+    .val-amber { color: #fcd34d; }
+    .val-rose { color: #fda4af; }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .info-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      font-size: 0.64rem;
+      font-weight: 800;
+      font-style: normal;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      margin-left: 5px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .has-tip { cursor: help; }
+
+    #floating-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 300px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      line-height: 1.4;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 9999;
+    }
+
+    #floating-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sim-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 385px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Scenario Selector */
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scenario-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--border-strong);
+      background: #10192e;
+    }
+
+    .scenario-btn.active {
+      border-color: var(--indigo);
+      background: rgba(99, 102, 241, 0.14);
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.25);
+    }
+
+    .scenario-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .scenario-title { font-size: 0.84rem; font-weight: 700; }
+    .scenario-query { font-size: 0.76rem; color: var(--text-muted); font-style: italic; }
+
+    /* Controls */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 6px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .mode-btn:hover { border-color: var(--border-strong); color: var(--text-main); }
+
+    .mode-btn.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: #e0e7ff;
+    }
+
+    .mode-btn strong { font-size: 0.78rem; }
+    .mode-btn span { font-size: 0.66rem; color: var(--text-dim); }
+    .mode-btn.active span { color: #a5b4fc; }
+
+    /* Toggle Rows */
+    .toggle-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .toggle-box.enabled-emerald {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .toggle-box.enabled-cyan {
+      border-color: rgba(6, 182, 212, 0.45);
+      background: rgba(6, 182, 212, 0.06);
+    }
+
+    .toggle-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .toggle-info strong { display: inline-flex; align-items: center; font-size: 0.84rem; }
+    .toggle-info p { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider-track {
+      position: absolute;
+      inset: 0;
+      background: #1e293b;
+      border-radius: 999px;
+      transition: 0.2s;
+      border: 1px solid #334155;
+    }
+
+    .slider-track::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 2px;
+      top: 2px;
+      background: #cbd5e1;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider-track { background: var(--indigo); border-color: var(--indigo); }
+    .switch.cyan input:checked + .slider-track { background: var(--cyan); border-color: var(--cyan); }
+    .switch.emerald input:checked + .slider-track { background: var(--emerald); border-color: var(--emerald); }
+    .switch input:checked + .slider-track::before { transform: translateX(18px); background: #ffffff; }
+
+    /* Sliders */
+    .range-group {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      margin-bottom: 5px;
+    }
+
+    .range-row code { font-family: var(--font-mono); color: #a5b4fc; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--indigo); cursor: pointer; }
+
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--indigo);
+      color: var(--text-main);
+      background: rgba(99, 102, 241, 0.12);
+    }
+
+    /* Pipeline Flow Strip */
+    .pipeline-strip {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .pipeline-strip { grid-template-columns: 1fr; gap: 6px; }
+      .pipe-arrow { display: none; }
+    }
+
+    .pipe-node {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+      min-width: 120px;
+      transition: all 0.2s ease;
+    }
+
+    .pipe-node.active-indigo { border-color: rgba(99, 102, 241, 0.6); background: rgba(99, 102, 241, 0.1); }
+    .pipe-node.active-cyan { border-color: rgba(6, 182, 212, 0.6); background: rgba(6, 182, 212, 0.1); }
+    .pipe-node.active-emerald { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.1); }
+    .pipe-node.active-amber { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.1); }
+    .pipe-node.inactive { opacity: 0.45; border-style: dashed; }
+
+    .pipe-step {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+
+    .pipe-title { font-size: 0.8rem; font-weight: 700; margin: 2px 0; }
+    .pipe-meta { font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-muted); }
+    .pipe-arrow { color: var(--text-dim); font-size: 1rem; text-align: center; user-select: none; }
+
+    /* Active Query Banner */
+    .query-banner {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.14), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .query-text { font-size: 0.95rem; font-weight: 700; color: #ffffff; }
+    .query-hint { font-size: 0.77rem; color: #cbd5e1; margin-top: 3px; }
+
+    /* Chunks List */
+    .chunks-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .cutoff-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #34d399;
+    }
+
+    .cutoff-divider::before,
+    .cutoff-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, rgba(16, 185, 129, 0.65) 0 6px, transparent 6px 12px);
+    }
+
+    .pool-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+    }
+
+    .pool-divider::before,
+    .pool-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+    .chunk-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .chunk-card:hover,
+    .chunk-card:focus-visible {
+      border-color: var(--indigo);
+      background: #0d1628;
+      outline: none;
+    }
+
+    .chunk-card.in-context { border-left: 4px solid var(--emerald); background: rgba(16, 185, 129, 0.05); }
+    .chunk-card.in-context.is-irrelevant { border-left: 4px solid var(--rose); background: rgba(244, 63, 94, 0.06); }
+    .chunk-card.in-context.is-partial { border-left: 4px solid var(--amber); background: rgba(245, 158, 11, 0.05); }
+    .chunk-card.outside-pool { opacity: 0.52; }
+
+    .chunk-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .chunk-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .rank-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .in-context .rank-pill { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .in-context.is-irrelevant .rank-pill { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+
+    .delta-pill { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
+    .delta-up { background: var(--emerald-soft); color: #6ee7b7; }
+    .delta-down { background: var(--rose-soft); color: #fda4af; }
+    .delta-same { background: rgba(148, 163, 184, 0.12); color: var(--text-dim); }
+
+    .chunk-title { font-size: 0.86rem; font-weight: 700; color: var(--text-main); }
+    .chunk-source { font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-dim); }
+    .chunk-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chunk-text { font-size: 0.8rem; color: #cbd5e1; margin-top: 7px; line-height: 1.48; }
+
+    .score-bars {
+      margin-top: 9px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .score-cell {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(30, 41, 59, 0.9);
+      border-radius: 7px;
+      padding: 5px 8px;
+    }
+
+    .score-cell.primary { border-color: rgba(99, 102, 241, 0.55); background: rgba(99, 102, 241, 0.1); }
+    .score-cell.primary-rerank { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.1); }
+
+    .score-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .score-track { height: 5px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    .chunk-why {
+      display: none;
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      font-size: 0.76rem;
+      color: #dbeafe;
+    }
+
+    .chunk-card.expanded .chunk-why { display: block; }
+
+    /* Verdict Box */
+    .verdict-box {
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .verdict-good { background: rgba(16, 185, 129, 0.09); border-color: rgba(16, 185, 129, 0.4); }
+    .verdict-warn { background: rgba(245, 158, 11, 0.09); border-color: rgba(245, 158, 11, 0.4); }
+    .verdict-bad { background: rgba(244, 63, 94, 0.09); border-color: rgba(244, 63, 94, 0.4); }
+    .verdict-title { font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .verdict-body { font-size: 0.8rem; color: #e2e8f0; }
+
+    /* Knowledge Tabs */
+    .tabs-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-main); border-color: var(--border-strong); }
+    .tab-btn.active { background: var(--indigo-soft); border-color: var(--indigo); color: #e0e7ff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .arch-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .arch-card h3 {
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .arch-card p { font-size: 0.79rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .exp-btn {
+      margin-top: 6px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .exp-btn:hover { background: rgba(99, 102, 241, 0.25); }
+
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: #060a12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #a5b4fc;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    td code { font-family: var(--font-mono); font-size: 0.74rem; color: #67e8f9; }
+    .small-note { font-size: 0.72rem; color: var(--text-dim); margin-top: 8px; }
+
+    /* Light Mode */
+    html[data-theme="light"] {
+      --bg-page: #f4f7fb;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #ffffff;
+      --bg-card-elevated: #f1f5f9;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --indigo-soft: rgba(99, 102, 241, 0.12);
+      --cyan-soft: rgba(6, 182, 212, 0.12);
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose-soft: rgba(244, 63, 94, 0.12);
+    }
+
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.07), transparent 34%),
+        var(--bg-page);
+    }
+
+    html[data-theme="light"] ::-webkit-scrollbar-track { background: #f1f5f9; }
+    html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+    html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    html[data-theme="light"] .card { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06); }
+    html[data-theme="light"] .metric-sep { color: #cbd5e1; }
+
+    html[data-theme="light"] .val-emerald { color: #047857; }
+    html[data-theme="light"] .val-cyan { color: #0e7490; }
+    html[data-theme="light"] .val-indigo { color: #4338ca; }
+    html[data-theme="light"] .val-amber { color: #b45309; }
+    html[data-theme="light"] .val-rose { color: #be123c; }
+
+    html[data-theme="light"] .badge-indigo { color: #4338ca; }
+    html[data-theme="light"] .badge-cyan { color: #0e7490; }
+    html[data-theme="light"] .badge-emerald { color: #047857; }
+    html[data-theme="light"] .badge-amber { color: #b45309; }
+    html[data-theme="light"] .badge-rose { color: #be123c; }
+    html[data-theme="light"] .badge-slate { background: rgba(148, 163, 184, 0.18); color: #334155; }
+
+    html[data-theme="light"] .scenario-btn:hover,
+    html[data-theme="light"] .chunk-card:hover,
+    html[data-theme="light"] .chunk-card:focus-visible { background: #f1f5f9; }
+
+    html[data-theme="light"] .mode-btn.active,
+    html[data-theme="light"] .tab-btn.active,
+    html[data-theme="light"] .exp-btn { color: #3730a3; }
+    html[data-theme="light"] .mode-btn.active span { color: #4f46e5; }
+    html[data-theme="light"] .range-row code { color: #4338ca; }
+
+    html[data-theme="light"] .slider-track { background: #cbd5e1; border-color: #94a3b8; }
+    html[data-theme="light"] .slider-track::before { background: #ffffff; }
+
+    html[data-theme="light"] .query-text { color: #0f172a; }
+    html[data-theme="light"] .query-hint { color: #334155; }
+    html[data-theme="light"] .chunk-text { color: #334155; }
+    html[data-theme="light"] .verdict-body { color: #1e293b; }
+    html[data-theme="light"] .cutoff-divider { color: #047857; }
+
+    html[data-theme="light"] .rank-pill { background: #e2e8f0; color: #0f172a; }
+    html[data-theme="light"] .in-context .rank-pill { background: rgba(16, 185, 129, 0.16); color: #047857; }
+    html[data-theme="light"] .in-context.is-irrelevant .rank-pill { background: rgba(244, 63, 94, 0.15); color: #be123c; }
+    html[data-theme="light"] .delta-up { color: #047857; }
+    html[data-theme="light"] .delta-down { color: #be123c; }
+
+    html[data-theme="light"] .score-cell { background: #ffffff; border-color: #e2e8f0; }
+    html[data-theme="light"] .score-track { background: #e2e8f0; }
+    html[data-theme="light"] .chunk-why { color: #1e3a8a; background: rgba(99, 102, 241, 0.08); }
+    html[data-theme="light"] .formula-box { background: #f1f5f9; color: #3730a3; }
+    html[data-theme="light"] td code { color: #0e7490; }
+
+    html[data-theme="light"] svg rect[fill="#131e36"],
+    html[data-theme="light"] svg rect[fill="#1e293b"] { fill: #ffffff; }
+    html[data-theme="light"] svg text[fill="#e2e8f0"],
+    html[data-theme="light"] svg text[fill="#e0e7ff"],
+    html[data-theme="light"] svg text[fill="#ecfdf5"] { fill: #0f172a; }
+    html[data-theme="light"] svg text[fill="#c7d2fe"] { fill: #4338ca; }
+    html[data-theme="light"] svg text[fill="#a5f3fc"] { fill: #0e7490; }
+    html[data-theme="light"] svg text[fill="#a7f3d0"],
+    html[data-theme="light"] svg text[fill="#6ee7b7"] { fill: #047857; }
+    html[data-theme="light"] svg text[fill="#94a3b8"] { fill: #475569; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎯</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>RAG Retrieval &amp; Reranking Explorer</h1>
+            <span class="badge badge-indigo">Multi-Stage Retrieval</span>
+          </div>
+          <div class="brand-sub">Vektorsuche, BM25, Hybrid Search (RRF), Reranking &amp; MMR-Diversität interaktiv vergleichen</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="metrics-bar" aria-label="Live-Kennzahlen">
+          <div class="metric-item" tabindex="0" data-tooltip="Klassische binäre Precision@K: Anteil vollständig relevanter Chunks im Top-K-Kontext (relevant / K).">
+            <span class="metric-label">Precision@K:</span>
+            <span id="stat-precision" class="metric-val val-emerald">0%</span>
+          </div>
+          <span class="metric-sep">|</span>
+          <div class="metric-item" tabindex="0" data-tooltip="Recall@K: Anteil aller benötigten Kern-Chunks im Korpus, die es in den Top-K-Kontext geschafft haben.">
+            <span class="metric-label">Recall@K:</span>
+            <span id="stat-recall" class="metric-val val-indigo">0%</span>
+          </div>
+          <span class="metric-sep">|</span>
+          <div class="metric-item" tabindex="0" data-tooltip="Eindeutige Inhalts-Aspekte (Cluster) ohne Duplikate in Top-K – Basis für MMR-Diversität.">
+            <span class="metric-label">Vielfalt:</span>
+            <span id="stat-diversity" class="metric-val val-cyan">0</span>
+          </div>
+          <span class="metric-sep">|</span>
+          <div class="metric-item" tabindex="0" data-tooltip="Anzahl der bestbewerteten Chunks, die ins LLM-Kontextfenster übergeben werden.">
+            <span class="metric-label">Kontext:</span>
+            <span id="stat-topk" class="metric-val val-indigo">Top 3</span>
+          </div>
+          <span class="metric-sep">|</span>
+          <div class="metric-item" tabindex="0" data-tooltip="Modellhafte Richtwerte für die Gesamtlatenz der aktiven Stufen (ohne LLM-Antwortzeit).">
+            <span class="metric-label">Latenz:</span>
+            <span id="stat-latency" class="metric-val val-amber">~20 ms</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle-btn" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+          <span id="theme-toggle-icon">☀️</span>
+          <span id="theme-toggle-text">Hell</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="sim-notice">
+      <span><strong>Didaktische Simulation:</strong> Alle Dokument-Scores sind modellhafte Beispielwerte zur Veranschaulichung (kein echtes Embedding- oder Reranker-Modell im Browser).</span>
+      <span class="badge badge-slate">Reihenfolge: Retrieval → Reranker → MMR → Top-K</span>
+    </div>
+
+    <div class="workspace">
+
+      <!-- LINKE SPALTE: Szenario & Pipeline-Steuerung -->
+      <aside class="stack">
+
+        <!-- Szenario-Auswahl -->
+        <section class="card">
+          <div class="section-label">
+            <span>1. Praxis-Szenario wählen</span>
+            <span class="badge badge-slate">10 Chunks</span>
+          </div>
+          <div id="scenario-list" class="scenario-list"></div>
+        </section>
+
+        <!-- Pipeline-Konfiguration -->
+        <section class="card stack">
+          <div class="section-label">
+            <span>2. Retrieval-Pipeline steuern</span>
+            <span class="badge badge-indigo">Interaktiv</span>
+          </div>
+
+          <!-- Schnell-Presets -->
+          <div>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:6px;">Schnellvergleich (Presets):</div>
+            <div class="preset-row">
+              <button class="preset-btn" onclick="applyPreset('baseline')">Nur Vektorsuche</button>
+              <button class="preset-btn" onclick="applyPreset('hybrid')">Nur Hybrid (RRF)</button>
+              <button class="preset-btn" onclick="applyPreset('rerank_only')">Hybrid + Reranker</button>
+              <button class="preset-btn" onclick="applyPreset('full')">Volle Pipeline (+ MMR)</button>
+            </div>
+          </div>
+
+          <!-- Stufe 1: Retrieval-Methode -->
+          <div>
+            <div class="has-tip" tabindex="0" data-tooltip="Stufe 1 – Kandidatensuche: Holt schnell die Top-N potenziell passenden Chunks aus dem Index. Vektorsuche findet Bedeutungen/Synonyme, BM25 exakte Begriffe/Codes, Hybrid (RRF, k = 60) kombiniert beide Ranglisten." style="font-size:0.75rem; font-weight:700; margin-bottom:6px; display:inline-flex; align-items:center;">Stufe 1 · Retrieval (Kandidatensuche)<i class="info-dot" aria-hidden="true">i</i></div>
+            <div class="mode-grid">
+              <button id="mode-dense" class="mode-btn active" onclick="setRetrievalMode('dense')">
+                <strong>Vektor</strong>
+                <span>Embeddings</span>
+              </button>
+              <button id="mode-bm25" class="mode-btn" onclick="setRetrievalMode('bm25')">
+                <strong>BM25</strong>
+                <span>Keywords</span>
+              </button>
+              <button id="mode-hybrid" class="mode-btn" onclick="setRetrievalMode('hybrid')">
+                <strong>Hybrid</strong>
+                <span>RRF (k=60)</span>
+              </button>
+            </div>
+
+            <div id="rrf-controls" class="range-group" style="display:none;">
+              <div class="range-row">
+                <span>Gewichtung Hybrid (Vektor vs. BM25)</span>
+                <code id="alpha-label">50% / 50%</code>
+              </div>
+              <input id="alpha-slider" type="range" min="0.1" max="0.9" step="0.1" value="0.5" oninput="onControlChange()">
+              <div class="range-hints">
+                <span>Mehr BM25</span>
+                <span>Ausgewogen</span>
+                <span>Mehr Vektor</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stufe 2: Reranker -->
+          <div id="rerank-box" class="toggle-box">
+            <label class="toggle-header">
+              <div class="toggle-info">
+                <strong class="has-tip" tabindex="0" data-tooltip="Stufe 2 – Reranking (Cross-Encoder): Liest Frage und jeden Top-N-Chunk gemeinsam per gemeinsamer Self-Attention. Erkennt Negationen, Details und echte Antworten deutlich präziser als Embeddings – bei etwas höherer Latenz.">Stufe 2 · Reranker<i class="info-dot" aria-hidden="true">i</i></strong>
+                <p>Bewertet Frage + Chunk gemeinsam (Cross-Encoder) und sortiert Top-N neu.</p>
+              </div>
+              <span class="switch emerald">
+                <input id="toggle-rerank" type="checkbox" onchange="onControlChange()">
+                <span class="slider-track"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Stufe 3: MMR -->
+          <div id="mmr-box" class="toggle-box">
+            <label class="toggle-header">
+              <div class="toggle-info">
+                <strong class="has-tip" tabindex="0" data-tooltip="Stufe 3 – Maximal Marginal Relevance (MMR): Diversifiziert den Kandidaten-Pool nach dem Retrieval bzw. Reranking. Redundante Chunks aus demselben Cluster werden abgewertet, damit verschiedene Aspekte in Top-K passen.">Stufe 3 · MMR (Diversität)<i class="info-dot" aria-hidden="true">i</i></strong>
+                <p>Dämpft redundante / fast identische Chunks vor dem Top-K-Cutoff.</p>
+              </div>
+              <span class="switch cyan">
+                <input id="toggle-mmr" type="checkbox" onchange="onControlChange()">
+                <span class="slider-track"></span>
+              </span>
+            </label>
+            <div id="mmr-controls" class="range-group" style="display:none;">
+              <div class="range-row">
+                <span>MMR-Balance &lambda; (Relevanz vs. Vielfalt)</span>
+                <code id="lambda-label">&lambda; = 0.55</code>
+              </div>
+              <input id="lambda-slider" type="range" min="0.3" max="0.95" step="0.05" value="0.55" oninput="onControlChange()">
+              <div class="range-hints">
+                <span>Maximale Vielfalt</span>
+                <span>Balanciert</span>
+                <span>Nur Relevanz</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top-N & Top-K -->
+          <div class="toggle-box">
+            <div class="range-row">
+              <span><strong>Top-N</strong> Kandidaten-Pool (aus Stufe 1)</span>
+              <code id="topn-label">8 Chunks</code>
+            </div>
+            <input id="topn-slider" type="range" min="4" max="10" step="1" value="8" oninput="onControlChange()">
+
+            <div class="range-row" style="margin-top:12px;">
+              <span><strong>Top-K</strong> Kontext-Cutoff (fürs LLM)</span>
+              <code id="topk-label">3 Chunks</code>
+            </div>
+            <input id="topk-slider" type="range" min="2" max="5" step="1" value="3" oninput="onControlChange()">
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- RECHTE SPALTE: Pipeline-Ansicht, Ranking & Bewertung -->
+      <section class="stack">
+
+        <!-- Pipeline Flow -->
+        <div class="card">
+          <div class="section-label">
+            <span>Aktive Pipeline-Architektur</span>
+            <span class="small-note" style="margin:0;">Chunk anklicken oder Enter drücken für Analyse</span>
+          </div>
+          <div class="pipeline-strip">
+            <div class="pipe-node active-indigo">
+              <div class="pipe-step">Eingabe</div>
+              <div class="pipe-title">Nutzerfrage</div>
+              <div class="pipe-meta">10 Chunks im Index</div>
+            </div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div id="pipe-retrieval" class="pipe-node active-indigo has-tip" tabindex="0" data-tooltip="Stufe 1 – Kandidatensuche: Holt schnell die Top-N potenziell passenden Chunks aus dem Index (Vektorsuche, BM25 oder Hybrid-Fusion per RRF mit k = 60).">
+              <div class="pipe-step">Stufe 1 <i class="info-dot" aria-hidden="true">i</i></div>
+              <div id="pipe-retrieval-title" class="pipe-title">Vektorsuche</div>
+              <div id="pipe-retrieval-meta" class="pipe-meta">Top-8 · ~20 ms</div>
+            </div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div id="pipe-rerank" class="pipe-node inactive has-tip" tabindex="0" data-tooltip="Stufe 2 – Reranker (Cross-Encoder): Bewertet Frage und jeden Top-N-Chunk gemeinsam per Self-Attention und sortiert sie nach echter inhaltlicher Relevanz neu.">
+              <div class="pipe-step">Stufe 2 <i class="info-dot" aria-hidden="true">i</i></div>
+              <div class="pipe-title">Reranker</div>
+              <div id="pipe-rerank-meta" class="pipe-meta">Inaktiv</div>
+            </div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div id="pipe-mmr" class="pipe-node inactive has-tip" tabindex="0" data-tooltip="Stufe 3 – MMR (Maximal Marginal Relevance): Dämpft redundante Chunks aus demselben Inhalts-Cluster auf Basis der aktuellen Relevanz-Scores, bevor auf Top-K gekürzt wird.">
+              <div class="pipe-step">Stufe 3 <i class="info-dot" aria-hidden="true">i</i></div>
+              <div class="pipe-title">MMR Diversität</div>
+              <div id="pipe-mmr-meta" class="pipe-meta">Inaktiv</div>
+            </div>
+            <div class="pipe-arrow">&rarr;</div>
+            <div class="pipe-node active-amber">
+              <div class="pipe-step">Prompt</div>
+              <div class="pipe-title">LLM-Kontext</div>
+              <div id="pipe-llm-meta" class="pipe-meta">Top-3 Chunks</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aktive Query + Bewertung -->
+        <div id="results-anchor" class="card stack">
+          <div class="query-banner">
+            <div class="badge badge-indigo" style="margin-bottom:5px;">Aktive Suchanfrage</div>
+            <div id="active-query" class="query-text"></div>
+            <div id="active-challenge" class="query-hint"></div>
+          </div>
+
+          <!-- Dynamische Auswertung -->
+          <div id="verdict-box" class="verdict-box verdict-warn">
+            <div id="verdict-title" class="verdict-title"></div>
+            <div id="verdict-body" class="verdict-body"></div>
+          </div>
+
+          <!-- Chunk-Rangliste -->
+          <div id="chunks-list" class="chunks-list"></div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- WISSENS- & EXPERIMENTE-BEREICH UNTEN -->
+    <section class="card">
+      <div class="tabs-header">
+        <button class="tab-btn active" onclick="selectTab('compare', this)">Vorher-Nachher-Vergleich</button>
+        <button class="tab-btn" onclick="selectTab('experiments', this)">Geführte Experimente</button>
+        <button class="tab-btn" onclick="selectTab('arch', this)">Technik: Vektorsuche (Bi-Encoder) vs. Reranker (Cross-Encoder)</button>
+        <button class="tab-btn" onclick="selectTab('formulas', this)">Formeln: RRF (k=60) &amp; MMR</button>
+        <button class="tab-btn" onclick="selectTab('models', this)">Praxis &amp; Reranker-Modelle</button>
+      </div>
+
+      <!-- Tab 1: Vorher-Nachher-Vergleich -->
+      <div id="tab-compare" class="tab-panel active">
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+          Direkter Vergleich der Rangfolge nach <strong>Stufe 1 (Retrieval)</strong> mit dem <strong>Endergebnis</strong> (nach Reranker &amp; MMR) für das aktuelle Szenario:
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Chunk</th>
+                <th>Relevanz</th>
+                <th>Stufe 1 (Retrieval)</th>
+                <th>Stufe 2 (Reranker)</th>
+                <th>Endrang (nach MMR)</th>
+                <th>Δ gesamt</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Geführte Experimente -->
+      <div id="tab-experiments" class="tab-panel">
+        <div id="experiments-progress" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; font-size:0.8rem; color:var(--text-muted);"></div>
+        <div id="experiments-grid" class="arch-grid"></div>
+      </div>
+
+      <!-- Tab 3: Architektur -->
+      <div id="tab-arch" class="tab-panel">
+        <div class="arch-grid">
+          <div class="arch-card">
+            <h3>
+              <span>Vektorsuche (Bi-Encoder)</span>
+              <span class="badge badge-indigo">Stufe 1 · Schnell</span>
+            </h3>
+            <p>Frage und Dokumente werden <strong>getrennt</strong> in Vektoren umgewandelt. Dokumente können vorab indexiert werden – die Suche ist extrem schnell, übersieht aber feine Wortbeziehungen (z. B. Negationen oder exakte Codes).</p>
+            <svg viewBox="0 0 420 155" width="100%" height="155" role="img" aria-label="Bi-Encoder Architektur">
+              <rect x="10" y="16" width="105" height="36" rx="8" fill="#131e36" stroke="#6366f1" stroke-width="1.5"/>
+              <text x="62" y="39" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">Query</text>
+
+              <rect x="10" y="96" width="105" height="36" rx="8" fill="#131e36" stroke="#06b6d4" stroke-width="1.5"/>
+              <text x="62" y="119" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">Dokument-Chunk</text>
+
+              <line x1="115" y1="34" x2="152" y2="34" stroke="#64748b" stroke-width="2"/>
+              <line x1="115" y1="114" x2="152" y2="114" stroke="#64748b" stroke-width="2"/>
+
+              <rect x="152" y="16" width="104" height="36" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="204" y="38" fill="#c7d2fe" font-size="11" font-weight="700" text-anchor="middle">Embedding</text>
+
+              <rect x="152" y="96" width="104" height="36" rx="8" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+              <text x="204" y="118" fill="#a5f3fc" font-size="11" font-weight="700" text-anchor="middle">Embedding (Index)</text>
+
+              <line x1="256" y1="34" x2="305" y2="66" stroke="#818cf8" stroke-width="2"/>
+              <line x1="256" y1="114" x2="305" y2="82" stroke="#22d3ee" stroke-width="2"/>
+
+              <rect x="305" y="48" width="105" height="52" rx="10" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.5"/>
+              <text x="357" y="71" fill="#e0e7ff" font-size="11" font-weight="700" text-anchor="middle">Cosine Sim</text>
+              <text x="357" y="88" fill="#94a3b8" font-size="10" text-anchor="middle">~5–30 ms</text>
+            </svg>
+          </div>
+
+          <div class="arch-card">
+            <h3>
+              <span>Reranker (Cross-Encoder)</span>
+              <span class="badge badge-emerald">Stufe 2 · Präzise</span>
+            </h3>
+            <p>Frage und Chunk werden <strong>gemeinsam</strong> als eine Sequenz in ein Transformer-Modell eingespeist. Über <strong>gemeinsame Self-Attention</strong> achtet jedes Token der Frage direkt auf jedes Token des Chunks – ideal für Top-20 bis Top-50 Kandidaten.</p>
+            <svg viewBox="0 0 420 155" width="100%" height="155" role="img" aria-label="Cross-Encoder Architektur">
+              <rect x="10" y="24" width="118" height="34" rx="8" fill="#131e36" stroke="#6366f1" stroke-width="1.5"/>
+              <text x="69" y="45" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">[CLS] Query</text>
+
+              <rect x="10" y="92" width="118" height="34" rx="8" fill="#131e36" stroke="#06b6d4" stroke-width="1.5"/>
+              <text x="69" y="113" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">[SEP] Chunk</text>
+
+              <line x1="128" y1="41" x2="164" y2="66" stroke="#64748b" stroke-width="2"/>
+              <line x1="128" y1="109" x2="164" y2="84" stroke="#64748b" stroke-width="2"/>
+
+              <rect x="164" y="34" width="122" height="82" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.5"/>
+              <text x="225" y="64" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">Gemeinsame</text>
+              <text x="225" y="80" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">Self-Attention</text>
+              <text x="225" y="98" fill="#6ee7b7" font-size="9.5" text-anchor="middle">Token-zu-Token</text>
+
+              <line x1="286" y1="75" x2="314" y2="75" stroke="#10b981" stroke-width="2"/>
+
+              <rect x="314" y="48" width="96" height="54" rx="10" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="1.5"/>
+              <text x="362" y="71" fill="#ecfdf5" font-size="11" font-weight="700" text-anchor="middle">Score 0..1</text>
+              <text x="362" y="88" fill="#a7f3d0" font-size="10" text-anchor="middle">~80–250 ms</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Formeln -->
+      <div id="tab-formulas" class="tab-panel">
+        <div class="arch-grid">
+          <div class="arch-card">
+            <h3>Reciprocal Rank Fusion (RRF)</h3>
+            <p>Kombiniert Ranglisten aus Vektorsuche und BM25 robust, ohne dass unterschiedliche Score-Skalen kalibriert werden müssen:</p>
+            <div class="formula-box">RRF(d) = α · 1 / (60 + rank_vektor(d)) + (1 − α) · 1 / (60 + rank_bm25(d))</div>
+            <p style="margin-bottom:0;">In dieser Simulation wird exakt mit dem Literatur-Standard <code>k = 60</code> gerechnet (zur Balkenanzeige auf <code>0..1</code> normiert). Treffer, die in beiden Listen gut liegen oder in einer Liste ganz oben stehen, steigen nach vorn.</p>
+          </div>
+
+          <div class="arch-card">
+            <h3>Maximal Marginal Relevance (MMR)</h3>
+            <p>Wählt nach dem Retrieval bzw. Reranking iterativ den nächsten Chunk aus, der sowohl relevant als auch möglichst <strong>unähnlich</strong> zu bereits gewählten Chunks ist:</p>
+            <div class="formula-box">MMR = argmax [ λ · Relevanz(d) − (1 − λ) · max Sim(d, d_gewählt) ]</div>
+            <p style="margin-bottom:0;">Ist der Reranker aktiv, nutzt <code>Relevanz(d)</code> den Cross-Encoder-Score; sonst den Retrieval-Score aus Stufe 1. So bleiben beide Stufen sauber getrennt.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Modelle & Praxis -->
+      <div id="tab-models" class="tab-panel">
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Reranker / Strategie</th>
+                <th>Typ</th>
+                <th>Richtwert Latenz (Top-20)</th>
+                <th>Stärke in der Praxis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cohere Rerank (v3 / v4)</strong></td>
+                <td>API-Dienst</td>
+                <td><code>~80–180 ms</code></td>
+                <td>Stark mehrsprachig (inkl. Deutsch), einfache Integration</td>
+              </tr>
+              <tr>
+                <td><strong>BAAI/bge-reranker-v2-m3</strong></td>
+                <td>Open-Source (lokal)</td>
+                <td><code>~40–150 ms</code> (GPU)</td>
+                <td>Datenschutzfreundlich (On-Premise), stark für Deutsch &amp; Englisch</td>
+              </tr>
+              <tr>
+                <td><strong>FlashRank / MiniLM Cross-Encoder</strong></td>
+                <td>Leichtgewicht (CPU)</td>
+                <td><code>~20–60 ms</code></td>
+                <td>Kein GPU-Bedarf, ideal für schnelle Prototypen &amp; lokale Pipelines</td>
+              </tr>
+              <tr>
+                <td><strong>Hybrid Search (Vektor + BM25)</strong></td>
+                <td>Retrieval (Stufe 1)</td>
+                <td><code>~25–45 ms</code></td>
+                <td>Unverzichtbar bei Produktnummern, Fehlercodes, Synonymen &amp; Fachbegriffen</td>
+              </tr>
+              <tr>
+                <td><strong>MMR (Diversität)</strong></td>
+                <td>Post-Retrieval (Stufe 3)</td>
+                <td><code>~5–15 ms</code></td>
+                <td>Verhindert redundante Chunks bei breiten Vergleichs- oder Überblicksfragen</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">Modellnamen: Stand Dezember 2026. Die genannten Latenzbereiche sind unverbindliche Richtwerte für typische Top-20-Kandidaten (abhängig von Chunk-Länge, Hardware und API-Region).</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOPIC_COLORS = {
+      'Fehlercode': 'badge-emerald',
+      'VPN-Allgemein': 'badge-indigo',
+      'Changelog': 'badge-amber',
+      'Sicherheit': 'badge-cyan',
+      'Ausnahmen': 'badge-emerald',
+      'Erstattung': 'badge-indigo',
+      'Hotel-Duplikat': 'badge-amber',
+      'Prozess': 'badge-slate',
+      'Urlaub': 'badge-indigo',
+      'Homeoffice': 'badge-cyan',
+      'Weiterbildung': 'badge-emerald',
+      'Benefits': 'badge-amber'
+    };
+
+    const SCENARIOS = [
+      {
+        id: 'err4092',
+        name: 'Fehlercode & Synonym',
+        tag: 'Stärke: Hybrid (RRF) + Reranker',
+        query: 'Was tun bei Fehlercode ERR-4092 beim VPN-Login?',
+        challenge: 'Hybrid Search kombiniert exakte Begriffe (Fehlercode ERR-4092) und semantische Ähnlichkeit (Homeoffice-Paraphrase), sodass beide Trefferarten bereits ohne Reranker ganz oben stehen.',
+        chunks: [
+          {
+            id: 'c7',
+            title: 'Notfall-Zugang bei abgelaufenem Geräte-Zertifikat im Homeoffice',
+            source: 'IT_Support_Playbook.md · §4',
+            topic: 'Fehlercode',
+            cluster: 'err4092_home',
+            relevant: 'true',
+            dense: 0.91, bm25: 0.36, cross: 0.93,
+            text: 'Schlägt der Aufbau des Firmen-Tunnels wegen eines abgelaufenen Geräte-Zertifikats außerhalb des Büros fehl, stellt der Service Desk ein 24h-Übergangszertifikat im Self-Service bereit.',
+            why: 'Synonym-/Paraphrasen-Treffer: Enthält nicht die Wörter „ERR-4092“ oder „VPN-Login“ (schwach in BM25), wird aber semantisch von der Vektorsuche auf Platz 1 erkannt.'
+          },
+          {
+            id: 'c1',
+            title: 'VPN-Client: Erste Schritte & Login',
+            source: 'IT_Handbuch.pdf · S. 12',
+            topic: 'VPN-Allgemein',
+            cluster: 'vpn_basic',
+            relevant: 'false',
+            dense: 0.88, bm25: 0.31, cross: 0.20,
+            text: 'Öffnen Sie den Firmen-VPN-Client und melden Sie sich mit Ihrer geschäftlichen E-Mail-Adresse und Ihrem Passwort an. Bestätigen Sie danach die MFA-Push-Anfrage.',
+            why: 'Hohe Vektor-Ähnlichkeit wegen „VPN“ und „Login“, enthält aber keinerlei Lösung für Fehlercode ERR-4092.'
+          },
+          {
+            id: 'c2',
+            title: 'Allgemeine VPN-Verbindungsprobleme lösen',
+            source: 'IT_FAQ.md · #14',
+            topic: 'VPN-Allgemein',
+            cluster: 'vpn_basic',
+            relevant: 'partial',
+            dense: 0.84, bm25: 0.28, cross: 0.34,
+            text: 'Prüfen Sie bei Verbindungsabbrüchen zuerst Ihre WLAN-Verbindung, starten Sie den VPN-Client neu und wechseln Sie ggf. den Gateway-Standort auf Frankfurt.',
+            why: 'Allgemeines Troubleshooting – semantisch nah an der Frage, aber für ERR-4092 nicht spezifisch genug.'
+          },
+          {
+            id: 'c10',
+            title: 'Übersicht: Fehlercodes 4090–4099 & Einmal-Token',
+            source: 'Troubleshooting_Codes.pdf · S. 6',
+            topic: 'Fehlercode',
+            cluster: 'err4092_overview',
+            relevant: 'true',
+            dense: 0.78, bm25: 0.76, cross: 0.88,
+            text: 'Die Fehlerreihe 409x kennzeichnet Zertifikatsfehler im VPN-Gateway. ERR-4092 bedeutet abgelaufenes Geräte-Zertifikat; die Re-Signierung erfolgt per Einmal-Token.',
+            why: 'Verbindet semantischen Kontext und Fehlercode – liegt in Vektor- und BM25-Suche im oberen Mittelfeld und wird per Hybrid (RRF) nach vorn gezogen.'
+          },
+          {
+            id: 'c3',
+            title: 'MFA-Token für VPN zurücksetzen',
+            source: 'IT_Handbuch.pdf · S. 18',
+            topic: 'Sicherheit',
+            cluster: 'mfa',
+            relevant: 'false',
+            dense: 0.75, bm25: 0.44, cross: 0.18,
+            text: 'Wenn Ihr Authenticator-Code beim VPN-Login abgewiesen wird, synchronisieren Sie die Systemzeit Ihres Smartphones oder beantragen Sie ein neues MFA-Gerät.',
+            why: 'Betrifft MFA-Fehler beim Login, nicht den spezifischen Zertifikatsfehler ERR-4092.'
+          },
+          {
+            id: 'c6',
+            title: 'Fehlercode ERR-4092: Abgelaufenes Client-Zertifikat erneuern',
+            source: 'Troubleshooting_Codes.pdf · S. 7',
+            topic: 'Fehlercode',
+            cluster: 'err4092_fix',
+            relevant: 'true',
+            dense: 0.62, bm25: 0.96, cross: 0.97,
+            text: 'ERR-4092 tritt auf, wenn das lokale Geräte-Zertifikat abgelaufen ist. Lösung: Im Menü „Hilfe → Zertifikat erneuern“ klicken und einmalig im Firmennetz neu signieren.',
+            why: 'Exakter Code-Treffer (Platz 1 in BM25), aber in der reinen Vektorsuche nur auf Platz 6 – bei Top-N = 4 fällt dieser Kern-Chunk sogar aus dem Pool für den Reranker!'
+          },
+          {
+            id: 'c4',
+            title: 'VPN-Passwort abgelaufen: Anleitung',
+            source: 'IT_FAQ.md · #19',
+            topic: 'VPN-Allgemein',
+            cluster: 'vpn_basic',
+            relevant: 'false',
+            dense: 0.60, bm25: 0.52, cross: 0.15,
+            text: 'Alle 180 Tage muss das Windows-Domänenpasswort erneuert werden. Bis zur Aktualisierung schlägt der VPN-Login mit einer Passwort-Meldung fehl.',
+            why: 'Typischer Beifang bei Login-Fehlern, aber falsche Ursache.'
+          },
+          {
+            id: 'c8',
+            title: 'Firewall-Ports für VPN-Client',
+            source: 'Netzwerk_Doku.pdf · S. 4',
+            topic: 'Sicherheit',
+            cluster: 'firewall',
+            relevant: 'false',
+            dense: 0.59, bm25: 0.24, cross: 0.12,
+            text: 'Für den ausgehenden VPN-Tunnel müssen UDP-Port 443 und TCP-Port 8443 im Hotel- oder Heimrouter freigegeben sein.',
+            why: 'Netzwerk-Konfiguration ohne Bezug zu ERR-4092.'
+          },
+          {
+            id: 'c9',
+            title: 'VPN-Client Installation unter Windows 11',
+            source: 'IT_Handbuch.pdf · S. 5',
+            topic: 'VPN-Allgemein',
+            cluster: 'vpn_basic',
+            relevant: 'false',
+            dense: 0.53, bm25: 0.19, cross: 0.09,
+            text: 'Laden Sie das MSI-Paket aus dem Software-Center herunter und folgen Sie dem Installationsassistenten.',
+            why: 'Allgemeine Installationsanleitung ohne Bezug zum Fehlercode.'
+          },
+          {
+            id: 'c5',
+            title: 'Release Notes VPN-Client v4.2 (Archiv)',
+            source: 'Changelog_2024.md · v4.2',
+            topic: 'Changelog',
+            cluster: 'changelog',
+            relevant: 'false',
+            dense: 0.48, bm25: 0.91, cross: 0.22,
+            text: 'Version 4.2 verbessert die Protokollierung für ERR-4092 im Debug-Log und behebt ein Darstellungsproblem unter macOS Ventura.',
+            why: 'Hoher BM25-Score (Platz 2) wegen des exakten Keywords „ERR-4092“, liefert aber keine Lösung. Hybrid Search und der Reranker stufen diesen Beifang ab.'
+          }
+        ]
+      },
+      {
+        id: 'negation',
+        name: 'Negation & Ausnahmen',
+        tag: 'Stärke: Reranker',
+        query: 'Welche Reisekosten werden NICHT erstattet?',
+        challenge: 'Sowohl Vektorsuche als auch BM25 scheitern an der Negation („NICHT erstattet“ ähnelt „erstattet“). Erst der Reranker versteht den Gegensatz.',
+        chunks: [
+          {
+            id: 'n1',
+            title: 'Erstattungsfähige Reisekosten im Überblick',
+            source: 'Reisekosten_2025.pdf · S. 2',
+            topic: 'Erstattung',
+            cluster: 'erstattet',
+            relevant: 'false',
+            dense: 0.92, bm25: 0.90, cross: 0.22,
+            text: 'Erstattet werden Bahntickets (2. Klasse), Flüge innerhalb Europas (Economy), Hotelübernachtungen bis 150 €/Nacht sowie gesetzliche Verpflegungspauschalen.',
+            why: 'Negations-Falle! Hoher Vektor- und BM25-Score wegen „Reisekosten“ und „erstattet“, beantwortet aber das genaue Gegenteil der Frage.'
+          },
+          {
+            id: 'n2',
+            title: 'Hotelkosten-Pauschale (Inland)',
+            source: 'Reisekosten_2025.pdf · S. 5',
+            topic: 'Hotel-Duplikat',
+            cluster: 'hotel_dup',
+            relevant: 'false',
+            dense: 0.88, bm25: 0.84, cross: 0.15,
+            text: 'Übernachtungskosten in deutschen Großstädten werden bis zu einer Obergrenze von 150 € pro Nacht gegen Originalbeleg erstattet.',
+            why: 'Irrelevant für die Ausschluss-Frage und nahezu inhaltsgleich mit den beiden anderen Hotel-Chunks.'
+          },
+          {
+            id: 'n3',
+            title: 'Hotelkosten-Pauschale (FAQ-Kurzfassung)',
+            source: 'HR_Intranet_FAQ.md · #8',
+            topic: 'Hotel-Duplikat',
+            cluster: 'hotel_dup',
+            relevant: 'false',
+            dense: 0.87, bm25: 0.79, cross: 0.14,
+            text: 'Für Hotels im Inland gilt eine Erstattungsgrenze von 150 € pro Nacht. Bei Messen kann vorab eine Ausnahme genehmigt werden.',
+            why: 'Redundantes Duplikat aus dem FAQ (selbes Cluster wie n2), keine Antwort auf ausgeschlossene Kosten.'
+          },
+          {
+            id: 'n4',
+            title: 'Verpflegungspauschalen 2025',
+            source: 'Reisekosten_2025.pdf · S. 4',
+            topic: 'Erstattung',
+            cluster: 'erstattet',
+            relevant: 'false',
+            dense: 0.83, bm25: 0.81, cross: 0.18,
+            text: 'Bei Abwesenheit über 8 Stunden werden 14 € und bei ganztägiger Abwesenheit 28 € als Verpflegungsmehraufwand erstattet.',
+            why: 'Reguläre Erstattungsregel – nicht gefragt.'
+          },
+          {
+            id: 'n5',
+            title: 'Privatanteile & Komfortleistungen (Eigenanteil)',
+            source: 'Reisekosten_2025.pdf · S. 9',
+            topic: 'Ausnahmen',
+            cluster: 'excl_1',
+            relevant: 'true',
+            dense: 0.76, bm25: 0.72, cross: 0.96,
+            text: 'Vom Mitarbeitenden selbst zu tragen sind Minibar-Verbrauch, Pay-TV, Wellness-/Spa-Leistungen, Alkohol außerhalb genehmigter Kundenbewirtungen sowie private Reiseverlängerungen.',
+            why: 'Direkte Antwort auf die Negationsfrage ohne wörtliches „nicht erstattet“ (schwach in BM25, in der Vektorsuche hinter den positiven Pauschalen). Erst der Reranker erkennt den Ausschluss klar.'
+          },
+          {
+            id: 'n6',
+            title: 'Verstöße & Upgrades zu Lasten der reisenden Person',
+            source: 'Reisekosten_2025.pdf · S. 10',
+            topic: 'Ausnahmen',
+            cluster: 'excl_2',
+            relevant: 'true',
+            dense: 0.74, bm25: 0.70, cross: 0.94,
+            text: 'Strafzettel, Parkbußen, selbst verschuldete Umbuchungsgebühren sowie unabgestimmte 1.-Klasse- oder Business-Class-Upgrades gehen vollständig zu Lasten der reisenden Person.',
+            why: 'Zweiter Kern-Chunk für ausgeschlossene Kosten – ohne exakte Keyword-Übereinstimmung mit „erstattet“ erst durch den Reranker in den Top-3.'
+          },
+          {
+            id: 'n7',
+            title: 'Verfall der Kostenübernahme bei fehlenden Belegen',
+            source: 'Reisekosten_2025.pdf · S. 12',
+            topic: 'Ausnahmen',
+            cluster: 'excl_3',
+            relevant: 'true',
+            dense: 0.71, bm25: 0.66, cross: 0.89,
+            text: 'Auslagen ohne ordnungsgemäßen Beleg (oder Eigenbeleg bei Kleinbeträgen unter 15 €) sowie Abrechnungen nach Ablauf der 6-Monats-Frist bleiben unberücksichtigt.',
+            why: 'Formale Ausschlussregel (Frist & Belegpflicht) – umschrieben als „bleiben unberücksichtigt“, daher erst durch den Reranker sicher erkannt.'
+          },
+          {
+            id: 'n8',
+            title: 'Hotelbuchung über das Buchungsportal',
+            source: 'Reisekosten_2025.pdf · S. 6',
+            topic: 'Hotel-Duplikat',
+            cluster: 'hotel_dup',
+            relevant: 'false',
+            dense: 0.69, bm25: 0.52, cross: 0.12,
+            text: 'Hotels sollen bevorzugt über das interne Portal gebucht werden, damit die 150-€-Grenze automatisch geprüft und erstattet wird.',
+            why: 'Drittes Duplikat im Hotel-Cluster, keine Aussage zu Ausschlüssen.'
+          },
+          {
+            id: 'n9',
+            title: 'Einreichung in der Reisekosten-App',
+            source: 'Prozess_Guide.md · §2',
+            topic: 'Prozess',
+            cluster: 'prozess',
+            relevant: 'false',
+            dense: 0.64, bm25: 0.35, cross: 0.10,
+            text: 'Fotografieren Sie Belege direkt in der App und ordnen Sie sie dem jeweiligen Projektcode zu.',
+            why: 'Prozessbeschreibung ohne Bezug zu nicht erstattungsfähigen Kosten.'
+          },
+          {
+            id: 'n10',
+            title: 'Fahrtkosten mit dem Privat-PKW',
+            source: 'Reisekosten_2025.pdf · S. 7',
+            topic: 'Erstattung',
+            cluster: 'erstattet',
+            relevant: 'false',
+            dense: 0.67, bm25: 0.49, cross: 0.17,
+            text: 'Dienstfahrten mit dem privaten PKW werden mit 0,30 € pro Kilometer pauschal vergütet.',
+            why: 'Erstattungsregel, kein Ausschluss.'
+          }
+        ]
+      },
+      {
+        id: 'diversity',
+        name: 'Multi-Aspekt & Diversität',
+        tag: 'Stärke: Reranker + MMR',
+        query: 'Vergleiche Urlaubsanspruch, Homeoffice-Regelung und Weiterbildungsbudget.',
+        challenge: 'Ohne MMR dominieren redundante Urlaubs-Chunks die vorderen Plätze – selbst der Reranker bewertet zwei Urlaubs-Chunks sehr hoch. Erst MMR nach dem Reranker sichert alle 3 Aspekte in Top-3.',
+        chunks: [
+          {
+            id: 'd1',
+            title: 'Urlaubsanspruch: 30 Tage Grundurlaub',
+            source: 'HR_Handbuch.pdf · S. 3',
+            topic: 'Urlaub',
+            cluster: 'urlaub',
+            relevant: 'true',
+            dense: 0.91, bm25: 0.86, cross: 0.95,
+            text: 'Alle Vollzeitbeschäftigten erhalten 30 Arbeitstage bezahlten Jahresurlaub. Zusätzlich sind der 24. und 31. Dezember arbeitsfrei.',
+            why: 'Deckt Aspekt 1 (Urlaubsanspruch) vollständig ab.'
+          },
+          {
+            id: 'd2',
+            title: 'Urlaubsregelung (Onboarding-Zusammenfassung)',
+            source: 'Onboarding_Slides.pdf · S. 9',
+            topic: 'Urlaub',
+            cluster: 'urlaub',
+            relevant: 'partial',
+            dense: 0.89, bm25: 0.83, cross: 0.93,
+            text: 'Dein Jahresurlaub beträgt 30 Tage bei einer 5-Tage-Woche. Resturlaub kann bis zum 31. März des Folgejahres übertragen werden.',
+            why: 'Faktisch richtig zum Thema Urlaub (daher hoher Reranker-Score), aber inhaltlich weitgehend redundant zu d1. Erst MMR dämpft dieses Duplikat zugunsten von Weiterbildung.'
+          },
+          {
+            id: 'd3',
+            title: 'Urlaubsanspruch bei Teilzeit & Eintritt',
+            source: 'HR_Handbuch.pdf · S. 4',
+            topic: 'Urlaub',
+            cluster: 'urlaub',
+            relevant: 'partial',
+            dense: 0.87, bm25: 0.80, cross: 0.64,
+            text: 'Bei Teilzeit berechnet sich der Urlaubsanspruch anteilig zu den 30 Tagen. Im Eintrittsjahr gilt die Zwölftelungsregel.',
+            why: 'Drittes Detail-Chunk zum selben Cluster „Urlaub“ – redundant für eine Überblicks-Vergleichsfrage.'
+          },
+          {
+            id: 'd4',
+            title: 'Urlaubsantrag im HR-Portal stellen',
+            source: 'HR_FAQ.md · #3',
+            topic: 'Urlaub',
+            cluster: 'urlaub',
+            relevant: 'false',
+            dense: 0.84, bm25: 0.72, cross: 0.28,
+            text: 'Reichen Sie Ihren Urlaubswunsch mindestens 2 Wochen vorher im HR-Portal ein, damit die Teamleitung ihn freigeben kann.',
+            why: 'Nur Antragsprozess, kein Vergleichswert.'
+          },
+          {
+            id: 'd5',
+            title: 'Homeoffice-Regelung: Hybrid-Modell (3/2)',
+            source: 'NewWork_Policy.pdf · S. 2',
+            topic: 'Homeoffice',
+            cluster: 'homeoffice',
+            relevant: 'true',
+            dense: 0.81, bm25: 0.77, cross: 0.91,
+            text: 'Bis zu 3 Tage pro Woche können flexibel im Homeoffice gearbeitet werden; 2 Tage sind Teamtage im Büro. Zusätzlich sind 20 Tage Workation pro Jahr in der EU möglich.',
+            why: 'Deckt Aspekt 2 (Homeoffice-Regelung) präzise ab.'
+          },
+          {
+            id: 'd6',
+            title: 'Homeoffice-Ausstattungspauschale',
+            source: 'NewWork_Policy.pdf · S. 5',
+            topic: 'Homeoffice',
+            cluster: 'homeoffice',
+            relevant: 'partial',
+            dense: 0.74, bm25: 0.61, cross: 0.52,
+            text: 'Für ergonomischen Stuhl, Monitor und Schreibtisch gibt es einen einmaligen Zuschuss von 500 €.',
+            why: 'Zusatzdetail zum Homeoffice, nachrangig gegenüber der Kernregelung d5.'
+          },
+          {
+            id: 'd7',
+            title: 'Weiterbildungsbudget: 2.500 € & 5 Lerntage',
+            source: 'Learning_Benefits.pdf · S. 1',
+            topic: 'Weiterbildung',
+            cluster: 'weiterbildung',
+            relevant: 'true',
+            dense: 0.79, bm25: 0.75, cross: 0.89,
+            text: 'Jeder Mitarbeitende verfügt über ein persönliches Weiterbildungsbudget von 2.500 € pro Jahr sowie 5 bezahlte Weiterbildungstage für Kurse, Zertifizierungen oder Konferenzen.',
+            why: 'Deckt Aspekt 3 (Weiterbildungsbudget) vollständig ab – ohne MMR wird dieser Chunk bei Top-K = 3 selbst mit Reranker vom Urlaubs-Duplikat d2 verdrängt!'
+          },
+          {
+            id: 'd8',
+            title: 'Genehmigungsprozess für Konferenzen',
+            source: 'Learning_Benefits.pdf · S. 4',
+            topic: 'Weiterbildung',
+            cluster: 'weiterbildung',
+            relevant: 'false',
+            dense: 0.66, bm25: 0.50, cross: 0.25,
+            text: 'Konferenzreisen über 1.000 € müssen kurz von der Abteilungsleitung im Budget-Tool bestätigt werden.',
+            why: 'Prozessdetail, nicht der eigentliche Vergleichswert.'
+          },
+          {
+            id: 'd9',
+            title: 'Jobrad & ÖPNV-Zuschuss',
+            source: 'Benefits_2025.pdf · S. 6',
+            topic: 'Benefits',
+            cluster: 'benefits',
+            relevant: 'false',
+            dense: 0.62, bm25: 0.22, cross: 0.11,
+            text: 'Das Unternehmen übernimmt 100 % des Deutschlandtickets und bietet Dienstrad-Leasing über JobRad an.',
+            why: 'Anderer Benefit, nicht Teil der Frage.'
+          },
+          {
+            id: 'd10',
+            title: 'Betriebliche Altersvorsorge',
+            source: 'Benefits_2025.pdf · S. 9',
+            topic: 'Benefits',
+            cluster: 'benefits',
+            relevant: 'false',
+            dense: 0.58, bm25: 0.18, cross: 0.09,
+            text: 'Bei Entgeltumwandlung gewährt das Unternehmen einen Arbeitgeberzuschuss von 20 %.',
+            why: 'Nicht Teil der Frage.'
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      scenarioId: 'err4092',
+      retrievalMode: 'dense', // 'dense' | 'bm25' | 'hybrid'
+      alpha: 0.5,
+      useRerank: false,
+      useMMR: false,
+      lambda: 0.55,
+      topN: 8,
+      topK: 3,
+      expandedIds: new Set(),
+      solvedExperiments: new Set()
+    };
+
+    function getScenario() {
+      return SCENARIOS.find(s => s.id === state.scenarioId) || SCENARIOS[0];
+    }
+
+    function computePipeline() {
+      const scenario = getScenario();
+      const chunks = scenario.chunks.map(c => ({ ...c }));
+
+      // Stage 1: Dense & BM25 ranks (1-based) and RRF with k = 60
+      const denseOrder = [...chunks].sort((a, b) => b.dense - a.dense);
+      const bm25Order = [...chunks].sort((a, b) => b.bm25 - a.bm25);
+      const denseRankMap = new Map(denseOrder.map((c, i) => [c.id, i + 1]));
+      const bm25RankMap = new Map(bm25Order.map((c, i) => [c.id, i + 1]));
+
+      const RRF_K = 60;
+      const maxRrf = 1 / (RRF_K + 1);
+
+      chunks.forEach(c => {
+        c.denseRank = denseRankMap.get(c.id);
+        c.bm25Rank = bm25RankMap.get(c.id);
+        const rrfRaw = state.alpha * (1 / (RRF_K + c.denseRank)) + (1 - state.alpha) * (1 / (RRF_K + c.bm25Rank));
+        c.rrf = Math.min(1, rrfRaw / maxRrf);
+
+        if (state.retrievalMode === 'dense') c.stage1Score = c.dense;
+        else if (state.retrievalMode === 'bm25') c.stage1Score = c.bm25;
+        else c.stage1Score = c.rrf;
+      });
+
+      const stage1Ranked = [...chunks].sort((a, b) => b.stage1Score - a.stage1Score);
+      stage1Ranked.forEach((c, idx) => {
+        c.stage1Rank = idx + 1;
+        c.mmrPenalized = false;
+      });
+
+      // Top-N candidate pool vs outside pool
+      let pool = stage1Ranked.slice(0, state.topN);
+      const outsidePool = stage1Ranked.slice(state.topN);
+
+      // Stage 2: Reranker (Cross-Encoder) on Top-N pool
+      if (state.useRerank) {
+        pool = [...pool].sort((a, b) => b.cross - a.cross);
+        pool.forEach((c, idx) => {
+          c.stage2Score = c.cross;
+          c.stage2Rank = idx + 1;
+        });
+      } else {
+        pool.forEach((c, idx) => {
+          c.stage2Score = c.stage1Score;
+          c.stage2Rank = idx + 1;
+        });
+      }
+
+      // Stage 3: MMR Diversification on Top-N pool (using Min-Max normalized stage2Score on 0..1)
+      if (state.useMMR) {
+        const poolScores = pool.map(c => c.stage2Score);
+        const minS = Math.min(...poolScores);
+        const maxS = Math.max(...poolScores);
+        const spread = maxS - minS;
+
+        const selected = [];
+        const remaining = [...pool];
+        while (remaining.length > 0) {
+          let bestIdx = 0;
+          let bestMmr = -Infinity;
+          let bestPenalized = false;
+
+          for (let i = 0; i < remaining.length; i++) {
+            const cand = remaining[i];
+            let maxSim = 0;
+            for (const sel of selected) {
+              const sim = cand.cluster === sel.cluster ? 0.92 : (cand.topic === sel.topic ? 0.35 : 0.08);
+              if (sim > maxSim) maxSim = sim;
+            }
+            const normRel = spread > 1e-6 ? (cand.stage2Score - minS) / spread : 1;
+            const mmrScore = state.lambda * normRel - (1 - state.lambda) * maxSim;
+            if (mmrScore > bestMmr) {
+              bestMmr = mmrScore;
+              bestIdx = i;
+              bestPenalized = maxSim >= 0.8;
+            }
+          }
+          const picked = remaining.splice(bestIdx, 1)[0];
+          picked.mmrScore = bestMmr;
+          picked.mmrPenalized = bestPenalized;
+          selected.push(picked);
+        }
+        pool = selected;
+      }
+
+      const finalOrder = [...pool, ...outsidePool];
+      finalOrder.forEach((c, idx) => {
+        c.finalRank = idx + 1;
+        c.rankDelta = c.stage1Rank - c.finalRank; // positive = moved up
+        c.inPool = idx < state.topN;
+        c.inContext = idx < state.topK;
+      });
+
+      return finalOrder;
+    }
+
+    function renderScenarios() {
+      const container = document.getElementById('scenario-list');
+      container.innerHTML = SCENARIOS.map(s => `
+        <button class="scenario-btn ${s.id === state.scenarioId ? 'active' : ''}" onclick="selectScenario('${s.id}')">
+          <div class="scenario-top">
+            <span class="scenario-title">${s.name}</span>
+            <span class="badge ${s.id === state.scenarioId ? 'badge-indigo' : 'badge-slate'}">${s.tag}</span>
+          </div>
+          <div class="scenario-query">„${s.query}“</div>
+        </button>
+      `).join('');
+    }
+
+    function renderCompareTable(ranked) {
+      const tbody = document.getElementById('compare-tbody');
+      tbody.innerHTML = ranked.map(c => {
+        const relText = c.relevant === 'true' ? '✓ Relevant' : (c.relevant === 'partial' ? '◐ Teilweise' : '✕ Irrelevant');
+        const relClass = c.relevant === 'true' ? 'badge-emerald' : (c.relevant === 'partial' ? 'badge-amber' : 'badge-rose');
+        let deltaHtml = '<span class="delta-pill delta-same">● 0</span>';
+        if (c.inPool) {
+          if (c.rankDelta > 0) deltaHtml = `<span class="delta-pill delta-up">▲ +${c.rankDelta}</span>`;
+          else if (c.rankDelta < 0) deltaHtml = `<span class="delta-pill delta-down">▼ ${c.rankDelta}</span>`;
+        } else {
+          deltaHtml = '<span class="delta-pill delta-same">—</span>';
+        }
+        const statusHtml = c.inContext
+          ? '<span class="badge badge-emerald">Im LLM-Kontext</span>'
+          : (c.inPool ? '<span class="badge badge-slate">Verworfen</span>' : '<span class="badge badge-rose">Außerhalb Top-N</span>');
+
+        const rerankRankCell = c.inPool
+          ? (state.useRerank ? `<code>#${c.stage2Rank}</code>` : '<span style="color:var(--text-dim);">—</span>')
+          : '<span style="color:var(--text-dim);">—</span>';
+
+        return `
+          <tr>
+            <td><strong>${c.title}</strong><br><span style="font-size:0.7rem; color:var(--text-dim);">${c.source}</span></td>
+            <td><span class="badge ${relClass}">${relText}</span></td>
+            <td><code>#${c.stage1Rank}</code></td>
+            <td>${rerankRankCell}</td>
+            <td><code>#${c.finalRank}</code></td>
+            <td>${deltaHtml}</td>
+            <td>${statusHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderExperiments(metrics) {
+      const exps = [
+        {
+          id: 'exp1',
+          title: 'Experiment 1 · Hybrid ohne Reranker',
+          goal: 'Erreiche im Szenario „Fehlercode & Synonym“ 100 % Recall@3 ohne Reranker (niedrige Latenz).',
+          solved: state.scenarioId === 'err4092' && !state.useRerank && state.topK === 3 && metrics.recallPct === 100,
+          actionLabel: 'Ausgangslage laden (Nur Vektor)',
+          run: () => loadExperiment('err4092', 'dense', false, false, 8, 3)
+        },
+        {
+          id: 'exp2',
+          title: 'Experiment 2 · Was der Reranker nicht retten kann',
+          goal: 'Bei „Fehlercode & Synonym“ mit Vektorsuche + Top-N = 4 + Reranker fehlt der Kern-Chunk ERR-4092 im Pool. Erhöhe Top-N schrittweise bis auf 6+!',
+          solved: state.scenarioId === 'err4092' && state.retrievalMode === 'dense' && state.useRerank && state.topN >= 6 && metrics.recallPct === 100,
+          actionLabel: 'Top-N = 4 Demo laden',
+          run: () => loadExperiment('err4092', 'dense', true, false, 4, 3)
+        },
+        {
+          id: 'exp3',
+          title: 'Experiment 3 · Negation knacken',
+          goal: 'Erreiche im Szenario „Negation & Ausnahmen“ 100 % Precision@3 und 100 % Recall@3.',
+          solved: state.scenarioId === 'negation' && state.topK === 3 && metrics.precisionPct === 100 && metrics.recallPct === 100,
+          actionLabel: 'Ausgangslage laden (Hybrid ohne Reranker)',
+          run: () => loadExperiment('negation', 'hybrid', false, false, 8, 3)
+        },
+        {
+          id: 'exp4',
+          title: 'Experiment 4 · Duplikate nach Reranking lösen',
+          goal: 'Im Szenario „Multi-Aspekt & Diversität“ mit aktivem Reranker alle 3 Aspekte (Vielfalt 3/3, Recall 100 %) bei Top-K = 3 erreichen.',
+          solved: state.scenarioId === 'diversity' && state.useRerank && state.topK === 3 && metrics.uniqueClusters === 3 && metrics.recallPct === 100,
+          actionLabel: 'Ausgangslage laden (Reranker ohne MMR)',
+          run: () => loadExperiment('diversity', 'hybrid', true, false, 8, 3)
+        }
+      ];
+
+      exps.forEach(e => {
+        if (e.solved) state.solvedExperiments.add(e.id);
+      });
+
+      const solvedTotal = state.solvedExperiments.size;
+      const progEl = document.getElementById('experiments-progress');
+      progEl.innerHTML = `
+        <span><strong>Fortschritt:</strong> ${solvedTotal} von ${exps.length} Experimenten erfolgreich gelöst</span>
+        <span class="badge ${solvedTotal === exps.length ? 'badge-emerald' : 'badge-indigo'}">${solvedTotal} / ${exps.length} abgeschlossen</span>
+      `;
+
+      window._expActions = exps.map(e => e.run);
+      const grid = document.getElementById('experiments-grid');
+      grid.innerHTML = exps.map((e, i) => {
+        const everSolved = state.solvedExperiments.has(e.id);
+        const badgeText = e.solved ? '✓ Aktiv gelöst' : (everSolved ? '✓ Bereits gelöst' : 'Offen');
+        const badgeCls = (e.solved || everSolved) ? 'badge-emerald' : 'badge-slate';
+        return `
+        <div class="arch-card">
+          <h3>
+            <span>${e.title}</span>
+            <span class="badge ${badgeCls}">${badgeText}</span>
+          </h3>
+          <p>${e.goal}</p>
+          <button class="exp-btn" type="button" onclick="window._expActions[${i}]()">${e.actionLabel}</button>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function loadExperiment(scenarioId, mode, useRerank, useMMR, topN, topK) {
+      state.scenarioId = scenarioId;
+      state.retrievalMode = mode;
+      state.alpha = 0.5;
+      state.useRerank = useRerank;
+      state.useMMR = useMMR;
+      state.lambda = 0.55;
+      state.topN = topN;
+      state.topK = topK;
+      state.expandedIds.clear();
+
+      document.getElementById('alpha-slider').value = '0.5';
+      document.getElementById('toggle-rerank').checked = useRerank;
+      document.getElementById('toggle-mmr').checked = useMMR;
+      document.getElementById('lambda-slider').value = '0.55';
+      document.getElementById('topn-slider').value = String(topN);
+      document.getElementById('topk-slider').value = String(topK);
+
+      renderScenarios();
+      render();
+
+      const anchor = document.getElementById('results-anchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function render() {
+      const scenario = getScenario();
+      const ranked = computePipeline();
+      const contextChunks = ranked.slice(0, state.topK);
+
+      // Query banner
+      document.getElementById('active-query').textContent = `„${scenario.query}“`;
+      document.getElementById('active-challenge').textContent = scenario.challenge;
+
+      // Controls UI
+      ['dense', 'bm25', 'hybrid'].forEach(m => {
+        document.getElementById(`mode-${m}`).classList.toggle('active', state.retrievalMode === m);
+      });
+      document.getElementById('rrf-controls').style.display = state.retrievalMode === 'hybrid' ? 'block' : 'none';
+      const densePct = Math.round(state.alpha * 100);
+      document.getElementById('alpha-label').textContent = `${densePct}% / ${100 - densePct}%`;
+
+      document.getElementById('rerank-box').classList.toggle('enabled-emerald', state.useRerank);
+      document.getElementById('mmr-controls').style.display = state.useMMR ? 'block' : 'none';
+      document.getElementById('mmr-box').classList.toggle('enabled-cyan', state.useMMR);
+      document.getElementById('lambda-label').textContent = `λ = ${state.lambda.toFixed(2)}`;
+
+      document.getElementById('topn-label').textContent = `${state.topN} Chunks`;
+      document.getElementById('topk-label').textContent = `${state.topK} Chunks`;
+
+      // Pipeline Flow Nodes
+      const retTitles = { dense: 'Vektorsuche', bm25: 'BM25 Keywords', hybrid: 'Hybrid (RRF)' };
+      const retLatencies = { dense: 20, bm25: 15, hybrid: 35 };
+      const baseLatency = retLatencies[state.retrievalMode];
+      const rerankLatency = state.useRerank ? Math.round(55 + state.topN * 14) : 0;
+      const mmrLatency = state.useMMR ? 8 : 0;
+      const totalLatency = baseLatency + rerankLatency + mmrLatency;
+
+      document.getElementById('pipe-retrieval-title').textContent = retTitles[state.retrievalMode];
+      document.getElementById('pipe-retrieval-meta').textContent = `Top-${state.topN} · ~${baseLatency} ms`;
+
+      const rerankNode = document.getElementById('pipe-rerank');
+      rerankNode.className = `pipe-node has-tip ${state.useRerank ? 'active-emerald' : 'inactive'}`;
+      document.getElementById('pipe-rerank-meta').textContent = state.useRerank ? `Top-${state.topN} neu · ~${rerankLatency} ms` : 'Inaktiv';
+
+      const mmrNode = document.getElementById('pipe-mmr');
+      mmrNode.className = `pipe-node has-tip ${state.useMMR ? 'active-cyan' : 'inactive'}`;
+      document.getElementById('pipe-mmr-meta').textContent = state.useMMR ? `λ=${state.lambda.toFixed(2)} · ~${mmrLatency} ms` : 'Inaktiv';
+
+      document.getElementById('pipe-llm-meta').textContent = `Top-${state.topK} Chunks`;
+
+      // Metrics (strict binary Precision@K + Recall@K + Cluster Diversity)
+      const relevantCount = contextChunks.filter(c => c.relevant === 'true').length;
+      const partialCount = contextChunks.filter(c => c.relevant === 'partial').length;
+      const irrelevantCount = contextChunks.filter(c => c.relevant === 'false').length;
+      const totalRelevantAvailable = scenario.chunks.filter(c => c.relevant === 'true').length;
+      const missingOutsidePool = ranked.slice(state.topN).filter(c => c.relevant === 'true').length;
+
+      const precisionPct = Math.round((relevantCount / state.topK) * 100);
+      const recallPct = Math.round((relevantCount / totalRelevantAvailable) * 100);
+      const uniqueClusters = new Set(contextChunks.map(c => c.cluster)).size;
+
+      const precEl = document.getElementById('stat-precision');
+      precEl.textContent = `${precisionPct}%`;
+      precEl.className = 'metric-val ' + (precisionPct >= 80 ? 'val-emerald' : (precisionPct >= 50 ? 'val-amber' : 'val-rose'));
+
+      const recEl = document.getElementById('stat-recall');
+      recEl.textContent = `${recallPct}%`;
+      recEl.className = 'metric-val ' + (recallPct === 100 ? 'val-emerald' : (recallPct >= 60 ? 'val-amber' : 'val-rose'));
+
+      document.getElementById('stat-diversity').textContent = `${uniqueClusters} / ${state.topK}`;
+      document.getElementById('stat-topk').textContent = `Top ${state.topK}`;
+      document.getElementById('stat-latency').textContent = `~${totalLatency} ms`;
+
+      // Consistent Verdict (checks BOTH Recall and Noise)
+      const verdictBox = document.getElementById('verdict-box');
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictBody = document.getElementById('verdict-body');
+
+      const tips = [];
+      if (missingOutsidePool > 0) tips.push(`Top-N erhöhen (${missingOutsidePool} Kern-Chunk${missingOutsidePool > 1 ? 's liegen' : ' liegt'} außerhalb des Top-${state.topN}-Pools)`);
+      if (state.topK < totalRelevantAvailable) tips.push(`Top-K auf mindestens ${totalRelevantAvailable} erhöhen`);
+      if (state.scenarioId === 'negation') {
+        if (!state.useRerank) tips.push('den Reranker aktivieren');
+      } else {
+        if (state.retrievalMode !== 'hybrid') tips.push('Hybrid Search (RRF) aktivieren');
+        if (!state.useRerank) tips.push('den Reranker aktivieren');
+      }
+      if (!state.useMMR && state.scenarioId === 'diversity') tips.push('MMR-Diversität aktivieren');
+      else if (state.useMMR && state.lambda < 0.7 && state.scenarioId !== 'diversity') tips.push('MMR-Balance λ erhöhen oder MMR deaktivieren');
+      const tipText = tips.length ? ` Nächster Schritt: ${tips.slice(0, 2).join(' oder ')}.` : '';
+
+      const allFound = relevantCount === totalRelevantAvailable;
+      const noIrrelevant = irrelevantCount === 0 && partialCount === 0;
+
+      if (allFound && noIrrelevant) {
+        verdictBox.className = 'verdict-box verdict-good';
+        verdictTitle.textContent = `✅ Präzise & vollständig (${relevantCount}/${totalRelevantAvailable} Kern-Chunks, 0 Rauschen)`;
+        verdictBody.textContent = `Optimale Kontextqualität: Precision@${state.topK} = ${precisionPct}%, Recall@${state.topK} = ${recallPct}%, ${uniqueClusters} eindeutige Aspekte.`;
+      } else if (!allFound && relevantCount > 0 && noIrrelevant) {
+        verdictBox.className = 'verdict-box verdict-warn';
+        verdictTitle.textContent = `🟡 Präzise, aber unvollständig (Precision@${state.topK} = ${precisionPct}%, Recall@${state.topK} = ${recallPct}%)`;
+        verdictBody.textContent = `Alle ${relevantCount} Chunks im Kontext sind relevant, aber ${totalRelevantAvailable - relevantCount} benötigte Information(en) fehlen.${tipText}`;
+      } else if (allFound && !noIrrelevant) {
+        verdictBox.className = 'verdict-box verdict-warn';
+        verdictTitle.textContent = `🟡 Vollständig, aber mit Beifang (Recall@${state.topK} = 100%, Precision@${state.topK} = ${precisionPct}%)`;
+        verdictBody.textContent = `Alle ${totalRelevantAvailable} Kern-Chunks sind enthalten, zusätzlich landen ${irrelevantCount} irrelevante und ${partialCount} teilweise relevante Chunks im Prompt (z. B. Top-K verkleinern).`;
+      } else if (relevantCount > 0) {
+        verdictBox.className = 'verdict-box verdict-warn';
+        verdictTitle.textContent = `⚠️ Teilweise relevant (${relevantCount}/${totalRelevantAvailable} Kern-Chunks, Precision@${state.topK} = ${precisionPct}%, Recall@${state.topK} = ${recallPct}%)`;
+        verdictBody.textContent = `Es fehlen noch ${totalRelevantAvailable - relevantCount} Kern-Chunk(s), während ${irrelevantCount + partialCount} weniger relevante oder redundante Chunks Plätze belegen.${tipText}`;
+      } else {
+        verdictBox.className = 'verdict-box verdict-bad';
+        verdictTitle.textContent = `❌ Hohes Fehlantwort-Risiko (0/${totalRelevantAvailable} Kern-Chunks im Top-${state.topK}-Kontext)`;
+        verdictBody.textContent = `Keiner der gesuchten Kern-Chunks erreicht das LLM-Kontextfenster.${tipText}`;
+      }
+
+      // Render Chunks
+      const listEl = document.getElementById('chunks-list');
+      let html = '';
+
+      ranked.forEach((c, idx) => {
+        if (idx === state.topK) {
+          html += `<div class="cutoff-divider">▲ Top-${state.topK} geht ans LLM · ▼ Ab hier verworfen</div>`;
+        }
+        if (idx === state.topN && state.topN < ranked.length) {
+          html += `<div class="pool-divider">Außerhalb Top-${state.topN} Kandidaten-Pool (von Reranker &amp; MMR nicht gesehen)</div>`;
+        }
+
+        const relBadge = c.relevant === 'true'
+          ? '<span class="badge badge-emerald">✓ Relevant</span>'
+          : c.relevant === 'partial'
+            ? '<span class="badge badge-amber">◐ Teilweise</span>'
+            : '<span class="badge badge-rose">✕ Irrelevant</span>';
+
+        const topicClass = TOPIC_COLORS[c.topic] || 'badge-slate';
+        const showDelta = state.useMMR || state.useRerank;
+        let deltaHtml = '';
+        if (showDelta && c.inPool) {
+          if (c.rankDelta > 0) deltaHtml = `<span class="delta-pill delta-up">▲ +${c.rankDelta}</span>`;
+          else if (c.rankDelta < 0) deltaHtml = `<span class="delta-pill delta-down">▼ ${c.rankDelta}</span>`;
+          else deltaHtml = `<span class="delta-pill delta-same">● 0</span>`;
+        }
+
+        const mmrBadge = (state.useMMR && c.mmrPenalized && c.inPool)
+          ? '<span class="badge badge-cyan">MMR gedämpft</span>'
+          : '';
+
+        const expanded = state.expandedIds.has(c.id);
+        const statusClasses = [
+          'chunk-card',
+          c.inContext ? 'in-context' : '',
+          c.relevant === 'false' ? 'is-irrelevant' : '',
+          c.relevant === 'partial' ? 'is-partial' : '',
+          !c.inPool ? 'outside-pool' : '',
+          expanded ? 'expanded' : ''
+        ].filter(Boolean).join(' ');
+
+        const densePrimary = !state.useRerank && state.retrievalMode === 'dense';
+        const bm25Primary = !state.useRerank && state.retrievalMode === 'bm25';
+        const rrfPrimary = !state.useRerank && state.retrievalMode === 'hybrid';
+
+        html += `
+          <article class="${statusClasses}" data-chunk-id="${c.id}" tabindex="0" role="button" aria-expanded="${expanded}" onclick="toggleExpand('${c.id}')" onkeydown="onChunkKey(event, '${c.id}')">
+            <div class="chunk-top">
+              <div class="chunk-left">
+                <span class="rank-pill">#${c.finalRank}</span>
+                ${deltaHtml}
+                <div>
+                  <div class="chunk-title">${c.title}</div>
+                  <div class="chunk-source">${c.source}</div>
+                </div>
+              </div>
+              <div class="chunk-badges">
+                ${mmrBadge}
+                <span class="badge ${topicClass}">${c.topic}</span>
+                ${relBadge}
+              </div>
+            </div>
+
+            <div class="chunk-text">${c.text}</div>
+
+            <div class="score-bars">
+              <div class="score-cell ${densePrimary ? 'primary' : ''}">
+                <div class="score-head"><span>Vektorsuche</span><span>${c.dense.toFixed(2)}</span></div>
+                <div class="score-track"><div class="score-fill" style="width:${Math.round(c.dense * 100)}%; background:#6366f1;"></div></div>
+              </div>
+
+              <div class="score-cell ${bm25Primary ? 'primary' : ''}">
+                <div class="score-head"><span>BM25 (Keywords)</span><span>${c.bm25.toFixed(2)}</span></div>
+                <div class="score-track"><div class="score-fill" style="width:${Math.round(c.bm25 * 100)}%; background:#06b6d4;"></div></div>
+              </div>
+
+              ${state.retrievalMode === 'hybrid' ? `
+              <div class="score-cell ${rrfPrimary ? 'primary' : ''}">
+                <div class="score-head"><span>Hybrid (RRF)</span><span>${c.rrf.toFixed(2)}</span></div>
+                <div class="score-track"><div class="score-fill" style="width:${Math.round(c.rrf * 100)}%; background:#8b5cf6;"></div></div>
+              </div>` : ''}
+
+              ${state.useRerank && c.inPool ? `
+              <div class="score-cell primary-rerank">
+                <div class="score-head"><span>Reranker</span><span>${c.cross.toFixed(2)}</span></div>
+                <div class="score-track"><div class="score-fill" style="width:${Math.round(c.cross * 100)}%; background:#10b981;"></div></div>
+              </div>` : ''}
+            </div>
+
+            <div class="chunk-why">
+              <strong>Analyse:</strong> ${c.why}
+            </div>
+          </article>
+        `;
+      });
+
+      listEl.innerHTML = html;
+      renderCompareTable(ranked);
+      renderExperiments({ precisionPct, recallPct, uniqueClusters });
+    }
+
+    function selectScenario(id) {
+      state.scenarioId = id;
+      state.expandedIds.clear();
+      renderScenarios();
+      render();
+    }
+
+    function setRetrievalMode(mode) {
+      state.retrievalMode = mode;
+      render();
+    }
+
+    function onControlChange() {
+      state.alpha = parseFloat(document.getElementById('alpha-slider').value);
+      state.useRerank = document.getElementById('toggle-rerank').checked;
+      state.useMMR = document.getElementById('toggle-mmr').checked;
+      state.lambda = parseFloat(document.getElementById('lambda-slider').value);
+      state.topN = parseInt(document.getElementById('topn-slider').value, 10);
+      state.topK = parseInt(document.getElementById('topk-slider').value, 10);
+
+      if (state.topK > state.topN) {
+        state.topK = state.topN;
+        document.getElementById('topk-slider').value = String(state.topK);
+      }
+      render();
+    }
+
+    function applyPreset(preset) {
+      if (preset === 'baseline') {
+        state.retrievalMode = 'dense';
+        state.useRerank = false;
+        state.useMMR = false;
+      } else if (preset === 'hybrid') {
+        state.retrievalMode = 'hybrid';
+        state.useRerank = false;
+        state.useMMR = false;
+      } else if (preset === 'rerank_only') {
+        state.retrievalMode = 'hybrid';
+        state.useRerank = true;
+        state.useMMR = false;
+      } else if (preset === 'full') {
+        state.retrievalMode = 'hybrid';
+        state.useRerank = true;
+        state.useMMR = true;
+      }
+      document.getElementById('toggle-rerank').checked = state.useRerank;
+      document.getElementById('toggle-mmr').checked = state.useMMR;
+      render();
+    }
+
+    function toggleExpand(id) {
+      if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+      else state.expandedIds.add(id);
+      render();
+    }
+
+    function onChunkKey(event, id) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleExpand(id);
+        const el = document.querySelector(`.chunk-card[data-chunk-id="${id}"]`);
+        if (el) el.focus();
+      }
+    }
+
+    function selectTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const iconEl = document.getElementById('theme-toggle-icon');
+      const textEl = document.getElementById('theme-toggle-text');
+      if (theme === 'light') {
+        iconEl.textContent = '🌙';
+        textEl.textContent = 'Dunkel';
+      } else {
+        iconEl.textContent = '☀️';
+        textEl.textContent = 'Hell';
+      }
+      try { localStorage.setItem('rag_rerank_theme', theme); } catch (_) {}
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('rag_rerank_theme') || 'dark'; } catch (_) {}
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+    }
+
+    function initTooltips() {
+      const tip = document.createElement('div');
+      tip.id = 'floating-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+
+      let activeTarget = null;
+
+      function positionTooltip(el) {
+        const text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        tip.textContent = text;
+        tip.classList.add('visible');
+
+        const rect = el.getBoundingClientRect();
+        const tipRect = tip.getBoundingClientRect();
+        const pad = 10;
+
+        let left = rect.left + rect.width / 2 - tipRect.width / 2;
+        left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
+
+        let top = rect.bottom + 8;
+        if (top + tipRect.height > window.innerHeight - pad) {
+          top = rect.top - tipRect.height - 8;
+        }
+        top = Math.max(pad, top);
+
+        tip.style.left = `${Math.round(left)}px`;
+        tip.style.top = `${Math.round(top)}px`;
+      }
+
+      function hideTooltip() {
+        activeTarget = null;
+        tip.classList.remove('visible');
+      }
+
+      document.addEventListener('mouseover', (e) => {
+        const el = e.target.closest('[data-tooltip]');
+        if (el && el !== activeTarget) {
+          activeTarget = el;
+          positionTooltip(el);
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        if (!activeTarget) return;
+        const related = e.relatedTarget;
+        if (!related || !activeTarget.contains(related)) {
+          hideTooltip();
+        }
+      });
+
+      document.addEventListener('focusin', (e) => {
+        const el = e.target.closest('[data-tooltip]');
+        if (el) {
+          activeTarget = el;
+          positionTooltip(el);
+        }
+      });
+
+      document.addEventListener('focusout', () => hideTooltip());
+      window.addEventListener('scroll', () => { if (activeTarget) positionTooltip(activeTarget); }, true);
+    }
+
+    // Init
+    initTheme();
+    initTooltips();
+    renderScenarios();
+    render();
+  </script>
+</body>
+</html>

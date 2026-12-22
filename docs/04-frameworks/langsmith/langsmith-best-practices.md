@@ -68,7 +68,7 @@ from langchain_core.prompts import ChatPromptTemplate
 run_config = {
     "run_name": "m05_support_agent_trace",
     "tags": ["support", "demo"],
-    "metadata": {"module": "m05"},
+    "metadata": {"scenario": "request_status"},
 }
 
 request_prompt = ChatPromptTemplate([
@@ -81,7 +81,7 @@ result = agent.invoke(
 )
 ~~~
 
-Der Wert von LANGSMITH_PROJECT benennt das Zielprojekt, zum Beispiel m05_multi_tool_agents. Verwende denselben Namen auch dann, wenn ein Notebook mit show_trace(...) auf das Projekt verweist.
+Der Wert von `LANGSMITH_PROJECT` benennt das Zielprojekt. Übergib ihn mit `show_trace(os.environ['LANGSMITH_PROJECT'])` direkt aus der Umgebung.
 
 ## Traces verantwortungsvoll nutzen
 

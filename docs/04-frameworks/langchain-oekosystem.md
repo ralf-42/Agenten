@@ -3,7 +3,7 @@ layout: default
 title: "LangChain-Ökosystem"
 parent: Frameworks
 nav_order: 1
-description: "Überblick über LangChain, LangGraph und LangSmith"
+description: "Überblick über LangChain, LangGraph, DeepAgents und LangSmith"
 has_toc: true
 redirect_from: ["/05-frameworks/langchain-oekosystem.html"]
 ---
@@ -11,7 +11,7 @@ redirect_from: ["/05-frameworks/langchain-oekosystem.html"]
 # LangChain-Ökosystem
 {: .no_toc }
 
-> **Werkzeuglandkarte für LangChain, LangGraph und LangSmith**
+> **Werkzeuglandkarte für LangChain, LangGraph, DeepAgents und LangSmith**
 
 ---
 
@@ -31,9 +31,10 @@ Als erste Unterscheidung reicht:
 
 - **LangChain** baut Bausteine: Modellaufrufe, Prompts, Tools, Retriever und einfache Agenten.
 - **LangGraph** kontrolliert Abläufe: State, Routing, Schleifen, Unterbrechungen und Wiederaufnahme.
+- **DeepAgents** liefert das Agent-Harness: vorgefertigte Infrastruktur für Dateizugriff, Skills, Sub-Agenten, optionale Planung und Tool-Freigaben auf Basis von LangGraph.
 - **LangSmith** macht Verhalten prüfbar: Traces, Evaluation, Regressionen und Qualitätsvergleiche.
 
-Für den PMO-Assistenten heißt das: LangChain liefert die Werkzeuge, LangGraph steuert den Arbeitsablauf, LangSmith zeigt, ob Quellen, Tool-Wahl und Eskalation nachvollziehbar funktionieren.
+Für den PMO-Assistenten heißt das: LangChain liefert die Werkzeuge, LangGraph steuert verbindliche Abläufe, DeepAgents bündelt wiederverwendbare Skills und Delegation ohne manuellen Graph-Bau, und LangSmith zeigt, ob Quellen, Tool-Wahl und Freigaben nachvollziehbar funktionieren.
 
 ---
 
@@ -51,6 +52,7 @@ graph TD
         LC_Comm["<b>langchain-community</b><br/>Integrationen"]
         LC_Partner["<b>Provider-Pakete</b><br/>(OpenAI, etc.)"]
         LG["<b>LangGraph</b><br/>Agenten-Zyklen"]
+        DA["<b>DeepAgents</b><br/>Harness, Skills & Sub-Agenten"]
     end
 
     subgraph Observability ["<b>Qualität & Monitoring</b>"]
@@ -65,12 +67,15 @@ graph TD
     LC_Core --> LC_Comm
     LC_Core --> LC_Partner
     LC_Core --> LG
+    LG --> DA
 
-    LG --> LS
     LC_Core --> LS
+    LG --> LS
+    DA --> LS
 
     LC_Core --> LGP
     LG --> LGP
+    DA --> LGP
 
     %% Klassen zuweisen
     class LC_Core input;
@@ -87,21 +92,23 @@ graph TD
 | **langchain-community** | Sammlung von Integrationen für Datenquellen, Loader, Vector Stores und externe Dienste. | Wie binde ich ChromaDB, APIs oder Dokumentquellen an? |
 | **Provider-Pakete** | Separate Pakete für konkrete Modellanbieter und Dienste, zum Beispiel OpenAI. | Wie wechsle ich Provider, ohne die übrige Logik neu zu schreiben? |
 | **LangGraph** | Kontrollschicht für Agenten-Workflows mit State, Routing, Schleifen, Checkpointing und Human-in-the-Loop. | Wann reicht ein einfacher Agent nicht mehr? Wie wird ein Ablauf robust steuerbar? |
+| **DeepAgents** | Vorgefertigtes Agent-Harness auf LangGraph-Basis mit virtuellem Dateisystem, nativen Skills (`SKILL.md`), Sub-Agent-Delegation, optionaler To-do-Planung und `interrupt_on`-Freigaben. | Wann spare ich mit einem Harness eigenen Graph-Code? Wie kombiniere ich Skills, Sub-Agenten und verbindliche Tool-Freigaben? |
 | **LangSmith** | Beobachtbarkeit, Debugging, Evaluation und Regressionstests für LLM- und Agenten-Anwendungen. | Warum hat der Agent dieses Tool gewählt? Welche Runs sind besser? Wo entstehen Fehler oder Kosten? |
-| **LangSmith Deployment** | Bereitstellung und Betrieb von LangGraph-Anwendungen. | Wie wird aus einem lokalen Graphen eine nutzbare Anwendung? |
+| **LangSmith Deployment** | Bereitstellung und Betrieb von LangGraph- und DeepAgents-Anwendungen. | Wie wird aus einem lokalen Graphen oder Harness eine nutzbare Anwendung? |
 
 ---
 
 ## Kurslogik
 
-LangChain ist der Einstieg: Erst werden Modellaufrufe, Prompts, strukturierte Ausgaben und Tools verständlich. Danach kommt LangGraph hinzu, sobald ein Agent nicht mehr nur linear reagieren soll, sondern Entscheidungen, Wiederholungen, Memory oder menschliche Freigaben braucht. LangSmith begleitet beide Ebenen, weil Agentenverhalten ohne Traces und Evaluation schwer prüfbar bleibt.
+LangChain ist der Einstieg: Erst werden Modellaufrufe, Prompts, strukturierte Ausgaben und Tools verständlich. Danach kommt LangGraph hinzu, sobald ein Agent nicht mehr nur linear reagieren soll, sondern verbindliche Entscheidungen, Wiederholungen, Memory oder menschliche Freigaben braucht. DeepAgents setzt auf LangGraph auf und zeigt, welche Aufgaben sich über ein vorgefertigtes Harness mit Skills und Sub-Agenten lösen lassen — und welche Regeln weiterhin explizit im Graphen bleiben sollten. LangSmith begleitet alle Ebenen, weil Agentenverhalten ohne Traces und Evaluation schwer prüfbar bleibt.
 
 Die praktische Faustregel:
 
 | Aufgabe | Passendes Werkzeug |
 |---|---|
 | Ein Modell aufrufen, einen Prompt formatieren oder ein Tool definieren | **LangChain** |
-| Mehrere Schritte mit State, Routing oder Schleifen steuern | **LangGraph** |
+| Mehrere Schritte mit verbindlichem State, Routing oder Freigabe-Nodes steuern | **LangGraph** |
+| Mehrstufige Aufgaben mit Dateizugriff, Skills und Sub-Agenten ohne manuellen Graph-Bau umsetzen | **DeepAgents** |
 | Nachvollziehen, was passiert ist und ob es besser wird | **LangSmith** |
 
 ---
@@ -110,9 +117,10 @@ Die praktische Faustregel:
 
 - [LangChain]({{ '/04-frameworks/langchain/' | relative_url }}) für Einstieg und Best Practices zu LangChain.
 - [LangGraph]({{ '/04-frameworks/langgraph/' | relative_url }}) für StateGraph, Routing und robuste Graph-Patterns.
+- [DeepAgents]({{ '/04-frameworks/einsteiger-deepagents.html' | relative_url }}) für Einstieg, Harness-Bausteine, Skills, Sub-Agenten und Abgrenzung zu LangGraph.
 - [LangSmith]({{ '/04-frameworks/langsmith/' | relative_url }}) für Tracing, Evaluation, Datasets und Monitoring.
 - [Cheatsheet]({{ '/04-frameworks/langchain-langgraph-cheatsheet.html' | relative_url }}) als kompakte Arbeitsreferenz.
 
 ---
 
-**Stand:** Oktober 2026<br>
+**Stand:** Dezember 2026<br>

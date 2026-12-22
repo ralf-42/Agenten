@@ -98,6 +98,31 @@ graph TD
 
 ---
 
+## Kontrollfluss: modellgetrieben vs. graphengetrieben
+
+Die zentrale Architekturentscheidung im Zusammenspiel von LangChain, LangGraph und DeepAgents lautet: **Wer steuert den Kontrollfluss — das Modell oder expliziter Code?** Diese Unterscheidung gilt sowohl für **Tools** als auch für **Teilaufgaben (Sub-Agenten und Subgraphen)**.
+
+Bei Teilaufgaben wirken dabei zwei getrennte Ebenen zusammen:
+
+- **Aufruf-Ebene:** Entscheidet das Modell über die Delegation (z. B. per `task`-Tool) oder erzwingt ein Graph den Schritt über eine Kante?
+- **Ausführungs-Ebene (Innenleben):** Läuft die delegierte Aufgabe intern als flexibler Agent-Loop oder als deterministischer `CompiledStateGraph`?
+
+| Ebene & Variante | Aufruf / Innenleben | LangChain (`create_agent`, LCEL) | LangGraph (`StateGraph`) | DeepAgents (`create_deep_agent`) | Was dabei zu beachten ist |
+|---|---|---|---|---|---|
+| **1. Tools: modellgetrieben** | Modell entscheidet über Tool-Call | **Standard:** `create_agent(model, tools)` wählt Tools im ReAct-Loop | **Möglich:** LLM-Node (`.bind_tools()`) + `ToolNode` + `tools_condition` | **Standard:** Eigene `tools=` plus eingebaute Harness-Tools (Dateisystem, `task`) | Flexibel, aber keine Ausführungsgarantie; Tool-Namen und Docstrings steuern die Wahl; Loop-Limit (`recursion_limit`) und Tool-Fehler absichern |
+| **2. Tools: graphengetrieben** | Code erzwingt Funktions-/Tool-Aufruf | **Eingeschränkt:** Kein Graph, aber lineare/verzweigte LCEL-Chains (`RunnableLambda`, `RunnableBranch`) | **Standard:** Fester Python-Node ruft Funktion/Tool direkt auf; Kanten erzwingen Ablauf | **Nur indirekt:** Nicht im Haupt-Agenten selbst, sondern gekapselt in einem `CompiledSubAgent` oder via Middleware | Höchste Verlässlichkeit für Pflichtschritte (Validierung, Belegprüfung, Audit-Log); geringer Spielraum bei offenen Aufgaben |
+| **3. Teilaufgaben: Modell ruft Modell** | Aufruf: modellgetrieben<br>Innen: modellgetrieben | **Manuell:** Zweiten `create_agent()` als `@tool` wrappen („Agent-as-a-Tool“) | **Untypisch:** Nur über Tool-Wrapper; idiomatischer ist Variante 5 (Supervisor-Graph) | **Standard:** Deklarativer `SubAgent` (Dict), Aufruf über `task`-Tool, eigenes `model` möglich | Kontext-Isolation (kein Ballast aus Haupt-Thread); keine harte Garantie für Reihenfolge oder Runden; Endlosschleifen-Risiko durch Limit im Prompt **und** `recursion_limit` begrenzen; `structured_response` wird nicht als State-Feld durchgereicht (Rückgabe über `ToolMessage`) |
+| **4. Teilaufgaben: Modell ruft Graph (Hybrid)** | Aufruf: modellgetrieben<br>Innen: graphengetrieben | **Manuell:** Kompilierten `StateGraph` in ein `@tool` wrappen | **Nur über Wrapper:** Agent-Node ruft zweiten Graphen als Tool auf | **Eingebaut:** `CompiledSubAgent` (`runnable=builder.compile()`), Aufruf über `task`-Tool | **Nur das Innenleben ist deterministisch**, der Einstieg über `task` bleibt modellgetrieben; Subgraph-State **muss** `messages` enthalten; `state_schema` und `interrupt_on` werden nicht vom Haupt-Agenten geerbt und müssen im Subgraphen konfiguriert werden |
+| **5. Teilaufgaben: Graph ruft Modell (Hybrid)** | Aufruf: graphengetrieben<br>Innen: modellgetrieben | **Nicht vorgesehen:** Kein `StateGraph` mit Zyklen und geteiltem State | **Standard:** Supervisor-, Pipeline- oder Evaluator-Optimizer-Graph mit Agent-/LLM-Nodes | **Nur umgekehrt:** Da ein DeepAgent selbst ein `CompiledStateGraph` ist, lässt er sich als Node in einen äußeren LangGraph einbetten | Sehr gute Balance aus Kontrolle und Flexibilität; Graph erzwingt Reihenfolge, Qualitäts-Gate und Abbruchlimit; erfordert explizites State- und Routing-Design |
+| **6. Teilaufgaben: Graph ruft Graph** | Aufruf: graphengetrieben<br>Innen: graphengetrieben | **Nicht vorgesehen:** Keine zyklischen Subgraphen mit State-Management | **Standard:** Subgraph als Node (`agent_builder.add_node("sub", compiled_subgraph)`) | **Nicht Zielmuster:** DeepAgents abstrahiert feste Graph-Verdrahtung bewusst weg | Maximal deterministisch, modular und reproduzierbar; State-Übergabe über geteilte State-Keys oder explizites Input-/Output-Mapping zwischen Eltern- und Subgraph; höchster Implementierungsaufwand |
+
+**Verzahnung in der Praxis:** Der Gegensatz lautet nicht „LangGraph oder DeepAgents“, sondern „Kontrollfluss im Code oder im Modell“. Da DeepAgents intern auf LangGraph aufbaut, lassen sich beide Ansätze an beiden Enden kombinieren:
+
+- **Innen deterministisch:** Eine verbindliche Prüfschleife (z. B. Entwurf und Kritik mit fester Obergrenze) als `StateGraph` bauen und als `CompiledSubAgent` in einen DeepAgent einhängen (Variante 4).
+- **Außen deterministisch:** Einen DeepAgent als Subgraph-Node in einen übergeordneten `StateGraph` einbetten, wenn vor- oder nachgelagerte Pflichtschritte (z. B. Freigabe oder Belegprüfung) garantiert laufen müssen (Variante 5).
+
+---
+
 ## Kurslogik
 
 LangChain ist der Einstieg: Erst werden Modellaufrufe, Prompts, strukturierte Ausgaben und Tools verständlich. Danach kommt LangGraph hinzu, sobald ein Agent nicht mehr nur linear reagieren soll, sondern verbindliche Entscheidungen, Wiederholungen, Memory oder menschliche Freigaben braucht. DeepAgents setzt auf LangGraph auf und zeigt, welche Aufgaben sich über ein vorgefertigtes Harness mit Skills und Sub-Agenten lösen lassen — und welche Regeln weiterhin explizit im Graphen bleiben sollten. LangSmith begleitet alle Ebenen, weil Agentenverhalten ohne Traces und Evaluation schwer prüfbar bleibt.

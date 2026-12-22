@@ -50,7 +50,7 @@ Diese Möglichkeiten sind **keine aufeinanderfolgenden Entwicklungsstufen**. Unt
 - **Verantwortung:** Bearbeitet eine Rolle die Aufgabe oder werden Aufgaben an getrennte Rollen delegiert?
 - **Kontrolle:** Welche Ergebnisse und Aktionen müssen Regeln, Prüfungen oder Menschen freigeben?
 
-Ein Workflow kann mehrere Agenten enthalten. Ein einzelner Agent kann mehrere Tools nutzen. Menschliche Freigaben lassen sich in beide Formen einbauen.
+Ein Workflow kann mehrere Agenten enthalten. Ein einzelner Agent kann mehrere Tools nutzen. Menschliche Freigaben lassen sich in beide Formen einbauen. Wie sich modellgetriebene und graphengetriebene Steuerung konkret auf LangChain, LangGraph und DeepAgents verteilen, zeigt die Übersicht im [LangChain-Ökosystem]({{ '/04-frameworks/langchain-oekosystem.html#kontrollfluss-modellgetrieben-vs-graphengetrieben' | relative_url }}).
 
 **Begriffe:** Ein *Tool* ist eine aufrufbare Funktion. *State* bezeichnet den aktuellen Arbeitsstand. Ein *Workflow* legt mögliche Übergänge im Code fest. Bei einem *Agenten* bestimmt das Modell innerhalb dieser Grenzen selbst die nächsten Aktionen. Mehrere Modellaufrufe allein machen noch kein Agententeam.
 

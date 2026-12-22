@@ -107,6 +107,7 @@ DeepAgents ist kein Ersatz für LangGraph, sondern eine bequeme Schicht darüber
 **Faustregel:**
 Wenn Kontrolle und Nachvollziehbarkeit im Vordergrund stehen, ist LangGraph meist die bessere Wahl.
 Wenn ein autonomer Agent mit Planning, Dateien und Delegation schnell aufgebaut werden soll, ist DeepAgents oft der direktere Weg.
+Wie sich modellgetriebener und graphengetriebener Kontrollfluss bei Tools, Sub-Agenten und Subgraphen kombinieren lassen (inkl. `CompiledSubAgent` vs. Subgraph-Node), zeigt die Übersicht [Kontrollfluss: modellgetrieben vs. graphengetrieben]({{ '/04-frameworks/langchain-oekosystem.html#kontrollfluss-modellgetrieben-vs-graphengetrieben' | relative_url }}).
 
 Als schnelle Orientierung:
 

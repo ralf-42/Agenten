@@ -140,7 +140,7 @@ Der schnellste Zugang ist ein Minimalbeispiel mit einem Tool und einem DeepAgent
 pip install deepagents
 ```
 
-Je nach eingesetztem Modellanbieter werden zusätzlich die passenden Provider-Pakete und API-Schlüssel benötigt. `deepagents` lädt `langchain_anthropic` und `langchain_openai` beim Import nicht; die Pakete des gewählten Anbieters müssen installiert sein. Beide sind allerdings harte Abhängigkeiten von `deepagents` und damit ohnehin installiert. Diese Seite beschreibt den Stand von `deepagents` 0.7.34.
+Je nach eingesetztem Modellanbieter werden zusätzlich die passenden Provider-Pakete und API-Schlüssel benötigt. `deepagents` lädt `langchain_anthropic` und `langchain_openai` beim Import nicht; die Pakete des gewählten Anbieters müssen installiert sein. Beide sind allerdings harte Abhängigkeiten von `deepagents` und damit ohnehin installiert. Diese Seite beschreibt den Stand von `deepagents` 0.7.55.
 
 ### Ein einfaches Tool
 
@@ -289,6 +289,8 @@ Das Backend lässt sich austauschen, ohne die Agent-Logik zu ändern.
 
 `FilesystemBackend` und `LocalShellBackend` nutzen standardmäßig `virtual_mode=True`: Pfade mit `..` sind blockiert, Pfade außerhalb von `root_dir` lösen einen `ValueError` aus. Das rekursive `delete`-Tool zählt bei den Permissions als Schreiboperation, und `write_file` überschreibt vorhandene Dateien, statt einen Fehler zu liefern.
 
+`read_file` liest ohne Angabe von `limit` die ersten **1.000 Zeilen**; längere Dateien liest der Agent abschnittsweise über `offset`. Die Argumente von `write_file` und `edit_file` werden in älteren Nachrichten standardmäßig nicht mehr gekürzt (`truncate_args_settings` mit `trigger=None`). Dateien mit Windows-Zeilenenden (CRLF) bleiben les-, durchsuch- und editierbar. Stand: `deepagents` 0.7.55, geprüft am Quelltext.
+
 Merksatz: **Wissen wird ausgelagert, statt nur im Nachrichtenverlauf mitgeschleppt zu werden.**
 
 > [!NOTE] Symlinks bei Permissions
@@ -429,6 +431,8 @@ agent = create_deep_agent(
 
 Ein `HarnessProfile` kann unter anderem einen Prompt-Zusatz (`system_prompt_suffix`), ausgeschlossene Tools (`excluded_tools`) und zusätzliche Middleware (`extra_middleware`) setzen. Für die meisten Notebook-Szenarien ist kein eigenes Profil nötig — die eingebauten Profile wirken automatisch.
 
+Seit 0.7.45 enthalten einzelne eingebaute Profile eine **selektive Delegation**: Sie ersetzen die Beschreibungen des `task`-Tools und des allgemeinen Sub-Agenten so, dass Routinearbeit beim Hauptagenten bleibt und Sub-Agenten nur für umfangreiche, unabhängige Teilaufgaben gestartet werden. Welche Modelle ein solches Profil haben, hängt von der Version ab und steht in `deepagents/profiles/harness/`.
+
 ---
 
 ## Middleware (experimentell)
@@ -438,7 +442,7 @@ Sie wird als Liste an `create_deep_agent()` oder an einzelne Sub-Agent-Dicts üb
 
 | Middleware-Klasse | Paket | Beschreibung |
 |-------------------|-------|-------------|
-| `FilesystemMiddleware` | `deepagents` | Filesystem-Tools; `tools=[...]` als Allowlist (`FsToolName`) und `grep_max_count` |
+| `FilesystemMiddleware` | `deepagents` | Filesystem-Tools; `tools=[...]` als Allowlist (`FsToolName`), `grep_max_count` und `grep` mit `ignore_case` |
 | `SubAgentMiddleware`, `AsyncSubAgentMiddleware` | `deepagents` | Delegation an Sub-Agenten (synchron und asynchron) |
 | `MemoryMiddleware`, `SkillsMiddleware` | `deepagents` | Laden von `AGENTS.md`- und `SKILL.md`-Dateien (über `memory=` und `skills=` eingebunden) |
 | `SummarizationMiddleware` | `deepagents` | Verdichtet lange Konversationen und legt ihren `summarizer` offen |
@@ -691,8 +695,8 @@ So bleibt sichtbar, wo das Harness vereinfacht und wo weiterhin LangGraph-Denken
 
 ---
 
-**Version:** 2.2<br>
-**Stand:** November 2026<br>
+**Version:** 2.3<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 
 

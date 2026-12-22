@@ -1,29 +1,29 @@
-# LangChain Stack (Version 1.4.9+)
-# Updated: November 2026 - LangChain v1.4.9, langchain-openai v1.7.4, LangGraph v1.2.20
-langchain>=1.4.9
-langchain-core>=1.7.6
-langchain-openai>=1.7.4
-langchain-text-splitters>=1.1.3
-langchain-chroma>=1.1.0
-langchain-ollama>=1.1.0
-pypdf>=7.0.0
-markitdown[all]>=0.1.9
+# LangChain Stack (Version 1.7.1+)
+# Updated: Dezember 2026 - LangChain v1.7.1, langchain-openai v1.8.11, LangGraph v1.3.5
+langchain>=1.7.1
+langchain-core>=1.9.6
+langchain-openai>=1.8.11
+langchain-text-splitters>=1.2.0
+langchain-chroma>=1.2.0
+langchain-ollama>=1.2.0
+pypdf>=7.4.2
+markitdown[all]>=0.1.10
 
 # LangGraph Stack
-langgraph>=1.2.20
-langgraph-checkpoint>=4.3.1
-langgraph-checkpoint-sqlite>=3.1.3
-langgraph-prebuilt>=1.1.1
-langgraph-sdk>=0.4.14
+langgraph>=1.3.5
+langgraph-checkpoint>=4.4.1
+langgraph-checkpoint-sqlite>=3.2.0
+langgraph-prebuilt>=1.2.0
+langgraph-sdk>=0.4.17
 
 # LangSmith
-langsmith>=0.16.10
+langsmith>=0.18.2
 
 # Agent Harness
-deepagents>=0.7.34
+deepagents>=0.7.55
 
 # OpenAI
-openai>=2.45.0
+openai>=3.74.1
 
 # Vector Database
 chromadb>=1.5.9

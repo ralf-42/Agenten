@@ -718,8 +718,16 @@
       </div>
 
       <div class="context-demo-grid">
+        <article class="card" aria-labelledby="context_window_title">
+          <h3 id="context_window_title">1. Das Kontextfenster verstehen</h3>
+          <p>Warum kann ein Name im Chat stehen und trotzdem in der Modelleingabe fehlen?</p>
+          <div class="context-demo-actions">
+            <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/kontextfenster/" target="_blank" rel="noopener">Kontextfenster öffnen ↗</a>
+          </div>
+          <details class="card-details"><summary>Beobachtungsauftrag &amp; Hinweis</summary><p>In Runde drei den gespeicherten Chat mit der Modelleingabe vergleichen. Was ändert sich bei 128 Tokens?</p><p class="muted-sm">Die Demo simuliert den Modellaufruf mit festen Texten und vorberechneten Tokenzahlen.</p></details>
+        </article>
         <article class="card" aria-labelledby="context_selection_title">
-          <h3 id="context_selection_title">1. Kontext gezielt zusammenstellen</h3>
+          <h3 id="context_selection_title">2. Kontext gezielt zusammenstellen</h3>
           <p>Welche Anweisungen, Quellen und bisherigen Nachrichten gehören in das Kontextfenster?</p>
           <div class="context-demo-actions">
             <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/context_engineering/" target="_blank" rel="noopener">Context Engineering öffnen ↗</a>
@@ -729,7 +737,7 @@
         </article>
 
         <article class="card" aria-labelledby="context_rag_title">
-          <h3 id="context_rag_title">2. Wissen mit RAG abrufen</h3>
+          <h3 id="context_rag_title">3. Wissen mit RAG abrufen</h3>
           <p>Wie gelangen passende Dokumente in die Antwort eines Sprachmodells?</p>
           <div class="context-demo-actions">
             <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/rag_prozess_visualisierung/" target="_blank" rel="noopener">RAG-Prozess öffnen ↗</a>
@@ -739,7 +747,7 @@
         </article>
 
         <article class="card" aria-labelledby="context_chunking_title">
-          <h3 id="context_chunking_title">3. Dokumente in Chunks aufteilen</h3>
+          <h3 id="context_chunking_title">4. Dokumente in Chunks aufteilen</h3>
           <p>Welche Textabschnitte entstehen bei unterschiedlichen Strategien, Größen und Überlappungen?</p>
           <div class="context-demo-actions">
             <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/rag_chunking_explorer/" target="_blank" rel="noopener">Chunking Explorer öffnen ↗</a>
@@ -749,7 +757,7 @@
         </article>
 
         <article class="card" aria-labelledby="context_embeddings_title">
-          <h3 id="context_embeddings_title">4. Vektoren und Ähnlichkeit verstehen</h3>
+          <h3 id="context_embeddings_title">5. Vektoren und Ähnlichkeit verstehen</h3>
           <p>Wie lassen sich Abstände zwischen Beispielvektoren anschaulich vergleichen?</p>
           <div class="context-demo-actions">
             <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/embedding_visual_2d/" target="_blank" rel="noopener">Embedding-Ansicht öffnen ↗</a>
@@ -759,7 +767,7 @@
         </article>
 
         <article class="card" aria-labelledby="context_retrieval_title">
-          <h3 id="context_retrieval_title">5. Treffer auswählen und neu ordnen</h3>
+          <h3 id="context_retrieval_title">6. Treffer auswählen und neu ordnen</h3>
           <p>Wann hilft ein Reranker und wann muss der Agent mehr Kandidaten abrufen?</p>
           <div class="context-demo-actions">
             <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/rag_retrieval_reranking/" target="_blank" rel="noopener">Retrieval &amp; Reranking Explorer öffnen ↗</a>
@@ -769,7 +777,7 @@
         </article>
 
         <article class="card" aria-labelledby="context_history_title">
-          <h3 id="context_history_title">6. Gesprächsverlauf kürzen oder zusammenfassen</h3>
+          <h3 id="context_history_title">7. Gesprächsverlauf kürzen oder zusammenfassen</h3>
           <p>Welche Informationen bleiben bei Trimming und Rolling Summary im Kontext erhalten?</p>
           <div class="context-demo-actions">
             <a class="btn btn-primary btn-sm" href="https://ralf-42.github.io/Agenten/visualisierungen/trimming_summary/" target="_blank" rel="noopener">Trimming &amp; Summary öffnen ↗</a>
@@ -835,7 +843,7 @@
               </tr>
               <tr>
                 <td><a href="#context"><strong>Kontext &amp; Wissen</strong></a><p class="muted-sm"><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/" target="_blank" rel="noopener">Entwicklung → Kontext &amp; Wissen</a></p></td>
-                <td><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/context-engineering.html" target="_blank" rel="noopener">Context Engineering</a><p class="muted-sm">Sechs Demos zeigen, welche Informationen ein Agent erhält und wie er Wissen aus Dokumenten nutzt.</p></td>
+                <td><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/context-engineering.html" target="_blank" rel="noopener">Context Engineering</a><p class="muted-sm">Sieben Demos zeigen, welche Informationen ein Agent erhält und wie er Wissen aus Dokumenten nutzt.</p></td>
                 <td><details><summary>Bei Bedarf: RAG und Wissensstrategien</summary><a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/rag-konzepte.html" target="_blank" rel="noopener">RAG-Konzepte</a> · <a href="https://ralf-42.github.io/Agenten/03-entwicklung/kontext-wissen/long-context-cag.html" target="_blank" rel="noopener">Long Context, RAG &amp; CAG</a></details></td>
               </tr>
               <tr>
@@ -963,7 +971,7 @@
                 <p>Belege für nachvollziehbare Antworten: kuratierter Projektkorpus, Chunking, Embeddings, Suche sowie ausgewählte Informationen für spätere Sitzungen — fachlich getrennt vom kurzlebigen Ausführungszustand eines Laufs.</p>
                 <div class="system-layer-links">
                   <span class="system-layer-label">Im Lab:</span>
-                  <a class="map-chip" href="#context">Kontext &amp; Wissen (6 Demos)</a>
+                  <a class="map-chip" href="#context">Kontext &amp; Wissen (7 Demos)</a>
                   <a class="map-chip" href="#harness">Seiten-Memory &amp; Kontextübergabe</a>
                 </div>
                 <p class="muted-sm system-layer-outside"><strong>Im Kurs:</strong> ChromaDB-Vektorsuche, Retrieval als Werkzeug, erweiterte RAG-Pipelines und sitzungsübergreifendes Gedächtnis.</p>

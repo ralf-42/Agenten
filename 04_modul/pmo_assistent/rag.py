@@ -19,7 +19,7 @@ in JEDEM Notebook Google Drive gemountet sein:
     drive.mount("/content/drive")
 
 Installation (einmalig):
-    !uv pip install --system -q git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
+    !uv pip install --system -q git+https://github.com/ralf-42/Agenten.git@v5.0.1#subdirectory=04_modul
 
 Import im Notebook:
     # Aufbau und Aktualisierung (Notebook RAG Grundlagen)
@@ -60,7 +60,7 @@ from genai_lib.utilities import mprint
 DEFAULT_COLLECTION_NAME = "pmo_korpus"
 DEFAULT_PERSIST_DIRECTORY = "/content/drive/MyDrive/Agenten/02_daten/05_sonstiges/chroma_pmo"
 KORPUS_METADATA_URL = (
-    "https://raw.githubusercontent.com/ralf-42/Agenten/main/"
+    "https://raw.githubusercontent.com/ralf-42/Agenten/v5.0.1/"
     "02_daten/01_text/korpus_pmo_assistent/metadata.json"
 )
 

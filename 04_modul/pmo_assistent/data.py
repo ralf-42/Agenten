@@ -30,7 +30,7 @@ def _github_document_paths() -> tuple[Path, ...]:
     root = Path('korpus_pmo_assistent')
     paths = copy_from_github(
         'ralf-42/Agenten/02_daten/01_text/korpus_pmo_assistent',
-        target=str(root), branch='main', dry_run=True,
+        target=str(root), branch='v5.0.1', dry_run=True,
     )
     if not paths:
         raise ValueError('GitHub hat keine Korpusdateien geliefert.')
@@ -73,7 +73,7 @@ def load_project_documents(directory_path: str | Path | None = None) -> list[dic
 # ============================================================================
 
 PROJECT_FACTS_URL = (
-    "https://raw.githubusercontent.com/ralf-42/Agenten/main/"
+    "https://raw.githubusercontent.com/ralf-42/Agenten/v5.0.1/"
     "02_daten/05_sonstiges/projekt_kompass_steckbrief.md"
 )
 
@@ -171,7 +171,7 @@ def load_project_facts(section=None, as_dict=False, path=None):
 # ============================================================================
 
 EVAL_CASES_URL = (
-    "https://raw.githubusercontent.com/ralf-42/Agenten/main/"
+    "https://raw.githubusercontent.com/ralf-42/Agenten/v5.0.1/"
     "02_daten/05_sonstiges/eval_pmo.json"
 )
 

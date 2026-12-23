@@ -5,7 +5,7 @@ Definiert Modell-IDs als Konstanten. Die Instanziierung erfolgt im Notebook
 mit init_chat_model(), sodass API Keys bereits gesetzt sind.
 
 Installation (einmalig):
-    pip install git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
+    pip install git+https://github.com/ralf-42/Agenten.git@v5.0.1#subdirectory=04_modul
 
 Standard-Import im Notebook (Kernrollen):
     from genai_lib.model_config import (

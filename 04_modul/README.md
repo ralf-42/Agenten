@@ -8,10 +8,10 @@ Die Bibliothek kann direkt aus GitHub installiert werden:
 
 ```bash
 # Jupyter / lokal
-pip install git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
+pip install git+https://github.com/ralf-42/Agenten.git@v5.0.1#subdirectory=04_modul
 
 # Google Colab (mit uv)
-!uv pip install -q git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
+!uv pip install -q git+https://github.com/ralf-42/Agenten.git@v5.0.1#subdirectory=04_modul
 ```
 
 Nach der Installation:

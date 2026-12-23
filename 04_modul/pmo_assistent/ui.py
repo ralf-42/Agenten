@@ -36,6 +36,13 @@ CUSTOM_CSS = '''
 .pmo-callout-info { background: #eff6ff !important; border-color: #bfdbfe !important; }
 .pmo-callout-warn { background: #fffbeb !important; border-color: #fde68a !important; }
 .pmo-callout-danger { background: #fef2f2 !important; border-color: #fecaca !important; }
+.gradio-container details.pmo-details { margin: 10px 0; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; overflow: hidden; }
+.gradio-container details.pmo-details > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; font-size: 13px; color: #334155; list-style: none; }
+.gradio-container details.pmo-details > summary::-webkit-details-marker { display: none; }
+.gradio-container details.pmo-details > summary::before { content: "▸ "; color: #64748b; }
+.gradio-container details.pmo-details[open] > summary::before { content: "▾ "; }
+.gradio-container details.pmo-details[open] > summary { border-bottom: 1px solid #e2e8f0; background: #f1f5f9; }
+.gradio-container details.pmo-details > :not(summary) { padding: 8px 12px; }
 .pmo-approval { padding: 12px 14px; border-radius: 8px; border: 1px solid #fde68a; background: #fffbeb !important; color: #0f172a !important; font-size: 12.5px; margin-top: 8px; }
 .pmo-approval strong, .pmo-approval div { color: #0f172a !important; }
 .pmo-approval-ok { border-color: #bbf7d0 !important; background: #f0fdf4 !important; }
@@ -79,8 +86,7 @@ def render_user_bubble_html(query_text: str) -> str:
 def render_callout_html(sc: dict) -> str:
     '''Erzeugt HTML für die Ansicht „Hinweis“.'''
     return (
-        f"<div class='pmo-card-meta'><strong>{html.escape(sc['card_title'])}</strong>"
-        f"<span class='pmo-badge pmo-badge-{sc['status_level']}'>Sicherheit: {html.escape(sc['confidence'])}</span></div>"
+        f"<div class='pmo-card-meta'><strong>{html.escape(sc['card_title'])}</strong></div>"
         f"<div class='pmo-callout pmo-callout-{sc['callout_type']}'>{html.escape(sc['callout'])}</div>"
     )
 
@@ -128,6 +134,8 @@ def render_checks_html(sc: dict) -> str:
 
 def render_approval_html(sc: dict, decision: str) -> str:
     '''Erzeugt HTML für die Ansicht „Freigabeanzeige“.'''
+    if not sc.get('requires_approval', True):
+        return ''
     if sc['mode'] == 'prototype':
         return f"<div class='pmo-approval'>{html.escape(sc['approval_desc'])}</div>"
     if decision == 'approved':
@@ -163,6 +171,7 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
         result = backend(user_query, request_type_hint, thread_id)
         req_type = result['request_type']
         decision = decisions.get(req_type, 'pending')
+        needs_approval = result.get('requires_approval', True)
         return (
             result,
             render_header_html(result, project_info),
@@ -171,6 +180,7 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
             render_callout_html(result),
             result['answer_md'],
             render_approval_html(result, decision),
+            gr.update(visible=needs_approval),
             gr.update(value=result['approve_label'], interactive=result['mode'] == 'demo'),
             gr.update(value=result['reject_label'], interactive=result['mode'] == 'demo'),
             render_sources_html(result),
@@ -237,7 +247,9 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
 
             with gr.Column(scale=5, min_width=460):
                 header_html = gr.HTML()
-                tech_toggle = gr.Checkbox(label='Technik-Ansicht (Planen – Handeln – Prüfen & JSON-Schema)', value=False)
+                with gr.Row():
+                    sources_toggle = gr.Checkbox(label='Quellen & Prüfung einblenden', value=False)
+                    tech_toggle = gr.Checkbox(label='Technik-Ansicht (Ablauf & Schema)', value=False)
 
                 with gr.Column(visible=True) as assistant_group:
                     user_bubble = gr.HTML()
@@ -245,7 +257,7 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
                     callout_html = gr.HTML()
                     answer_md = gr.Markdown()
                     approval_html = gr.HTML()
-                    with gr.Row():
+                    with gr.Row(visible=True) as approval_row:
                         btn_approve = gr.Button('Briefing freigeben', variant='primary')
                         btn_reject = gr.Button('Überarbeiten', variant='stop')
                         btn_reset = gr.Button('Zurücksetzen', variant='secondary')
@@ -261,7 +273,7 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
                 with gr.Column(visible=False) as docs_group:
                     document_table = gr.Dataframe(value=[], headers=document_headers, interactive=False, wrap=True)
 
-            with gr.Column(scale=3, min_width=300):
+            with gr.Column(scale=3, min_width=300, visible=False) as inspector_col:
                 with gr.Tabs():
                     with gr.Tab('Quellen'):
                         sources_html = gr.HTML()
@@ -270,7 +282,7 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
 
         view_outputs = [
             last_result_state, header_html, user_bubble, tech_box, callout_html,
-            answer_md, approval_html, btn_approve, btn_reject,
+            answer_md, approval_html, approval_row, btn_approve, btn_reject,
             sources_html, checks_html, assistant_group, docs_group,
         ]
         nav_inputs = [tech_toggle, decisions_state, thread_id_state]
@@ -292,6 +304,7 @@ def build_pmo_mockup(*, project_info, backend, approval_handler, documents_view,
 
         btn_send.click(on_submit, [query_input, last_result_state, tech_toggle, decisions_state, thread_id_state], [*view_outputs, query_input])
         query_input.submit(on_submit, [query_input, last_result_state, tech_toggle, decisions_state, thread_id_state], [*view_outputs, query_input])
+        sources_toggle.change(lambda visible: gr.update(visible=visible), [sources_toggle], inspector_col)
         tech_toggle.change(lambda res, t: render_tech_html(res, t) if res else '', [last_result_state, tech_toggle], tech_box)
         # Für die Fortsetzung des Agenten die Ereignisbindungen für Freigabe und Ablehnung ersetzen.
         # Den neuen Laufzustand an last_result_state übergeben und Antwort, Belege und Freigabeanzeige aktualisieren.

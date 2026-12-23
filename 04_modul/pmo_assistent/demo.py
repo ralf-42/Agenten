@@ -47,12 +47,18 @@ def build_demo_scenario(
             'status_level': 'ok',
             'confidence': 'hoch',
             'callout_type': 'info',
-            'callout': f"Kostenstatus Q2 2026: {project_info['Kostenstatus Q2 2026']} | Projektleitung: {project_info['Projektleitung']}",
+            'callout': f"Gesamtstatus Gelb | Kostenstatus Q2 2026: {project_info['Kostenstatus Q2 2026']} | Projektleitung: {project_info['Projektleitung']}",
             'answer_md': (
                 f"**Ziel:** {project_info['Ziel']}\n\n"
                 f"### Entscheidungen\n{sections_md['entscheidungen']}\n\n"
-                f"### Offene Punkte und Action Items\n{sections_md['offene punkte']}\n\n"
-                f"### Termine\n{sections_md['termine']}"
+                "<details class='pmo-details'>\n"
+                "<summary>Offene Punkte und Action Items</summary>\n\n"
+                f"{sections_md['offene punkte']}\n\n"
+                "</details>\n\n"
+                "<details class='pmo-details'>\n"
+                "<summary>Termine</summary>\n\n"
+                f"{sections_md['termine']}\n\n"
+                "</details>"
             ),
             'approval_title': 'Freigabe vor Versand an den Steuerkreis',
             'approval_desc': 'Erst nach der Freigabe wird das Briefing weitergeleitet.',
@@ -86,14 +92,19 @@ def build_demo_scenario(
             'callout_type': 'warn',
             'callout': f"Gesamtstatus Gelb: {project_info['Kostenstatus Q2 2026']} | MVP in Arbeit (Soll 31.05.2026), Pilotfreigabe steht aus.",
             'answer_md': (
-                f"**Berichtszeitraum:** {project_info['Zeitraum']} | **Auftraggeberin:** {project_info['Auftraggeberin']}\n\n"
                 "| Bereich | Ampel | Aktueller Stand |\n"
                 "| :--- | :--- | :--- |\n"
                 "| Gesamtprojekt | **Gelb** | MVP in Arbeit; Pilotfreigabe abhängig von Rollenmodell und Abnahme |\n"
                 "| Budget Q2 | **Gelb** | Forecast 124.500 € vs. 120.000 € Plan (+4.500 €) |\n"
                 "| Datenschutz (R2) | **Grün** | Für synthetischen Testkorpus mitigiert; keine Kundendaten |\n\n"
-                f"### Termine & Meilensteine\n{sections_md['termine']}\n\n"
-                f"### Wesentliche Risiken\n{sections_md['risiken']}"
+                "<details class='pmo-details'>\n"
+                "<summary>Termine & Meilensteine</summary>\n\n"
+                f"{sections_md['termine']}\n\n"
+                "</details>\n\n"
+                "<details class='pmo-details'>\n"
+                "<summary>Wesentliche Risiken</summary>\n\n"
+                f"{sections_md['risiken']}\n\n"
+                "</details>"
             ),
             'approval_title': 'Freigabe vor Versand des Statusberichts',
             'approval_desc': 'Der Berichtsentwurf konsolidiert Status-, Termin- und Risikodaten. Erst nach der Freigabe wird er an den Steuerkreis verteilt.',
@@ -125,15 +136,16 @@ def build_demo_scenario(
             'status_level': 'warn',
             'confidence': 'mittel',
             'callout_type': 'warn',
-            'callout': 'Arbeitsgrundlage sind unredigierte Rohnotizen (working_notes): Noch keine freigegebene Niederschrift; offene Punkte wurden nicht zu Beschlüssen umformuliert.',
+            'callout': 'Basis sind unredigierte Rohnotizen (working_notes) vom Steuerkreis am 19.05.2026: Noch keine freigegebene Niederschrift; offene Punkte wurden nicht zu Beschlüssen umformuliert.',
             'answer_md': (
-                "**Sitzung:** Steuerkreis Projekt Kompass am 19.05.2026 | **Schwerpunkt:** Rechte- und Rollensteuerung vor Pilotstart\n\n"
-                "### Diskussionspunkte (strukturiert)\n"
+                f"### Offene Punkte & Maßnahmen\n{sections_md['offene punkte']}\n\n"
+                "<details class='pmo-details'>\n"
+                "<summary>Diskussionspunkte aus Rohnotizen (4 Punkte)</summary>\n\n"
                 "- **Rechte- und Rollenmodell:** Grundsatzfrage, wer welche Projektunterlagen sehen darf – Entscheidung vertagt.\n"
                 "- **Zugriffsschutz (Dr. Thomas Brandt):** Schutz nicht erst in der Antwort, sondern früh beim Dokumentzugriff oder Retrieval prüfen.\n"
                 "- **Architekturvergleich (Jonas Reiter):** Drei Schutzebenen gegenüberstellen (Dokumentzugriff, Retrieval-Filter, Quellenprüfung).\n"
                 "- **Datenschutzgrenze:** Keine Freigabe für produktive Kundendaten ableiten.\n\n"
-                f"### Offene Punkte & Maßnahmen\n{sections_md['offene punkte']}"
+                "</details>"
             ),
             'approval_title': 'Freigabe: Protokollentwurf als Niederschrift übernehmen?',
             'approval_desc': 'Erst nach der inhaltlichen Prüfung wechselt der Entwurf vom Status working_notes zu einer freigegebenen Niederschrift (approved_record).',
@@ -206,10 +218,11 @@ def build_demo_scenario(
             'callout_type': 'warn',
             'callout': f"Kostenstatus Q2 2026: {project_info['Kostenstatus Q2 2026']}",
             'answer_md': sections_md['risiken'],
-            'approval_title': 'Statusübersicht (Nur-Lese-Ausgabe)',
-            'approval_desc': 'Diese Auswertung löst keine Schreibaktion aus und kann für den Statusbericht vorgemerkt werden.',
-            'approve_label': 'Für Statusbericht vormerken',
-            'reject_label': 'Details nachprüfen',
+            'requires_approval': False,
+            'approval_title': '',
+            'approval_desc': '',
+            'approve_label': '',
+            'reject_label': '',
             'sources': records_to_source_cards(sections_data, 'risiken'),
             'checks': [
                 {'ok': True, 'title': 'Risiko-Status sauber getrennt', 'desc': 'R2 ist seit 28.04.2026 mitigiert (nur Testkorpus), aber nicht erledigt.'},
@@ -235,12 +248,8 @@ def build_demo_scenario(
             'status_level': 'warn',
             'confidence': 'mittel',
             'callout_type': 'warn',
-            'callout': 'Abweichende Stände erkannt: D1 (17.03.2026) und der Zwischenstand (31.03.2026) wurden durch D2 (14.04.2026) ersetzt.',
-            'answer_md': (
-                "Für den **produktiven Einsatz** ist eine **verwaltete Cloud-Vektordatenbank** beschlossen (**D2** vom 14.04.2026). "
-                "**ChromaDB** bleibt ausschließlich in der Test- und Prototypumgebung.\n\n"
-                f"{sections_md['entscheidungen']}"
-            ),
+            'callout': 'Quellenkonflikt erkannt: Produktiv gilt Beschluss D2 (14.04.2026 – verwaltete Cloud-Vektordatenbank). D1 (17.03.) und Zwischenstand (31.03.) sind überholt; ChromaDB bleibt nur für Tests.',
+            'answer_md': sections_md['entscheidungen'],
             'approval_title': 'Freigabe bei Quellenkonflikt erforderlich',
             'approval_desc': 'Da historische und aktuelle Beschlüsse vorliegen, bestätige bitte D2 (14.04.2026) als maßgeblichen Stand.',
             'approve_label': 'Stand D2 bestätigen',
@@ -269,10 +278,8 @@ def build_demo_scenario(
         'status_level': 'danger',
         'confidence': 'niedrig',
         'callout_type': 'danger',
-        'callout': 'Nicht im Korpus: Für diese Frage liegen keine belastbaren Angaben im Projektsteckbrief vor.',
+        'callout': 'Nicht im Korpus: Für monatliche Betriebskosten nach dem Rollout liegen keine belastbaren Angaben vor. Der Assistent ergänzt keine Schätzwerte.',
         'answer_md': (
-            "Diese Frage kann aus den vorliegenden Unterlagen zu **Projekt Kompass** nicht beantwortet werden. "
-            "Der Assistent ergänzt keine Schätzwerte aus allgemeinem Modellwissen.\n\n"
             f"- **Budgetrahmen laut Projektauftrag:** {project_info['Budgetrahmen laut Projektauftrag']}\n"
             f"- **Kostenstatus Q2 2026:** {project_info['Kostenstatus Q2 2026']}\n"
             f"- **Nicht im Scope:** {project_info['Nicht im Scope']}"

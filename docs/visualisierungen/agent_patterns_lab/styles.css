@@ -1647,6 +1647,129 @@ code {
 .state-advanced textarea { width: 100%; }
 .state-advanced pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #stateStartTitle + p + label + input { width: 100%; max-width: 420px; margin: 8px 0; }
+
+/* Progressive Disclosure & kompakte Infos */
+.intro-details {
+  margin-top: 8px;
+  font-size: 0.86rem;
+}
+
+.intro-details > summary {
+  cursor: pointer;
+  color: var(--sky);
+  font-weight: 600;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.intro-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.intro-details > summary::before {
+  content: "▸";
+  font-size: 0.8rem;
+  transition: transform 0.15s ease;
+}
+
+.intro-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.intro-details-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--border-strong);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-collapsible {
+  padding: 0;
+}
+
+.card-collapsible > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--text);
+  user-select: none;
+}
+
+.card-collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.card-collapsible > summary::after {
+  content: "▸";
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.card-collapsible[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.card-collapsible[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.card-collapsible-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-collapsible-title h3,
+.card-collapsible-title h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card-collapsible-body {
+  padding: 16px;
+}
+
+.card-details {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.card-details > summary {
+  cursor: pointer;
+  color: var(--sky);
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.card-details[open] > summary {
+  margin-bottom: 6px;
+}
+
+.pattern-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.pattern-filter .intro-details {
+  margin-top: 0;
+  flex-basis: 100%;
+}
 @media (max-width: 700px) { .state-overview { grid-template-columns: minmax(0, 1fr); } }
 
 /* Navigation, kontextbezogene Modellbedienung und fokussierte Auswahl. */

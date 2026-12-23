@@ -70,12 +70,12 @@ flowchart TB
     %% Ausnahme vom Mermaid-Master: Kennfarben je Verantwortung und Querschnitt,
     %% damit Systemarchitektur und Notebook-Badges dieselbe Farbe tragen.
     classDef default fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#1e293b;
-    classDef zugang fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
-    classDef steuerung fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px,color:#1e1b4b;
-    classDef faehigkeiten fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12;
-    classDef kontext fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#064e3b;
-    classDef kontrollkette fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12;
-    classDef betrieb fill:#fae8ff,stroke:#c026d3,stroke-width:2px,color:#701a75;
+    classDef zugang fill:#e0f2fe,stroke:#7b2230,stroke-width:2px,color:#0c4a6e;
+    classDef steuerung fill:#e0e7ff,stroke:#973312,stroke-width:2px,color:#1e1b4b;
+    classDef faehigkeiten fill:#ffedd5,stroke:#b34514,stroke-width:2px,color:#7c2d12;
+    classDef kontext fill:#d1fae5,stroke:#754350,stroke-width:2px,color:#064e3b;
+    classDef kontrollkette fill:#fef9c3,stroke:#896000,stroke-width:2px,color:#713f12;
+    classDef betrieb fill:#fae8ff,stroke:#a31d42,stroke-width:2px,color:#701a75;
 
     class Z zugang;
     class S steuerung;

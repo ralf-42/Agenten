@@ -62,11 +62,14 @@
       <div class="view-intro">
         <div>
           <h2>Agenten-Architekturen im direkten Vergleich</h2>
-          <p class="view-learning-goal"><strong>Lernziel:</strong> Agenten-Architekturen anhand ihres Ablaufs vergleichen. Ablaufdiagramm, Ausführungsprotokoll und Prüfpunkte machen die Unterschiede sichtbar.</p>
-        <p class="view-learning-path"><strong>Ablauf:</strong> Muster auswählen → Lauf starten → Ergebnis und Prüfpunkte vergleichen. Freigaben und feste Regeln ergänzen die Demos unter <a href="#harness">Agent Harness</a>.</p>
-          <p>
-            Der <strong>PMO-Assistent</strong> ist das Kursbeispiel. Versicherung, Klinik, Karriereberatung und Pharma-Forschung zeigen die Übertragbarkeit der Muster auf weitere Domänen.
-          </p>
+          <p class="view-learning-goal"><strong>Lernziel:</strong> Agenten-Architekturen anhand von Ablaufdiagramm, Protokoll und Prüfpunkten vergleichen.</p>
+          <details class="intro-details">
+            <summary>Ablauf &amp; Hinweise</summary>
+            <div class="intro-details-body">
+              <p class="view-learning-path"><strong>Ablauf:</strong> Muster auswählen → Lauf starten → Ergebnis und Prüfpunkte vergleichen. Freigaben und feste Regeln ergänzen die Demos unter <a href="#harness">Agent Harness</a>.</p>
+              <p>Der <strong>PMO-Assistent</strong> ist das Kursbeispiel. Versicherung, Klinik, Karriereberatung und Pharma-Forschung zeigen die Übertragbarkeit der Muster auf weitere Domänen.</p>
+            </div>
+          </details>
         </div>
         <div class="intro-actions">
           <button id="runAllBtn" class="btn btn-secondary">Auswahl simulieren</button>
@@ -78,7 +81,12 @@
         <label for="patternFilter">Muster-Auswahl</label>
         <select id="patternFilter" class="mode-select"><option value="core">Kernmuster</option><option value="all">Alle Muster</option></select>
         <span id="patternFilterCount" class="muted-sm"></span>
-        <p class="muted-sm">Die Kernmuster sind Augmented LLM, Verkettung, Routing, ReAct, sequenzielle Pipeline und Supervisor. „Alle Muster“ öffnet die Vertiefungen. Ein Direktlink auf ein anderes Muster erweitert die Auswahl automatisch.</p>
+        <details class="intro-details">
+          <summary>Welche Muster gehören dazu?</summary>
+          <div class="intro-details-body">
+            <p class="muted-sm">Die Kernmuster sind Augmented LLM, Verkettung, Routing, ReAct, sequenzielle Pipeline und Supervisor. „Alle Muster“ öffnet die Vertiefungen. Ein Direktlink auf ein anderes Muster erweitert die Auswahl automatisch.</p>
+          </div>
+        </details>
       </div>
       <div class="patterns-layout" id="architectureLayout">
         <!-- Sidebar: 4 thematische Gruppen, keine Entwicklungsstufen -->
@@ -204,46 +212,48 @@
           </div>
 
           <!-- Live Trace -->
-          <div class="card trace-card">
-            <div class="card-header">
-              <h4>Live-Trace (Prompts, Tool-Aufrufe, Gates &amp; Zeitstempel)</h4>
+          <details class="card trace-card card-collapsible">
+            <summary>
+              <span class="card-collapsible-title"><h4>Live-Trace (Prompts, Tool-Aufrufe, Gates &amp; Zeitstempel)</h4></span>
               <span id="traceCount" class="muted-sm">0 Einträge</span>
+            </summary>
+            <div class="card-collapsible-body">
+              <div id="traceList" class="trace-list">
+                <div class="trace-empty">Noch keine Trace-Einträge.</div>
+              </div>
             </div>
-            <div id="traceList" class="trace-list">
-              <div class="trace-empty">Noch keine Trace-Einträge.</div>
-            </div>
-          </div>
+          </details>
         </div>
       </div>
 
       <!-- Selection Matrix -->
-      <section class="card matrix-card">
-        <div class="card-header">
-          <div>
-            <h4>Auswahlmatrix — Simulation und Live-Läufe</h4>
-            <p class="muted-sm">Die Matrix zeigt jeweils den gewählten Modus. Mock-Tokenzahlen sind vorgegeben; WebGPU-Tokenzahlen werden als gemessen oder geschätzt gekennzeichnet. Die Demo-Zeit enthält Animationen und menschliche Pausen. Verschiedene Aufgaben sind kein kontrollierter Architektur-Benchmark.</p>
+      <details class="card matrix-card card-collapsible">
+        <summary>
+          <span class="card-collapsible-title"><h4>Auswahlmatrix — Simulation und Live-Läufe</h4></span>
+        </summary>
+        <div class="card-collapsible-body">
+          <p class="muted-sm" style="margin-bottom: 12px;">Die Matrix zeigt jeweils den gewählten Modus. Mock-Tokenzahlen sind vorgegeben; WebGPU-Tokenzahlen werden als gemessen oder geschätzt gekennzeichnet. Die Demo-Zeit enthält Animationen und menschliche Pausen. Verschiedene Aufgaben sind kein kontrollierter Architektur-Benchmark.</p>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Muster</th>
+                  <th>Gruppe</th>
+                  <th>Wer steuert?</th>
+                  <th>Geeignet für</th>
+                  <th>Typische Grenze</th>
+                  <th>Modus / Modell</th>
+                  <th>Calls</th>
+                  <th>Tokens</th>
+                  <th>Demo-Zeit</th>
+                  <th>Ergebnis</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
           </div>
         </div>
-        <div class="table-wrap">
-          <table class="matrix-table">
-            <thead>
-              <tr>
-                <th>Muster</th>
-                <th>Gruppe</th>
-                <th>Wer steuert?</th>
-                <th>Geeignet für</th>
-                <th>Typische Grenze</th>
-                <th>Modus / Modell</th>
-                <th>Calls</th>
-                <th>Tokens</th>
-                <th>Demo-Zeit</th>
-                <th>Ergebnis</th>
-              </tr>
-            </thead>
-            <tbody id="matrixBody"></tbody>
-          </table>
-        </div>
-      </section>
+      </details>
     </section>
 
     <!-- ==================== VIEW 2: AGENT HARNESS ==================== -->
@@ -251,9 +261,14 @@
       <div class="view-intro"><div>
         <h2>Agent Harness: Bausteine und Kontrollen</h2>
         <p class="view-learning-goal"><strong>Lernziel:</strong> Die Steuerung eines Agenten durch Werkzeuge, Arbeitsdaten und Schutzregeln nachvollziehen.</p>
-        <p class="view-learning-path"><strong>Ablauf:</strong> Bereich auswählen → Baustein oder Kontrolle testen → Entscheidung und Protokoll prüfen.</p>
-        <p class="muted-sm">Die Bausteine orientieren sich an <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness" target="_blank" rel="noopener">The Anatomy of an Agent Harness</a>. Die Bausteine wirken zusammen und sind keine aufeinanderfolgenden Schichten. HITL bezeichnet menschliche Freigaben; deterministische Kontrollen prüfen feste Regeln.</p>
-        <p>Drei Bereiche zeigen Bausteine, Freigaben und Sicherheitsregeln. Die Baustein- und Kontrollmuster-Demos verwenden den gewählten Modellmodus. Die Sicherheitsdemo ist eine deterministische Simulation ohne Modellaufrufe.</p>
+        <details class="intro-details">
+          <summary>Ablauf &amp; Hinweise</summary>
+          <div class="intro-details-body">
+            <p class="view-learning-path"><strong>Ablauf:</strong> Bereich auswählen → Baustein oder Kontrolle testen → Entscheidung und Protokoll prüfen.</p>
+            <p class="muted-sm">Die Bausteine orientieren sich an <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness" target="_blank" rel="noopener">The Anatomy of an Agent Harness</a>. Die Bausteine wirken zusammen und sind keine aufeinanderfolgenden Schichten. HITL bezeichnet menschliche Freigaben; deterministische Kontrollen prüfen feste Regeln.</p>
+            <p>Drei Bereiche zeigen Bausteine, Freigaben und Sicherheitsregeln. Die Baustein- und Kontrollmuster-Demos verwenden den gewählten Modellmodus. Die Sicherheitsdemo ist eine deterministische Simulation ohne Modellaufrufe.</p>
+          </div>
+        </details>
       </div></div>
       <div class="harness-subnav" role="group" aria-label="Bereiche im Agent Harness">
         <button class="btn btn-secondary" data-harness-panel="components" aria-pressed="true">Harness-Bausteine</button>
@@ -297,45 +312,39 @@
       <div class="harness-components">
         <section class="card layer-card" aria-labelledby="harness_title_workspace">
           <span class="layer-num">Baustein 1</span>
-          <h3 id="harness_title_workspace">Arbeitsbereich & Zustand</h3>
-          <p class="muted-sm">Filesystems for durable storage</p>
-          <p>Der Run hält Auftrag, Fortschritt und Ergebnis im Speicher der Seite. Dauerhafte Ablage und Wiederaufnahme vertieft <a href="#checkpoints">State &amp; Checkpoints</a>.</p>
+          <h3 id="harness_title_workspace">Arbeitsbereich &amp; Zustand</h3>
           <div class="layer-body" id="harness_workspace"></div>
+          <details class="card-details"><summary>Erläuterung</summary><p class="muted-sm">Filesystems for durable storage</p><p>Der Run hält Auftrag, Fortschritt und Ergebnis im Speicher der Seite. Dauerhafte Ablage und Wiederaufnahme vertieft <a href="#checkpoints">State &amp; Checkpoints</a>.</p></details>
         </section>
         <section class="card layer-card" aria-labelledby="harness_title_tools">
           <span class="layer-num">Baustein 2</span>
-          <h3 id="harness_title_tools">Tools & Ausführung</h3>
-          <p class="muted-sm">Tools and code execution</p>
-          <p>Ein Modell schlägt einen Aufruf vor. Das Harness prüft das Schema und führt nur die fest implementierte Lesefunktion aus. Shell und generierte Programme werden hier nicht ausgeführt.</p>
+          <h3 id="harness_title_tools">Tools &amp; Ausführung</h3>
           <div class="layer-body" id="harness_tools"></div>
+          <details class="card-details"><summary>Erläuterung</summary><p class="muted-sm">Tools and code execution</p><p>Ein Modell schlägt einen Aufruf vor. Das Harness prüft das Schema und führt nur die fest implementierte Lesefunktion aus. Shell und generierte Programme werden hier nicht ausgeführt.</p></details>
         </section>
         <section class="card layer-card" aria-labelledby="harness_title_environment">
           <span class="layer-num">Baustein 3</span>
-          <h3 id="harness_title_environment">Ausführungsumgebung & Rechte</h3>
-          <p class="muted-sm">Sandboxes and tools</p>
-          <p>Leserechte und erlaubte Quellen sind im Code begrenzt. Schreibaktionen, externe Kommunikation und vertrauliche Quellen werden vor dem Zugriff blockiert. Das Lab implementiert keinen Sandbox-Dienst.</p>
+          <h3 id="harness_title_environment">Ausführungsumgebung &amp; Rechte</h3>
           <div class="layer-body" id="harness_environment"></div>
+          <details class="card-details"><summary>Erläuterung</summary><p class="muted-sm">Sandboxes and tools</p><p>Leserechte und erlaubte Quellen sind im Code begrenzt. Schreibaktionen, externe Kommunikation und vertrauliche Quellen werden vor dem Zugriff blockiert. Das Lab implementiert keinen Sandbox-Dienst.</p></details>
         </section>
         <section class="card layer-card" aria-labelledby="harness_title_memory">
           <span class="layer-num">Baustein 4</span>
-          <h3 id="harness_title_memory">Memory & Suche</h3>
-          <p class="muted-sm">Memory and search</p>
-          <p>Optionale Hinweise können übernommen werden. Diese Hinweise ändern keine Berechtigungen. Memory gilt nur für die geöffnete Seite; Websuche und Langzeitablage werden hier nicht implementiert.</p>
+          <h3 id="harness_title_memory">Memory &amp; Suche</h3>
           <div class="layer-body" id="harness_memory"></div>
+          <details class="card-details"><summary>Erläuterung</summary><p class="muted-sm">Memory and search</p><p>Optionale Hinweise können übernommen werden. Diese Hinweise ändern keine Berechtigungen. Memory gilt nur für die geöffnete Seite; Websuche und Langzeitablage werden hier nicht implementiert.</p></details>
         </section>
         <section class="card layer-card" aria-labelledby="harness_title_context">
           <span class="layer-num">Baustein 5</span>
           <h3 id="harness_title_context">Kontextmanagement</h3>
-          <p class="muted-sm">Context management</p>
-          <p>Freigegebene Quelldaten und höchstens fünf kurze Hinweise werden gezielt an das Modell übergeben. Eine vollständige Kompression langer Verläufe ist nicht Teil dieser Demo.</p>
           <div class="layer-body" id="harness_context"></div>
+          <details class="card-details"><summary>Erläuterung</summary><p class="muted-sm">Context management</p><p>Freigegebene Quelldaten und höchstens fünf kurze Hinweise werden gezielt an das Modell übergeben. Eine vollständige Kompression langer Verläufe ist nicht Teil dieser Demo.</p></details>
         </section>
         <section class="card layer-card" aria-labelledby="harness_title_planning">
           <span class="layer-num">Baustein 6</span>
-          <h3 id="harness_title_planning">Planung & Verifikation</h3>
-          <p class="muted-sm">Long-horizon execution and verification</p>
-          <p>Ein kurzer Ablauf mit zwei Modellaufrufen: Leseauftrag vorschlagen → Gate → Tool ausführen → Ergebnis erstellen → prüfen. Fehler und Limits beenden den Lauf nachvollziehbar.</p>
+          <h3 id="harness_title_planning">Planung &amp; Verifikation</h3>
           <div class="layer-body" id="harness_planning"></div>
+          <details class="card-details"><summary>Erläuterung</summary><p class="muted-sm">Long-horizon execution and verification</p><p>Ein kurzer Ablauf mit zwei Modellaufrufen: Leseauftrag vorschlagen → Gate → Tool ausführen → Ergebnis erstellen → prüfen. Fehler und Limits beenden den Lauf nachvollziehbar.</p></details>
         </section>
       </div>
       <section class="card harness-run-card" aria-labelledby="harnessRunTitle">
@@ -346,18 +355,23 @@
         <details><summary>Trace: Kontext, Aufrufe und Gate-Entscheidungen</summary><pre id="harnessTrace" class="harness-output"></pre></details>
         <p class="muted-sm">Ergebnisvergleiche vertieft der Reiter <a href="#evaluation">Evaluation</a>.</p>
       </section>
-      <section class="card memory-card" aria-labelledby="harnessMemoryTitle">
-        <div class="card-header"><h3 id="harnessMemoryTitle">Optionale Hinweise für den nächsten Lauf</h3><span id="memoryCount" class="muted-sm"></span></div>
-        <p class="muted-sm">Nur im Speicher dieser Seite. Ein Neuladen setzt die Hinweise zurück. Verbindliche Tool- und Datenrechte sind davon unabhängig; höchstens die letzten fünf Hinweise mit je 240 Zeichen werden übernommen.</p>
-        <div id="harnessMemoryList" class="memory-list"></div>
-        <p id="harnessFeedbackSuggestion" class="muted-sm"></p>
-        <div class="memory-add-row">
-          <input id="customMemoryInput" type="text" maxlength="240" aria-label="Optionaler Hinweis" placeholder="Hinweis für künftige Entwürfe…" />
-          <button id="addMemoryBtn" class="btn btn-secondary btn-sm">Hinweis hinzufügen</button>
-          <button id="clearMemoryBtn" class="btn btn-ghost btn-sm">Hinweise zurücksetzen</button>
-          <button id="saveHarnessFeedbackBtn" class="btn btn-secondary btn-sm" disabled>Lernhinweis übernehmen</button>
+      <details class="card memory-card card-collapsible">
+        <summary>
+          <span class="card-collapsible-title"><h3 id="harnessMemoryTitle">Optionale Hinweise für den nächsten Lauf</h3></span>
+          <span id="memoryCount" class="muted-sm"></span>
+        </summary>
+        <div class="card-collapsible-body">
+          <p class="muted-sm">Nur im Speicher dieser Seite. Ein Neuladen setzt die Hinweise zurück. Verbindliche Tool- und Datenrechte sind davon unabhängig; höchstens die letzten fünf Hinweise mit je 240 Zeichen werden übernommen.</p>
+          <div id="harnessMemoryList" class="memory-list"></div>
+          <p id="harnessFeedbackSuggestion" class="muted-sm"></p>
+          <div class="memory-add-row">
+            <input id="customMemoryInput" type="text" maxlength="240" aria-label="Optionaler Hinweis" placeholder="Hinweis für künftige Entwürfe…" />
+            <button id="addMemoryBtn" class="btn btn-secondary btn-sm">Hinweis hinzufügen</button>
+            <button id="clearMemoryBtn" class="btn btn-ghost btn-sm">Hinweise zurücksetzen</button>
+            <button id="saveHarnessFeedbackBtn" class="btn btn-secondary btn-sm" disabled>Lernhinweis übernehmen</button>
+          </div>
         </div>
-      </section>
+      </details>
       </div>
       <div id="harnessControlsPanel" class="harness-panel hidden">
       <section aria-labelledby="harnessControlsTitle" style="margin-top: 24px;">

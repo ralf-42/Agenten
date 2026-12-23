@@ -94,27 +94,41 @@ Der gemeinsame Grundlagenpfad führt von M01 bis M17. M20–M33 bieten Aufbauauf
 | Donnerstag | Recherche, Evaluation und Supervisor | M13–M16 | M24–M29 |
 | Freitag | Skill ändern, Belege prüfen, Export ablehnen oder freigeben | M17 | Eigener Skill, M44 oder M30. M33 im Selbststudium |
 
+Am Donnerstag spielen die Teilnehmenden im Supervisor-Block eine KI-Delegation-Poker-Runde. Am Anwendungsfall **PMO-Assistenten** entscheiden sie, welche Schritte autonom laufen dürfen und wo eine menschliche Freigabe nötig ist.
+
 ### DeepAgents-Lernpfad
 
 Am Mittwoch delegierst du in M12 die Recherche an einen Subagenten. Am Donnerstag bindest du in M14 die Suche als Werkzeug ein und vergleichst in M15 Antworten mit denselben Treffern. Am Freitag veränderst du in M17 einen Skill und prüfst das Briefing vor dem Export. M44 und M45 vertiefen die Arbeit mit mehreren Skills und die Laufzeitsteuerung.
 
 ### Kursprogression auf einen Blick
 
+Der Zeitstrahl zeigt zuerst den Grundlagenpfad nach dem Entwicklungsstand des Agenten, vom ersten Werkzeugaufruf bis zum belegten, freigegebenen Briefing. Anschließend folgen getrennt davon die optionalen Module für Aufbau und Vertiefung.
+
 ```mermaid
 timeline
-    Montag : M01–M02
-           : Werkzeug und erster Agent
-    Dienstag : M03–M07
-             : Vom Prompt zum Graphen
-    Mittwoch : M08–M12
-             : Routing, Freigabe und Deep Agent
-    Donnerstag : M13–M16
-               : Recherche, Evaluation und Supervisor
-    Freitag : M17
-            : Belegtes Briefing mit Freigabe
+    title Agenten-Progression im Kursverlauf
+    section Agenten-<br>Grundlagen
+        Erste handlungsfähige Agenten             : Agentenbegriff, Tools, erster LangChain-Agent
+                                                  : M01–M02
+    section Strukturierte Agenten
+        Steuerbare Einzelschritte                 : Prompts, strukturierte Ausgaben, mehrere Tools, LCEL
+                                                  : M03–M06
+    section Kontrollierte Workflows
+        Agenten mit Zustand und Freigabe          : LangGraph, Routing, Tool-Schleife, Checkpointing, Human-in-the-Loop, erster Deep Agent
+                                                  : M07–M12
+    section Wissensbasierte Agenten
+        RAG als Evidence Tool                     : ChromaDB, Retrieval, RAG-Toolwahl, erste Evaluation
+                                                  : M13–M15
+    section Kontrollierte Zusammenarbeit
+        Vom Supervisor zum freigegebenen Briefing : Supervisor, Skill, Belegprüfung, Export nach Freigabe
+                                                  : M16–M17
+    section Aufbau
+        Agentensysteme erweitern                  : Memory, Advanced RAG, Evaluation, Multi-Agent-Patterns, Security, Kosten, MCP-Werkzeuge
+                                                  : M20–M33
+    section Vertiefung
+        Vom Agenten zum produktiven System        : LCEL, UI, MCP-Server, Skills, Backends und Sandbox
+                                                  : M40–M45
 ```
-
-Am Donnerstag spielen die Teilnehmenden im Supervisor-Block eine KI-Delegation-Poker-Runde. Am Anwendungsfall **PMO-Assistenten** entscheiden sie, welche Schritte autonom laufen dürfen und wo eine menschliche Freigabe nötig ist.
 
 ## Kursblöcke am PMO-Assistenten
 

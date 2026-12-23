@@ -71,7 +71,7 @@
 
     svg { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
 
-    .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .kpi { position: relative; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 11px; cursor: help; }
     .kpi:hover, .kpi:focus-within { border-color: var(--indigo); }
     .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
@@ -87,12 +87,19 @@
     .kpi:hover .kpi-tooltip, .kpi:focus-within .kpi-tooltip { opacity: 1; visibility: visible; }
 
     .nn-list { display: flex; flex-direction: column; gap: 7px; }
+    .nn-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 0 10px 4px; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700;
+    }
     .nn-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.8rem;
     }
     .nn-row.highlight { border-color: var(--emerald); background: var(--emerald-soft); }
-    .bar-mini { position: relative; width: 96px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .nn-metrics { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nn-cos { font-family: var(--font-mono); width: 48px; text-align: right; font-weight: 700; }
+    .nn-l2 { font-family: var(--font-mono); width: 44px; text-align: right; color: var(--text-muted); font-size: 0.76rem; }
+    .bar-mini { position: relative; width: 72px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .bar-mini-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
     .bar-mini-fill { position: absolute; top: 0; bottom: 0; background: var(--emerald); }
     .bar-mini-fill.neg { background: #f43f5e; }
@@ -131,12 +138,28 @@
             Misst nur die Richtung der Vektoren vom Ursprung (nicht ihre Länge): <strong>+1</strong> = gleiche Richtung (sehr ähnlich), <strong>0</strong> = unabhängig, <strong>−1</strong> = gegensätzlich.
           </div>
         </div>
+        <div class="kpi" tabindex="0" title="Quadrierte euklidische Distanz (ChromaDB-Standard L2²): 0.0 = identisch, kleine Werte = verwandt, große Werte = unrelated.">
+          <div class="kpi-label"><span>Distanz (L2² · ChromaDB)</span><span class="kpi-info" aria-hidden="true">ⓘ</span></div>
+          <div id="kpi-l2" class="kpi-val">0.000</div>
+          <div class="kpi-tooltip" role="tooltip">
+            <strong>L2² = (aₓ − bₓ)² + (aᵧ − bᵧ)²</strong><br>
+            Standard-Distanz in ChromaDB: <strong>0.0</strong> = identisch · <strong>kleine Werte</strong> = verwandt · <strong>große Werte</strong> = unrelated.
+          </div>
+        </div>
       </div>
 
       <p id="pair-explain" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;"></p>
 
-      <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700; margin-bottom:8px;">
+      <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700; margin-bottom:6px;">
         Nächste Nachbarn zu <span id="nn-anchor">Auto</span>
+      </div>
+      <div class="nn-head">
+        <span>Fahrzeug</span>
+        <div class="nn-metrics">
+          <span style="width:72px;"></span>
+          <span style="width:48px; text-align:right;">Kosinus</span>
+          <span style="width:44px; text-align:right;">L2²</span>
+        </div>
       </div>
       <div id="nn-list" class="nn-list"></div>
     </aside>
@@ -163,6 +186,10 @@
       const magA = Math.hypot(a.x, a.y);
       const magB = Math.hypot(b.x, b.y);
       return Math.max(-1, Math.min(1, dot / (magA * magB)));
+    }
+
+    function l2Squared(a, b) {
+      return (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
     }
 
     function populateSelects() {
@@ -192,8 +219,10 @@
       const a = VEHICLES.find(v => v.id === idA);
       const b = VEHICLES.find(v => v.id === idB);
       const cos = cosine(a, b);
+      const l2 = l2Squared(a, b);
 
       document.getElementById('kpi-cos').textContent = (cos >= 0 ? '+' : '') + cos.toFixed(3);
+      document.getElementById('kpi-l2').textContent = l2.toFixed(3);
       document.getElementById('nn-anchor').textContent = a.name;
 
       const verdict = cos >= 0.80 ? 'Sehr hohe semantische Ähnlichkeit (fast gleicher Richtungsvektor).'
@@ -205,7 +234,7 @@
       // Nearest neighbors to A
       const neighbors = VEHICLES
         .filter(v => v.id !== a.id)
-        .map(v => ({ ...v, sim: cosine(a, v) }))
+        .map(v => ({ ...v, sim: cosine(a, v), dist: l2Squared(a, v) }))
         .sort((x, y) => y.sim - x.sim);
 
       document.getElementById('nn-list').innerHTML = neighbors.map(v => {
@@ -214,9 +243,10 @@
         return `
         <div class="nn-row ${v.id === b.id ? 'highlight' : ''}">
           <span>${v.name}</span>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div class="nn-metrics">
             <div class="bar-mini"><div class="bar-mini-mid"></div><div class="bar-mini-fill ${v.sim < 0 ? 'neg' : ''}" style="${barStyle}"></div></div>
-            <strong style="font-family:var(--font-mono); width:52px; text-align:right;">${(v.sim >= 0 ? '+' : '') + v.sim.toFixed(2)}</strong>
+            <span class="nn-cos">${(v.sim >= 0 ? '+' : '') + v.sim.toFixed(2)}</span>
+            <span class="nn-l2" title="ChromaDB L2²-Distanz">${v.dist.toFixed(2)}</span>
           </div>
         </div>
       `;

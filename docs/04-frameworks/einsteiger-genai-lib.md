@@ -591,7 +591,7 @@ kontext_text = format_retrieval_context(retrieved)
 # 3. Reine Chain mit dem fertigen Dictionary aufrufen
 antwort = rag_chain.invoke(
     {"context": kontext_text, "question": question},
-    config={"run_name": "m11_rag_chain_antwort"},
+    config={"run_name": "m24_rag_chain_antwort"},
 )
 ```
 

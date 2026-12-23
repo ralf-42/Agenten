@@ -251,7 +251,7 @@ Frage: {question}
 ```python
 from genai_lib.utilities import load_prompt
 
-prompt = load_prompt("05_prompt/m11_rag_prompt.md", mode="T")
+prompt = load_prompt("05_prompt/m24_rag_prompt.md", mode="T")
 # Rückgabe: ChatPromptTemplate → in LCEL-Chain einsetzbar
 chain = prompt | llm | StrOutputParser()
 antwort = chain.invoke({"context": "...", "question": "Was ist RAG?"})
@@ -414,8 +414,8 @@ flowchart TD
 |---|---|---|
 | System-only, einfach | `m03_pmo_system_prompt.md` | Prompt Engineering für Agenten Prompt Engineering |
 | System-only, einfach | `m05_multi_tool_system_prompt.md` | Multi-Tool-Agents Multi-Tool |
-| Template mit Variablen | `m09_pmo_routing_prompt.md` | Conditional Routing Routing |
-| Komplex mit XML-Tags | `m12_rag_tool_selection_system_prompt.md` | RAG-Toolwahl |
+| Template mit Variablen | `m08_pmo_routing_prompt.md` | Conditional Routing Routing |
+| Komplex mit XML-Tags | `m14_rag_tool_selection_system_prompt.md` | RAG-Toolwahl |
 
 > Alle Prompt-Dateien liegen in `Agenten/05_prompt/`.
 

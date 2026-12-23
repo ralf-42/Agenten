@@ -118,7 +118,7 @@ import os
 
 # ✅ LangSmith Env-Vars ZUERST – vor allen Imports!
 os.environ["LANGSMITH_TRACING"] = "true"
-os.environ["LANGSMITH_PROJECT"]    = "m13_langsmith_setup"  # Konvention: "m##_snake_case"
+os.environ["LANGSMITH_PROJECT"]    = "m15_langsmith_setup"  # Konvention: "m##_snake_case"
 os.environ["LANGSMITH_ENDPOINT"]   = "https://eu.api.smith.langchain.com"
 
 # Erst danach: genai_lib und weitere Imports
@@ -162,7 +162,7 @@ print(response.text)
 
 **Nächster Schritt:** LangSmith-Dashboard öffnen und den Trace inspizieren
 - URL: [eu.smith.langchain.com/projects](https://eu.smith.langchain.com/projects) (in der *Classic Experience*; steht oben links statt des LangSmith-Logos der Workspace-Name, liegen über `LANGSMITH_PROJECT` gesendete Traces im Agent-Picker unter `Production` oder nach Umschaltung über Settings → General → **Switch to classic experience** unter `Projects`)
-- Projekt auswählen: `LANGSMITH_PROJECT="m13_langsmith_setup"`
+- Projekt auswählen: `LANGSMITH_PROJECT="m15_langsmith_setup"`
 - Ersten Trace anklicken → vollständige Details sehen
 
 ---
@@ -405,7 +405,7 @@ examples = [
     {"inputs": {"question": "Was ist die Hauptstadt von Frankreich?"}, "outputs": {"answer": "Paris"}},
 ]
 
-dataset_name = "m13_rechen_agent_tests"
+dataset_name = "m15_rechen_agent_tests"
 dataset = client.create_dataset(dataset_name=dataset_name)
 
 client.create_examples(
@@ -438,7 +438,7 @@ def predict(inputs: dict) -> dict:
 results = evaluate(
     predict,
     data=dataset_name,
-    experiment_prefix="m13_agent_v1",
+    experiment_prefix="m15_agent_v1",
 )
 ```
 
@@ -545,7 +545,7 @@ results = evaluate(
     predict,
     data=dataset_name,
     evaluators=[korrektheit_evaluator, llm_judge],
-    experiment_prefix="m13_agent_v1_auto_eval",
+    experiment_prefix="m15_agent_v1_auto_eval",
 )
 ```
 
@@ -656,7 +656,7 @@ result = llm.with_structured_output(MyModel).with_config(**run_cfg).invoke("..."
 | --- | --- | --- |
 | `LANGSMITH_PROJECT` | Kurs-Notebook | `"m04_structured_output"` |
 | `run_name` | Kurs-Notebook | `"m04_kap6_structured_trace"` |
-| `LANGSMITH_PROJECT` | Produktion (Beispiel) | `"m24_chatbot_production"` |
+| `LANGSMITH_PROJECT` | Produktion (Beispiel) | `"m41_chatbot_production"` |
 | `experiment_prefix` | RAG-Evaluation (Beispiel) | `"m11_rag_experiment_2026_03"` |
 
 > 💡 **Selektives Tracing:** Wenn mehrere `invoke()`-Aufrufe im Notebook nicht alle erfasst werden sollen, `LANGSMITH_TRACING` in der Setup-Cell zunächst auf `"false"` setzen und den gewünschten Referenzlauf mit `tracing_context(enabled=True)` umschließen. Das vollständige Muster steht in [LangSmith Best Practices]({{ '/04-frameworks/langsmith/langsmith-best-practices.html#selektives-tracing' | relative_url }}). Das Umschalten der Env-Variable nach der Agent-Erstellung ist unzuverlässig.

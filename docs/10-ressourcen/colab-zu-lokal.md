@@ -106,8 +106,8 @@ Die Basisabhängigkeiten sind in `04_modul/requirements.txt` enthalten. Einzelne
 
 | Notebook | Zusatzpakete |
 |---|---|
-| `M24_Gradio_UI_fuer_Agenten.ipynb` | `gradio` |
-| `M25_MCP_Local.ipynb` | `fastmcp`, `langchain-mcp-adapters` und `mcp<2` |
+| `M41_Gradio_UI_fuer_Agenten.ipynb` | `gradio` |
+| `M42_MCP_Local.ipynb` | `langchain[mcp]==1.7.1`, `fastmcp==4.2.11` und `mcp==2.4.1` |
 
 Installiere die Zusatzpakete in der aktiven Umgebung:
 

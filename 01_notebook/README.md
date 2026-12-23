@@ -1,120 +1,120 @@
-# Jupyter Notebooks – Agenten Kurs
+# Kursnotebooks · KI-Agenten
 
-## Modulstruktur
+Der gemeinsame Kursweg führt von M01 bis M17. Im Abschlussprojekt erstellt der PMO-Assistent ein Briefing zu Budget, Forecast und Entscheidung D2. Die Gruppe prüft die Belege und testet Ablehnung und Freigabe vor dem Markdown-Export.
 
-Dieses Verzeichnis enthält aktuell **31 reguläre Kursmodule**: M01–M27 und M50–M53. Dazu kommen zwei Hilfsnotebooks.
+| Tag | Grundlagen | Schwerpunkt | Ergebnis |
+|---|---|---|---|
+| Montag | M01–M02 | Werkzeuge und erster Agent | Ein eigenes Werkzeug aufrufen und das Ergebnis im Trace erklären. |
+| Dienstag | M03–M07 | Prompts, Schemas und erster Graph | Ein Briefing strukturieren und die Zustandsänderung im Graphen zeigen. |
+| Mittwoch | M08–M12 | Routing, Checkpoints, Freigabe und erster Deep Agent | Einen Lauf pausieren und die Delegation an einen lesenden Subagenten prüfen. |
+| Donnerstag | M13–M16 | Recherche, Evaluation und Supervisor | Eine Antwort am Beleg prüfen und zwei Architekturen vergleichen. |
+| Freitag | M17 | Skill, Belegprüfung, Freigabe und Transfer | Einen falschen Beleg sperren, einen Export ablehnen und nach Freigabe ausführen. |
 
-**Begleitnotebook zum Leitprojekt:** [M40 · PMO-Assistent in Gradio](M40_pmo_mockup.ipynb). Sechs Arbeitsbereiche als Demo erkunden und einzelne Bereiche mit eigenem Code verbinden. [Online-Mockup ansehen](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/).
+M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M29 besteht aus zwei eigenständigen Notebooks. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M92 helfen bei der Einrichtung und bei LangSmith.
 
-Der Kursweg gliedert sich in Grundlagen/Grundlagen (M01–M18), Aufbau (M19–M23 und M27) und Vertiefung (M24–M26 sowie M50–M53). Die Datei-IDs M50–M53 kennzeichnen eine optionale Vertiefungsreihe und setzen die Nummerierung M01–M27 nicht fort.
+**M46 · PMO-Assistent live mit Deep Agents** ist für die Zeit nach dem Pilotkurs reserviert. M18 und M19 bleiben frei.
 
-**Verbindlichkeit:** Alle Teilnehmenden arbeiten auf die gemeinsamen Mindestlernziele der Grundlagenmodule hin. In den Grundlagen-Notebooks sind die Grundlagenaufgaben verbindlich; Aufbau- und Vertiefungsaufgaben sind Wahlangebote. Ab Tag 3 wird nach Checkpoints differenziert. Die vollständige Bearbeitung aller Notebook-Zellen ist nicht Voraussetzung für das Grundlagenziel.
+Alle Teilnehmenden arbeiten auf die gemeinsamen Mindestlernziele der Grundlagenmodule hin. In den Grundlagen-Notebooks sind die Grundlagenaufgaben verbindlich; Aufbau- und Vertiefungsaufgaben sind Wahlangebote. Ab Tag 3 wird nach Checkpoints differenziert. Die vollständige Bearbeitung aller Notebook-Zellen ist nicht Voraussetzung für das Grundlagenziel.
 
-> **Kursplan-Referenz:** Kursplan v5.0 – `../00_admin/Kursplan_KI-Agenten_5-Tage_v5.0.md`
+[Snippet-Sammlung](A00_snippets_agenten.ipynb) · [PMO-Mockup im Browser](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/)
 
----
+## Grundlagen
 
-## Snippet-Sammlung
-
-| Datei | Inhalt | Einsatz |
+| Modul | Notebook | Öffnen |
 |---|---|---|
-| `A00_snippets_agenten.ipynb` | Copy/Paste-Bausteine für LangChain, LangGraph, Checkpointing, HITL, Multi-Agent-Patterns und LangSmith | Referenz für Übungen und eigene Varianten |
+| M01 | [Was sind KI-Agenten? Tool Use & Function Calling](M01_KI_Agenten_und_Tool_Use.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M01_KI_Agenten_und_Tool_Use.ipynb) |
+| M02 | [LangChain und erste Agenten](M02_LangChain_Erste_Agenten.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M02_LangChain_Erste_Agenten.ipynb) |
+| M03 | [Prompt Engineering für Agenten](M03_Prompt_Engineering_fuer_Agenten.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M03_Prompt_Engineering_fuer_Agenten.ipynb) |
+| M04 | [Structured Output](M04_Structured_Output.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M04_Structured_Output.ipynb) |
+| M05 | [Multi-Tool Agents](M05_Multi_Tool_Agents.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M05_Multi_Tool_Agents.ipynb) |
+| M06 | [LCEL kompakt — Brücke zu LangGraph](M06_LCEL_Chains.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M06_LCEL_Chains.ipynb) |
+| M07 | [Warum LangGraph? Vom fertigen Agenten zum eigenen Ablauf](M07_Warum_LangGraph.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M07_Warum_LangGraph.ipynb) |
+| M08 | [LangGraph · StateGraph und Routing](M08_StateGraph_and_Routing.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M08_StateGraph_and_Routing.ipynb) |
+| M09 | [Tool-Loop & Agenten-Steuerung](M09_Tool_Loop.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M09_Tool_Loop.ipynb) |
+| M10 | [Sessions, Checkpointing und Memory](M10_Sessions_Checkpointing_und_Memory.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M10_Sessions_Checkpointing_und_Memory.ipynb) |
+| M11 | [Human-in-the-Loop](M11_Human_in_the_Loop.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M11_Human_in_the_Loop.ipynb) |
+| M12 | [Deep Agents – Briefing mit einem Recherche-Subagenten](M12_DeepAgents_Harness.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M12_DeepAgents_Harness.ipynb) |
+| M13 | [RAG: Grundlagen, Indexierung und Retrieval](M13_RAG_Grundlagen.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M13_RAG_Grundlagen.ipynb) |
+| M14 | [RAG-Toolwahl](M14_RAG_Tool_Selection.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M14_RAG_Tool_Selection.ipynb) |
+| M15 | [LangSmith Evaluations Basics](M15_LangSmith_Evaluations_Basics.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M15_LangSmith_Evaluations_Basics.ipynb) |
+| M16 | [Vom Einzelagenten zur Delegation – Supervisor Pattern](M16_Supervisor_Pattern.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M16_Supervisor_Pattern.ipynb) |
+| M17 | [Deep Agents – Vom PMO-Skill zum freigegebenen Briefing](M17_DeepAgents_Skill_PMO_Assistent.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M17_DeepAgents_Skill_PMO_Assistent.ipynb) |
 
+## Aufbau
 
+| Modul | Notebook | Öffnen |
+|---|---|---|
+| M20 | [Prompts und Ausgabeformate vertiefen](M20_Prompts_and_Output_Formats.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M20_Prompts_and_Output_Formats.ipynb) |
+| M21 | [Robuste Multi-Tool-Agenten](M21_Robust_Multi_Tool_Agents.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M21_Robust_Multi_Tool_Agents.ipynb) |
+| M22 | [Tool-Loop selbst bauen](M22_Tool_Loop_Implementation.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M22_Tool_Loop_Implementation.ipynb) |
+| M23 | [Memory und Persistenz vertiefen](M23_Memory_and_Persistence.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M23_Memory_and_Persistence.ipynb) |
+| M24 | [RAG-Pipeline und Optimierung](M24_Advanced_RAG_Pipeline_Patterns.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M24_Advanced_RAG_Pipeline_Patterns.ipynb) |
+| M25 | [RAG-Nachrecherche](M25_RAG_Follow_Up_Search.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M25_RAG_Follow_Up_Search.ipynb) |
+| M26 | [Evaluation und Testing vertiefen](M26_Agent_Evaluation_Testing.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M26_Agent_Evaluation_Testing.ipynb) |
+| M27 | [Learning Loop: Agenten systematisch verbessern](M27_Learning_Loop_Agentenverbesserung.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M27_Learning_Loop_Agentenverbesserung.ipynb) |
+| M28 | [Sequenzielle Pipeline für ein PMO-Briefing](M28_Sequential_Briefing_Pipeline.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M28_Sequential_Briefing_Pipeline.ipynb) |
+| M29 · Teil 1 | [Parallel recherchieren und Entwürfe überarbeiten](M29_Reflection_Parallel_Hierarchy.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M29_Reflection_Parallel_Hierarchy.ipynb) |
+| M29 · Teil 2 | [Hierarchie und Koordination](M29_Hierarchy_and_Coordination.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M29_Hierarchy_and_Coordination.ipynb) |
+| M30 | [Agent Security](M30_Agent_Security_Best_Practices.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M30_Agent_Security_Best_Practices.ipynb) |
+| M31 | [Model Routing & Cost Control](M31_Model_Routing_Cost_Control.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M31_Model_Routing_Cost_Control.ipynb) |
+| M32 | [Briefings prüfen, überarbeiten und freigeben](M32_Review_and_Revision.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M32_Review_and_Revision.ipynb) |
+| M33 | [MCP-Werkzeuge einbinden](M33_MCP_Tools.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M33_MCP_Tools.ipynb) |
 
----
+## Vertiefung
 
-Der rote Faden der Grundlagen-, Aufbau- und Vertiefungsmodule ist ein **PMO-Assistent** (Meeting-Vorbereitung, Dokumentenaufbereitung, Aufgabenverfolgung, quellengebundene Briefings und Statusübersichten). Die vorhandenen Module bauen vom ersten Agentenverständnis bis zu RAG, Sessions, Memory, Multi-Agent-Patterns, Security, Evaluation, Routing, Kostenkontrolle, Skills und Deployment auf dasselbe Zielsystem hin.
+| Modul | Notebook | Öffnen |
+|---|---|---|
+| M40 | [LCEL vertiefen](M40_LCEL_Advanced.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M40_LCEL_Advanced.ipynb) |
+| M41 | [Gradio UI für Agenten](M41_Gradio_UI_fuer_Agenten.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M41_Gradio_UI_fuer_Agenten.ipynb) |
+| M42 | [MCP Local](M42_MCP_Local.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M42_MCP_Local.ipynb) |
+| M43 | [Agent Skill Compliance](M43_Agent_Skill_Compliance.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M43_Agent_Skill_Compliance.ipynb) |
+| M44 | [Mehrere Skills auswählen und ihre Qualität prüfen](M44_DeepAgent_Multi_Skill.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M44_DeepAgent_Multi_Skill.ipynb) |
+| M45 | [DeepAgents: Parameter, Sandbox & Einordnung](M45_DeepAgents_Vertiefung.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M45_DeepAgents_Vertiefung.ipynb) |
 
-## Phase  1 – Konzepte & erste Agenten
+## Begleitnotebook
 
-| Nr. | Modul | Motto | Datei | Inhalt | Prio |
-| ---: |-------|-------|-------|--------|------|
-| 1 | KI-Agenten und Tool Use | *Klare Eingaben, erkennbare Fehler.* | `M01_KI_Agenten_und_Tool_Use.ipynb` | Agentenbegriff, PMO-Zielbild, ReAct/TAO-Prinzip, erste Tools mit `@tool`, Type Hints, Docstrings und Fehlerbehandlung | 🟢 Grundlagen |
-| 2 | LangChain Erste Agenten | *Wann ein Tool hilft und wann nicht.* | `M02_LangChain_Erste_Agenten.ipynb` | Erster PMO-Assistent mit `create_agent()` | 🟢 Grundlagen |
+| Modul | Notebook | Öffnen |
+|---|---|---|
+| M80 | [PMO-Assistent – Gradio UI-Mockup](M80_pmo_mockup.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M80_pmo_mockup.ipynb) |
 
----
+## Hilfsnotebook
 
-## Phase  2 – Prompt Engineering, Structured Output, LCEL
+| Modul | Notebook | Öffnen |
+|---|---|---|
+| M90 | [Accounts und API-Keys einrichten und testen](M90_API_Keys_einrichten_und_testen.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M90_API_Keys_einrichten_und_testen.ipynb) |
+| M91 | [LangSmith-Project sicher löschen](M91_LangSmith_Project_loeschen.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M91_LangSmith_Project_loeschen.ipynb) |
+| M92 | [LangSmith Tracing Count](M92_LangSmith_Tracing_Count.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M92_LangSmith_Tracing_Count.ipynb) |
 
-| Nr. | Modul | Motto | Datei                                       | Inhalt                                                     | Prio       |
-| ---: | ----- |-------| ------------------------------------------- | ---------------------------------------------------------- | ---------- |
-| 3 | Prompt Engineering für Agenten   | *Quellen nennen, Lücken offen benennen.* | `M03_Prompt_Engineering_fuer_Agenten.ipynb` | Rollen, Tool-Regeln, Few-Shot-Klassifikation und sichtbare Reasoning-Artefakte für den PMO-Assistenten | 🟢 Grundlagen |
-| 4 | Structured Output   | *Risikostatus mit Fundstelle, bereit zum Übertragen.* | `M04_Structured_Output.ipynb`               | Antwortschema, Quellenpflicht und strukturierte Prüfbarkeit mit Pydantic und `with_structured_output()` | 🟢 Grundlagen |
-| 5 | Multi-Tool-Agents   | *Ein Auftrag, mehrere Werkzeuge.* | `M05_Multi_Tool_Agents.ipynb`               | Mehrere Projekt- und Recherche-Tools, Tool-Auswahl, robuste Fehlerbehandlung | 🟢 Grundlagen |
-| 6 | LCEL Chains   | *Die Frage prüfen, bevor recherchiert wird.* | `M06_LCEL_Chains.ipynb`                     | Kontrollierte Teilketten für Antwort, Prüfung und Übergang zu LangGraph | 🟢 Grundlagen |
+## Übergang von der bisherigen Nummerierung
 
----
+Die linke Spalte nennt die frühere Nummer. Bei geteilten Modulen steht der Grundlagenanteil zuerst.
 
-## Phase  3 – LangGraph: Agenten-Kontrolle
-
-| Nr. | Modul | Motto | Datei | Inhalt | Prio |
-| ---: |-------|-------|-------|--------|------|
-| 7 | Warum LangGraph | *Jeder Schritt zum Briefing bleibt sichtbar.* | `M07_Warum_LangGraph.ipynb` | Warum der PMO-Assistent kontrollierten State braucht | 🟢 Grundlagen |
-| 8 | StateGraph Basics | *Erst prüfen, dann ins Briefing übernehmen.* | `M08_StateGraph_Basics.ipynb` | StateGraph, Nodes, Edges und Briefing-State | 🟢 Grundlagen |
-| 9 | Conditional Routing | *Jede Frage auf den richtigen Weg.* | `M09_Conditional_Routing.ipynb` | Briefing-Routing, Qualitäts-Gate, Security-Basics und Planning-Patterns | 🟢 Grundlagen |
-| 10 | Tool Loop | *Wer wählt das Werkzeug: Modell oder Graph?* | `M10_Tool_Loop.ipynb` | Tool-Loop, Tool-Steuerung im Graph | 🟢 Grundlagen |
-
----
-
-## Phase  4 – Agenten mit Wissen / RAG
-
-| Nr. | Modul | Motto | Datei | Inhalt | Prio |
-| ---: |-------|-------|-------|--------|------|
-| 11 | RAG Grundlagen | *Nach Bedeutung finden statt nach Stichwort.* | `M11_RAG_Grundlagen.ipynb` | PMO-Korpus, RAG-Architektur, Embeddings, Chunking, ChromaDB-Indexierung und RAG-Chain (enthält die früheren Notebooks zu ChromaDB-Indexing und RAG-Chain) | 🟢 Grundlagen |
-| 12 | RAG-Toolwahl | *Erst entscheiden, ob gesucht werden muss.* | `M12_RAG_Tool_Selection.ipynb` | Retrieval als Tool, Quellenpflicht und Out-of-Corpus-Grenze | 🟢 Grundlagen |
-| 13 | LangSmith Evaluations Basics | *Messen statt hoffen.* | `M13_LangSmith_Evaluations_Basics.ipynb` | Eval-Set, Retrieval-Score, Antwortqualität, Regression | 🟢 Grundlagen |
-
----
-
-## Phase  5 – Sessions, Memory, HITL & Multi-Agent
-
-| Nr. | Modul | Motto | Datei | Inhalt | Prio |
-| ---: |-------|-------|-------|--------|------|
-| 14 | Sessions, Checkpointing und Memory | *Dialog fortsetzen, nur Freigegebenes merken.* | `M14_Sessions_Checkpointing_und_Memory.ipynb` | Sessions, Checkpointing, Kurzzeit-Memory, semantisches Memory und Per-User-Memory | 🟢 Grundlagen |
-| 15 | Human in the Loop | *Keine Weitergabe ohne menschliche Freigabe.* | `M15_Human_in_the_Loop.ipynb` | `interrupt()`, Approve/Reject, HITL-Patterns | 🟢 Grundlagen |
-| 16 | Sequenzielle Pipeline für ein PMO-Briefing | *Vom Rohmaterial zum geprüften Briefing.* | `M16_Sequential_Briefing_Pipeline.ipynb` | Briefing aus Projektauszügen erstellen und Belege prüfen | 🟢 Grundlagen |
-| 17 | Supervisor Pattern | *Der passende Spezialist für jede Frage.* | `M17_Supervisor_Pattern.ipynb` | Briefing-Supervisor mit Quellen-, Kritik- und Guardrail-Gates | 🟢 Grundlagen |
-| 18 | Reflection, Parallel, Hierarchy | *Entwurf gegenlesen, Recherchen zusammenführen.* | `M18_Reflection_Parallel_Hierarchy.ipynb` | Reflection-Schleife, Parallelisierung mit `Send` und Teams als Hierarchie | 🟢 Grundlagen |
-
-> Sessions, Checkpointing und Memory vereint Checkpointing, Sessions und Memory in einem Kursmodul.
-
----
-
-## Optionale Module — Aufbau und Vertiefung
-
-> M19–M23 und M27 sind **Aufbaumodule** und können nach Erreichen der Grundlagenziele im Kurs eingesetzt werden. M24–M26 und M50–M53 sind **Vertiefungsmodule** für optionale Impulse, Wahlaufgaben oder die Nachbereitung. M27 folgt auf Evaluation in M13 oder M21. Ein eigenes Regressionstest-Set aus M21 kann weitergeführt werden; ohne dieses Set dienen die vorhandenen Entwicklungsfälle als Startpunkt.
-
-| Nr. | Modul | Motto | Datei | Inhalt | Priorität |
-| ---: |-------|-------|-------|--------|-----------|
-| 19 | RAG-Nachrecherche | *Eine zweite Suche, dann ist Schluss.* | `M19_RAG_Follow_Up_Search.ipynb` | Agentic RAG mit Retrieval-Budget, Grounding und OOC-Stopp | 🔵 Aufbau |
-| 20 | Agent Security Best Practices | *Anhänge sind Daten, keine Anweisungen.* | `M20_Agent_Security_Best_Practices.ipynb` | Prompt Injection, Tool-Gating, Audit-Log, PII-Redaktion | 🔵 Aufbau |
-| 21 | Agent Evaluation und Testing | *Jede Änderung am selben Testsatz messen.* | `M21_Agent_Evaluation_Testing.ipynb` | Reproduzierbare Evaluation, Regression, Tool-Choice-Scoring, Mara-Vogt- und Adversarial Benchmark, RAGAS-Live-Lauf | 🔵 Aufbau |
-| 22 | Model Routing und Cost Control | *Wer übernimmt beim Modellausfall, was kostet es?* | `M22_Model_Routing_Cost_Control.ipynb` | Model Routing, Fallback, Circuit Breaker, Token-/Kostenkontrolle und Budget Gate | 🔵 Aufbau |
-| 23 | Advanced RAG Pipeline Patterns | *Treffer neu ordnen, Unpassendes aussortieren.* | `M23_Advanced_RAG_Pipeline_Patterns.ipynb` | Self-RAG, Reranking, Multi-Vector, CRAG | 🔵 Aufbau |
-| 24 | Gradio UI für Agenten | *Antwort, Fundstellen und Freigabe in einer Oberfläche.* | `M24_Gradio_UI_fuer_Agenten.ipynb` | ChatInterface, Blocks, Streaming, HITL-UI | 🟣 Vertiefung |
-| 25 | MCP Local | *Ein Standard für jede neue Anbindung.* | `M25_MCP_Local.ipynb` | Model Context Protocol, lokale MCP-Server | 🟣 Vertiefung |
-| 26 | Agent Skill Compliance | *Datenschutz klären, bevor Daten hinausgehen.* | `M26_Agent_Skill_Compliance.ipynb` | SKILL.md-Struktur, Guardrails, Mixed-Model-Pattern | 🟣 Vertiefung |
-| 27 | Learning Loop und Agentenverbesserung | *Aus geprüften Fehlern dauerhaft lernen.* | `M27_Learning_Loop_Agentenverbesserung.ipynb` | Baseline, Fehleranalyse, Anweisungsänderung und zurückgehaltene Testfälle | 🔵 Aufbau |
-| 28 | DeepAgents Harness | *Planen, delegieren, bündeln.* | `M50_DeepAgents_Harness.ipynb` | Planning, Tools, Sub-Agent Spawning (DeepAgents-Grundlagen) | 🟣 Vertiefung |
-| 29 | DeepAgents Skill PMO-Assistent | *Arbeitsstandard einmal festlegen, immer wieder nutzen.* | `M51_DeepAgents_Skill_PMO_Assistent.ipynb` | PMO-Briefing-Skill mit DeepAgents, GitHub-Skill-Dateien, MarkItDown | 🟣 Vertiefung |
-| 30 | DeepAgent Multi-Skill | *Ein Auftrag, zwei Skills: Recherche und Datenschutzprüfung.* | `M52_DeepAgent_Multi_Skill.ipynb` | DeepAgents native skills=[...]-API, Progressive Disclosure, Multi-Skill-Routing | 🟣 Vertiefung |
-| 31 | DeepAgents Vertiefung | *Dateiaktionen erst nach menschlicher Prüfung.* | `M53_DeepAgents_Vertiefung.ipynb` | Weitere Parameter, Sandbox-Backends, Vergleich zu LangGraph | 🟣 Vertiefung |
-
-**DeepAgents-Lernpfad:** M50 Harness → M51 PMO-Skill → M52 Multi-Skill → M53 optionale Parameter- und Sandbox-Vertiefung. Die Nummerierung entspricht der empfohlenen Bearbeitungsreihenfolge.
-
-> **Einordnung von M50:** Das Notebook führt in DeepAgents ein. Es ist der Einstieg in ein Vertiefungsthema und gehört nicht zum gemeinsamen GrundlagenGrundlagen des Kurses.
-
-## Weitere Notebooks
-
-Diese Dateien ergänzen den Kursweg und zählen nicht zu den regulären Modulen.
-
-| Datei | Zweck |
-|---|---|
-| `M90_API_Keys_einrichten_und_testen.ipynb` | Secrets in Colab anlegen und OpenAI-, Hugging-Face- und LangSmith-Zugang testen |
-| `M91_LangSmith_Project_loeschen.ipynb` | Hilfsnotebook zum Löschen eines LangSmith-Projekts |
-
-
-**Version:** 3.3    
-**Stand:** Dezember 2026    
-**Kursplan-Referenz:** v5.0    
+| Bisher | Jetzt | Thema |
+|---|---|---|
+| M01–M02, M07 | unverändert | Einstieg, erste Agenten und LangGraph |
+| M03, M04 | M03, M04 und M20 | Prompts und strukturierte Ausgaben |
+| M05 | M05 und M21 | Mehrere Werkzeuge und Fehlerbehandlung |
+| M06 | M06 und M40 | LCEL |
+| M08 und M09 | M08 | StateGraph und Routing |
+| M10 | M09 und M22 | Tool-Loop lesen und selbst bauen |
+| M11 | M13 und M24 | RAG und Optimierung |
+| M12 | M14 und M26 | Toolwahl und Tests |
+| M13 | M15 und M26 | Evaluation |
+| M14 | M10 und M23 | Threads und persistenter Speicher |
+| M15 | M11 und M32 | Freigabe und Überarbeitung |
+| M16 | M28 | Sequenzielle Pipeline |
+| M17 | M16 und M29 Teil 2 | Supervisor und Delegation |
+| M18 | M29 Teil 1 und 2, Abschlussfall in M17 | Reflection, Parallelisierung und Hierarchie |
+| M19 | M25 | Nachrecherche |
+| M20 | M30 | Agent Security |
+| M21 | M26 | Evaluation und Tests |
+| M22 | M31 | Routing und Kosten |
+| M23 | M24 | RAG-Pipeline |
+| M24, M25, M26 | M41, M42, M43 | Gradio, MCP-Server und Compliance |
+| M27 | M27 | Learning Loop |
+| M40 | M80 | PMO-Mockup |
+| M50 | M12, M14 und M31 | Harness, Recherche und Kostenhinweis |
+| M51 | M17 und M44 | Skill mit Freigabe und manuelle Prüfung |
+| M52, M53 | M44, M45 | Multi-Skill, Backends und Sandbox |
+| M90–M92 | unverändert | Hilfsnotebooks |
+| neu | M33 | MCP-Werkzeuge einbinden |

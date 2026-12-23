@@ -64,7 +64,7 @@ Die Mindestversionen der Python-Pakete stehen in den [Installationsanforderungen
 ### Spezialisierte Tools
 
 - **ChromaDB** – Vektordatenbank für RAG-Systeme
-- **DeepAgents** – Framework für die optionale Vertiefungsreihe M50–M53 zu Planung, Dateisystem, Sub-Agenten und Skills. Die Installation von `genai_lib` schließt DeepAgents ein.
+- **Deep Agents** begleiten den Kurs ab Mittwoch mit Recherche, Skills und menschlicher Freigabe. M44 und M45 vertiefen die Anwendung.
 - **MCP / langchain-mcp-adapters** - lokale Tool-Server in MCP Local
 - **genai_lib** (eigene Module in `04_modul/genai_lib/`) - Projektspezifische Utilities
   - `utilities.py` - `mprint()`, `mermaid()`, `setup_api_keys()`, `check_environment()`, `show_trace()`
@@ -92,85 +92,55 @@ Die Notebooks wählen das Modell über seine Rolle im Workflow. Die aktuelle Zuo
 
 ## 📚 Kursmodule
 
-### Kursweg und Verbindlichkeit
+Der gemeinsame Kursweg führt von M01 bis M17. Im Abschlussprojekt erstellt der PMO-Assistent ein Briefing zu Budget, Forecast und Entscheidung D2. Die Gruppe prüft die Belege und testet Ablehnung und Freigabe vor dem Markdown-Export.
 
-Der Kurs unterscheidet die Notebook-Stufe vom Anspruch einzelner Aufgaben. In den Kern-Notebooks sind die Grundlagenaufgaben das gemeinsame Mindestziel. Aufbau- und Vertiefungsaufgaben sind Wahlangebote; ab Tag 3 wird nach Checkpoints differenziert. Die vollständige Bearbeitung aller Notebook-Zellen ist keine Voraussetzung für die gemeinsamen Kursziele.
+| Tag | Grundlagen | Schwerpunkt | Ergebnis |
+|---|---|---|---|
+| Montag | M01–M02 | Werkzeuge und erster Agent | Ein eigenes Werkzeug aufrufen und das Ergebnis im Trace erklären. |
+| Dienstag | M03–M07 | Prompts, Schemas und erster Graph | Ein Briefing strukturieren und die Zustandsänderung im Graphen zeigen. |
+| Mittwoch | M08–M12 | Routing, Checkpoints, Freigabe und erster Deep Agent | Einen Lauf pausieren und die Delegation an einen lesenden Subagenten prüfen. |
+| Donnerstag | M13–M16 | Recherche, Evaluation und Supervisor | Eine Antwort am Beleg prüfen und zwei Architekturen vergleichen. |
+| Freitag | M17 | Skill, Belegprüfung, Freigabe und Transfer | Einen falschen Beleg sperren, einen Export ablehnen und nach Freigabe ausführen. |
 
-| Stufe | Modul-IDs | Einsatz |
-| --- | --- | --- |
-| **Grundlagen / Kern** | M01–M18 | Gemeinsame Mindestlernziele für alle Teilnehmenden. |
-| **Aufbau** | M19–M23 und M27 | Optionale Erweiterungen im Kurs, wenn die Grundlagenziele erreicht sind und Zeit bleibt. |
-| **Vertiefung** | M24–M26 und M50–M53 | Optionale Impulse, Wahlaufgaben oder Nachbereitung. M50 ist der Einstieg in das Vertiefungsthema DeepAgents. |
+M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M29 besteht aus zwei eigenständigen Notebooks. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M92 helfen bei der Einrichtung und bei LangSmith.
 
-**Begleitnotebook zum Leitprojekt:** [M40 · PMO-Assistent in Gradio](01_notebook/M40_pmo_mockup.ipynb). Sechs Arbeitsbereiche als Demo erkunden und einzelne Bereiche mit eigenem Code verbinden. [Online-Mockup ansehen](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/).
+**M46 · PMO-Assistent live mit Deep Agents** ist für die Zeit nach dem Pilotkurs reserviert. M18 und M19 bleiben frei.
 
-Die Modul-IDs verweisen auf die Notebook-Dateien. Details stehen in der [Notebook-Übersicht](./01_notebook/README.md); Tagesablauf und optionale Module sind im [Kursplan](./docs/01-einstieg/kursueberblick.md) beschrieben.
+[Alle Notebooks mit Colab-Links](01_notebook/README.md) · [Kursüberblick](https://ralf-42.github.io/Agenten/01-einstieg/kursueberblick.html)
 
-### Block 1: Agenten-Grundlagen
-| Nr. | Modul | Thema                             | Beschreibung                                                    |
-| ---: | ----- | --------------------------------- | --------------------------------------------------------------- |
-| 1 | KI-Agenten und Tool Use   | Kurs-Intro, Was sind KI-Agenten? & Tool Use | Setup, Agent-Definition, ReAct/TAO-Prinzip, Agent-Typen, Python-Werkzeuge mit Typen, Docstrings und Fehlerbehandlung (noch ohne Modellaufruf) |
-| 2 | LangChain Erste Agenten   | Erste Agenten mit LangChain       | create_agent(), Deprecated Patterns (EINMALIG)                  |
+## Übergang von der bisherigen Nummerierung
 
-### Block 2: Strukturierte Agenten
-| Nr. | Modul | Thema                             | Beschreibung                                                    |
-| ---: | ----- | --------------------------------- | --------------------------------------------------------------- |
-| 3 | Prompt Engineering für Agenten   | Prompt Engineering                | ChatPromptTemplate, System/Human Messages                       |
-| 4 | Structured Output   | Structured Output                 | Pydantic, with_structured_output(), Paper-Signale               |
-| 5 | Multi-Tool-Agents   | Multi-Tool Agents                 | Agent mit 3-4 Tools, Error Handling, Debugging                  |
-| 6 | LCEL Chains   | LCEL Chains (Brücke → LangGraph)  | Pipe-Operator, Runnable Interface, Wann reicht LCEL nicht mehr? |
+Die linke Spalte nennt die frühere Nummer. Bei geteilten Modulen steht der Grundlagenanteil zuerst.
 
-### Block 3: Kontrollierte Workflows
-| Nr. | Modul | Thema | Beschreibung |
-| ---: |-------|-------|-------------|
-| 7 | Warum LangGraph | Warum LangGraph? | Limitierungen von create_agent(), State Machines |
-| 8 | StateGraph Basics | StateGraph Basics | State, Nodes, Edges, compile() |
-| 9 | Conditional Routing | Conditional Routing & Qualitäts-Gate | Routing-Funktionen, Security-Basics integriert |
-| 10 | Tool Loop | Tool-Loop | Tool-Loop, Tool-Steuerung im Graph |
-
-### Block 4: Wissensbasierte Agenten
-| Nr. | Modul | Thema | Beschreibung |
-| ---: |-------|-------|-------------|
-| 11 | RAG Grundlagen | RAG-Konzepte, ChromaDB & RAG-Chain | RAG-Architektur, Vektoren, Token-Limits, Chunking, Embedding, Vektordatenbank, Retriever, LCEL-Chain |
-| 12 | RAG-Toolwahl | RAG-Agent | RAG als Tool, Agent entscheidet wann RAG |
-| 13 | LangSmith Evaluations Basics | LangSmith Evaluations Basics | Eval-Dataset, Quellen-Treffer, Out-of-Corpus-Checks |
-
-### Block 5: Kontrollierte Zusammenarbeit
-
-| Nr. | Modul | Thema | Beschreibung |
-| ---: |-------|-------|-------------|
-| 14 | Sessions, Checkpointing und Memory | Sessions, Checkpointing & Memory | Thread-ID, State, InMemorySaver/SQLite, Kurzzeit-, semantisches und Per-User-Memory |
-| 15 | Human in the Loop | Human-in-the-Loop | interrupt(), Review und Freigabe vor finaler Research-Antwort |
-| 16 | Sequential Briefing Pipeline | Sequenzielle Pipeline für ein PMO-Briefing | Feste Abfolge aus Recherche, Schreiben und Beleg-Gate, Fundstellen und Prüfstatus |
-| 17 | Supervisor Pattern | Vom Einzelagenten zur Delegation – Supervisor Pattern | Worker nach Fragetyp, Iterationsschutz, modellgesteuerte Delegation mit Schrittbudget |
-| 18 | Reflection, Parallel, Hierarchy | Parallel recherchieren und Entwürfe überarbeiten | Reflection mit Kritiker und Limit, parallele Recherche mit Synthese, optional Teams als Subgraphen |
-
-Sessions, Checkpointing und Memory sind in einem gemeinsamen Notebook zusammengeführt.
-
-### Block 6: Qualität und Betriebsvorbereitung
-
-| Nr. | Modul | Thema | Beschreibung |
-| ---: |-------|-------|-------------|
-| 19 | RAG-Nachrecherche | Agentic RAG | Retrieval-Budget, Grounding und Out-of-Corpus-Stopp |
-| 20 | Agent Security Best Practices | Agent Security & Best Practices | Prompt Injection, Tool-Gating, Audit-Log und PII-Redaktion |
-| 21 | Agent Evaluation und Testing | Agent Evaluation & Testing | Reproduzierbare Evaluation, Regression und RAGAS-Live-Lauf |
-| 22 | Model Routing und Cost Control | Model Routing & Cost Control | Fallback, Circuit Breaker, Token-/Kostenkontrolle und Budget Gate |
-| 27 | Learning Loop und Agentenverbesserung | Optionaler Aufbau nach Evaluation | Arbeitsregeln aus Antwortfehlern ableiten, testen und in einem Lernprotokoll auf Drive für spätere Läufe sichern |
-
-### Block 7: Integration und Produktion
-
-| Nr. | Modul | Thema | Beschreibung |
-| ---: |-------|-------|-------------|
-| 23 | Advanced RAG Pipeline Patterns | Advanced RAG – Pipeline-Patterns | Self-RAG, Reranking, Multi-Vector und CRAG |
-| 24 | Gradio UI für Agenten | Gradio UI für Agenten | ChatInterface, Blocks, Streaming und HITL-UI |
-| 25 | MCP Local | MCP Local | Lokale MCP-Server und standardisierte Tool-Integration |
-| 26 | Agent Skill Compliance | Compliance-Prüfung mit einem Skill | Der Skill bündelt `SKILL.md`, Referenzen und Skripte. Der Gate-Agent (`JUDGE`) entscheidet über Freigabe, Ablehnung oder Eskalation. Die Writer-Chain (`WORKER`) formuliert die Ausgabe. |
-| 50 | DeepAgents Harness | DeepAgents: Autonomes Harness-Pattern | Planning, Tools und Sub-Agent Spawning |
-| 51 | DeepAgents Skill PMO-Assistent | DeepAgents Skill: PMO-Briefing | PMO-Briefing als Skill für den PMO-Assistenten |
-| 52 | DeepAgent Multi-Skill | DeepAgent Multi-Skill | Native Skills-API, Progressive Disclosure und Multi-Skill-Routing |
-| 53 | DeepAgents Vertiefung | DeepAgents: Parameter, Sandbox & Einordnung | Weitere Parameter, Sandbox-Backends und Vergleich zu LangGraph |
-
-**DeepAgents-Lernpfad:** M50 Harness → M51 PMO-Skill → M52 Multi-Skill → M53 optionale Vertiefung.
+| Bisher | Jetzt | Thema |
+|---|---|---|
+| M01–M02, M07 | unverändert | Einstieg, erste Agenten und LangGraph |
+| M03, M04 | M03, M04 und M20 | Prompts und strukturierte Ausgaben |
+| M05 | M05 und M21 | Mehrere Werkzeuge und Fehlerbehandlung |
+| M06 | M06 und M40 | LCEL |
+| M08 und M09 | M08 | StateGraph und Routing |
+| M10 | M09 und M22 | Tool-Loop lesen und selbst bauen |
+| M11 | M13 und M24 | RAG und Optimierung |
+| M12 | M14 und M26 | Toolwahl und Tests |
+| M13 | M15 und M26 | Evaluation |
+| M14 | M10 und M23 | Threads und persistenter Speicher |
+| M15 | M11 und M32 | Freigabe und Überarbeitung |
+| M16 | M28 | Sequenzielle Pipeline |
+| M17 | M16 und M29 Teil 2 | Supervisor und Delegation |
+| M18 | M29 Teil 1 und 2, Abschlussfall in M17 | Reflection, Parallelisierung und Hierarchie |
+| M19 | M25 | Nachrecherche |
+| M20 | M30 | Agent Security |
+| M21 | M26 | Evaluation und Tests |
+| M22 | M31 | Routing und Kosten |
+| M23 | M24 | RAG-Pipeline |
+| M24, M25, M26 | M41, M42, M43 | Gradio, MCP-Server und Compliance |
+| M27 | M27 | Learning Loop |
+| M40 | M80 | PMO-Mockup |
+| M50 | M12, M14 und M31 | Harness, Recherche und Kostenhinweis |
+| M51 | M17 und M44 | Skill mit Freigabe und manuelle Prüfung |
+| M52, M53 | M44, M45 | Multi-Skill, Backends und Sandbox |
+| M90–M92 | unverändert | Hilfsnotebooks |
+| neu | M33 | MCP-Werkzeuge einbinden |
 
 ## 🔑 Voraussetzungen
 
@@ -206,7 +176,7 @@ Am Ende steht ein eigener **PMO-Assistent** als Capstone-Variante. Der Bauplan b
 - Human-in-the-Loop für kritische Ausgaben einsetzen
 - optional Supervisor- und Worker-Rollen ergänzen
 
-Wie diese Bausteine zusammenspielen, zeigt das Abschlusskapitel „PMO-Assistent v1.0 im Zusammenspiel“ in [M18](./01_notebook/M18_Reflection_Parallel_Hierarchy.ipynb).
+Im [Abschlussprojekt M17](01_notebook/M17_DeepAgents_Skill_PMO_Assistent.ipynb) prüft die Gruppe die Quellen und entscheidet über den Export.
 
 ## 📖 Dokumentation
 

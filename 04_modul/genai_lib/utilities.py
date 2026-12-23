@@ -697,8 +697,8 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
     Beispiel:
     ---------
     >>> from genai_lib.utilities import show_trace
-    >>> show_trace("m50_deepagents_harness", limit=3)
-    >>> show_trace("m50_deepagents_harness", show_steps=True)
+    >>> show_trace("m12_deepagents_harness", limit=3)
+    >>> show_trace("m12_deepagents_harness", show_steps=True)
     """
     try:
         from langsmith import Client

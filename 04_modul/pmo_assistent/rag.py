@@ -1,7 +1,7 @@
 """
 rag.py — Wiederverwendbare Chroma-RAG-Kette für den PMO-Assistenten
 
-Extrahiert aus der in M12_RAG_Tool_Selection.ipynb final genutzten Implementierung
+Extrahiert aus der in M14_RAG_Tool_Selection.ipynb final genutzten Implementierung
 (Dokumentladen, Zeichen-Chunking, Chroma-Erstellung/Indexierung),
 damit LangSmith Evaluations Basics und die nachfolgenden Module (Advanced RAG Pipeline Patterns, Gradio UI für Agenten) dieselbe Kette wiederverwenden statt sie zu duplizieren.
 

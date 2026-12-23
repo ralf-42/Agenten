@@ -250,10 +250,10 @@ liefern.
 
 ## Bezug zu den Kursnotebooks
 
-- [StateGraph Basics](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M08_StateGraph_Basics.ipynb)
-- [Conditional Routing](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M09_Conditional_Routing.ipynb)
-- [Sequenzielle Pipeline für ein PMO-Briefing](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M16_Sequential_Briefing_Pipeline.ipynb)
-- [Supervisor Pattern](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M17_Supervisor_Pattern.ipynb)
+- [StateGraph Basics](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M08_StateGraph_and_Routing.ipynb)
+- [Conditional Routing](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M08_StateGraph_and_Routing.ipynb)
+- [Sequenzielle Pipeline für ein PMO-Briefing](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M28_Sequential_Briefing_Pipeline.ipynb)
+- [Supervisor Pattern](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M16_Supervisor_Pattern.ipynb)
 - [LangGraph Best Practices](langgraph-best-practices.html)
 
 ---

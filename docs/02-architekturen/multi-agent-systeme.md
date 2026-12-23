@@ -89,7 +89,7 @@ Die sequenzielle Pipeline erstellt Maras Briefing zu Projekt Kompass aus zwei w�
 2. Der Schreibknoten erhält die Frage und die Befunde. Er formuliert das Briefing zu D1, D2 und der offenen Rechte- und Rollensteuerung.
 3. Der Prüfknoten vergleicht Zitate mit den Originalauszügen und Quellenverweise mit den geprüften Zitaten. Der Abschluss zeigt den Entwurf und den Status „Belegprüfung bestanden“ oder „zur manuellen Prüfung“.
 
-Der ausführbare Code steht in **Sequenzielle Pipeline für ein PMO-Briefing**, Kapitel **2 | Befunde ermitteln, Briefing schreiben und Belege prüfen** und **3 | Briefing ausführen und Prüfstatus lesen**. Kapitel 3 enthält außerdem einen Selbsttest mit gültigen Fundstellen und einem manipulierten Verweis. [Notebook auf GitHub ansehen](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M16_Sequential_Briefing_Pipeline.ipynb) · [In Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M16_Sequential_Briefing_Pipeline.ipynb)
+Der ausführbare Code steht in **Sequenzielle Pipeline für ein PMO-Briefing**, Kapitel **2 | Befunde ermitteln, Briefing schreiben und Belege prüfen** und **3 | Briefing ausführen und Prüfstatus lesen**. Kapitel 3 enthält außerdem einen Selbsttest mit gültigen Fundstellen und einem manipulierten Verweis. [Notebook auf GitHub ansehen](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M28_Sequential_Briefing_Pipeline.ipynb) · [In Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M28_Sequential_Briefing_Pipeline.ipynb)
 
 ### Grenzen und Variante mit Review
 

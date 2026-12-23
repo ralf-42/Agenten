@@ -28,7 +28,37 @@
             text-align: center;
             margin-bottom: 40px;
             color: white;
+            position: relative;
         }
+        .theme-toggle-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            color: #ffffff;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { background: rgba(255, 255, 255, 0.30); }
+        html[data-theme="dark"] body { background: #0f172a; color: #e2e8f0; }
+        html[data-theme="dark"] .architecture-card:not(.active),
+        html[data-theme="dark"] .details-panel,
+        html[data-theme="dark"] .interactive-demo { background: #1e293b; color: #e2e8f0; box-shadow: 0 15px 35px rgba(0,0,0,0.45); border: 1px solid #334155; }
+        html[data-theme="dark"] .use-case-item { background: #0f172a; color: #cbd5e1; border-left-color: #38bdf8; }
+        html[data-theme="dark"] .model-tag { background: #334155; color: #e2e8f0; }
+        html[data-theme="dark"] .comparison-table { background: #0f172a; color: #e2e8f0; }
+        html[data-theme="dark"] .comparison-table th { background: #334155; color: #f8fafc; }
+        html[data-theme="dark"] .comparison-table td { border-color: #334155; color: #cbd5e1; }
+        html[data-theme="dark"] .demo-input { background: #0f172a; border-color: #475569; color: #f8fafc; }
+        html[data-theme="dark"] .demo-output { background: #0f172a; border-color: #334155; color: #e2e8f0; }
 
         h1 {
             font-size: 3rem;
@@ -275,6 +305,7 @@
 <body>
     <div class="container">
         <header>
+            <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
             <h1>🤖 Transformer Architekturen</h1>
             <p class="subtitle">Die drei grundlegenden Transformer-Architektur-Typen im Überblick</p>
         </header>
@@ -640,6 +671,22 @@
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelector('.architecture-card').click();
         });
+    </script>
+    <script>
+        (function(){
+            const KEY = 'transformer_theme';
+            function apply(t){
+                document.documentElement.dataset.theme = t;
+                const i = document.getElementById('theme-icon');
+                const l = document.getElementById('theme-label');
+                if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+                try { localStorage.setItem(KEY, t); } catch(_) {}
+            }
+            window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+            let saved = 'light';
+            try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+            apply(saved === 'dark' ? 'dark' : 'light');
+        })();
     </script>
 </body>
 </html>

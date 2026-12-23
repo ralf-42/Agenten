@@ -31,7 +31,49 @@
         .header {
             text-align: center;
             margin-bottom: 40px;
+            position: relative;
         }
+        .theme-toggle-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { border-color: #667eea; }
+        html[data-theme="dark"] body { background: #0f172a; color: #e2e8f0; }
+        html[data-theme="dark"] .container { background: #1e293b; box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+        html[data-theme="dark"] .theme-toggle-btn { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+        html[data-theme="dark"] .header h1,
+        html[data-theme="dark"] .section-title,
+        html[data-theme="dark"] .approach-name,
+        html[data-theme="dark"] .meta-value { color: #f8fafc; }
+        html[data-theme="dark"] .header p,
+        html[data-theme="dark"] .approach-description,
+        html[data-theme="dark"] .meta-label { color: #94a3b8; }
+        html[data-theme="dark"] .criteria-label { color: #cbd5e1; }
+        html[data-theme="dark"] .input-section,
+        html[data-theme="dark"] .results-section,
+        html[data-theme="dark"] .approach-card,
+        html[data-theme="dark"] .recommendation,
+        html[data-theme="dark"] .top-rec-item,
+        html[data-theme="dark"] .calculation-details { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+        html[data-theme="dark"] .scenario-select select { background: #1e293b; border-color: #475569; color: #f8fafc; }
+        html[data-theme="dark"] .meta-item { background: #1e293b; border-color: #334155; }
+        html[data-theme="dark"] .pros { background: rgba(16, 185, 129, 0.12); border-color: #065f46; color: #d1fae5; }
+        html[data-theme="dark"] .cons { background: rgba(239, 68, 68, 0.12); border-color: #7f1d1d; color: #fee2e2; }
+        html[data-theme="dark"] .pros h4 { color: #6ee7b7; }
+        html[data-theme="dark"] .cons h4 { color: #fca5a5; }
 
         .header h1 {
             font-size: 2.1em;
@@ -460,6 +502,7 @@
 <body>
     <div class="container">
         <div class="header">
+            <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
             <h1>⚖️ Modellsteuerung Decision Matrix</h1>
             <p>Die optimale Methode aus 15 bewährten Modellsteuerungs-Ansätzen für das KI-Projekt finden</p>
         </div>
@@ -1104,6 +1147,22 @@
         document.addEventListener('DOMContentLoaded', function() {
             updateCriteria();
         });
+    </script>
+    <script>
+        (function(){
+            const KEY = 'modellsteuerung_theme';
+            function apply(t){
+                document.documentElement.dataset.theme = t;
+                const i = document.getElementById('theme-icon');
+                const l = document.getElementById('theme-label');
+                if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+                try { localStorage.setItem(KEY, t); } catch(_) {}
+            }
+            window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+            let saved = 'light';
+            try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+            apply(saved === 'dark' ? 'dark' : 'light');
+        })();
     </script>
 </body>
 </html>

@@ -3,7 +3,8 @@ evidence.py — Gemeinsame Zitatprüfung für den PMO-Assistenten
 
 Prüft, ob jedes Zitat eines Befunds wörtlich in einer abgerufenen Quelle steht.
 Die fachliche Schlussfolgerung bleibt Modellarbeit; geprüft wird nur, ob Quelle
-und Zitat belegbar sind.
+und Zitat belegbar sind. Im Kurs entsteht die Prüfung zuerst ausgeschrieben im
+Notebook „RAG-Toolwahl“; Folgemodule importieren sie von hier.
 
 Rückgabe von check_citations():
     {'valid': bool, 'reason': str, 'checked': list[dict]}

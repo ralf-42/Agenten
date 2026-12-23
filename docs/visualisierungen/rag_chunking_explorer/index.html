@@ -28,6 +28,59 @@
       user-select: none;
       -webkit-user-select: none;
     }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover { border-color: #6366f1; }
+
+    /* Light-mode overrides (default) */
+    html:not([data-theme="dark"]) ::-webkit-scrollbar-track { background: #f1f5f9; }
+    html:not([data-theme="dark"]) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+    html:not([data-theme="dark"]) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    html:not([data-theme="dark"]) body { background-color: #f8fafc !important; color: #0f172a !important; }
+    html:not([data-theme="dark"]) header { background-color: rgba(255,255,255,0.92) !important; border-color: #e2e8f0 !important; }
+    html:not([data-theme="dark"]) .theme-toggle-btn { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+    html:not([data-theme="dark"]) .bg-\[\#0f172a\],
+    html:not([data-theme="dark"]) .bg-\[\#0c1220\]\/90 { background-color: #ffffff !important; }
+    html:not([data-theme="dark"]) .bg-\[\#080c14\],
+    html:not([data-theme="dark"]) .bg-slate-950\/90,
+    html:not([data-theme="dark"]) .bg-slate-950,
+    html:not([data-theme="dark"]) .bg-slate-900,
+    html:not([data-theme="dark"]) .bg-slate-900\/80,
+    html:not([data-theme="dark"]) .bg-slate-900\/60 { background-color: #f1f5f9 !important; }
+    html:not([data-theme="dark"]) .bg-slate-800,
+    html:not([data-theme="dark"]) .bg-slate-800\/80 { background-color: #e2e8f0 !important; }
+    html:not([data-theme="dark"]) .hover\:bg-slate-700:hover,
+    html:not([data-theme="dark"]) .hover\:bg-slate-800\/60:hover { background-color: #cbd5e1 !important; }
+    html:not([data-theme="dark"]) .border-slate-800,
+    html:not([data-theme="dark"]) .border-slate-800\/90,
+    html:not([data-theme="dark"]) .border-slate-800\/80,
+    html:not([data-theme="dark"]) .border-slate-700,
+    html:not([data-theme="dark"]) .border-slate-700\/80 { border-color: #e2e8f0 !important; }
+    html:not([data-theme="dark"]) .text-white:not(.bg-gradient-to-tr),
+    html:not([data-theme="dark"]) .text-slate-100,
+    html:not([data-theme="dark"]) .text-slate-200 { color: #0f172a !important; }
+    html:not([data-theme="dark"]) .text-slate-300 { color: #334155 !important; }
+    html:not([data-theme="dark"]) .text-slate-400,
+    html:not([data-theme="dark"]) .text-slate-500 { color: #64748b !important; }
+    html:not([data-theme="dark"]) .text-indigo-300,
+    html:not([data-theme="dark"]) .text-indigo-400 { color: #4338ca !important; }
+    html:not([data-theme="dark"]) .text-emerald-400 { color: #047857 !important; }
+    html:not([data-theme="dark"]) .text-amber-400,
+    html:not([data-theme="dark"]) .text-amber-300 { color: #b45309 !important; }
+    html:not([data-theme="dark"]) .shadow-xl { box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08) !important; }
   </style>
 </head>
 <body class="bg-[#080c14] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
@@ -47,22 +100,25 @@
       </div>
     </div>
 
-    <!-- Live Counters -->
-    <div class="flex items-center gap-3 text-xs bg-slate-950/90 px-3.5 py-1.5 rounded-xl border border-slate-800/80 font-mono-code shadow-inner">
-      <div class="flex items-center gap-1.5">
-        <span class="text-slate-500">Input:</span>
-        <span id="stat-input-chars" class="text-indigo-400 font-bold">0</span> <span class="text-[10px] text-slate-500">chars</span>
+    <!-- Live Counters & Theme Toggle -->
+    <div class="flex items-center gap-3 flex-wrap">
+      <div class="flex items-center gap-3 text-xs bg-slate-950/90 px-3.5 py-1.5 rounded-xl border border-slate-800/80 font-mono-code shadow-inner">
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-500">Input:</span>
+          <span id="stat-input-chars" class="text-indigo-400 font-bold">0</span> <span class="text-[10px] text-slate-500">chars</span>
+        </div>
+        <div class="text-slate-700">|</div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-500">Chunks:</span>
+          <span id="stat-chunks-count" class="text-emerald-400 font-bold">0</span>
+        </div>
+        <div class="text-slate-700">|</div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-500">Ø Größe:</span>
+          <span id="stat-avg-size" class="text-amber-400 font-bold">0</span>
+        </div>
       </div>
-      <div class="text-slate-700">|</div>
-      <div class="flex items-center gap-1.5">
-        <span class="text-slate-500">Chunks:</span>
-        <span id="stat-chunks-count" class="text-emerald-400 font-bold">0</span>
-      </div>
-      <div class="text-slate-700">|</div>
-      <div class="flex items-center gap-1.5">
-        <span class="text-slate-500">Ø Größe:</span>
-        <span id="stat-avg-size" class="text-amber-400 font-bold">0</span>
-      </div>
+      <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
     </div>
   </header>
 
@@ -966,14 +1022,16 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
       };
 
       p.draw = () => {
+        const isDark = document.documentElement.dataset.theme === 'dark';
         scrollY = p.lerp(scrollY, targetScrollY, 0.22);
 
         const maxScroll = Math.max(0, totalCanvasHeight - p.height + 60);
         if (targetScrollY > 0) targetScrollY = p.lerp(targetScrollY, 0, 0.25);
         if (targetScrollY < -maxScroll) targetScrollY = p.lerp(targetScrollY, -maxScroll, 0.25);
 
-        p.background(8, 12, 20);
-        drawGrid(p);
+        if (isDark) p.background(8, 12, 20);
+        else p.background(248, 250, 252);
+        drawGrid(p, isDark);
 
         p.push();
         p.translate(0, scrollY);
@@ -984,7 +1042,7 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
         hoveredChunk = -1;
 
         if (chunks.length === 0) {
-          p.fill(148, 163, 184);
+          p.fill(isDark ? 148 : 100, isDark ? 163 : 116, isDark ? 184 : 139);
           p.textAlign(p.CENTER, p.CENTER);
           p.textSize(14);
           p.text("Keine Chunks vorhanden. Bitte Text eingeben.", p.width / 2, 120);
@@ -1030,7 +1088,8 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
               p.stroke(245, 158, 11);
               p.strokeWeight(2);
             } else {
-              p.stroke(51, 65, 85);
+              if (isDark) p.stroke(51, 65, 85);
+              else p.stroke(203, 213, 225);
               p.strokeWeight(1.2);
             }
 
@@ -1041,14 +1100,15 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
               p.noStroke();
               p.triangle(lineX - 4, curY - 3, lineX + 4, curY - 3, lineX, curY + 2);
 
-              p.fill(245, 158, 11, 40);
+              p.fill(245, 158, 11, isDark ? 40 : 32);
               p.stroke(245, 158, 11, 180);
               p.strokeWeight(1);
               const pillW = 150;
               p.rect(lineX + 12, curY - 15, pillW, 14, 4);
 
               p.noStroke();
-              p.fill(251, 191, 36);
+              if (isDark) p.fill(251, 191, 36);
+              else p.fill(180, 83, 9);
               p.textFont('Inter');
               p.textStyle(p.BOLD);
               p.textSize(9);
@@ -1057,7 +1117,7 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
             }
           }
 
-          renderChunkCard(p, cardMargin, curY, cardW, cardH, ch, isHover, lines, metaBadgeH);
+          renderChunkCard(p, cardMargin, curY, cardW, cardH, ch, isHover, lines, metaBadgeH, isDark);
           curY += cardH + 20;
         }
 
@@ -1067,8 +1127,9 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
         drawScrollIndicator(p, maxScroll);
       };
 
-      function drawGrid(p) {
-        p.stroke(255, 255, 255, 5);
+      function drawGrid(p, isDark) {
+        if (isDark) p.stroke(255, 255, 255, 5);
+        else p.stroke(15, 23, 42, 12);
         p.strokeWeight(1);
         for (let x = 0; x < p.width; x += 32) p.line(x, 0, x, p.height);
         for (let y = 0; y < p.height; y += 32) p.line(0, y, p.width, y);
@@ -1103,27 +1164,29 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
         return lines;
       }
 
-      function renderChunkCard(p, x, y, w, h, ch, isHover, lines, metaBadgeH) {
+      function renderChunkCard(p, x, y, w, h, ch, isHover, lines, metaBadgeH, isDark) {
         const hasOverlap = ch.overlapLength > 0 && ch.overlapText.length > 0;
 
         // Glow
         if (isHover) {
-          p.drawingContext.shadowColor = hasOverlap ? 'rgba(245, 158, 11, 0.45)' : 'rgba(99, 102, 241, 0.35)';
-          p.drawingContext.shadowBlur = 18;
+          p.drawingContext.shadowColor = hasOverlap ? 'rgba(245, 158, 11, 0.35)' : 'rgba(99, 102, 241, 0.28)';
+          p.drawingContext.shadowBlur = 14;
         } else {
           p.drawingContext.shadowBlur = 0;
         }
 
         // Body
-        p.fill(15, 23, 42, 245);
-        p.stroke(isHover ? (hasOverlap ? '#f59e0b' : '#818cf8') : (hasOverlap ? '#64748b' : '#334155'));
+        if (isDark) p.fill(15, 23, 42, 245);
+        else p.fill(255, 255, 255, 252);
+        p.stroke(isHover ? (hasOverlap ? '#f59e0b' : '#6366f1') : (isDark ? (hasOverlap ? '#64748b' : '#334155') : (hasOverlap ? '#f59e0b' : '#cbd5e1')));
         p.strokeWeight(isHover ? 1.8 : 1.1);
         p.rect(x, y, w, h, 14);
         p.drawingContext.shadowBlur = 0;
 
         // Header bar
         p.noStroke();
-        p.fill(255, 255, 255, 6);
+        if (isDark) p.fill(255, 255, 255, 6);
+        else p.fill(241, 245, 249, 255);
         p.rect(x, y, w, 34, 14, 14, 0, 0);
 
         // Chunk ID
@@ -1131,14 +1194,16 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
         p.textStyle(p.BOLD);
         p.textSize(12);
         p.textAlign(p.LEFT, p.CENTER);
-        p.fill(241, 245, 249);
+        if (isDark) p.fill(241, 245, 249);
+        else p.fill(15, 23, 42);
         p.text(`Chunk #${ch.id}`, x + 16, y + 17);
 
         // Stats Header rechts
         p.textStyle(p.NORMAL);
         p.textSize(11);
         p.textAlign(p.RIGHT, p.CENTER);
-        p.fill(148, 163, 184);
+        if (isDark) p.fill(148, 163, 184);
+        else p.fill(71, 85, 105);
         const statsStr = `${ch.totalLength} chars | ~${ch.tokensCount} tok`;
         p.text(statsStr, x + w - (hasOverlap ? 210 : 16), y + 17);
 
@@ -1165,13 +1230,14 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
         // Metadaten Breadcrumbs
         if (ch.meta && Object.keys(ch.meta).length > 0) {
           const metaY = contentStartY + 4;
-          p.fill(99, 102, 241, 30);
+          p.fill(99, 102, 241, isDark ? 30 : 20);
           p.stroke(99, 102, 241, 140);
           p.strokeWeight(1);
           p.rect(x + 14, metaY, w - 28, 18, 5);
 
           p.noStroke();
-          p.fill(199, 210, 254);
+          if (isDark) p.fill(199, 210, 254);
+          else p.fill(67, 56, 202);
           p.textFont('Inter');
           p.textStyle(p.BOLD);
           p.textSize(9.5);
@@ -1201,7 +1267,7 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
             const lineW = p.textWidth(item.text);
 
             p.noStroke();
-            p.fill(245, 158, 11, 230);
+            p.fill(245, 158, 11, isDark ? 230 : 200);
             p.rect(textPadX - 3, textY - 1, lineW + 6, 18, 4);
 
             p.fill(15, 23, 42);
@@ -1217,7 +1283,7 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
             const overW = p.textWidth(overPart);
 
             p.noStroke();
-            p.fill(245, 158, 11, 230);
+            p.fill(245, 158, 11, isDark ? 230 : 200);
             p.rect(textPadX - 3, textY - 1, overW + 5, 18, 4);
 
             p.fill(15, 23, 42);
@@ -1225,13 +1291,15 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
             p.text(overPart, textPadX, textY);
             p.textStyle(p.NORMAL);
 
-            p.fill(241, 245, 249);
+            if (isDark) p.fill(241, 245, 249);
+            else p.fill(15, 23, 42);
             p.text(normPart, textPadX + overW, textY);
           }
           // C) Neuer Text
           else {
             p.noStroke();
-            p.fill(226, 232, 240);
+            if (isDark) p.fill(226, 232, 240);
+            else p.fill(30, 41, 59);
             p.text(item.text, textPadX, textY);
           }
 
@@ -1256,6 +1324,22 @@ Wird ein Overlap von z. B. 15 Tokens definiert, wiederholen sich exakt diese 15 
     window.addEventListener('DOMContentLoaded', () => {
       selectStrategy('recursive');
     });
+  </script>
+  <script>
+    (function(){
+      const KEY = 'rag_chunking_explorer_theme';
+      function apply(t){
+        document.documentElement.dataset.theme = t;
+        const i = document.getElementById('theme-icon');
+        const l = document.getElementById('theme-label');
+        if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+        try { localStorage.setItem(KEY, t); } catch(_) {}
+      }
+      window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+      let saved = 'light';
+      try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+      apply(saved === 'dark' ? 'dark' : 'light');
+    })();
   </script>
 </body>
 </html>

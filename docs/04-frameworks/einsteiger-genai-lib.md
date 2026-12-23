@@ -634,7 +634,7 @@ Das Paket `pmo_assistent` liegt neben `genai_lib` und enthält neben der RAG-Ket
 | `data` | `load_project_facts` (Projektsteckbrief), `load_eval_cases` (Eval-Set) | `requests` |
 | `rag` | PMO-RAG-Kette (Abschnitt oben) | Chroma, OpenAI-Embeddings, MarkItDown |
 | `korpus_metadaten` | Metadaten aus Ablageort und Dokument | keine |
-| `tools` | Hilfsfunktionen `days_until_appointment`, `format_task`, `report_risk_status`, `find_project_source` | keine; ohne übergebene Daten wird der Steckbrief über `load_project_facts` geladen |
+| `tools` | Hilfsfunktionen `days_until_appointment`, `format_task`, `report_risk_status`, `find_project_source`, `classify_request`, `assess_risk` | keine; ohne übergebene Daten wird der Steckbrief über `load_project_facts` geladen |
 | `evidence` | Zitatprüfung `check_citations`, Ablehnungsantwort `build_rejection_answer` mit den Texten `NO_CORPUS` und `NO_EVIDENCE` | keine |
 | `schemas` | Pydantic-Modelle `CitationResult`, `EvidenceResult`, `DecisionResult`, `RiskResult`, `ActionItemResult`, `RequestTypeResult`, `QualityResult`, `PMOBriefingResult` | `pydantic` |
 | `state` | TypedDict-Hierarchie von `PMOCoreState` bis `PMOFullState` | keine |
@@ -688,7 +688,7 @@ test_cases = load_eval_cases(['q46', 'q47', 'e24'])
 
 ### tools – Hilfsfunktionen und das Importmuster `pmo_helpers`
 
-Die Funktionen in `tools.py` sind gewöhnliches Python ohne LangChain. Das Notebook **KI-Agenten und Tool Use** schreibt `days_until_appointment`, `format_task` und `report_risk_status` zunächst selbst aus; spätere Notebooks importieren das Modul unter dem Namen `pmo_helpers` und machen daraus mit `@tool` ein Werkzeug:
+Die Funktionen in `tools.py` sind gewöhnliches Python ohne LangChain. Jede Funktion steht im Kurs zuerst ausgeschrieben im Notebook: `days_until_appointment`, `format_task` und `report_risk_status` in **KI-Agenten und Tool Use**, `find_project_source` in **LangChain Erste Agenten**, `classify_request` in **Prompt Engineering für Agenten** und `assess_risk` in **Multi-Tool Agents**. Spätere Notebooks importieren das Modul unter dem Namen `pmo_helpers` und machen daraus mit `@tool` ein Werkzeug:
 
 ```python
 from pmo_assistent import tools as pmo_helpers
@@ -716,11 +716,15 @@ Das Muster hat drei Gründe:
 | `days_until_appointment(appointment, reference_date)` | Tage zwischen Stichtag und Termin (`TT.MM.JJJJ`) | LangChain Erste Agenten |
 | `format_task(task, responsible, appointment)` | Aufgabe als Zeile mit Verantwortlichem und Termin | LangChain Erste Agenten |
 | `report_risk_status(risk_id, status, risks=None)` | Statusmeldung zu einem Risiko der Risikoliste oder Fehlermeldung bei ungültiger Eingabe | LangChain Erste Agenten |
-| `find_project_source(topic, sources=None)` | Fundstelle zu einem Thema aus der Fundstellen-Tabelle des Steckbriefs | LangChain Erste Agenten, Multi-Tool Agents, Tool Loop |
+| `find_project_source(topic, sources=None)` | Fundstelle zu einem Thema aus der Fundstellen-Tabelle des Steckbriefs | Prompt Engineering für Agenten, Structured Output, Multi-Tool Agents und weitere |
+| `classify_request(text)` | Briefing-Signale wie Entscheidung, Risiko oder Frist in einem Text | Multi-Tool Agents, Deep Agents, Prompts und Ausgabeformate und weitere |
+| `assess_risk(question, has_sources)` | Risiko einer Antwort ohne ausreichende Quellen | Deep Agents |
 
 `report_risk_status` und `find_project_source` laden ohne übergebene Daten (`risks`, `sources`) den Steckbrief bei jedem Aufruf neu. Tool-Hüllen übergeben deshalb einmal geladene Daten.
 
 ### evidence – Zitatprüfung
+
+Das Notebook **RAG-Toolwahl** schreibt die Prüfung einmal vollständig aus; spätere Notebooks importieren sie.
 
 `check_citations(result, documents)` prüft, ob jedes Zitat eines Befunds wörtlich in einer abgerufenen Quelle steht, und liefert `{'valid': bool, 'reason': str, 'checked': list[dict]}`. Die fachliche Schlussfolgerung bleibt Modellarbeit; geprüft wird nur, ob Quelle und Zitat belegbar sind. `build_rejection_answer(reason)` macht aus einem Ablehnungsgrund den Antworttext: `NO_CORPUS` („Nicht im Korpus.“), wenn keine Dokumente abgerufen wurden, sonst `NO_EVIDENCE`.
 

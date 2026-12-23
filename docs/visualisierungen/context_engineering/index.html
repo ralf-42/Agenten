@@ -7,6 +7,26 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
   <style>
     :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #059669;
+      --canvas-bg: #ffffff;
+      --tab-active-bg: #eff6ff;
+      --tab-active-bd: #93c5fd;
+      --selected-bg: #eff6ff;
+      --trigger-bg: #e2e8f0;
+      --trigger-tx: #0f172a;
+      --trigger-hover: #cbd5e1;
+      --explain-bg: #f1f5f9;
+      --shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] {
       --bg: #0f172a;
       --card-bg: #1e293b;
       --card-border: #334155;
@@ -16,6 +36,38 @@
       --danger: #ef4444;
       --warning: #f59e0b;
       --success: #10b981;
+      --canvas-bg: #020617;
+      --tab-active-bg: #0b1329;
+      --tab-active-bd: #1e3a8a;
+      --selected-bg: #172554;
+      --trigger-bg: #334155;
+      --trigger-tx: #f8fafc;
+      --trigger-hover: #475569;
+      --explain-bg: rgba(30, 41, 59, 0.7);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--accent);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -59,12 +111,12 @@
     }
     .tab-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(148, 163, 184, 0.12);
     }
     .tab-btn.active {
       color: var(--accent);
-      background: #0b1329;
-      border-color: #1e3a8a;
+      background: var(--tab-active-bg);
+      border-color: var(--tab-active-bd);
     }
     .nav-step-btn {
       background: #2563eb;
@@ -87,14 +139,14 @@
     /* Canvas Frame */
     #canvas-container {
       width: 100%;
-      background: #020617;
+      background: var(--canvas-bg);
       border-radius: 12px;
       border: 1px solid var(--card-border);
       overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow);
     }
 
     /* Interactive Panels */
@@ -126,7 +178,7 @@
     }
     .info-card.selected {
       border-color: var(--accent);
-      background: #172554;
+      background: var(--selected-bg);
     }
     .info-card h4 {
       font-size: 0.95rem;
@@ -177,11 +229,11 @@
       transition: all 0.2s;
     }
     .btn-trigger {
-      background: #334155;
-      color: #f8fafc;
+      background: var(--trigger-bg);
+      color: var(--trigger-tx);
     }
     .btn-trigger:hover {
-      background: #475569;
+      background: var(--trigger-hover);
     }
     .btn-fix {
       background: rgba(16, 185, 129, 0.2);
@@ -219,7 +271,7 @@
       }
     }
     .explain-card {
-      background: rgba(30, 41, 59, 0.7);
+      background: var(--explain-bg);
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 16px 18px;
@@ -250,9 +302,12 @@
         <button id="tab-btn-1" class="tab-btn active" onclick="switchPage(1)">1. Aufbau des Kontext-Fensters</button>
         <button id="tab-btn-2" class="tab-btn" onclick="switchPage(2)">2. Die 4 Failure Modes</button>
       </div>
-      <button id="next-page-btn" class="nav-step-btn" onclick="switchPage(2)">
-        Weiter zu Seite 2 &rarr;
-      </button>
+      <div class="nav-actions">
+        <button id="next-page-btn" class="nav-step-btn" onclick="switchPage(2)">
+          Weiter zu Seite 2 &rarr;
+        </button>
+        <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
+      </div>
     </nav>
 
     <!-- Canvas -->
@@ -377,13 +432,15 @@
     }
 
     function draw() {
-      background(15, 23, 42);
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      background(isDark ? 15 : 255, isDark ? 23 : 255, isDark ? 42 : 255);
 
       let totalTokens = segments.reduce((sum, s) => sum + s.tokens, 0);
       let maxContextCapacity = 4500;
 
       // Header-Titel
-      fill(248, 250, 252);
+      if (isDark) fill(248, 250, 252);
+      else fill(15, 23, 42);
       textSize(15);
       textStyle(BOLD);
       if (currentPage === 1) {
@@ -395,9 +452,10 @@
       // Statuszeile
       textStyle(NORMAL);
       textSize(13);
-      if (statusType === "error") fill(239, 68, 68);
-      else if (statusType === "fixed") fill(16, 185, 129);
-      else fill(148, 163, 184);
+      if (statusType === "error") fill(isDark ? 239 : 220, isDark ? 68 : 38, isDark ? 68 : 38);
+      else if (statusType === "fixed") fill(isDark ? 16 : 5, isDark ? 185 : 150, isDark ? 129 : 105);
+      else if (isDark) fill(148, 163, 184);
+      else fill(71, 85, 105);
 
       if (currentPage === 1) {
         text("Ein Klick auf ein Segment oder eine Karte unten zeigt Details an.", 30, 56);
@@ -413,7 +471,8 @@
 
       // Hintergrundrahmen
       noFill();
-      stroke(51, 65, 85);
+      if (isDark) stroke(51, 65, 85);
+      else stroke(203, 213, 225);
       strokeWeight(2);
       rect(barX, barY, barW, barH, 8);
 
@@ -433,7 +492,7 @@
 
         // Hervorhebung bei Auswahl (Seite 1)
         if (currentPage === 1 && selectedSegmentIndex === i) {
-          stroke(255);
+          stroke(isDark ? 255 : 15, isDark ? 255 : 23, isDark ? 255 : 42);
           strokeWeight(2);
           noFill();
           rect(currentX, barY, segW, barH, 4);
@@ -444,15 +503,16 @@
       }
 
       if (currentPage === 1) {
-        drawPage1View(barX, barY + barH + 32, barW);
+        drawPage1View(barX, barY + barH + 32, barW, isDark);
       } else {
-        drawPage2View(barX, barY + barH + 28, barW, totalTokens);
+        drawPage2View(barX, barY + barH + 28, barW, totalTokens, isDark);
       }
     }
 
     // Seite 1: Legende mit sicherem 3-Spalten-Grid (kein Überlappen)
-    function drawPage1View(x, y, w) {
-      fill(203, 213, 225);
+    function drawPage1View(x, y, w, isDark) {
+      if (isDark) fill(203, 213, 225);
+      else fill(30, 41, 59);
       textSize(12);
       textStyle(BOLD);
       text("Übersicht der Segmente im Token-Stream:", x, y);
@@ -475,34 +535,39 @@
         fill(s.color);
         rect(itemX, itemY, 12, 12, 3);
 
-        fill(226, 232, 240);
+        if (isDark) fill(226, 232, 240);
+        else fill(15, 23, 42);
         text(s.name, itemX + 18, itemY + 10);
-        fill(148, 163, 184);
+        if (isDark) fill(148, 163, 184);
+        else fill(71, 85, 105);
         text(s.tokens + " Tokens", itemX + 18, itemY + 23);
       }
     }
 
     // Seite 2: Verstärkte "Lost in the Middle"-U-Kurve mit Beschriftungen & Gefahrenzone
-    function drawPage2View(x, y, w, tokens) {
+    function drawPage2View(x, y, w, tokens, isDark) {
       let baseY = y + 80;
 
-      fill(203, 213, 225);
+      if (isDark) fill(203, 213, 225);
+      else fill(30, 41, 59);
       textSize(12);
       textStyle(BOLD);
       text("Attention Density & 'Lost in the Middle'-Effekt", x, y);
 
       let rotFactor = constrain(map(tokens, 1500, 4500, 1.0, 0.28), 0.25, 1.0);
 
-      fill(56, 189, 248);
+      if (isDark) fill(56, 189, 248);
+      else fill(2, 132, 199);
       textSize(12);
       text("Effektive Attention-Stärke: " + Math.round(rotFactor * 100) + "%", x + w - 240, y);
 
       // Schattierter Gefahrenbereich in der Mitte
       noStroke();
-      fill(239, 68, 68, 28);
+      fill(239, 68, 68, isDark ? 28 : 22);
       rect(x + w * 0.25, y + 12, w * 0.5, baseY - (y + 12), 6);
 
-      stroke(71, 85, 105);
+      if (isDark) stroke(71, 85, 105);
+      else stroke(203, 213, 225);
       strokeWeight(1);
       line(x, baseY, x + w, baseY);
 
@@ -523,7 +588,7 @@
 
       // Füllung unter der Kurve
       noStroke();
-      fill(56, 189, 248, 35);
+      fill(isDark ? 56 : 2, isDark ? 189 : 132, isDark ? 248 : 199, isDark ? 35 : 26);
       beginShape();
       vertex(x, baseY);
       for (let pt of curvePoints) {
@@ -540,9 +605,9 @@
         let pt2 = curvePoints[i + 1];
 
         let midFactor = sin(pt1.normX * Math.PI);
-        let r = lerp(56, 239, midFactor);
-        let g = lerp(189, 68, midFactor);
-        let b = lerp(248, 68, midFactor);
+        let r = lerp(isDark ? 56 : 2, 239, midFactor);
+        let g = lerp(isDark ? 189 : 132, 68, midFactor);
+        let b = lerp(isDark ? 248 : 199, 68, midFactor);
         stroke(r, g, b);
 
         line(pt1.x, pt1.y, pt2.x, pt2.y);
@@ -554,7 +619,8 @@
       textStyle(BOLD);
 
       // Primacy
-      fill(56, 189, 248);
+      if (isDark) fill(56, 189, 248);
+      else fill(2, 132, 199);
       ellipse(curvePoints[0].x, curvePoints[0].y, 7, 7);
       text("▲ Anfang (Primacy)", x, curvePoints[0].y - 8);
 
@@ -566,13 +632,14 @@
 
       // Lost in the middle
       let midPt = curvePoints[Math.floor(steps / 2)];
-      fill(239, 68, 68);
+      fill(isDark ? 239 : 220, isDark ? 68 : 38, isDark ? 68 : 38);
       ellipse(midPt.x, midPt.y, 8, 8);
       textAlign(CENTER);
       text("⚠️ Gefahrenzone: 'Lost in the Middle'", x + w * 0.5, midPt.y - 10);
       textStyle(NORMAL);
       textSize(10);
-      fill(148, 163, 184);
+      if (isDark) fill(148, 163, 184);
+      else fill(71, 85, 105);
       text("(Tokens werden hier am leichtesten übersehen)", x + w * 0.5, midPt.y + 18);
       textAlign(LEFT);
 
@@ -598,7 +665,8 @@
         fill(displayColor);
         rect(itemX, itemY, 12, 12, 2);
 
-        fill(226, 232, 240);
+        if (isDark) fill(226, 232, 240);
+        else fill(15, 23, 42);
         let label = s.name.length > 27 ? s.name.substring(0, 25) + "..." : s.name;
         text(label + " (" + s.tokens + "t)", itemX + 18, itemY + 10);
       }
@@ -696,6 +764,22 @@
       }
       resetState();
     }
+  </script>
+  <script>
+    (function(){
+      const KEY = 'context_engineering_theme';
+      function apply(t){
+        document.documentElement.dataset.theme = t;
+        const i = document.getElementById('theme-icon');
+        const l = document.getElementById('theme-label');
+        if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+        try { localStorage.setItem(KEY, t); } catch(_) {}
+      }
+      window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+      let saved = 'light';
+      try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+      apply(saved === 'dark' ? 'dark' : 'light');
+    })();
   </script>
 </body>
 </html>

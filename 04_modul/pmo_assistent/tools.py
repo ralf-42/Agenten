@@ -1,8 +1,10 @@
 '''
 tools.py — Deterministische PMO-Helfer des Assistenten
 
-Die Funktionen entstehen im Kurs zuerst ausgeschrieben im Notebook (Grundlagen,
-Multi-Tool Agents). Folgemodule importieren sie von hier und machen daraus bei
+Die Funktionen entstehen im Kurs zuerst ausgeschrieben im Notebook: Tage,
+Aufgabe und Risikostatus in „KI-Agenten und Tool Use“, die Fundstellensuche in
+„LangChain und erste Agenten“, die Briefing-Signale in „Prompt Engineering für
+Agenten“ und die Risikobewertung in „Multi-Tool Agents“. Folgemodule importieren sie von hier und machen daraus bei
 Bedarf mit @tool ein Werkzeug; der Docstring ist dann die Tool-Beschreibung.
 
 Risiken und Fundstellen kommen aus dem Projektsteckbrief (load_project_facts).
@@ -17,6 +19,10 @@ from datetime import datetime
 
 DATUMSFORMAT = '%d.%m.%Y'
 RISIKO_STATUS = {'offen', 'mitigiert'}
+BRIEFING_SIGNALE = [
+    'meeting', 'briefing', 'entscheidung', 'risiko', 'offener punkt',
+    'action item', 'frist', 'verantwortlich', 'quelle',
+]
 
 
 def _steckbrief(abschnitt: str):
@@ -58,3 +64,18 @@ def find_project_source(topic: str, sources: dict | None = None) -> str:
         if keyword in topic.lower():
             return f'Fundstelle: {source}'
     return 'Keine Fundstelle in den Projektdokumenten erkennbar. Antwort als unsicher markieren.'
+
+
+def classify_request(text: str) -> str:
+    '''Extrahiert Briefing-Signale wie Entscheidungen, Risiken oder Fristen aus einer Anfrage oder einem kurzen Text.'''
+    matches = [term for term in BRIEFING_SIGNALE if term in text.lower()]
+    return ', '.join(matches) if matches else 'Keine klaren Briefing-Signale gefunden.'
+
+
+def assess_risk(question: str, has_sources: bool) -> str:
+    '''Bewertet das Risiko einer Briefing-Antwort ohne ausreichende Evidenz.'''
+    if has_sources:
+        return 'Risiko niedrig: Quellenbindung ist vorhanden.'
+    if any(word in question.lower() for word in ['entscheidung', 'risiko', 'frist', 'verantwortlich', 'offen']):
+        return 'Risiko hoch: Ohne Quellen kann die Antwort spekulativ wirken.'
+    return 'Risiko mittel: kurze Erklärung möglich, aber Quellenhinweis wäre besser.'

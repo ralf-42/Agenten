@@ -34,7 +34,51 @@
             color: white;
             padding: 24px 30px;
             text-align: center;
+            position: relative;
         }
+        .theme-toggle-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #f8fafc;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .theme-toggle-btn:hover { background: rgba(255, 255, 255, 0.22); }
+        html[data-theme="dark"] body { background: #0b1120; color: #e2e8f0; }
+        html[data-theme="dark"] .container { background: #1e293b; border-color: #334155; box-shadow: 0 8px 30px rgba(0,0,0,0.45); }
+        html[data-theme="dark"] .header { background: #0f172a; border-bottom: 1px solid #334155; }
+        html[data-theme="dark"] .phase-btn { background: #334155; color: #cbd5e1; }
+        html[data-theme="dark"] .phase-title,
+        html[data-theme="dark"] .results-title,
+        html[data-theme="dark"] .use-case-title { color: #f1f5f9; }
+        html[data-theme="dark"] .phase-description,
+        html[data-theme="dark"] .metric-label,
+        html[data-theme="dark"] .use-case-description { color: #94a3b8; }
+        html[data-theme="dark"] .input-group,
+        html[data-theme="dark"] .checkbox-item,
+        html[data-theme="dark"] .results-container,
+        html[data-theme="dark"] .metric-card,
+        html[data-theme="dark"] .use-case-card,
+        html[data-theme="dark"] .timeline-content { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+        html[data-theme="dark"] .input-group label { color: #e2e8f0; }
+        html[data-theme="dark"] .input-group input,
+        html[data-theme="dark"] .input-group textarea,
+        html[data-theme="dark"] .input-group select { background: #1e293b; border-color: #475569; color: #f8fafc; }
+        html[data-theme="dark"] .checkbox-item:hover,
+        html[data-theme="dark"] .use-case-card:hover { background: #1e293b; border-color: #6366f1; }
+        html[data-theme="dark"] .use-case-card.selected { background: #172554; border-color: #38bdf8; }
+        html[data-theme="dark"] .btn-secondary { background: #334155; color: #f1f5f9; border-color: #475569; }
+        html[data-theme="dark"] .btn-secondary:hover { background: #475569; }
 
         .header h1 {
             font-size: 2.5rem;
@@ -422,6 +466,7 @@
 <body>
     <div class="container">
         <div class="header">
+            <button class="theme-toggle-btn" type="button" onclick="togglePageTheme()" aria-label="Farbschema umschalten"><span id="theme-icon">🌙</span><span id="theme-label">Dunkel</span></button>
             <h1>🚀 KI-Prozessoptimierung Framework</h1>
             <p>Strukturierter Weg von der Ideenfindung zur erfolgreichen KI-Implementierung</p>
             <div class="progress-bar">
@@ -1371,6 +1416,22 @@
 
         // Initialize
         updateProgress();
+    </script>
+    <script>
+        (function(){
+            const KEY = 'ki_prozessoptimierung_theme';
+            function apply(t){
+                document.documentElement.dataset.theme = t;
+                const i = document.getElementById('theme-icon');
+                const l = document.getElementById('theme-label');
+                if(i && l){ i.textContent = t === 'dark' ? '☀️' : '🌙'; l.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+                try { localStorage.setItem(KEY, t); } catch(_) {}
+            }
+            window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); };
+            let saved = 'light';
+            try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+            apply(saved === 'dark' ? 'dark' : 'light');
+        })();
     </script>
 </body>
 </html>

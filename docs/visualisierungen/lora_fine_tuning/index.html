@@ -65,15 +65,7 @@
         }
 
         .blueprint-grid {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            background-image: 
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 40px 40px;
-            opacity: 0.5;
+            display: none;
         }
 
         .container {
@@ -94,20 +86,10 @@
             position: relative;
         }
 
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--frozen-color), var(--trainable-color), var(--rank-color));
-        }
-
         h1 {
-            font-size: 2rem;
+            font-size: 1.85rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--text-primary), var(--frozen-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-primary);
         }
 
         .subtitle {
@@ -1013,11 +995,11 @@
             <div class="card-title">① Modell wählen</div>
             
             <div class="model-presets">
-                <button class="model-btn" onclick="setModel('bert')">BERT-base</button>
-                <button class="model-btn" onclick="setModel('bert-large')">BERT-large</button>
-                <button class="model-btn" onclick="setModel('gpt2')">GPT-2</button>
-                <button class="model-btn" onclick="setModel('llama-7b')">LLaMA-7B</button>
-                <button class="model-btn" onclick="setModel('llama-13b')">LLaMA-13B</button>
+                <button class="model-btn" onclick="setModel('bert')">Encoder (~110M)</button>
+                <button class="model-btn" onclick="setModel('bert-large')">Encoder (~340M)</button>
+                <button class="model-btn" onclick="setModel('gpt2')">Klein (~1B)</button>
+                <button class="model-btn" onclick="setModel('llama-7b')">Mittel (~7B)</button>
+                <button class="model-btn" onclick="setModel('llama-13b')">Groß (~13B)</button>
                 <button class="model-btn active" onclick="setModel('custom')">Custom</button>
             </div>
 
@@ -1665,9 +1647,9 @@
     try { localStorage.setItem(KEY, t); } catch(_) {}
   }
   window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
-  let saved = 'dark';
-  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
-  apply(saved === 'light' ? 'light' : 'dark');
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
 })();
 </script>
 </body>

@@ -97,13 +97,10 @@
         }
 
         h1 {
-            font-size: 2.8rem;
+            font-size: 2.2rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-router) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--text-primary);
         }
 
         .subtitle {
@@ -264,8 +261,7 @@
 
         .token.active {
             border-color: var(--accent-router);
-            box-shadow: 0 0 15px var(--glow);
-            transform: scale(1.05);
+            transform: scale(1.03);
         }
 
         .token.processed {
@@ -283,12 +279,11 @@
         .router-box {
             width: 200px;
             padding: 1.5rem;
-            background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+            background: var(--bg-card);
             border: 2px solid var(--accent-router);
             border-radius: 16px;
             text-align: center;
             position: relative;
-            box-shadow: 0 0 30px var(--glow);
         }
 
         .router-box::before {
@@ -1004,9 +999,9 @@
     try { localStorage.setItem(KEY, t); } catch(_) {}
   }
   window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
-  let saved = 'dark';
-  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
-  apply(saved === 'light' ? 'light' : 'dark');
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
 })();
 </script>
 </body>

@@ -162,17 +162,13 @@
             align-items: center;
             justify-content: center;
             font-size: 24px;
-            box-shadow: 0 8px 32px var(--glow);
         }
 
         .logo-text {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 28px;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--text-primary), var(--accent-2));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--text-primary);
         }
 
         .tagline {
@@ -1059,9 +1055,9 @@
     try { localStorage.setItem(KEY, t); } catch(_) {}
   }
   window.togglePageTheme = function(){ apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); };
-  let saved = 'dark';
-  try { saved = localStorage.getItem(KEY) || 'dark'; } catch(_) {}
-  apply(saved === 'light' ? 'light' : 'dark');
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY) || 'light'; } catch(_) {}
+  apply(saved === 'dark' ? 'dark' : 'light');
 })();
 </script>
 </body>

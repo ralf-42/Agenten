@@ -71,10 +71,20 @@
 
     svg { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); }
 
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .kpi { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
-    .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+    .kpi { position: relative; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 11px; cursor: help; }
+    .kpi:hover, .kpi:focus-within { border-color: var(--indigo); }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .kpi-info { font-size: 0.72rem; opacity: 0.75; }
     .kpi-val { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; margin-top: 2px; color: var(--indigo); }
+    .kpi-tooltip {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong);
+      border-radius: 9px; padding: 9px 10px; font-size: 0.74rem; line-height: 1.45;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.14s ease;
+    }
+    .kpi:hover .kpi-tooltip, .kpi:focus-within .kpi-tooltip { opacity: 1; visibility: visible; }
 
     .nn-list { display: flex; flex-direction: column; gap: 7px; }
     .nn-row {
@@ -93,7 +103,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1>📊 Embeddings 2D – Fahrzeuge &amp; Kosinus-Ähnlichkeit</h1>
-        <p>Wähle zwei Fahrzeuge im 2D-Vektorraum und beobachte Winkel θ, Kosinus-Ähnlichkeit und nächste Nachbarn</p>
+        <p>Wähle zwei Fahrzeuge im 2D-Vektorraum und beobachte Kosinus-Ähnlichkeit und nächste Nachbarn</p>
       </div>
       <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
         <span id="theme-icon">☀️</span><span id="theme-text">Hell</span>
@@ -113,13 +123,13 @@
 
     <aside class="card">
       <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-label">Kosinus-Ähnlichkeit</div>
+        <div class="kpi" tabindex="0" title="Misst die Richtungsähnlichkeit der Vektoren vom Ursprung (Bereich −1 bis +1).">
+          <div class="kpi-label"><span>Kosinus-Ähnlichkeit</span><span class="kpi-info" aria-hidden="true">ⓘ</span></div>
           <div id="kpi-cos" class="kpi-val">0.00</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Winkel θ</div>
-          <div id="kpi-deg" class="kpi-val">0°</div>
+          <div class="kpi-tooltip" role="tooltip">
+            <strong>Kosinus-Ähnlichkeit = (A · B) / (|A| · |B|)</strong><br>
+            Misst nur die Richtung der Vektoren vom Ursprung (nicht ihre Länge): <strong>+1</strong> = gleiche Richtung (sehr ähnlich), <strong>0</strong> = unabhängig, <strong>−1</strong> = gegensätzlich.
+          </div>
         </div>
       </div>
 
@@ -182,10 +192,8 @@
       const a = VEHICLES.find(v => v.id === idA);
       const b = VEHICLES.find(v => v.id === idB);
       const cos = cosine(a, b);
-      const deg = (Math.acos(cos) * 180 / Math.PI).toFixed(1);
 
       document.getElementById('kpi-cos').textContent = (cos >= 0 ? '+' : '') + cos.toFixed(3);
-      document.getElementById('kpi-deg').textContent = deg + '°';
       document.getElementById('nn-anchor').textContent = a.name;
 
       const verdict = cos >= 0.80 ? 'Sehr hohe semantische Ähnlichkeit (fast gleicher Richtungsvektor).'

@@ -103,8 +103,6 @@ print(antwort.text)
 ## Einfacher Agent mit Tools
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
 from genai_lib.model_config import WORKER
 @tool
 def quellen_check(thema: str) -> str:
@@ -120,11 +118,7 @@ agent = create_agent(
     system_prompt="Du bist ein PMO-Assistent. Nutze Tools für Korpusfragen.",
 )
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Prüfe RAG-Evaluation.'),
-])
-messages = request_prompt.format_messages()
-result = agent.invoke({"messages": messages})
+result = agent.invoke({"messages": [{"role": "user", "content": "Prüfe RAG-Evaluation."}]})
 print(result["messages"][-1].text)
 ```
 
@@ -293,28 +287,18 @@ agent = agent_builder.compile()
 ## Checkpointing ist Session-Gedaechtnis
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
 checkpointer = InMemorySaver()
 agent = agent_builder.compile(checkpointer=checkpointer)
 
 config = {"configurable": {"thread_id": "research-pia-rag-01"}}
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Merke: Thema ist RAG-Evaluation.'),
-])
-messages = request_prompt.format_messages()
 agent.invoke(
-    {"messages": messages},
+    {"messages": [{"role": "user", "content": "Merke: Thema ist RAG-Evaluation."}]},
     config=config,
 )
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Was war das Thema?'),
-])
-messages = request_prompt.format_messages()
 result = agent.invoke(
-    {"messages": messages},
+    {"messages": [{"role": "user", "content": "Was war das Thema?"}]},
     config=config,
 )
 ```

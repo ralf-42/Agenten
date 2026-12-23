@@ -352,8 +352,6 @@ Hier liefert `create_agent()` bereits ein kompiliertes LangGraph‑Objekt (Compi
 Agents unterstützen jetzt `response_format` für strikte Validierung von Agent-Outputs:
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
 from langchain.agents import create_agent
 from pydantic import BaseModel, Field
 
@@ -372,12 +370,8 @@ agent = create_agent(
     response_format=AgentResult,  # Strikte Validierung
 )
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Recherchiere die Bevölkerung von Berlin'),
-])
-messages = request_prompt.format_messages()
 response = agent.invoke({
-    "messages": messages
+    "messages": [{"role": "user", "content": "Recherchiere die Bevölkerung von Berlin"}]
 })
 
 # Strukturierte Antwort liegt im Agent-State.

@@ -81,25 +81,15 @@ Für den Einstieg genügen vier Begriffe. Ein Thread ist eine Sitzung, typischer
 Die `thread_id` entscheidet, ob ein neuer Aufruf als Fortsetzung oder als neue Sitzung behandelt wird. Wird dieselbe ID erneut verwendet, lädt LangGraph den dazugehörigen Verlauf. Wird eine andere ID verwendet, beginnt ein neuer Thread.
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
 config = {"configurable": {"thread_id": "nutzer-123-session-1"}}
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Mein Name ist Mara Vogt.'),
-])
-messages = request_prompt.format_messages()
 result1 = agent.invoke(
-    {"messages": messages},
+    {"messages": [{"role": "user", "content": "Mein Name ist Mara Vogt."}]},
     config=config
 )
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Wie heisse ich?'),
-])
-messages = request_prompt.format_messages()
 result2 = agent.invoke(
-    {"messages": messages},
+    {"messages": [{"role": "user", "content": "Wie heisse ich?"}]},
     config=config
 )
 ```
@@ -180,8 +170,6 @@ Nicht geeignet, wenn: Ein In-Memory-Checkpointer für einen produktiven Agenten 
 Das folgende Minimalbeispiel zeigt, wie ein Checkpointer an einen einfachen Chat-Graphen gebunden wird. Die eigentliche Fachlogik ist klein. Entscheidend ist, dass die Sitzung über die `thread_id` wiedergefunden werden kann.
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
 from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
@@ -208,21 +196,13 @@ briefing_agent = agent_builder.compile(checkpointer=checkpointer)
 
 config = {"configurable": {"thread_id": "user-42"}}
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Mein Name ist Mara Vogt.'),
-])
-messages = request_prompt.format_messages()
 briefing_agent.invoke(
-    {"messages": messages},
+    {"messages": [{"role": "user", "content": "Mein Name ist Mara Vogt."}]},
     config=config
 )
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Wie heisse ich?'),
-])
-messages = request_prompt.format_messages()
 result = briefing_agent.invoke(
-    {"messages": messages},
+    {"messages": [{"role": "user", "content": "Wie heisse ich?"}]},
     config=config
 )
 ```
@@ -297,17 +277,11 @@ flowchart LR
 Der gespeicherte Verlauf erlaubt außerdem, zu einem früheren Punkt zurückzugehen und von dort einen neuen Pfad zu testen. Genau deshalb wird in LangGraph oft von Time Travel gesprochen.
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
 history = list(briefing_agent.get_state_history(config))
 earlier = history[3]
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Versuche es anders.'),
-])
-messages = request_prompt.format_messages()
 result = briefing_agent.invoke(
-    {"messages": messages},
+    {"messages": [{"role": "user", "content": "Versuche es anders."}]},
     config=earlier.config
 )
 ```

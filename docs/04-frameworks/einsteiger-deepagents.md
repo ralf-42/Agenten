@@ -183,14 +183,8 @@ agent = create_deep_agent(
 ### Agent ausführen
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
-request_prompt = ChatPromptTemplate([
-    ('user', 'Was ist ein Harness und was ist DeepAgents?'),
-])
-messages = request_prompt.format_messages()
 result = agent.invoke({
-    "messages": messages
+    "messages": [{"role": "user", "content": "Was ist ein Harness und was ist DeepAgents?"}]
 })
 
 print(result["messages"][-1].text)

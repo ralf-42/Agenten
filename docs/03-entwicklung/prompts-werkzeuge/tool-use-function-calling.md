@@ -311,8 +311,6 @@ print(response.tool_calls)
 Erst ein Agent oder eine umgebende Laufzeit führt diesen Aufruf wirklich aus.
 
 ```python
-from langchain_core.prompts import ChatPromptTemplate
-
 from langchain.agents import create_agent
 
 agent = create_agent(
@@ -321,12 +319,8 @@ agent = create_agent(
     system_prompt="Nutze die verfügbaren Tools für Berechnungen."
 )
 
-request_prompt = ChatPromptTemplate([
-    ('user', 'Berechne 15 mal 23'),
-])
-messages = request_prompt.format_messages()
 response = agent.invoke({
-    "messages": messages
+    "messages": [{"role": "user", "content": "Berechne 15 mal 23"}]
 })
 ```
 

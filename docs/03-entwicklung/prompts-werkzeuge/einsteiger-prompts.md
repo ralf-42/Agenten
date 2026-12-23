@@ -414,7 +414,7 @@ flowchart TD
 |---|---|---|
 | System-only, einfach | `m03_pmo_system_prompt.md` | Prompt Engineering für Agenten Prompt Engineering |
 | System-only, einfach | `m05_multi_tool_system_prompt.md` | Multi-Tool-Agents Multi-Tool |
-| Template mit Variablen | `m08_pmo_routing_prompt.md` | Conditional Routing Routing |
+| Template mit Variablen | `m08_pmo_routing_prompt.md` | LangGraph · StateGraph und Routing |
 | Komplex mit XML-Tags | `m14_rag_tool_selection_system_prompt.md` | RAG-Toolwahl |
 
 > Alle Prompt-Dateien liegen in `Agenten/05_prompt/`.

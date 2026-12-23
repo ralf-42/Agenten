@@ -646,7 +646,7 @@ import os
 print(f"📊 LangSmith-Projekt: {os.environ['LANGSMITH_PROJECT']}")
 
 # invoke() direkt – Projekt bereits korrekt in Setup-Cell gesetzt
-run_cfg = {"run_name": "m04_kap6_structured_trace", "tags": ["structured_output"]}
+run_cfg = {"run_name": "m20_signal_1", "tags": ["structured_output"]}
 result = llm.with_structured_output(MyModel).with_config(**run_cfg).invoke("...")
 ```
 
@@ -655,9 +655,9 @@ result = llm.with_structured_output(MyModel).with_config(**run_cfg).invoke("..."
 | LangSmith-Feld | Kontext | Beispiel |
 | --- | --- | --- |
 | `LANGSMITH_PROJECT` | Kurs-Notebook | `"m04_structured_output"` |
-| `run_name` | Kurs-Notebook | `"m04_kap6_structured_trace"` |
+| `run_name` | Kurs-Notebook | `"m20_signal_1"` |
 | `LANGSMITH_PROJECT` | Produktion (Beispiel) | `"m41_chatbot_production"` |
-| `experiment_prefix` | RAG-Evaluation (Beispiel) | `"m11_rag_experiment_2026_03"` |
+| `experiment_prefix` | RAG-Evaluation (Beispiel) | `"m15_rag_experiment_2026_03"` |
 
 > 💡 **Selektives Tracing:** Wenn mehrere `invoke()`-Aufrufe im Notebook nicht alle erfasst werden sollen, `LANGSMITH_TRACING` in der Setup-Cell zunächst auf `"false"` setzen und den gewünschten Referenzlauf mit `tracing_context(enabled=True)` umschließen. Das vollständige Muster steht in [LangSmith Best Practices]({{ '/04-frameworks/langsmith/langsmith-best-practices.html#selektives-tracing' | relative_url }}). Das Umschalten der Env-Variable nach der Agent-Erstellung ist unzuverlässig.
 

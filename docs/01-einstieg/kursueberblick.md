@@ -80,56 +80,41 @@ Das Agent Lab läuft im Mock-Modus ohne Modellaufruf. Der Start-Reiter zeigt die
 
 ## Kursstruktur
 
-Der Kurs umfasst die Kursmodule M01–M27 (Grundlagen, Aufbau, Vertiefung) und die optionale Vertiefungsreihe M50–M53. Der gemeinsame Grundlagenpfad umfasst M01–M18. In diesen Notebooks sind die Grundlagenaufgaben das gemeinsame Mindestziel; Aufbau- und Vertiefungsaufgaben sind Wahlangebote.
+Der gemeinsame Grundlagenpfad führt von M01 bis M17. M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. Zu M29 gehören zwei Notebooks. M80 begleitet das Leitprojekt. M90–M92 helfen bei Einrichtung und Projektpflege. M46 bleibt bis nach dem Pilotkurs reserviert.
 
-**Begleitnotebook zum Leitprojekt:** [M40 · PMO-Assistent in Gradio](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M80_pmo_mockup.ipynb). Sechs Arbeitsbereiche als Demo erkunden und einzelne Bereiche mit eigenem Code verbinden. [Online-Mockup ansehen](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/).
+[Alle Notebooks und Zuordnung der bisherigen Nummern](https://github.com/ralf-42/Agenten/blob/main/01_notebook/README.md)
 
-| Kurstag   | Schwerpunkt                                                    | Grundlagen | Aufbau (optional)                                       | Vertiefung (optional)                                           |
-| --------- | -------------------------------------------------------------- | ---------- | ------------------------------------------------------- | --------------------------------------------------------------- |
-| **Tag 1** | Agentenbegriff, erste Tools und erster Agent                   | M01–M02    | —                                                       | —                                                               |
-| **Tag 2** | Prompts, strukturierte Ausgaben, mehrere Tools und LCEL        | M03–M06    | —                                                       | —                                                               |
-| **Tag 3** | LangGraph, State, Routing und Tool-Schleifen                   | M07–M10    | M20 Agent Security Best Practices                       | —                                                               |
-| **Tag 4** | RAG, Retrieval als Tool und erste Evaluation                   | M11–M13    | M19 RAG-Nachrecherche, M21 Agent Evaluation, M23 Advanced RAG | —                                                               |
-| **Tag 5** | Sessions, Freigaben, Delegation und Multi-Agent-Zusammenarbeit | M14–M18    | M27 Learning Loop nach M21                              | M24 Gradio UI, M26 Agent Skill Compliance, M51 DeepAgents Skill |
+**Begleitnotebook zum Leitprojekt** · [M80 · PMO-Assistent in Gradio](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M80_pmo_mockup.ipynb) · [Online-Mockup ansehen](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/)
 
-Die optionalen Module sind keine Voraussetzung für die gemeinsamen Kursziele. 
+| Tag | Gemeinsam | Grundlagen | Wahlangebote |
+| --- | --- | --- | --- |
+| Montag | Eigene Werkzeuge und erster Agent | M01–M02 | M80 als Demo |
+| Dienstag | Prompts, strukturierte Ausgaben, Ketten und erster Graph | M03–M07 | M20, M21, M40 |
+| Mittwoch | Routing, Tool-Schleife, Checkpoints, Freigabe und erster Deep Agent | M08–M12 | M22, M23 |
+| Donnerstag | Recherche, Evaluation und Supervisor | M13–M16 | M24–M29 |
+| Freitag | Skill ändern, Belege prüfen, Export ablehnen oder freigeben | M17 | Eigener Skill, M44 oder M30. M33 im Selbststudium |
 
 ### DeepAgents-Lernpfad
 
-Zuerst wird der Grundaufbau erarbeitet, dann ein einzelner PMO-Skill und anschließend die Kombination mehrerer Skills. Die Parameter- und Sandbox-Vertiefung ergänzt diese Schritte bei Bedarf.
+Am Mittwoch delegierst du in M12 die Recherche an einen Subagenten. Am Donnerstag bindest du in M14 die Suche als Werkzeug ein und vergleichst in M15 Antworten mit denselben Treffern. Am Freitag veränderst du in M17 einen Skill und prüfst das Briefing vor dem Export. M44 und M45 vertiefen die Arbeit mit mehreren Skills und die Laufzeitsteuerung.
 
 ### Kursprogression auf einen Blick
 
-Die Timeline zeigt den Grundlagenpfad nach Themenblöcken. Anschließend folgen die optionalen Module für Aufbau und Vertiefung; die Modul-IDs entsprechen der Kurstabelle und der Zusatzübersicht.
-
 ```mermaid
 timeline
-    title Agenten-Progression im Kursverlauf
-    section Agenten-Grundlagen
-        Erste handlungsfähige Agenten : Agentenbegriff, Tools, erster LangChain-Agent
-                                     : M01–M02
-    section Strukturierte Agenten
-        Steuerbare Einzelschritte     : Prompts, strukturierte Ausgaben, mehrere Tools, LCEL
-                                     : M03–M06
-    section Kontrollierte Workflows
-        Agenten mit Zustand           : LangGraph, StateGraph, Routing, Tool-Schleifen
-                                     : M07–M10
-    section Wissensbasierte Agenten
-        RAG als Evidence Tool         : ChromaDB, Retrieval, RAG-Toolwahl, erste Evaluation
-                                     : M11–M13
-    section Kontrollierte Zusammenarbeit
-        Sessions, Freigabe und Teams  : Checkpointing, Human-in-the-Loop, Memory, Multi-Agent-Patterns
-                                     : M14–M18
-    section Aufbau
-        Agentensysteme erweitern      : RAG-Nachrecherche, Security, Evaluation, Routing, Kosten, Advanced RAG
-                                     : M19–M23
-    section Vertiefung
-        Vom Agenten zum produktiven System : UI, MCP, Skills und DeepAgents
-                                           : M24–M26, M50–M53
+    Montag : M01–M02
+           : Werkzeug und erster Agent
+    Dienstag : M03–M07
+             : Vom Prompt zum Graphen
+    Mittwoch : M08–M12
+             : Routing, Freigabe und Deep Agent
+    Donnerstag : M13–M16
+               : Recherche, Evaluation und Supervisor
+    Freitag : M17
+            : Belegtes Briefing mit Freigabe
 ```
 
-Im Tag-5-Block spielen die Teilnehmenden nach Human-in-the-Loop eine KI-Delegation-Poker-Runde. Am Anwendungsfall **PMO-Assistenten** entscheiden sie, welche Schritte autonom laufen dürfen und wo eine menschliche Freigabe nötig ist.
-
+Am Donnerstag spielen die Teilnehmenden im Supervisor-Block eine KI-Delegation-Poker-Runde. Am Anwendungsfall **PMO-Assistenten** entscheiden sie, welche Schritte autonom laufen dürfen und wo eine menschliche Freigabe nötig ist.
 
 ## Kursblöcke am PMO-Assistenten
 
@@ -141,15 +126,14 @@ Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative
 
 | Verantwortungsbereich / Querschnitt | Grundlagen | Aufbau und Vertiefung |
 | --- | --- | --- |
-| **Steuerung und Ablauf** — System-Prompt, State, Routing, Limits, Delegation | M02–M04, M06–M10, M12 (Werkzeugwahl), M14 (Checkpointing), M15–M18 | M26, M50–M53 |
-| **Fähigkeiten und Aktionen** — Werkzeuge und Protokollschnittstellen | M01, M05 | M25 |
-| **Kontext und Wissen** — Projektkorpus, Suche, Gedächtnis | M11–M12, M14 (Gedächtnis) | M19, M23 |
-| **Zugang und Oberfläche** — Eingabeprüfung, Anzeige, Freigabebedienung | im Grundlagenpfad durch Colab vertreten | M20, M24 |
-| *Querschnitt* **Kontrollkette** — Schema, Gate, Bewertung, menschliche Freigabe | M04, M09, M13, M15, M17 | M20, M21, M24, M26, M53 |
-| *Querschnitt* **Betrieb und Nachweis** — Tracing, Kosten, Eval, Regression | M13, ab M02 in jedem Agentenlauf | M21, M22, M27 |
+| **Steuerung und Ablauf** | M02–M04, M06–M10, M12, M16 | M20–M23, M28–M29, M32, M40 |
+| **Fähigkeiten und Aktionen** | M01, M05, M14, M17 | M33, M42–M44 |
+| **Kontext und Wissen** | M10, M12–M14 | M24–M25, M45 |
+| **Zugang und Oberfläche** | M80 als Begleitdemo | M41 |
+| **Kontrollkette** | M08, M11, M16–M17 | M30, M32, M43 |
+| **Betrieb und Nachweis** | M02, M15 | M26–M27, M31, M90–M92 |
 
-Module erscheinen bewusst mehrfach: Die beiden Querschnitte greifen in mehrere Verantwortungsbereiche gleichzeitig, M12 verbindet Wissensabruf und Werkzeugwahl, M14 trennt Laufzeit-Zustand von fachlichem Gedächtnis, und Skills (M26, M51–M52) verbinden mehrere Verantwortungsbereiche. Das Abschlusskapitel von M18 („PMO-Assistent v1.0 im Zusammenspiel“) führt die Bausteine des Grundlagenpfads zusammen; die Hilfsnotebooks M90 und M91 unterstützen Einrichtung und Projektpflege außerhalb der regulären Kursmodule.
-
+In M10 bleibt der Verlauf eines Threads erhalten. M13 und M14 liefern zusätzlich überprüfbare Quellen. In M17 führst du beides mit einer Freigabe zusammen und prüfst, ob eine Ablehnung den Export tatsächlich verhindert.
 
 ## Vorbereitung
 

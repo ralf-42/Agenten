@@ -709,6 +709,71 @@
       margin-bottom: 8px;
     }
 
+    .collapsible-section {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .collapsible-section > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .collapsible-section > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .collapsible-section > summary:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .collapsible-section > summary::after {
+      content: "▸";
+      font-size: 12px;
+      color: var(--text-soft);
+      transition: transform 0.15s ease;
+    }
+
+    .collapsible-section[open] > summary {
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .collapsible-section[open] > summary::after {
+      transform: rotate(90deg);
+    }
+
+    .collapsible-body {
+      padding: 10px 12px 12px;
+      background: var(--surface);
+    }
+
+    .summary-count {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-soft);
+      margin-left: auto;
+      margin-right: 4px;
+    }
+
     .item-list {
       list-style: none;
       display: flex;
@@ -865,34 +930,8 @@
       padding: 6px 0;
     }
 
-    .prompt-chips {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 9px;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
     .composer-disclaimer {
-      margin-top: 8px;
+      margin-top: 7px;
       font-size: 11px;
       color: var(--text-soft);
       text-align: center;
@@ -1050,7 +1089,7 @@
   </style>
 </head>
 <body>
-  <div id="appShell" class="app-shell">
+  <div id="appShell" class="app-shell inspector-closed">
     <!-- Linke App-Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-brand">
@@ -1136,7 +1175,7 @@
           <button id="techToggleBtn" type="button" class="btn" title="Agenten-Ablauf (Planen/Handeln/Prüfen) und JSON-Schema einblenden">
             { } Technik-Ansicht
           </button>
-          <button id="inspectorToggleBtn" type="button" class="btn active-toggle">
+          <button id="inspectorToggleBtn" type="button" class="btn">
             🔎 Quellen (<span id="sourceCountBtn">3</span>)
           </button>
         </div>
@@ -1156,9 +1195,8 @@
               <div class="assistant-card-head">
                 <div class="assistant-card-title">
                   <span id="cardTitle">PMO-Assistent</span>
-                  <span id="cardConfidence"></span>
                 </div>
-                <span id="cardTimestamp" style="font-size: 11.5px; color: var(--text-soft);">Quellenstand: 20.05.2026</span>
+                <span id="cardTimestamp" style="font-size: 11.5px; color: var(--text-soft);">Stand: 20.05.2026</span>
               </div>
 
               <div class="assistant-card-body">
@@ -1217,25 +1255,15 @@
             <button type="submit" class="btn btn-primary">Senden</button>
           </form>
 
-          <div class="prompt-chips">
-            <button type="button" class="chip" data-chip="briefing">Steuerkreis-Briefing</button>
-            <button type="button" class="chip" data-chip="statusreport">Statusbericht erstellen</button>
-            <button type="button" class="chip" data-chip="minutes">Protokoll aus Rohnotizen</button>
-            <button type="button" class="chip" data-chip="tasks">Offene Aufgaben extrahieren</button>
-            <button type="button" class="chip" data-chip="risks">Risiken &amp; Q2-Budget</button>
-            <button type="button" class="chip" data-chip="conflict">ChromaDB oder Cloud-DB?</button>
-            <button type="button" class="chip" data-chip="out_of_corpus">Betriebskosten nach Rollout?</button>
-          </div>
-
           <div class="composer-disclaimer">
-            Aussagen werden gegen freigegebene Unterlagen von Projekt Kompass geprüft. Fehlende Belege werden nicht ergänzt.
+            Geprüft gegen freigegebene Unterlagen von Projekt Kompass · Fehlende Belege werden nicht ergänzt.
           </div>
         </div>
       </div>
     </main>
 
     <!-- Rechter Quellen- & Prüf-Inspektor -->
-    <aside id="inspector" class="inspector">
+    <aside id="inspector" class="inspector hidden">
       <div class="inspector-header">
         <div class="inspector-tabs">
           <button id="tabSources" type="button" class="inspector-tab active">Quellen</button>
@@ -1275,9 +1303,8 @@
         confidenceClass: "badge-ok",
         callout: {
           type: "info",
-          html: "<strong>Gesamtstatus Gelb (Stand 20.05.2026):</strong> Der MVP ist in Arbeit. Für die Pilotfreigabe im Juni/Juli fehlt noch die Entscheidung zur Rechte- und Rollensteuerung."
+          html: "<strong>Gesamtstatus Gelb (20.05.2026):</strong> MVP in Arbeit, Q2-Forecast bei 124.500 € (+4.500 € über Plan; Cloud +7.000 €). Für den Pilotstart fehlt noch die vertagte Rollenentscheidung."
         },
-        lead: "Projekt Kompass arbeitet aktuell am MVP auf Basis des kuratierten Testkorpus. Die Q2-Kostenprognose liegt bei 124.500 € gegenüber 120.000 € Budget (+4.500 €, getrieben durch +7.000 € bei der Cloud-Infrastruktur). Die Rollenentscheidung wurde am 19.05.2026 vertagt.",
         sections: [
           {
             title: "Vorgeschlagene Agenda",
@@ -1291,6 +1318,7 @@
           {
             title: "Maßgebliche Beschlüsse",
             type: "list",
+            collapsible: true,
             items: [
               { text: "D2 (14.04.2026): Verwaltete Cloud-Vektordatenbank für Produktivbetrieb; ChromaDB bleibt nur für lokale Tests.", ref: "2" },
               { text: "R2 (28.04.2026): Datenschutzfreigabe gilt ausschließlich für den synthetischen Testkorpus.", ref: "1" }
@@ -1299,6 +1327,7 @@
           {
             title: "Offene Klärungspunkte",
             type: "list",
+            collapsible: true,
             items: [
               { text: "Reicht die bestehende Rollenliste aus oder werden zusätzliche Gruppen aus dem Zielsystem benötigt?", ref: "3" },
               { text: "Anbieter und Betriebsmodell für die verwaltete Cloud-Vektordatenbank sind noch offen.", ref: "2" }
@@ -1349,9 +1378,8 @@
         confidenceClass: "badge-ok",
         callout: {
           type: "warn",
-          html: "<strong>Gesamtstatus Gelb (Stand 20.05.2026):</strong> Der MVP ist in Arbeit (Soll 31.05.2026), die Pilotfreigabe steht aus. Der Q2-Forecast liegt mit 124.500 € um +4.500 € über dem Budgetrahmen von 120.000 €."
+          html: "<strong>Gesamtstatus Gelb (20.05.2026):</strong> MVP in Arbeit (Soll 31.05.2026), Q2-Forecast bei 124.500 € (+4.500 €). Pilotfreigabe hängt an MVP-Abnahme und Rollenmodell."
         },
-        lead: "Projekt Kompass entwickelt den internen Recherche- und Wissensassistenten im MVP auf Basis des kuratierten Testkorpus. Der Testkorpus ist vervollständigt und die Retrieval-Evaluation läuft. Für den geplanten Pilotstart im Juni/Juli fehlen noch die MVP-Abnahme sowie die vertagte Entscheidung zur Rechte- und Rollensteuerung.",
         sections: [
           {
             title: "Ampel- & Steuerungsübersicht",
@@ -1366,6 +1394,7 @@
           {
             title: "Meilensteine (Soll vs. Ist)",
             type: "milestonesTable",
+            collapsible: true,
             rows: [
               { milestone: "Vorbereitung & Kickoff", due: "03.03.2026", state: "Abgeschlossen", stateClass: "badge-ok", gate: "Projektauftrag und Rollen geklärt (Ist: 03.03.2026)", ref: "2" },
               { milestone: "Architekturentscheidung D2", due: "14.04.2026", state: "Abgeschlossen", stateClass: "badge-ok", gate: "Managed Cloud Vector DB beschlossen (Ist: 14.04.2026)", ref: "2" },
@@ -1375,8 +1404,9 @@
             ]
           },
           {
-            title: "Fortschritt im Berichtszeitraum & nächste Schritte",
+            title: "Fortschritt & nächste Schritte",
             type: "list",
+            collapsible: true,
             items: [
               { text: "Fiktiver Projektkorpus vervollständigt; Retrieval-Vergleich zwischen Schlüsselwortsuche und semantischer Suche läuft.", ref: "1" },
               { text: "Vertriebsanforderungen im Workshop (05.05.2026) aufgenommen – begründen keine Freigabe für reale Kundendaten.", ref: "1" },
@@ -1429,28 +1459,9 @@
         confidenceClass: "badge-warn",
         callout: {
           type: "warn",
-          html: "<strong>Grundlage sind unredigierte Rohnotizen (<span class='mono'>working_notes</span>):</strong> Dieser Entwurf ist noch <em>keine</em> freigegebene Niederschrift. Unvollständige Stichpunkte wurden nicht eigenmächtig zu Beschlüssen umformuliert."
+          html: "<strong>Basis sind Rohnotizen (<span class='mono'>working_notes</span>):</strong> Entwurf für den Steuerkreis vom 19.05.2026 (Mara Vogt, Dr. Thomas Brandt, Jonas Reiter) – noch keine freigegebene Niederschrift."
         },
-        lead: "Strukturierter Protokollentwurf für den Steuerkreis vom <strong>19.05.2026</strong> (Teilnehmende laut Rohnotiz: Mara Vogt, Dr. Thomas Brandt, Jonas Reiter). Schwerpunkt der Sitzung war die Reichweite der Rechte- und Rollensteuerung vor einem Pilotbetrieb.",
         sections: [
-          {
-            title: "Diskussionspunkte (aus Rohnotizen strukturiert)",
-            type: "list",
-            items: [
-              { text: "Rechte- und Rollensteuerung: Grundsatzfrage, wer welche Projektunterlagen sehen darf – keine finale Entscheidung getroffen.", ref: "1" },
-              { text: "Dr. Thomas Brandt: Zugriffsschutz nicht erst nachgelagert in der Antwort prüfen, sondern möglichst schon beim Dokumentzugriff oder Retrieval.", ref: "1" },
-              { text: "Jonas Reiter: Drei Schutzebenen technisch vergleichen – Dokumentzugriff, Retrieval-Filter und Quellenprüfung nach der Antwort.", ref: "1" },
-              { text: "Datenschutzgrenze bestätigt: Aus der Diskussion wird keine Freigabe für produktive Kundendaten abgeleitet.", ref: "1" }
-            ]
-          },
-          {
-            title: "Beschlusslage & offene Fragen",
-            type: "list",
-            items: [
-              { text: "Beschlusslage: Die finale Rollenentscheidung wird auf den nächsten Steuerkreis am 02.06.2026 vertagt.", ref: "2" },
-              { text: "Offene Frage: Reicht die bestehende Rollenliste als Grundlage aus oder werden zusätzlich Gruppen aus dem Zielsystem benötigt?", ref: "1" }
-            ]
-          },
           {
             title: "Abgeleitete Maßnahmen",
             type: "tasksTable",
@@ -1458,6 +1469,26 @@
               { task: "Entscheidungsoptionen und Auswirkungen zu Rechten & Rollen für den nächsten Steuerkreis vorbereiten", owner: "Mara Vogt", due: "02.06.2026", ref: "1" },
               { task: "Drei Schutzebenen (Dokumentzugriff, Retrieval-Filter, Quellenprüfung) vergleichen", owner: "Jonas Reiter", due: "[offen]", ref: "1" },
               { task: "Anforderungen an Datenschutz und frühe Zugriffsprüfung verifizieren", owner: "Dr. Thomas Brandt", due: "[offen]", ref: "2" }
+            ]
+          },
+          {
+            title: "Beschlusslage & offene Fragen",
+            type: "list",
+            collapsible: true,
+            items: [
+              { text: "Beschlusslage: Die finale Rollenentscheidung wird auf den nächsten Steuerkreis am 02.06.2026 vertagt.", ref: "2" },
+              { text: "Offene Frage: Reicht die bestehende Rollenliste als Grundlage aus oder werden zusätzlich Gruppen aus dem Zielsystem benötigt?", ref: "1" }
+            ]
+          },
+          {
+            title: "Diskussionspunkte aus Rohnotizen",
+            type: "list",
+            collapsible: true,
+            items: [
+              { text: "Rechte- und Rollensteuerung: Grundsatzfrage, wer welche Projektunterlagen sehen darf – keine finale Entscheidung getroffen.", ref: "1" },
+              { text: "Dr. Thomas Brandt: Zugriffsschutz nicht erst nachgelagert in der Antwort prüfen, sondern möglichst schon beim Dokumentzugriff oder Retrieval.", ref: "1" },
+              { text: "Jonas Reiter: Drei Schutzebenen technisch vergleichen – Dokumentzugriff, Retrieval-Filter und Quellenprüfung nach der Antwort.", ref: "1" },
+              { text: "Datenschutzgrenze bestätigt: Aus der Diskussion wird keine Freigabe für produktive Kundendaten abgeleitet.", ref: "1" }
             ]
           }
         ],
@@ -1504,9 +1535,8 @@
         confidenceClass: "badge-ok",
         callout: {
           type: "info",
-          html: "Fehlende Fälligkeitsdaten im Protokoll werden nicht geschätzt, sondern explizit als <strong>[offen]</strong> markiert."
+          html: "Vier offene Arbeitspakete aus Statusbericht (20.05.) und Steuerkreis-Protokoll (19.05.). Nicht genannte Termine sind explizit als <strong>[offen]</strong> markiert."
         },
-        lead: "Aus dem Statusbericht (20.05.2026) und dem Steuerkreis-Protokoll (19.05.2026) wurden vier offene Arbeitspakete extrahiert:",
         sections: [
           {
             title: "Aufgabenliste",
@@ -1562,9 +1592,8 @@
         confidenceClass: "badge-ok",
         callout: {
           type: "warn",
-          html: "<strong>Q2-Forecast 124.500 € vs. 120.000 € Plan (+4.500 €):</strong> Haupttreiber ist die Position Cloud-Infrastruktur (+7.000 € über Plan). Der Q2-Forecast beschreibt Projektkosten, keine laufenden monatlichen Betriebskosten."
+          html: "<strong>Q2-Forecast 124.500 € vs. 120.000 € Plan (+4.500 €):</strong> Treiber ist Cloud-Infrastruktur (+7.000 €; nur Projektphase, keine laufenden Betriebskosten). Zwei Hauptrisiken sind vor dem Pilot offen."
         },
-        lead: "Für den geplanten Pilotstart im Juni/Juli bestehen zwei offene Hauptrisiken (Zugriffsrechte und Cloud-Kosten R4) sowie eine hohe Auslastung bei Jonas Reiter (80 % im Mai). Risiko R2 (Datenschutz) ist für den Testkorpus mitigiert, gilt jedoch nicht für reale Kundendaten.",
         sections: [
           {
             title: "Aktive Risiken",
@@ -1576,12 +1605,7 @@
             ]
           }
         ],
-        approval: {
-          title: "Statusübersicht (Nur-Lese-Ausgabe)",
-          desc: "Diese Auswertung löst keine Schreibaktion aus. Du kannst sie als geprüft für den Statusbericht übernehmen.",
-          approveLabel: "Für Statusbericht vormerken",
-          rejectLabel: "Details nachprüfen"
-        },
+        approval: null,
         sources: [
           { ref: "1", docId: "DOC-01", title: "Projektstatusbericht: Projekt Kompass", filename: "statusbericht_projekt_kompass_2026-05-20.md", date: "20.05.2026", status: "Freigegeben (aktuell)", statusClass: "badge-ok", page: "Abschnitt 3 & 5", passage: "Vor einem Pilot müssen Dokumentzugriff, Retrieval-Filter und nachgelagerte Quellenprüfung zusammen betrachtet werden. Jonas Reiter ist im Mai mit 80 Prozent allokiert." },
           { ref: "2", docId: "DOC-06", title: "Projektbudget & Kostenstatus Q2 2026", filename: "projektbudget_kostenstatus_q2_2026_stand_2026-05-20.csv", date: "20.05.2026", status: "Freigegeben (CSV)", statusClass: "badge-accent", page: "Gesamt / Cloud-Infrastruktur", passage: "Budgetrahmen Q2: 120.000 EUR | Forecast Q2: 124.500 EUR (+4.500 EUR) | Cloud-Infrastruktur: +7.000 EUR über Plan." },
@@ -1620,9 +1644,8 @@
         confidenceClass: "badge-warn",
         callout: {
           type: "warn",
-          html: "<strong>Abweichende Dokumentstände erkannt:</strong> Ein älterer Arbeitsentwurf (10.03.2026) empfahl ChromaDB produktiv. Dieser Entwurf wurde nie beschlossen und durch <strong>Beschluss D2 / CR-02 (14.04.2026)</strong> abgelöst."
+          html: "<strong>Quellenkonflikt erkannt:</strong> Produktiv gilt <strong>Beschluss D2 / CR-02 (14.04.2026)</strong> – verwaltete Cloud-Vektordatenbank (Anbieter offen). Der ältere Entwurf mit ChromaDB (10.03.) wurde nie beschlossen."
         },
-        lead: "Für den <strong>Produktivbetrieb</strong> ist eine <strong>verwaltete Cloud-Vektordatenbank</strong> beschlossen (D2 / CR-02 vom 14.04.2026); der konkrete Anbieter ist noch offen. <strong>ChromaDB</strong> bleibt nur für lokale Tests und die Prototyp-Umgebung vorgesehen.",
         sections: [
           {
             title: "Zeitliche Einordnung der Fundstellen",
@@ -1678,9 +1701,8 @@
         confidenceClass: "badge-danger",
         callout: {
           type: "danger",
-          html: "<strong>Nicht im Korpus:</strong> Für diese Frage liegen keine belastbaren Zahlen in den Projektunterlagen vor. Der Assistent ergänzt keine Schätzwerte aus allgemeinem Modellwissen."
+          html: "<strong>Nicht im Korpus:</strong> Für monatliche Betriebskosten und Personalbedarf nach dem Rollout liegen keine belastbaren Zahlen vor. Der Assistent ergänzt keine Schätzwerte."
         },
-        lead: "Im aktuellen Projektkorpus von <strong>Projekt Kompass</strong> sind weder eine belastbare Prognose der monatlichen Betriebskosten nach dem Rollout noch ein verbindlicher Personalbedarf für den Produktivbetrieb dokumentiert.",
         sections: [
           {
             title: "Warum keine Antwort berechnet wurde",
@@ -1725,7 +1747,7 @@
 
     let activeNav = "briefing";
     let showTech = false;
-    let inspectorOpen = true;
+    let inspectorOpen = false;
     let inspectorTab = "sources";
     let docFilter = "all";
     const approvalStates = {};
@@ -1742,7 +1764,6 @@
       composerWrap: document.getElementById("composerWrap"),
       userBubble: document.getElementById("userBubble"),
       cardTitle: document.getElementById("cardTitle"),
-      cardConfidence: document.getElementById("cardConfidence"),
       techDrawer: document.getElementById("techDrawer"),
       calloutBox: document.getElementById("calloutBox"),
       answerBody: document.getElementById("answerBody"),
@@ -1783,6 +1804,10 @@
     }
 
     function renderApproval(view) {
+      if (!view.approval) {
+        els.approvalBar.innerHTML = "";
+        return;
+      }
       const st = approvalStates[view.id] || "pending";
       const cls = st === "approved" ? "approval-bar approved" : st === "rejected" ? "approval-bar rejected" : "approval-bar";
       const badge =
@@ -1831,7 +1856,7 @@
       els.sourcesPane.innerHTML = view.sources
         .map(
           (src) => `
-        <article class="source-card" data-ref="${src.ref}">
+        <article class="source-card" data-ref="${src.ref}" title="Datei: ${src.filename}">
           <div class="source-head">
             <div class="source-title"><span class="mono" style="color:var(--accent);">[${src.ref}]</span> ${src.title}</div>
             <span class="badge ${src.statusClass}">${src.status}</span>
@@ -1840,7 +1865,6 @@
           <div class="source-meta">
             <span>Stand: <strong>${src.date}</strong></span>
             <span>Stelle: <strong>${src.page}</strong></span>
-            <span class="mono" style="word-break: break-all;">${src.filename}</span>
           </div>
         </article>
       `
@@ -1928,20 +1952,22 @@
       els.headerStatusBadge.innerHTML = `<span class="badge ${view.statusClass}">${view.statusLabel}</span>`;
       els.userBubble.textContent = customQuery || view.query;
       els.cardTitle.textContent = view.cardTitle;
-      els.cardConfidence.innerHTML = `<span class="badge ${view.confidenceClass}">${view.confidenceLabel}</span>`;
 
       els.calloutBox.innerHTML = view.callout
         ? `<div class="callout callout-${view.callout.type}">${view.callout.html}</div>`
         : "";
 
-      let bodyHtml = `<p class="answer-lead">${view.lead}</p>`;
+      let bodyHtml = view.lead ? `<p class="answer-lead">${view.lead}</p>` : "";
 
       view.sections.forEach((sec) => {
-        bodyHtml += `<div class="section-block"><h4>${sec.title}</h4>`;
+        let innerHtml = "";
+        let itemCount = 0;
         if (sec.type === "list") {
-          bodyHtml += `<ul class="item-list">${sec.items.map((it) => `<li>${it.text} ${citeBtn(it.ref)}</li>`).join("")}</ul>`;
+          itemCount = sec.items.length;
+          innerHtml = `<ul class="item-list">${sec.items.map((it) => `<li>${it.text} ${citeBtn(it.ref)}</li>`).join("")}</ul>`;
         } else if (sec.type === "tasksTable") {
-          bodyHtml += `
+          itemCount = sec.rows.length;
+          innerHtml = `
             <table class="app-table">
               <thead><tr><th>Aufgabe</th><th>Verantwortlich</th><th>Termin</th><th>Beleg</th></tr></thead>
               <tbody>
@@ -1961,7 +1987,8 @@
             </table>
           `;
         } else if (sec.type === "risksTable") {
-          bodyHtml += `
+          itemCount = sec.rows.length;
+          innerHtml = `
             <table class="app-table">
               <thead><tr><th>Risiko</th><th>Kritikalität</th><th>Status</th><th>Maßnahme</th></tr></thead>
               <tbody>
@@ -1981,7 +2008,8 @@
             </table>
           `;
         } else if (sec.type === "statusTable") {
-          bodyHtml += `
+          itemCount = sec.rows.length;
+          innerHtml = `
             <table class="app-table">
               <thead><tr><th>Bereich</th><th>Ampel</th><th>Aktueller Stand</th><th>Beleg</th></tr></thead>
               <tbody>
@@ -2001,7 +2029,8 @@
             </table>
           `;
         } else if (sec.type === "milestonesTable") {
-          bodyHtml += `
+          itemCount = sec.rows.length;
+          innerHtml = `
             <table class="app-table">
               <thead><tr><th>Meilenstein</th><th>Soll-Termin</th><th>Status</th><th>Gate / Hinweis</th></tr></thead>
               <tbody>
@@ -2021,7 +2050,8 @@
             </table>
           `;
         } else if (sec.type === "timeline") {
-          bodyHtml += `
+          itemCount = sec.items.length;
+          innerHtml = `
             <ul class="item-list">
               ${sec.items
                 .map(
@@ -2039,7 +2069,17 @@
             </ul>
           `;
         }
-        bodyHtml += `</div>`;
+
+        if (sec.collapsible) {
+          bodyHtml += `
+            <details class="collapsible-section">
+              <summary><span>${sec.title}</span><span class="summary-count">${itemCount} Einträge</span></summary>
+              <div class="collapsible-body">${innerHtml}</div>
+            </details>
+          `;
+        } else {
+          bodyHtml += `<div class="section-block"><h4>${sec.title}</h4>${innerHtml}</div>`;
+        }
       });
 
       els.answerBody.innerHTML = bodyHtml;
@@ -2070,14 +2110,6 @@
     // Navigation
     document.querySelectorAll(".nav-item[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => renderView(btn.dataset.nav));
-    });
-
-    // Prompt Chips
-    document.querySelectorAll(".chip[data-chip]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        els.queryInput.value = "";
-        renderView(chip.dataset.chip);
-      });
     });
 
     // Document Filter

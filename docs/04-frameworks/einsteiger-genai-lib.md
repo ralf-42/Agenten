@@ -577,7 +577,7 @@ budget = read_pmo_table_as_markdown("budget", directory_path="/content/files")
 retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 ```
 
-**Multi-Tool Agents**, **Supervisor Pattern** und das Abschlusskapitel von **Parallel recherchieren und Entwürfe überarbeiten** rufen die Tabellenfunktion direkt auf. **RAG-Toolwahl** definiert im Notebook ein Suchtool, das den Retriever und die Antwort-Chain verwendet.
+**Multi-Tool Agents** und **Supervisor Pattern** rufen die Tabellenfunktion direkt auf. **RAG-Toolwahl** definiert im Notebook ein Suchtool, das den Retriever und die Antwort-Chain verwendet.
 
 Der RAG-Ablauf bleibt in drei Schritte getrennt:
 
@@ -744,7 +744,7 @@ Jede Stufe erbt die Felder der vorigen und wird in dem Notebook eingeführt, das
 | State | Eingeführt in | Zusätzliche Felder |
 |---|---|---|
 | `PMOCoreState` | Warum LangGraph | `query`, `context`, `answer`, `log` |
-| `PMORoutingState` | Conditional Routing | `request_type`, `draft`, `quality`, `feedback`, `attempts` |
+| `BriefingState` | LangGraph · StateGraph und Routing (lokal definiert) | `query`, `context`, `draft`, `answer`, `log` |
 | `PMOEvidenceState` | RAG-Toolwahl | `evidence`, `diagnostics` |
 | `PMOReviewState` | Human in the Loop | `approval_status`, `approval_reason` |
 | `PMOFullState` | Supervisor / Reflection | `findings`, `route`, `source_status` |

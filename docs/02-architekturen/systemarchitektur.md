@@ -96,12 +96,12 @@ Jeder Verantwortungsbereich und jeder Querschnitt hat eine feste Kennfarbe. Sie 
 
 | Badge                                                                                                                                | Verantwortungsbereich / Querschnitt | Kennfarbe     | Hell (Badge, Diagrammrand) | Dunkel    |
 | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- | ------------- | -------------------------- | --------- |
-| <img src="https://img.shields.io/badge/Systemarchitektur-Zugang_und_Oberfläche-0284c7" alt="Systemarchitektur: Zugang und Oberfläche">       | Zugang und Oberfläche            | Sky-Blau      | `#0284c7`                  | `#38bdf8` |
-| <img src="https://img.shields.io/badge/Systemarchitektur-Steuerung_und_Ablauf-4f46e5" alt="Systemarchitektur: Steuerung und Ablauf">         | Steuerung und Ablauf             | Indigo        | `#4f46e5`                  | `#6366f1` |
-| <img src="https://img.shields.io/badge/Systemarchitektur-Fähigkeiten_und_Aktionen-ea580c" alt="Systemarchitektur: Fähigkeiten und Aktionen"> | Fähigkeiten und Aktionen         | Kupfer-Orange | `#ea580c`                  | `#f97316` |
-| <img src="https://img.shields.io/badge/Systemarchitektur-Kontext_und_Wissen-059669" alt="Systemarchitektur: Kontext und Wissen">             | Kontext und Wissen               | Smaragdgrün   | `#059669`                  | `#10b981` |
-| <img src="https://img.shields.io/badge/Querschnitt-Kontrollkette-ca8a04" alt="Querschnitt: Kontrollkette">                           | Querschnitt Kontrollkette        | Gold-Amber    | `#ca8a04`                  | `#eab308` |
-| <img src="https://img.shields.io/badge/Querschnitt-Betrieb_und_Nachweis-c026d3" alt="Querschnitt: Betrieb und Nachweis">             | Querschnitt Betrieb und Nachweis | Fuchsia       | `#c026d3`                  | `#d946ef` |
+| <img src="https://img.shields.io/badge/Systemarchitektur-Zugang_und_Oberfläche-7b2230" alt="Systemarchitektur: Zugang und Oberfläche">       | Zugang und Oberfläche            | Bordeaux | `#7b2230` | `#38bdf8` |
+| <img src="https://img.shields.io/badge/Systemarchitektur-Steuerung_und_Ablauf-973312" alt="Systemarchitektur: Steuerung und Ablauf">         | Steuerung und Ablauf             | Rostrot | `#973312` | `#6366f1` |
+| <img src="https://img.shields.io/badge/Systemarchitektur-Fähigkeiten_und_Aktionen-b34514" alt="Systemarchitektur: Fähigkeiten und Aktionen"> | Fähigkeiten und Aktionen         | Terrakotta | `#b34514` | `#f97316` |
+| <img src="https://img.shields.io/badge/Systemarchitektur-Kontext_und_Wissen-754350" alt="Systemarchitektur: Kontext und Wissen">             | Kontext und Wissen               | Altrosa | `#754350` | `#10b981` |
+| <img src="https://img.shields.io/badge/Systemarchitektur-Kontrollkette-896000" alt="Querschnitt: Kontrollkette">                           | Querschnitt Kontrollkette        | Ocker | `#896000` | `#eab308` |
+| <img src="https://img.shields.io/badge/Systemarchitektur-Betrieb_und_Nachweis-a31d42" alt="Querschnitt: Betrieb und Nachweis">             | Querschnitt Betrieb und Nachweis | Karminrot | `#a31d42` | `#d946ef` |
 
 Die Badges verwenden den Hell-Wert, weil die Farbfläche weiße Schrift trägt: Auf den helleren Dunkelmodus-Tönen wäre sie kaum lesbar. Im Diagramm ist der Hell-Wert die Randfarbe, die Fläche eine aufgehellte Variante derselben Farbe.
 
@@ -111,7 +111,7 @@ Das eigentliche Agentenprogramm: Rolle und Regeln im System-Prompt, der gemeinsa
 
 Dieser Verantwortungsbereich entscheidet, **ob** ein Werkzeug aufgerufen und **welcher** Kontext geladen wird. Er beantwortet die Fachfrage nicht selbst.
 
-**Im Kurs:** erste Agenten mit LangChain, Prompt Engineering, strukturierte Ausgaben, LCEL-Chains, der Übergang zu LangGraph, StateGraph-Grundlagen, bedingtes Routing, die Tool-Schleife, Checkpointing, Human-in-the-Loop, die Multi-Agent-Muster samt Supervisor, Reflection, Parallelisierung und Hierarchie sowie das DeepAgents-Harness mit seinen Skills.
+**Im Kurs** führen Prompts und strukturierte Ausgaben zum ersten Graphen. Danach folgen Routing, Tool-Schleife, Checkpoints und Freigabe. Ein Deep Agent delegiert die Recherche. Der Supervisor macht die Rollenverteilung im Graphen sichtbar.
 
 ### Fähigkeiten und Aktionen
 
@@ -169,7 +169,7 @@ Vier Prüfschritte, die der Kurs durchgängig auseinanderhält. Sie bauen aufein
 | **Automatische Bewertung** | erwartete Quelldateien, Begriffe, erkennbare Evidenzgrenze, Regressionen gegen einen festen Testsatz | fachliche Richtigkeit |
 | **Menschliche Freigabe** | fachliche Tragfähigkeit und die Entscheidung über die Weitergabe | nichts automatisch; sie dokumentiert eine Entscheidung und ersetzt keinen Quellenbeleg |
 
-**Im Kurs:** strukturierte Ausgaben, die Nachbesserungsschleife im bedingten Routing, Quellen- und Formgate im Supervisor, Evaluationsgrundlagen und wiederholbare Tests, Human-in-the-Loop, der Compliance-Skill vor der Weitergabe sowie das Abschlusskapitel „PMO-Assistent v1.0 im Zusammenspiel“ in *Parallel recherchieren und Entwürfe überarbeiten*, in dem Quellenprüfung und menschliche Freigabe in einem Graphen zusammenlaufen.
+**Im Kurs** prüfen wir strukturierte Ausgaben, Routing und Quellen. Im Abschlussprojekt „Vom PMO-Skill zum freigegebenen Briefing“ sperrt ein falscher Beleg den Export. Erst nach menschlicher Zustimmung darf das Werkzeug eine Datei schreiben.
 
 ### Betrieb und Nachweis
 
@@ -227,7 +227,7 @@ Nicht jeder Baustein gehört in genau einen Verantwortungsbereich. Das ist eine 
 - Ein **Skill** bündelt Anweisungen, Referenzen und Skripte und berührt damit Steuerung, Wissen und Fähigkeiten gleichzeitig. Genau das macht ihn als wiederverwendbaren Arbeitsstandard brauchbar.
 - Ein **Server hinter einer Protokollschnittstelle** ist aus Sicht des Agenten ein Werkzeug. Als eigener Prozess ist er zugleich eine Systemgrenze mit eigenen Berechtigungen und eigener Prüfung.
 - **Strukturierte Ausgaben** legen Felder für die Steuerung fest und sind gleichzeitig der erste Schritt der Kontrollkette.
-- Der **PMO-Assistent v1.0** im Abschlusskapitel von *Parallel recherchieren und Entwürfe überarbeiten* verbindet Kontext und Wissen, Fähigkeiten und Aktionen, Steuerung und Ablauf sowie die Kontrollkette in einem Graphen. Er prüft die Landkarte an einem Artefakt.
+- Im **Abschlussprojekt** verbindet der PMO-Assistent die Belege aus Budgettabelle und Protokoll mit einer Skill-Regel und einer menschlichen Freigabe.
 
 Wenn ein Baustein mehrere Verantwortungsbereiche verbindet, wird seine Aufgabe je Bereich getrennt betrachtet: Welchen Beitrag leistet er dort, und wer prüft das Ergebnis?
 

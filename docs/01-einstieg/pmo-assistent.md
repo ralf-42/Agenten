@@ -50,11 +50,11 @@ Beispiele und Aufgaben im Kurs richten sich vor allem auf drei Kernfunktionen ei
 
 | Aufgabe | KI-Anwendungsfall | Potenzial | Schwerpunkt in Modulen |
 |---|---|---|---|
-| Meeting-Vorbereitung | Briefing aus Projektstatus, offenen Punkten und bisherigen Entscheidungen | Sehr hoch | Prompt Engineering für Agenten, StateGraph Basics, DeepAgents Skill PMO-Assistent |
-| Protokollerstellung | Strukturierte Zusammenfassung von Besprechungsnotizen | Sehr hoch | Structured Output, LCEL Chains, DeepAgents Skill PMO-Assistent |
-| Aufgabenverfolgung | Extraktion von Aufgaben, Verantwortlichen und Terminen | Sehr hoch | KI-Agenten und Tool Use, Structured Output, Tool Loop, DeepAgents Skill PMO-Assistent |
+| Meeting-Vorbereitung | Briefing aus Projektstatus, offenen Punkten und bisherigen Entscheidungen | Sehr hoch | Prompt Engineering für Agenten, LangGraph · StateGraph und Routing, Mehrere Skills auswählen und ihre Qualität prüfen |
+| Protokollerstellung | Strukturierte Zusammenfassung von Besprechungsnotizen | Sehr hoch | Structured Output, LCEL Chains, Mehrere Skills auswählen und ihre Qualität prüfen |
+| Aufgabenverfolgung | Extraktion von Aufgaben, Verantwortlichen und Terminen | Sehr hoch | KI-Agenten und Tool Use, Structured Output, Tool Loop, Mehrere Skills auswählen und ihre Qualität prüfen |
 | Statusreporting | Erstellung eines Managementberichts aus Projektinformationen | Sehr hoch | Sequenzielle Pipeline für ein PMO-Briefing bis Parallel recherchieren und Entwürfe überarbeiten |
-| Risikomanagement | Identifikation möglicher Risiken in Projektberichten | Hoch | Structured Output, Conditional Routing, Agent Security Best Practices |
+| Risikomanagement | Identifikation möglicher Risiken in Projektberichten | Hoch | Structured Output, LangGraph · StateGraph und Routing, Agent Security Best Practices |
 | Dokumentenmanagement | Semantische Suche in Projektunterlagen mittels RAG | Hoch | RAG Grundlagen, RAG-Toolwahl, RAG-Nachrecherche, Advanced RAG Pipeline Patterns |
 | Stakeholderkommunikation | Zielgruppenspezifische Formulierung von Projektinformationen | Hoch | Prompt Engineering für Agenten, Human in the Loop, Model Routing und Cost Control |
 
@@ -127,8 +127,8 @@ Der PMO-Assistent liefert drei Produkte. Jedes hat ein eigenes Schema; die techn
 
 | Produkt | Schema | Notebook | Inhalt |
 |---|---|---|---|
-| Meeting-Briefing | `GateOutputResult` | DeepAgents Skill PMO-Assistent | Agenda, offene Fragen, Aufgaben, Risiken, Status (`ok`, `no_context`, `conflict`) |
-| Offene Aufgaben | `ActionItemResult` | Structured Output, DeepAgents Skill PMO-Assistent | `task` (Aufgabe), `owner` (Verantwortlich), `due` (Termin) |
+| Meeting-Briefing | `GateOutputResult` | Mehrere Skills auswählen und ihre Qualität prüfen | Agenda, offene Fragen, Aufgaben, Risiken, Status (`ok`, `no_context`, `conflict`) |
+| Offene Aufgaben | `ActionItemResult` | Structured Output, Mehrere Skills auswählen und ihre Qualität prüfen | `task` (Aufgabe), `owner` (Verantwortlich), `due` (Termin) |
 | Risikoübersicht | `RiskReviewResult` | Structured Output | Risiken, Kritikalität, Maßnahmen |
 
 ```python

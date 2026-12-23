@@ -3,7 +3,7 @@ layout: default
 title: "Frameworks"
 nav_order: 4
 has_children: true
-description: "LangChain, LangGraph und LangSmith als Kernframeworks; DeepAgents, ChromaDB und Kursbibliothek als optionale Ergänzungen"
+description: "LangChain, LangGraph, LangSmith und Deep Agents im Kurs, ChromaDB und Kursbibliothek"
 has_toc: false
 redirect_from: ["/05-frameworks/"]
 ---
@@ -13,7 +13,7 @@ redirect_from: ["/05-frameworks/"]
 
 Diese Orientierungsseite sammelt die konkreten Werkzeug- und Framework-Guides. Die konzeptionellen Grundlagen stehen im Bereich [Entwicklung]({{ '/03-entwicklung/' | relative_url }}); hier geht es um die praktische Nutzung einzelner Bibliotheken und Plattformbausteine.
 
-Es gilt eine klare Reihenfolge: **LangChain**, **LangGraph** und **LangSmith** bilden den Kern. **ChromaDB** unterstützt die RAG-Übungen. **DeepAgents** ist eine optionale Vertiefung für vorbereitete Harnesses mit Planning, Dateizugriff und Sub-Agenten. Die Projektbibliothek und weitere Tools sind Hilfen, aber kein eigenes Lernziel.
+**LangChain**, **LangGraph** und **LangSmith** begleiten den gesamten Kurs. **Deep Agents** gehören ab Mittwoch zum Grundlagenpfad. **ChromaDB** unterstützt die Rechercheübungen am Donnerstag.
 
 - **Pflicht**: LangChain, LangGraph – Agenten bauen, Tools anbinden, State und Routing verstehen.
 - **Empfohlen**: LangSmith, ChromaDB – Tracing, Evaluation und Retrieval im Leitprojekt.

@@ -735,7 +735,7 @@ finding = result.finding if check['valid'] else build_rejection_answer(check['re
 
 ### schemas – Structured Output
 
-Die Pydantic-Modelle werden mit `llm.with_structured_output(...)` verwendet. Sie tragen eine Kommentarzeile statt eines Docstrings, weil ein Docstring als Schemabeschreibung an das Modell geht. `CitationResult`, `DecisionResult`, `RiskResult` und `ActionItemResult` kommen erstmals in **Structured Output** vor, `RequestTypeResult` und `QualityResult` in **Conditional Routing**, `EvidenceResult` in **RAG-Toolwahl** und `PMOBriefingResult` in der **Sequential Briefing Pipeline**.
+Die Pydantic-Modelle werden mit `llm.with_structured_output(...)` verwendet. Sie tragen eine Kommentarzeile statt eines Docstrings, weil ein Docstring als Schemabeschreibung an das Modell geht. `CitationResult`, `DecisionResult`, `RiskResult` und `ActionItemResult` kommen erstmals in **Structured Output** vor, `QualityResult` in **LCEL vertiefen**, `EvidenceResult` in **RAG-Toolwahl** und `PMOBriefingResult` in der **Sequential Briefing Pipeline**.
 
 ### state – geschichtete State-Hierarchie
 

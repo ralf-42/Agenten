@@ -247,7 +247,7 @@ Jedes Kursnotebook trägt die Einordnung im Kopf, in einer eigenen Zeile über d
 Zwei Besonderheiten sind beabsichtigt:
 
 - **Badges für zwei Verantwortungsbereiche** tragen die Notebooks, die bewusst über eine Grenze arbeiten: Sessions und Gedächtnis trennen Laufzeit-Zustand von fachlichem Wissen, und der dokumentengestützte Agent stellt den Korpus bereit und entscheidet zugleich über die Werkzeugwahl.
-- **Vier Notebooks haben kein Agent-Lab-Badge** — Werkzeuge als Python-Funktionen, Prompt Engineering, die Gradio-Oberfläche und die Protokollschnittstelle. Für diese Themen hat das Lab kein Register. Ein Badge, das im falschen Register landet, wäre schlechter als keines.
+- **Einige Notebooks haben kein Agent-Lab-Badge** — die Notebooks zu Prompts und Ausgabeformaten, zur Gradio-Oberfläche und zur Protokollschnittstelle MCP. Für diese Themen hat das Lab kein Register. Ein Badge, das im falschen Register landet, wäre schlechter als keines.
 
 Das Register **Agenten-Architekturen** hat im Lab keinen eigenen Anker; es wird über ein Muster angesprochen. Die Badges nutzen deshalb das jeweils passende Muster, wählen damit das Register und zusätzlich die zum Notebook gehörende Architektur vor.
 

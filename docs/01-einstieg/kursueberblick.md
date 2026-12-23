@@ -126,12 +126,12 @@ Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative
 
 | Verantwortungsbereich / Querschnitt | Grundlagen | Aufbau und Vertiefung |
 | --- | --- | --- |
-| **Steuerung und Ablauf** | M02–M04, M06–M10, M12, M16 | M20–M23, M28–M29, M32, M40 |
-| **Fähigkeiten und Aktionen** | M01, M05, M14, M17 | M33, M42–M44 |
-| **Kontext und Wissen** | M10, M12–M14 | M24–M25, M45 |
-| **Zugang und Oberfläche** | M80 als Begleitdemo | M41 |
-| **Kontrollkette** | M08, M11, M16–M17 | M30, M32, M43 |
-| **Betrieb und Nachweis** | M02, M15 | M26–M27, M31, M90–M92 |
+| **Steuerung und Ablauf** | M02–M04, M06–M12, M14, M16–M17 | M20, M22–M23, M28–M29, M32, M40, M43–M45 |
+| **Fähigkeiten und Aktionen** | M01, M05 | M21, M33, M42 |
+| **Kontext und Wissen** | M10, M13–M14 | M23–M25 |
+| **Zugang und Oberfläche** | M80 als Begleitdemo | M30, M41 |
+| **Kontrollkette** | M04, M08, M11, M15–M17 | M26, M30, M32, M41, M43, M45 |
+| **Betrieb und Nachweis** | M15 | M26–M27, M31, M90–M91 |
 
 In M10 bleibt der Verlauf eines Threads erhalten. M13 und M14 liefern zusätzlich überprüfbare Quellen. In M17 führst du beides mit einer Freigabe zusammen und prüfst, ob eine Ablehnung den Export tatsächlich verhindert.
 

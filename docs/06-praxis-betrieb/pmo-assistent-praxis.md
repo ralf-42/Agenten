@@ -406,7 +406,7 @@ class BriefingAntwortResult(BaseModel):
     hinweis: str = Field(description="'Nicht im Korpus' wenn out-of-scope")
 ```
 
-Je nach PMO-Kernfunktion ergänzt oder ersetzt ein eigenes Ergebnisformat dieses Schema: `GateOutputResult` (Meeting-Briefing, DeepAgents Skill PMO-Assistent), `ActionItemResult` (offene Aufgaben, Structured Output/DeepAgents Skill PMO-Assistent) und `RiskReviewResult` (Risikoübersicht, Structured Output). Felder und Beispiele stehen unter [Ergebnisformate des PMO-Assistenten]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}#ergebnisformate-des-pmo-assistenten).
+Je nach PMO-Kernfunktion ergänzt oder ersetzt ein eigenes Ergebnisformat dieses Schema: `GateOutputResult` (Meeting-Briefing, Vom PMO-Skill zum freigegebenen Briefing), `ActionItemResult` (offene Aufgaben, Structured Output/Vom PMO-Skill zum freigegebenen Briefing) und `RiskReviewResult` (Risikoübersicht, Structured Output). Felder und Beispiele stehen unter [Ergebnisformate des PMO-Assistenten]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}#ergebnisformate-des-pmo-assistenten).
 
 ### Aufgabe 5.2: Qualitäts-Gate ergänzen
 

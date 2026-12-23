@@ -82,8 +82,10 @@
       background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.8rem;
     }
     .nn-row.highlight { border-color: var(--emerald); background: var(--emerald-soft); }
-    .bar-mini { width: 90px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .bar-mini-fill { height: 100%; background: var(--emerald); }
+    .bar-mini { position: relative; width: 96px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-mini-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
+    .bar-mini-fill { position: absolute; top: 0; bottom: 0; background: var(--emerald); }
+    .bar-mini-fill.neg { background: #f43f5e; }
   </style>
 </head>
 <body>
@@ -132,14 +134,14 @@
 
   <script>
     const VEHICLES = [
-      { id: 'auto', name: '🚗 Auto', x: 0.72, y: 0.42, color: '#6366f1' },
-      { id: 'suv', name: '🚙 SUV', x: 0.76, y: 0.56, color: '#818cf8' },
-      { id: 'lkw', name: '🚚 LKW', x: 0.62, y: 0.88, color: '#f59e0b' },
-      { id: 'motorrad', name: '🏍️ Motorrad', x: 0.82, y: 0.22, color: '#06b6d4' },
-      { id: 'fahrrad', name: '🚲 Fahrrad', x: 0.18, y: 0.14, color: '#10b981' },
-      { id: 'scooter', name: '🛴 E-Scooter', x: 0.28, y: 0.16, color: '#34d399' },
-      { id: 'zug', name: '🚆 Zug', x: 0.84, y: 0.92, color: '#ec4899' },
-      { id: 'flugzeug', name: '✈️ Flugzeug', x: 0.96, y: 0.78, color: '#f43f5e' }
+      { id: 'auto', name: '🚗 Auto', x: 0.55, y: 0.15, color: '#6366f1' },
+      { id: 'suv', name: '🚙 SUV', x: 0.58, y: 0.34, color: '#818cf8' },
+      { id: 'lkw', name: '🚚 LKW', x: 0.18, y: 0.88, color: '#f59e0b' },
+      { id: 'motorrad', name: '🏍️ Motorrad', x: 0.68, y: -0.42, color: '#06b6d4' },
+      { id: 'fahrrad', name: '🚲 Fahrrad', x: -0.82, y: -0.68, color: '#10b981' },
+      { id: 'scooter', name: '🛴 E-Scooter', x: -0.58, y: -0.78, color: '#34d399' },
+      { id: 'zug', name: '🚆 Zug', x: 0.72, y: 0.85, color: '#ec4899' },
+      { id: 'flugzeug', name: '✈️ Flugzeug', x: 0.95, y: 0.65, color: '#f43f5e' }
     ];
 
     let idA = 'auto';
@@ -182,13 +184,14 @@
       const cos = cosine(a, b);
       const deg = (Math.acos(cos) * 180 / Math.PI).toFixed(1);
 
-      document.getElementById('kpi-cos').textContent = cos.toFixed(3);
+      document.getElementById('kpi-cos').textContent = (cos >= 0 ? '+' : '') + cos.toFixed(3);
       document.getElementById('kpi-deg').textContent = deg + '°';
       document.getElementById('nn-anchor').textContent = a.name;
 
-      const verdict = cos > 0.96 ? 'Sehr hohe semantische Ähnlichkeit (fast gleicher Richtungsvektor).'
-        : cos > 0.85 ? 'Mittlere bis hohe Ähnlichkeit (verwandte Kategorie).'
-        : 'Deutlich unterschiedlicher Winkel – geringere Ähnlichkeit im Vektorraum.';
+      const verdict = cos >= 0.80 ? 'Sehr hohe semantische Ähnlichkeit (fast gleicher Richtungsvektor).'
+        : cos >= 0.35 ? 'Mittlere Ähnlichkeit (teilweise verwandte Merkmale).'
+        : cos >= -0.25 ? 'Nahezu orthogonal / unabhängig (kaum gemeinsame Richtung).'
+        : 'Gegensätzliche Ausprägung im Vektorraum (negativer Kosinus).';
       document.getElementById('pair-explain').textContent = `${a.name} ↔ ${b.name}: ${verdict}`;
 
       // Nearest neighbors to A
@@ -197,37 +200,44 @@
         .map(v => ({ ...v, sim: cosine(a, v) }))
         .sort((x, y) => y.sim - x.sim);
 
-      document.getElementById('nn-list').innerHTML = neighbors.map(v => `
+      document.getElementById('nn-list').innerHTML = neighbors.map(v => {
+        const pct = Math.round(Math.abs(v.sim) * 50);
+        const barStyle = v.sim >= 0 ? `left:50%; width:${pct}%;` : `left:${50 - pct}%; width:${pct}%;`;
+        return `
         <div class="nn-row ${v.id === b.id ? 'highlight' : ''}">
           <span>${v.name}</span>
           <div style="display:flex; align-items:center; gap:8px;">
-            <div class="bar-mini"><div class="bar-mini-fill" style="width:${Math.round(v.sim * 100)}%;"></div></div>
-            <strong style="font-family:var(--font-mono); width:44px; text-align:right;">${v.sim.toFixed(2)}</strong>
+            <div class="bar-mini"><div class="bar-mini-mid"></div><div class="bar-mini-fill ${v.sim < 0 ? 'neg' : ''}" style="${barStyle}"></div></div>
+            <strong style="font-family:var(--font-mono); width:52px; text-align:right;">${(v.sim >= 0 ? '+' : '') + v.sim.toFixed(2)}</strong>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
-      // SVG Plot
-      const ox = 60, oy = 385, w = 460, h = 340;
-      const toX = (x) => ox + x * w;
-      const toY = (y) => oy - y * h;
+      // SVG Plot (zentrierter Raum [-1, +1] x [-1, +1])
+      const ox = 280, oy = 220, hw = 220, hh = 175;
+      const toX = (x) => ox + x * hw;
+      const toY = (y) => oy - y * hh;
       const isLight = document.documentElement.dataset.theme === 'light';
       const gridCol = isLight ? '#e2e8f0' : '#1e293b';
       const axisCol = isLight ? '#64748b' : '#94a3b8';
       const txtCol = isLight ? '#0f172a' : '#f1f5f9';
 
       let svg = '';
-      for (let g = 0.2; g <= 1.01; g += 0.2) {
+      for (const g of [-1, -0.5, 0.5, 1]) {
         const gx = toX(g), gy = toY(g);
-        svg += `<line x1="${gx}" y1="${oy - h}" x2="${gx}" y2="${oy}" stroke="${gridCol}" stroke-dasharray="3 3"/>`;
-        svg += `<line x1="${ox}" y1="${gy}" x2="${ox + w}" y2="${gy}" stroke="${gridCol}" stroke-dasharray="3 3"/>`;
+        svg += `<line x1="${gx}" y1="${oy - hh}" x2="${gx}" y2="${oy + hh}" stroke="${gridCol}" stroke-dasharray="3 3"/>`;
+        svg += `<line x1="${ox - hw}" y1="${gy}" x2="${ox + hw}" y2="${gy}" stroke="${gridCol}" stroke-dasharray="3 3"/>`;
       }
-      svg += `<line x1="${ox}" y1="${oy}" x2="${ox + w + 10}" y2="${oy}" stroke="${axisCol}" stroke-width="2"/>`;
-      svg += `<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - h - 10}" stroke="${axisCol}" stroke-width="2"/>`;
-      svg += `<text x="${ox + w / 2}" y="422" fill="${axisCol}" font-size="12" font-weight="700" text-anchor="middle">Dimension 1: Motorisierung / Geschwindigkeit →</text>`;
-      svg += `<text x="20" y="${oy - h / 2}" fill="${axisCol}" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 20 ${oy - h / 2})">Dimension 2: Größe / Nutzlast →</text>`;
+      svg += `<line x1="${ox - hw - 10}" y1="${oy}" x2="${ox + hw + 10}" y2="${oy}" stroke="${axisCol}" stroke-width="2"/>`;
+      svg += `<line x1="${ox}" y1="${oy + hh + 10}" x2="${ox}" y2="${oy - hh - 10}" stroke="${axisCol}" stroke-width="2"/>`;
+      svg += `<circle cx="${ox}" cy="${oy}" r="3" fill="${axisCol}"/>`;
+      svg += `<text x="${ox - hw}" y="${oy - 7}" fill="${axisCol}" font-size="10.5" font-weight="700" text-anchor="start">← langsam / Muskelkraft (-1)</text>`;
+      svg += `<text x="${ox + hw}" y="${oy - 7}" fill="${axisCol}" font-size="10.5" font-weight="700" text-anchor="end">schnell / motorisiert (+1) →</text>`;
+      svg += `<text x="${ox}" y="22" fill="${axisCol}" font-size="11" font-weight="700" text-anchor="middle">groß / Schwerlast (+1) ↑</text>`;
+      svg += `<text x="${ox}" y="426" fill="${axisCol}" font-size="11" font-weight="700" text-anchor="middle">↓ klein / leicht (-1)</text>`;
 
-      // Vectors A & B from origin
+      // Vectors A & B from origin (0, 0)
       svg += `<line x1="${ox}" y1="${oy}" x2="${toX(a.x)}" y2="${toY(a.y)}" stroke="#6366f1" stroke-width="3"/>`;
       svg += `<line x1="${ox}" y1="${oy}" x2="${toX(b.x)}" y2="${toY(b.y)}" stroke="#10b981" stroke-width="3"/>`;
 
@@ -236,10 +246,13 @@
         const px = toX(v.x), py = toY(v.y);
         const isSel = v.id === a.id || v.id === b.id;
         const ring = v.id === a.id ? '#6366f1' : (v.id === b.id ? '#10b981' : 'none');
+        const alignEnd = v.x > 0.78;
+        const lx = alignEnd ? px - 10 : px + 10;
+        const anchor = alignEnd ? 'end' : 'start';
         svg += `<g style="cursor:pointer;" onclick="pickPoint('${v.id}')">`;
         if (isSel) svg += `<circle cx="${px}" cy="${py}" r="13" fill="none" stroke="${ring}" stroke-width="2.5"/>`;
         svg += `<circle cx="${px}" cy="${py}" r="7" fill="${v.color}"/>`;
-        svg += `<text x="${px + 10}" y="${py + 4}" fill="${txtCol}" font-size="12" font-weight="${isSel ? '800' : '600'}">${v.name}</text>`;
+        svg += `<text x="${lx}" y="${py + 4}" fill="${txtCol}" font-size="12" font-weight="${isSel ? '800' : '600'}" text-anchor="${anchor}">${v.name}</text>`;
         svg += `</g>`;
       }
 

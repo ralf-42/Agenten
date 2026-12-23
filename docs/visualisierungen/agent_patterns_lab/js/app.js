@@ -110,8 +110,18 @@
     const orientationNote = activeView === "context"
       ? "Kontext & Wissen: Die verlinkten Visualisierungen öffnen in einem neuen Tab. Modellwahl und Modellladen werden in den Modell-Demos verfügbar."
       : "Die Reiter öffnen die einzelnen Themen. Für die ersten Übungen genügen die vorbereiteten Beispielantworten.";
-    document.getElementById("modelModeControls").disabled =
-      deterministic || orientation;
+    const modeControls = document.getElementById("modelModeControls");
+    const modePill = document.getElementById("modeContextPill");
+    modeControls.disabled = deterministic || orientation;
+    modeControls.classList.toggle("hidden", deterministic || orientation);
+    if (modePill) {
+      modePill.classList.toggle("hidden", !(deterministic || orientation));
+      modePill.textContent = deterministic
+        ? "Deterministische Simulation"
+        : activeView === "context"
+          ? "Externe Demos"
+          : "Übersicht";
+    }
     document.getElementById("executionModeNote").textContent = deterministic
       ? "Deterministische Lernsimulation ohne Modellaufrufe. Die Modellwahl hat in dieser Ansicht keine Wirkung; sie bleibt für die Modell-Demos erhalten."
       : orientation

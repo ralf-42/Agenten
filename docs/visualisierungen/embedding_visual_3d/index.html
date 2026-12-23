@@ -98,8 +98,10 @@
       background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.8rem;
     }
     .nn-row.highlight { border-color: var(--emerald); background: var(--emerald-soft); }
-    .bar-mini { width: 88px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .bar-mini-fill { height: 100%; background: var(--emerald); }
+    .bar-mini { position: relative; width: 94px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-mini-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
+    .bar-mini-fill { position: absolute; top: 0; bottom: 0; background: var(--emerald); }
+    .bar-mini-fill.neg { background: #f43f5e; }
   </style>
 </head>
 <body>
@@ -144,10 +146,10 @@
       <p id="pair-explain" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;"></p>
 
       <div class="axes-note">
-        <strong>3 Dimensionen:</strong><br>
-        <strong>X</strong> = Motorisierung / Geschwindigkeit ·
-        <strong>Y</strong> = Größe / Nutzlast ·
-        <strong>Z</strong> = Langstrecke / Spezial-Infrastruktur (Schiene/Luft)
+        <strong>3 Dimensionen (zentriert in [−1, +1]):</strong><br>
+        <strong>X</strong> = Muskelkraft (−1) ↔ schnell / motorisiert (+1) ·
+        <strong>Y</strong> = klein (−1) ↔ Schwerlast (+1) ·
+        <strong>Z</strong> = Straße / Kurzstrecke (−1) ↔ Schiene / Luft / Langstrecke (+1)
       </div>
 
       <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700; margin-bottom:8px;">
@@ -159,14 +161,14 @@
 
   <script>
     const VEHICLES = [
-      { id: 'auto', name: '🚗 Auto', x: 0.72, y: 0.42, z: 0.30, color: '#6366f1' },
-      { id: 'suv', name: '🚙 SUV', x: 0.76, y: 0.56, z: 0.34, color: '#818cf8' },
-      { id: 'lkw', name: '🚚 LKW', x: 0.62, y: 0.88, z: 0.45, color: '#f59e0b' },
-      { id: 'motorrad', name: '🏍️ Motorrad', x: 0.82, y: 0.22, z: 0.24, color: '#06b6d4' },
-      { id: 'fahrrad', name: '🚲 Fahrrad', x: 0.18, y: 0.14, z: 0.08, color: '#10b981' },
-      { id: 'scooter', name: '🛴 E-Scooter', x: 0.28, y: 0.16, z: 0.10, color: '#34d399' },
-      { id: 'zug', name: '🚆 Zug', x: 0.84, y: 0.92, z: 0.88, color: '#ec4899' },
-      { id: 'flugzeug', name: '✈️ Flugzeug', x: 0.96, y: 0.78, z: 0.98, color: '#f43f5e' }
+      { id: 'auto', name: '🚗 Auto', x: 0.55, y: 0.15, z: -0.45, color: '#6366f1' },
+      { id: 'suv', name: '🚙 SUV', x: 0.58, y: 0.34, z: -0.42, color: '#818cf8' },
+      { id: 'lkw', name: '🚚 LKW', x: 0.18, y: 0.88, z: -0.25, color: '#f59e0b' },
+      { id: 'motorrad', name: '🏍️ Motorrad', x: 0.68, y: -0.42, z: -0.58, color: '#06b6d4' },
+      { id: 'fahrrad', name: '🚲 Fahrrad', x: -0.82, y: -0.68, z: -0.78, color: '#10b981' },
+      { id: 'scooter', name: '🛴 E-Scooter', x: -0.58, y: -0.78, z: -0.85, color: '#34d399' },
+      { id: 'zug', name: '🚆 Zug', x: 0.72, y: 0.85, z: 0.72, color: '#ec4899' },
+      { id: 'flugzeug', name: '✈️ Flugzeug', x: 0.95, y: 0.65, z: 0.94, color: '#f43f5e' }
     ];
 
     let idA = 'auto';
@@ -210,13 +212,14 @@
       const cos = cosine3D(a, b);
       const deg = (Math.acos(cos) * 180 / Math.PI).toFixed(1);
 
-      document.getElementById('kpi-cos').textContent = cos.toFixed(3);
+      document.getElementById('kpi-cos').textContent = (cos >= 0 ? '+' : '') + cos.toFixed(3);
       document.getElementById('kpi-deg').textContent = deg + '°';
       document.getElementById('nn-anchor').textContent = a.name;
 
-      const verdict = cos > 0.96 ? 'Sehr hohe 3D-Ähnlichkeit – fast gleicher Richtungsvektor im Raum.'
-        : cos > 0.86 ? 'Mittlere bis hohe Ähnlichkeit (verwandte Eigenschaften).'
-        : 'Deutlicher Abstand in mindestens einer Dimension (z. B. Langstrecke/Medium).';
+      const verdict = cos >= 0.80 ? 'Sehr hohe 3D-Ähnlichkeit – fast gleicher Richtungsvektor im Raum.'
+        : cos >= 0.35 ? 'Mittlere Ähnlichkeit (teilweise verwandte Eigenschaften).'
+        : cos >= -0.25 ? 'Nahezu orthogonal – stark unterschiedlich in mindestens einer Dimension (z. B. Langstrecke/Medium).'
+        : 'Gegensätzliche Ausprägung im 3D-Vektorraum (negativer Kosinus).';
       document.getElementById('pair-explain').textContent = `${a.name} ↔ ${b.name}: ${verdict}`;
 
       const neighbors = VEHICLES
@@ -224,20 +227,24 @@
         .map(v => ({ ...v, sim: cosine3D(a, v) }))
         .sort((x, y) => y.sim - x.sim);
 
-      document.getElementById('nn-list').innerHTML = neighbors.map(v => `
+      document.getElementById('nn-list').innerHTML = neighbors.map(v => {
+        const pct = Math.round(Math.abs(v.sim) * 50);
+        const barStyle = v.sim >= 0 ? `left:50%; width:${pct}%;` : `left:${50 - pct}%; width:${pct}%;`;
+        return `
         <div class="nn-row ${v.id === b.id ? 'highlight' : ''}">
           <span>${v.name}</span>
           <div style="display:flex; align-items:center; gap:8px;">
-            <div class="bar-mini"><div class="bar-mini-fill" style="width:${Math.round(v.sim * 100)}%;"></div></div>
-            <strong style="font-family:var(--font-mono); width:44px; text-align:right;">${v.sim.toFixed(2)}</strong>
+            <div class="bar-mini"><div class="bar-mini-mid"></div><div class="bar-mini-fill ${v.sim < 0 ? 'neg' : ''}" style="${barStyle}"></div></div>
+            <strong style="font-family:var(--font-mono); width:52px; text-align:right;">${(v.sim >= 0 ? '+' : '') + v.sim.toFixed(2)}</strong>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function project(x, y, z, w, h) {
-      // Center unit cube [0..1]^3 around (0.5, 0.5, 0.5)
-      const cx = x - 0.5, cy = y - 0.5, cz = z - 0.5;
+      // Cube [-1..1]^3 centered at origin (0, 0, 0), scaled to half-unit radius
+      const cx = x * 0.5, cy = y * 0.5, cz = z * 0.5;
       const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
 
@@ -266,35 +273,43 @@
       ctx.fillStyle = isLight ? '#f8fafc' : '#0a101d';
       ctx.fillRect(0, 0, w, h);
 
-      const gridCol = isLight ? 'rgba(100,116,139,0.22)' : 'rgba(148,163,184,0.16)';
+      const gridCol = isLight ? 'rgba(100,116,139,0.20)' : 'rgba(148,163,184,0.14)';
       const axisCol = isLight ? '#475569' : '#94a3b8';
       const txtCol = isLight ? '#0f172a' : '#f1f5f9';
 
-      // Draw floor grid (y = 0)
+      // Draw equatorial reference grid (y = 0, x & z in [-1, 1])
       ctx.strokeStyle = gridCol;
       ctx.lineWidth = 1;
-      for (let i = 0; i <= 5; i++) {
-        const t = i / 5;
-        let p1 = project(t, 0, 0, w, h), p2 = project(t, 0, 1, w, h);
+      for (let i = -2; i <= 2; i++) {
+        const t = i / 2;
+        let p1 = project(t, 0, -1, w, h), p2 = project(t, 0, 1, w, h);
         ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
-        p1 = project(0, 0, t, w, h); p2 = project(1, 0, t, w, h);
+        p1 = project(-1, 0, t, w, h); p2 = project(1, 0, t, w, h);
         ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
       }
 
-      // Draw 3 axes from origin (0,0,0)
+      // Draw 3 bipolar axes through origin (0, 0, 0)
       const orig = project(0, 0, 0, w, h);
-      const axX = project(1.12, 0, 0, w, h);
-      const axY = project(0, 1.12, 0, w, h);
-      const axZ = project(0, 0, 1.12, w, h);
+      const axes = [
+        [project(-1.12, 0, 0, w, h), project(1.12, 0, 0, w, h), '−X', '+X: Speed'],
+        [project(0, -1.12, 0, w, h), project(0, 1.12, 0, w, h), '−Y', '+Y: Größe'],
+        [project(0, 0, -1.12, w, h), project(0, 0, 1.12, w, h), '−Z', '+Z: Langstrecke']
+      ];
 
       ctx.strokeStyle = axisCol;
-      ctx.lineWidth = 2;
-      [[axX, 'X: Speed'], [axY, 'Y: Größe'], [axZ, 'Z: Langstrecke']].forEach(([end, label]) => {
-        ctx.beginPath(); ctx.moveTo(orig.sx, orig.sy); ctx.lineTo(end.sx, end.sy); ctx.stroke();
+      ctx.lineWidth = 1.8;
+      axes.forEach(([negEnd, posEnd, negLabel, posLabel]) => {
+        ctx.beginPath(); ctx.moveTo(negEnd.sx, negEnd.sy); ctx.lineTo(posEnd.sx, posEnd.sy); ctx.stroke();
         ctx.fillStyle = axisCol;
         ctx.font = '700 11px system-ui, sans-serif';
-        ctx.fillText(label, end.sx + 5, end.sy + 4);
+        ctx.fillText(posLabel, posEnd.sx + 5, posEnd.sy + 4);
+        ctx.font = '600 10px system-ui, sans-serif';
+        ctx.fillText(negLabel, negEnd.sx + 4, negEnd.sy + 4);
       });
+      ctx.beginPath();
+      ctx.arc(orig.sx, orig.sy, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = axisCol;
+      ctx.fill();
 
       // Draw Vectors A and B
       const vA = VEHICLES.find(v => v.id === idA);

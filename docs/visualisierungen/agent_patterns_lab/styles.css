@@ -1770,6 +1770,96 @@ code {
   margin-top: 0;
   flex-basis: 100%;
 }
+
+/* Einheitliches 3-Zonen-Layout (Steuerleiste -> 2-Spalten-Arbeitsfläche -> Vertiefung) */
+.mode-context-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.lab-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.lab-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.lab-control-bar .intro-details {
+  margin-top: 0;
+  flex-basis: 100%;
+}
+
+.lab-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.lab-workspace-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lab-workspace-result {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lab-workspace .harness-components {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.lab-zone-deep {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lab-zone-deep > .card,
+.lab-zone-deep > details {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1040px) {
+  .lab-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-workspace-result {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .lab-workspace .harness-components {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 700px) { .state-overview { grid-template-columns: minmax(0, 1fr); } }
 
 /* Navigation, kontextbezogene Modellbedienung und fokussierte Auswahl. */

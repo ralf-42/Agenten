@@ -3,16 +3,22 @@ layout: default
 title: "Agenten-Frameworks im Vergleich"
 parent: Frameworks
 nav_order: 9
-description: "Warum LangChain und LangGraph die erste Wahl für den Kurs sind und wann sich andere Frameworks für Python, Web, Dokumentensuche oder Cloud besser eignen."
+description: "Warum LangChain und LangGraph zu den besten Optionen für KI-Agenten gehören und wann spezialisierte Frameworks besser passen."
 has_toc: true
 ---
 
 # Agenten-Frameworks im Vergleich
 {: .no_toc }
 
-**Für den Kurs und für Python-Projekte, die vom ersten Chat-Agenten bis zu komplexen Produktionsabläufen reichen, ist die Kombination aus LangChain und LangGraph derzeit die beste Wahl.** Mit LangChain lässt sich ein Agent mit wenigen Werkzeugen aufbauen. LangGraph bietet die Kontrolle über den Ablauf, sobald einzelne Entscheidungen, Freigaben und Wiederholungen ausdrücklich festgelegt werden müssen.
+**LangChain und LangGraph gehören derzeit zu den besten Optionen für die Entwicklung von KI-Agenten.** Ihre gemeinsame Stärke zeigt sich besonders bei Anwendungen, in denen ein Agent selbstständig Werkzeuge auswählt und zugleich feste Geschäftsregeln einhalten muss. So kann ein Support-Agent selbst entscheiden, welche Informationen er zu einer Bestellung abruft. Der Ablauf legt verbindlich fest, wann eine Erstattung eine Freigabe erfordert.
 
 Der entscheidende Vorteil ist der gemeinsame technische Unterbau. [LangChain-Agenten](https://docs.langchain.com/oss/python/langchain/agents) laufen bereits auf LangGraph. Wer mit `create_agent` startet, kann den Agenten später als Schritt in einen eigenen [LangGraph-Workflow](https://docs.langchain.com/oss/python/langgraph/overview) einbinden. Für einen gewöhnlichen Chat wäre der zusätzliche Aufwand eines selbst entworfenen Graphen meist zu hoch.
+
+**Deep Agents und LangSmith erweitern diese Kombination in zwei Richtungen.** [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) baut auf LangChain und LangGraph auf. Bei einer umfangreichen Reklamation kann der Agent die Prüfung planen, Zwischenergebnisse in einem virtuellen Dateisystem ablegen und Teilaufgaben an spezialisierte Agenten delegieren.
+
+[LangSmith](https://docs.langchain.com/langsmith/observability) macht die einzelnen Modell- und Werkzeugaufrufe in einem Ablaufprotokoll (Trace) sichtbar. Hat der Agent eine falsche Erstattung vorgeschlagen, lässt sich so prüfen, welche Bestelldaten er abgerufen hat. Der Fall kann anschließend als [Testfall für künftige Versionen](https://docs.langchain.com/langsmith/evaluation) dienen.
+
+Für die Framework-Auswahl ist diese Arbeitsteilung ein Vorteil. Ein Team kann mit LangChain beginnen, bei Bedarf die Ablaufsteuerung in LangGraph selbst gestalten und für offene Aufgaben die vorgefertigten Planungsfunktionen von Deep Agents nutzen. LangSmith lässt sich unabhängig davon schon beim ersten Prototyp zur Fehlersuche einsetzen.
 
 ## Inhaltsverzeichnis
 {: .no_toc .text-delta }
@@ -29,6 +35,7 @@ Die Empfehlungen gelten für Dezember 2026. Ausschlaggebend sind der Aufwand fü
 | Aufgabe | Erste Wahl | Ausschlaggebender Vorteil |
 |---|---|---|
 | Einen Chat-Agenten mit Werkzeugen entwickeln | **LangChain** | Die Agentenschleife ist vorgegeben. Das Team kann sich auf Werkzeuge und Antworten konzentrieren. |
+| Einen Agenten umfangreiche Aufgaben selbst planen und aufteilen lassen | **Deep Agents** | Planung, Dateiablage und Delegation an Unteragenten sind bereits integriert. |
 | Komplexe Dialoge und Geschäftsprozesse steuern | **LangGraph** | Verzweigungen und Freigaben sind im Graphen sichtbar. Gespeicherte Zwischenstände ermöglichen die Fortsetzung nach einer Unterbrechung. |
 | Aufgaben auf spezialisierte Rollen verteilen | **CrewAI** | Rollen, Aufgaben und Übergaben lassen sich direkt beschreiben. |
 | Strukturierte Ergebnisse in einem Python-Backend verarbeiten | **Pydantic AI** | Die Anwendung kann die erwarteten Datentypen festlegen und Antworten dagegen prüfen. |
@@ -119,6 +126,8 @@ Für den Wechsel zwischen Frameworks sind zwei Schnittstellen relevant. Das [Mod
 | Wie greifen Agentenschleife, Graph und Ablaufprotokoll ineinander? | [LangChain-Ökosystem]({{ '/04-frameworks/langchain-oekosystem.html' | relative_url }}) |
 | Wie wird ein erster Agent mit Werkzeugen aufgebaut? | [Einsteiger LangChain]({{ '/04-frameworks/langchain/einsteiger-langchain.html' | relative_url }}) |
 | Wie lassen sich Zustände und Freigaben umsetzen? | [LangGraph Best Practices]({{ '/04-frameworks/langgraph/langgraph-best-practices.html' | relative_url }}) |
+| Wie plant ein Agent Teilaufgaben und delegiert sie? | [Einsteiger Deep Agents]({{ '/04-frameworks/einsteiger-deepagents.html' | relative_url }}) |
+| Wie lassen sich Agentenläufe untersuchen und bewerten? | [LangSmith]({{ '/04-frameworks/langsmith/' | relative_url }}) |
 
 ---
 

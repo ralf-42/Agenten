@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Agenten-Frameworks im Vergleich"
+title: Framework-Vergleich
 parent: Frameworks
 nav_order: 9
-description: "Warum LangChain und LangGraph zu den besten Optionen für KI-Agenten gehören und wann spezialisierte Frameworks besser passen."
+description: Warum LangChain und LangGraph zu den besten Optionen für KI-Agenten gehören und wann spezialisierte Frameworks besser passen.
 has_toc: true
 ---
 

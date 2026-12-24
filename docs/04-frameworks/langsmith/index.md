@@ -20,8 +20,9 @@ Diese Orientierungsseite bündelt die LangSmith-Dokumente. LangSmith ist hier al
 |---|---|
 | [Einsteiger LangSmith]({{ '/04-frameworks/langsmith/einsteiger-langsmith.html' | relative_url }}) | *Wie wird Tracing praktisch umgesetzt?* Runs, Traces, Feedback und erste Evaluation mit LangSmith. |
 | [LangSmith Best Practices]({{ '/04-frameworks/langsmith/langsmith-best-practices.html' | relative_url }}) | *Welche Konventionen gelten produktionsnah?* Datasets, Experimente, Monitoring und Setup-Regeln. |
-| [Cheatsheet]({{ '/04-frameworks/langchain-langgraph-cheatsheet.html' | relative_url }}) | *Wo passt LangSmith in LangChain/LangGraph-Workflows?* Kurzreferenz für Tracing-Konfiguration, `run_name`, Tags und Session-IDs. |
 
 ## Weiterführend
+
+Das [LangChain-Cheatsheet]({{ '/04-frameworks/langchain-langgraph-cheatsheet.html' | relative_url }}) fasst Tracing, Run-Namen, Tags und Session-IDs zusammen.
 
 Die [Framework-Übersicht]({{ '/04-frameworks/' | relative_url }}) ordnet die Werkzeuge ein. Die übergeordneten Konzepte stehen unter [Qualität & Sicherheit]({{ '/05-qualitaet-sicherheit/' | relative_url }}).

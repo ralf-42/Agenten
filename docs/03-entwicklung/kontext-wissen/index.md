@@ -22,7 +22,7 @@ Agenten benötigen die passenden Informationen zum richtigen Zeitpunkt. Der Eins
 | [Embeddings]({{ '/03-entwicklung/kontext-wissen/embeddings.html' | relative_url }}) | Semantische Repräsentationen für Retrieval verstehen. |
 | [Tokenizing & Chunking]({{ '/03-entwicklung/kontext-wissen/tokenizing-chunking.html' | relative_url }}) | Dokumente für Verarbeitung und Abruf aufteilen. |
 | [RAG-Konzepte]({{ '/03-entwicklung/kontext-wissen/rag-konzepte.html' | relative_url }}) | Externe Quellen gezielt abrufen und Antworten darauf stützen. |
-| [Long Context, RAG & CAG]({{ '/03-entwicklung/kontext-wissen/long-context-cag.html' | relative_url }}) | Vollständigen Kontext, Retrieval und Caching vergleichen. |
+| [Long Context, RAG und CAG]({{ '/03-entwicklung/kontext-wissen/long-context-cag.html' | relative_url }}) | Vollständigen Kontext, Retrieval und Caching vergleichen. |
 
 ## Weiterführend
 

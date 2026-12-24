@@ -20,8 +20,9 @@ Diese Orientierungsseite bündelt die LangChain-Dokumente: Einstieg, Grundmuster
 |---|---|
 | [Einsteiger LangChain]({{ '/04-frameworks/langchain/einsteiger-langchain.html' | relative_url }}) | *Wie starte ich mit LangChain?* Chains, Tools und erste Agentenlogik. |
 | [LangChain Best Practices]({{ '/04-frameworks/langchain/langchain-best-practices.html' | relative_url }}) | *Welche Konventionen gelten produktionsnah?* Strukturierte Outputs, Tool-Muster und robuste Umsetzung. |
-| [Cheatsheet]({{ '/04-frameworks/langchain-langgraph-cheatsheet.html' | relative_url }}) | *Welche Bausteine brauche ich schnell im Notebook?* Wann LangChain reicht und wann State, Routing oder Memory nach LangGraph gehören. |
 
 ## Weiterführend
+
+Das [LangChain-Cheatsheet]({{ '/04-frameworks/langchain-langgraph-cheatsheet.html' | relative_url }}) hilft bei der Wahl zwischen LangChain und LangGraph.
 
 Die [Framework-Übersicht]({{ '/04-frameworks/' | relative_url }}) ordnet die Werkzeuge ein. Zustandsbehaftete Abläufe vertieft [LangGraph]({{ '/04-frameworks/langgraph/' | relative_url }}).

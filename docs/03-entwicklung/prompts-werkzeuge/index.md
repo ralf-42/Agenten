@@ -18,7 +18,7 @@ Prompts beschreiben Aufgabe und Grenzen. Tools führen konkrete Schritte aus; Sk
 
 | Thema | Inhalt |
 |---|---|
-| [Einstieg in Prompts]({{ '/03-entwicklung/prompts-werkzeuge/einsteiger-prompts.html' | relative_url }}) | Vorlagen für typische Agentenaufgaben kennenlernen. |
+| [Prompt-Templates]({{ '/03-entwicklung/prompts-werkzeuge/einsteiger-prompts.html' | relative_url }}) | Vorlagen für typische Agentenaufgaben kennenlernen. |
 | [Prompt Engineering]({{ '/03-entwicklung/prompts-werkzeuge/prompt-engineering.html' | relative_url }}) | Anweisungen systematisch formulieren und verbessern. |
 | [Tool Use & Function Calling]({{ '/03-entwicklung/prompts-werkzeuge/tool-use-function-calling.html' | relative_url }}) | Tools definieren, einbinden und Fehler behandeln. |
 | [Skills]({{ '/03-entwicklung/prompts-werkzeuge/skills.html' | relative_url }}) | Fähigkeiten als wiederverwendbare Arbeitsrezepte bereitstellen. |

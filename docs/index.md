@@ -33,6 +33,8 @@ Ein KI-Agent verbindet ein Sprachmodell mit Werkzeugen und einer Ablaufsteuerung
 | [Qualität & Sicherheit]({{ '/05-qualitaet-sicherheit/' | relative_url }}) | Wie lassen sich Agenten kontrollieren, bewerten und absichern? |
 | [Praxis & Betrieb]({{ '/06-praxis-betrieb/' | relative_url }}) | Wie wird aus dem Prototyp eine betreibbare Anwendung? |
 | [Verantwortung]({{ '/07-verantwortung/' | relative_url }}) | Welche rechtlichen Anforderungen und Abhängigkeiten sind zu beachten? |
+| [Ressourcen]({{ '/10-ressourcen/' | relative_url }}) | Wo finde ich interaktive Visualisierungen, Links und Hinweise zur lokalen Arbeitsumgebung? |
+| [Rechtliches]({{ '/11-rechtliches/' | relative_url }}) | Wo stehen Lizenzen, Impressum und Datenschutzhinweise? |
 
 ## Weiterführend
 

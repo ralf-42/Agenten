@@ -20,7 +20,7 @@ Modellrollen und Zugriffswege stehen vor dem ersten Modellaufruf fest. Fine-Tuni
 |---|---|
 | [Modellauswahl]({{ '/03-entwicklung/modelle-zugang/modellauswahl.html' | relative_url }}) | Qualität, Kosten, Latenz, Kontextfenster und Modellrollen abwägen. |
 | [API-Keys & Provider]({{ '/03-entwicklung/modelle-zugang/api-keys-und-provider.html' | relative_url }}) | API-Zugang und Provider-Konfiguration bereitstellen. |
-| [Fine-Tuning · Vertiefung]({{ '/03-entwicklung/modelle-zugang/fine-tuning.html' | relative_url }}) | Voraussetzungen und Grenzen einer Modellanpassung verstehen. |
+| [Fine-Tuning]({{ '/03-entwicklung/modelle-zugang/fine-tuning.html' | relative_url }}) | Vertiefung zu Voraussetzungen und Grenzen einer Modellanpassung. |
 
 ## Weiterführend
 

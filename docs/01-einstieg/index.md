@@ -48,7 +48,7 @@ Quellen, Tool-Aufrufe und Zustandswechsel müssen nachvollziehbar bleiben. Tests
 | [Lernpfad]({{ '/01-einstieg/lernpfad.html' | relative_url }}) | Von einer konkreten Frage zu passenden Artikeln und Vertiefungen. |
 | [Lohnt sich KI?]({{ '/01-einstieg/lohnt-es-sich.html' | relative_url }}) | Nutzen, Datenlage, Aufwand und Risiken eines Vorhabens prüfen. |
 | [Grundbegriffe]({{ '/01-einstieg/terminologie.html' | relative_url }}) | Gemeinsame Begriffe für Tools, State, Memory und Kontrollschritte. |
-| [Unser Kursprojekt: PMO-Assistent]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}) | Aufgaben, Daten und Grenzen des durchgehenden Beispiels. |
+| [PMO-Assistent]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}) | Aufgaben, Daten und Grenzen des durchgehenden Beispiels. |
 
 ## Weiterführend
 

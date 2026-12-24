@@ -20,7 +20,7 @@ Die Aufgabe bestimmt den Lösungsweg: Ein Prompt, eine feste Verarbeitungskette 
 | [Aufgaben & Lösungswege]({{ '/02-architekturen/aufgabenklassen-und-loesungswege.html' | relative_url }}) | Prompt, Workflow, RAG, Agent und klassischen Code gegeneinander abwägen. | vorgelagert |
 | [Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html' | relative_url }}) | Agentenmuster und ihre Kontrollflüsse vergleichen. | Steuerung und Ablauf |
 | [Multi-Agent-Systeme]({{ '/02-architekturen/multi-agent-systeme.html' | relative_url }}) | Rollen, Übergaben, gemeinsamen State und Review-Schleifen gestalten. | Steuerung und Ablauf |
-| [Agenten-Kommunikationsprotokolle]({{ '/02-architekturen/agenten-kommunikationsprotokolle.html' | relative_url }}) | MCP, Toolschnittstellen und Kommunikation zwischen Agenten einordnen. | Fähigkeiten und Aktionen |
+| [Kommunikationsprotokolle]({{ '/02-architekturen/agenten-kommunikationsprotokolle.html' | relative_url }}) | MCP, Toolschnittstellen und Kommunikation zwischen Agenten einordnen. | Fähigkeiten und Aktionen |
 | [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) | Vier Verantwortungsbereiche und zwei Querschnitte als Landkarte über die Kursnotebooks. | alle |
 
 ## Weiterführend

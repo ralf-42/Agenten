@@ -91,6 +91,7 @@ flowchart TB
 
 - `mprint(text="")` - Rendert Markdown in Jupyter/Colab; ohne Argument und außerhalb von Jupyter sicher mit Text-Fallback
 - `mermaid(code, width=None, height=None)` - Rendert Mermaid-Diagramme via CDN
+- `check(condition, label, detail=None)` - Zeigt das Ergebnis einer Prüfung als ✅/❌ an, ohne den Lauf abzubrechen
 - `show_class(cls)` - Zeigt eine Klasse vollständig, von der obersten Basisklasse aus dem Paket bis zur eigenen, z. B. `show_class(QualityState)` nach `class QualityState(PMOCoreState)`; ohne verfügbaren Quellcode (Notebook-Zelle) mit nachgebauter Definition der eigenen Felder
 
 ### Umgebung und API-Keys

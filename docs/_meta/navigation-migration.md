@@ -88,7 +88,7 @@ Geprüft wurden lokale interne Ziele und Weiterleitungen sowie die 16 aus der Do
 
 ## Prüfgrenzen
 
-Die ergänzende Regelbereinigung hat den zentralen Browserchecker und seinen Smoke-Test an die aktuelle Struktur angepasst. `tools/maintenance/check_agent_docs.py` macht die statische Prüfung von Dokumentregeln reproduzierbar. Die bestätigten Befunde und die Korrektur der früher unvollständigen Katalogauswertung sind im Workspace-Bericht `_docs/Agenten_Docs_Agent_Lab_Konsistenzpruefung_2026-11-24.md` dokumentiert.
+Die ergänzende Regelbereinigung hat den zentralen Browserchecker und seinen Smoke-Test an die aktuelle Struktur angepasst. `tools/maintenance/check_agent_docs.py` macht die statische Prüfung von Dokumentregeln reproduzierbar. Die bestätigten Befunde und die Korrektur der früher unvollständigen Katalogauswertung sind im Workspace-Bericht `archive/docs_berichte_2026_12_24/Agenten_Docs_Agent_Lab_Konsistenzpruefung_2026-11-24.md` dokumentiert.
 
 Ergebnis: neun Lab-Testsuiten ohne Fehler; Navigationshierarchie, interne Liquid- und relative Artikellinks sowie die Links aus dem Lab geprüft. 66 Markdown-Dateien und eine unverändert erhaltene PDF-Begleitdatei wurden verschoben. Die 68 Weiterleitungen umfassen die bisherigen HTML-Adressen und bereits zuvor vorhandene historische Adressen. Gliederung und Fachseiten von Ressourcen und Rechtliches sind unverändert; ihre Indexseiten wurden in das gemeinsame Schema überführt.
 

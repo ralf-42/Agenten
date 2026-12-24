@@ -5,7 +5,7 @@ Definiert Modell-IDs als Konstanten. Die Instanziierung erfolgt im Notebook
 mit init_chat_model(), sodass API Keys bereits gesetzt sind.
 
 Installation (einmalig):
-    pip install git+https://github.com/ralf-42/Agenten.git#subdirectory=04_modul
+    pip install git+https://github.com/ralf-42/<Projekt>.git#subdirectory=04_modul
 
 Standard-Import im Notebook (Kernrollen):
     from genai_lib.model_config import (
@@ -28,9 +28,9 @@ Kernrollen (Luna → Terra → Sol); die Modell-ID steht jeweils nur an der Zuwe
     JUDGE            — Judge / starker Reasoner (Sol-Tier)
     EMBEDDINGS       — Embeddings (Retrieval, Chunk-Suche)
 
-Medien-Rollen (gemeinsame Struktur mit dem GenAI-Kurs, in Agenten ungenutzt):
-    IMAGE_GENERATION — Bildgenerierung (GenAI)
-    TRANSCRIPTION    — Audio-Transkription (GenAI)
+Medien-Rollen (im GenAI-Kurs verwendet, in Agenten ungenutzt):
+    IMAGE_GENERATION — Bildgenerierung
+    TRANSCRIPTION    — Audio-Transkription
 
 Kompatibilitäts-Aliase (für bestehende Notebooks und Importlisten):
     CODING (= WORKER), PLANNER (= JUDGE), WORKER_PREMIUM (= JUDGE),
@@ -58,7 +58,7 @@ WORKER = "openai:gpt-6.1-terra"
 # gpt-6.2-sol seit 05.12.2026 (Nachfolger von gpt-6.1-sol). reasoning.effort="high".
 JUDGE = "openai:gpt-6.2-sol"
 
-# --- Embeddings & Medien (gemeinsame Struktur mit GenAI) ---
+# --- Embeddings & Medien (gemeinsame Struktur in Agenten und GenAI) ---
 
 # Embeddings — Retrieval, Chunk-Suche, Vektorindizes.
 EMBEDDINGS = "text-embedding-3-small"

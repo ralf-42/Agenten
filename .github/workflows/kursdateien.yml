@@ -1,0 +1,24 @@
+name: Kursdateien prüfen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Selbsttest der Prüfung
+        run: python -X utf8 .github/scripts/check_kursdateien.py --selftest
+      - name: Notebooks, Module und Links prüfen
+        run: python -X utf8 .github/scripts/check_kursdateien.py

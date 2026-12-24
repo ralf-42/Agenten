@@ -697,8 +697,8 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
     Beispiel:
     ---------
     >>> from genai_lib.utilities import show_trace
-    >>> show_trace("m12_deepagents_harness", limit=3)
-    >>> show_trace("m12_deepagents_harness", show_steps=True)
+    >>> show_trace("mXX_mein_projekt", limit=3)
+    >>> show_trace("mXX_mein_projekt", show_steps=True)
     """
     try:
         from langsmith import Client
@@ -1041,13 +1041,13 @@ def copy_from_github(
     >>> from genai_lib.utilities import copy_from_github
     >>>
     >>> # Alle Notebooks aus dem Root eines Repos
-    >>> copy_from_github("ralf-42/Agenten", "./lokal", mask="*.ipynb")
+    >>> copy_from_github("ralf-42/<Projekt>", "./lokal", mask="*.ipynb")
     >>>
     >>> # Nur ein Unterverzeichnis, alle Dateien
-    >>> copy_from_github("ralf-42/Agenten/04_modul", "./module")
+    >>> copy_from_github("ralf-42/<Projekt>/04_modul", "./module")
     >>>
     >>> # Vorschau ohne Dateien zu kopieren
-    >>> copy_from_github("ralf-42/Agenten", "./ziel", dry_run=True)
+    >>> copy_from_github("ralf-42/<Projekt>", "./ziel", dry_run=True)
     """
     # Token aus Umgebungsvariable, falls nicht übergeben
     if token is None:

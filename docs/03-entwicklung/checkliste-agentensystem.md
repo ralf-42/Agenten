@@ -46,7 +46,7 @@ Quellenbasis:
 
 ## Projekt- und API-Standards
 
-- [ ] Die Implementierung folgt [Agenten/AGENTS.md](https://github.com/ralf-42/Agenten/blob/main/AGENTS.md) und [Agenten/CLAUDE.md](https://github.com/ralf-42/Agenten/blob/main/CLAUDE.md); bei API-Fragen gilt die aktuelle offizielle Dokumentation.
+- [ ] Die Implementierung folgt den Projektregeln in `AGENTS.md` und `CLAUDE.md`; bei API-Fragen gilt die aktuelle offizielle Dokumentation.
 - [ ] Modelle werden gemäß Projektstandard mit `init_chat_model()` und der festgelegten Modellwahl initialisiert; provider-spezifische Klassen wie `ChatOpenAI()` werden vermieden.
 - [ ] Ein einfacher Tool-Agent nutzt `langchain.agents.create_agent()`; ein expliziter, mehrstufiger Kontrollfluss nutzt bei Bedarf `StateGraph`.
 - [ ] Neue Implementierungen verwenden keine abgelösten APIs wie `initialize_agent`, `create_react_agent`, `LLMChain`, `Tool()` oder `PydanticOutputParser`.

@@ -11,9 +11,9 @@ parent: "Start"
 {: .no_toc }
 
 > [!NOTE] Kernfrage<br>
-> Wie kommen die Kursdateien in mein Google Drive?
+> Wie kommen die Kursdateien ins eigene Google Drive?
 
-Ein Notebook legt alle Kursdateien in deinem Google Drive ab. Du musst nichts herunterladen, entpacken oder hochladen. Du brauchst nur einen Browser und ein Google-Konto.
+Ein Notebook legt alle Kursdateien im eigenen Google Drive ab. Herunterladen, Entpacken und Hochladen entfallen. Nötig sind nur ein Browser und ein Google-Konto.
 
 ---
 
@@ -27,37 +27,37 @@ Ein Notebook legt alle Kursdateien in deinem Google Drive ab. Du musst nichts he
 
 ## In vier Schritten zum Kursordner
 
-1. **Notebook öffnen:** [Kursordner einrichten in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M93_Kursordner_einrichten.ipynb){:target="_blank" rel="noopener"}. Melde dich mit deinem Google-Konto an, falls Colab danach fragt.
-2. **Starten:** Klicke in der ersten Code-Zelle links auf **▶**. Colab weist darauf hin, dass das Notebook von GitHub stammt. Wähle **Trotzdem ausführen**.
-3. **Zugriff erlauben:** Wähle **Mit Google Drive verbinden**, dann dein Konto, und bestätige die Anfragen. Setze Häkchen, falls Google einzelne Berechtigungen auflistet. Das Notebook braucht den Zugriff, um den Ordner anzulegen.
-4. **Warten:** Sobald **✅ Fertig!** erscheint, liegt der Ordner **Agenten** in deinem Drive.
+1. **Notebook öffnen:** [Kursordner einrichten in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M93_Kursordner_einrichten.ipynb){:target="_blank" rel="noopener"}. Falls Colab danach fragt, mit dem Google-Konto anmelden.
+2. **Starten:** In der ersten Code-Zelle links auf **▶** klicken. Colab weist darauf hin, dass das Notebook von GitHub stammt. **Trotzdem ausführen** wählen.
+3. **Zugriff erlauben:** **Mit Google Drive verbinden** und das eigene Konto wählen, dann die Anfragen bestätigen. Falls Google einzelne Berechtigungen auflistet, die Häkchen setzen. Das Notebook braucht den Zugriff, um den Ordner anzulegen.
+4. **Warten:** Sobald **✅ Fertig!** erscheint, liegt der Ordner **Agenten** im eigenen Drive.
 
 Die Beschriftungen können je nach Sprache und Version von Colab leicht abweichen.
 
 ## Mit dem Kurs beginnen
 
-1. Öffne [Google Drive](https://drive.google.com/drive/my-drive){:target="_blank" rel="noopener"} und dort **Agenten** → **01_notebook**.
-2. Doppelklicke auf **M90_API_Keys_einrichten_und_testen.ipynb** und richte deine Zugänge ein.
-3. Öffne danach **M01_KI_Agenten_und_Tool_Use.ipynb**.
+1. [Google Drive](https://drive.google.com/drive/my-drive){:target="_blank" rel="noopener"} und dort **Agenten** → **01_notebook** öffnen.
+2. **M90_API_Keys_einrichten_und_testen.ipynb** doppelklicken und die Zugänge einrichten.
+3. Danach **M01_KI_Agenten_und_Tool_Use.ipynb** öffnen.
 
-Arbeite immer mit den Notebooks aus deinem Ordner. Dort bleiben deine Änderungen gespeichert. Den Ordner **Agenten** bitte weder umbenennen noch verschieben, weil einige Notebooks dort nach Dateien suchen.
+Im Kurs immer mit den Notebooks aus diesem Ordner arbeiten. Dort bleiben Änderungen gespeichert. Den Ordner **Agenten** bitte weder umbenennen noch verschieben, weil einige Notebooks dort nach Dateien suchen.
 
 ## Wenn etwas nicht klappt
 
-| Was du siehst | Was hilft |
+| Beobachtung | Was hilft |
 |---|---|
-| Der Zugriff auf Drive wurde abgelehnt oder das Fenster geschlossen. | Klicke erneut auf **▶** und bestätige alle Anfragen. |
-| Es öffnet sich kein Anmeldefenster. | Erlaube im Browser Pop-ups für `colab.research.google.com` und starte erneut. |
-| Der Ordner **Agenten** fehlt in Drive. | Lade die Drive-Seite neu. Prüfe oben rechts, ob du dort mit demselben Google-Konto angemeldet bist. |
-| Ein Doppelklick öffnet das Notebook nicht in Colab. | Klicke mit der rechten Maustaste auf die Datei und wähle **Öffnen mit** → **Google Colaboratory**. |
-| Dein Firmenkonto sperrt Colab oder Drive. | Verwende ein privates Google-Konto, sofern dein Unternehmen das erlaubt, oder melde dich bei der Kursleitung. |
-| Es erscheint eine andere Fehlermeldung. | Starte die Zelle noch einmal. Bleibt der Fehler, schicke der Kursleitung ein Bildschirmfoto. |
+| Der Zugriff auf Drive wurde abgelehnt oder das Fenster geschlossen. | Erneut auf **▶** klicken und alle Anfragen bestätigen. |
+| Es öffnet sich kein Anmeldefenster. | Im Browser Pop-ups für `colab.research.google.com` erlauben und die Zelle erneut starten. |
+| Der Ordner **Agenten** fehlt in Drive. | Die Drive-Seite neu laden. Oben rechts prüfen, ob dort dasselbe Google-Konto angemeldet ist. |
+| Ein Doppelklick öffnet das Notebook nicht in Colab. | Mit der rechten Maustaste auf die Datei klicken und **Öffnen mit** → **Google Colaboratory** wählen. |
+| Das Firmenkonto sperrt Colab oder Drive. | Ein privates Google-Konto verwenden, sofern das Unternehmen es erlaubt, oder bei der Kursleitung melden. |
+| Es erscheint eine andere Fehlermeldung. | Die Zelle noch einmal starten. Bleibt der Fehler, der Kursleitung ein Bildschirmfoto schicken. |
 
 ## Eine Datei neu holen
 
-Du kannst das Notebook jederzeit noch einmal starten. Vorhandene Dateien bleiben unverändert, auch deine eigenen Lösungen. Fehlende Dateien werden ergänzt.
+Das Notebook lässt sich jederzeit noch einmal starten. Vorhandene Dateien bleiben unverändert, auch eigene Lösungen. Fehlende Dateien werden ergänzt.
 
-Möchtest du ein Notebook im Originalzustand zurück, benenne deine Fassung in Drive um, zum Beispiel in `M01_meine_loesung.ipynb`. Starte danach **Kursordner einrichten** erneut. Das Original wird dann neu angelegt.
+Um ein Notebook im Originalzustand zurückzuholen, zuerst die eigene Fassung in Drive umbenennen, zum Beispiel in `M01_meine_loesung.ipynb`. Danach **Kursordner einrichten** erneut starten. Das Original wird dann neu angelegt.
 
 ---
 

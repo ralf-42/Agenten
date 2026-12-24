@@ -35,6 +35,15 @@ Der Agent lädt einen Projektkorpus aus Besprechungs- und Projektunterlagen in u
 
 Das Zielbild ist in [PMO-Assistent]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}) beschrieben.
 
+### Einordnung im Kurs
+
+Den gemeinsamen Abschluss bildet das Notebook **Vom PMO-Skill zum freigegebenen Briefing**: Dort arbeitet ein Deep Agent mit einem Skill, einer Belegprüfung und einer Freigabe vor dem Export. Dieser Praxisworkshop ist das freiwillige Gegenstück für die Zeit nach dem Kurs. Er baut denselben Assistenten Schritt für Schritt als LangGraph-Graphen.
+
+| Weg | Wer steuert den Ablauf? | Passt, wenn |
+|---|---|---|
+| Deep Agent mit Skill (Kursabschluss) | Das Modell plant, Werkzeuge und Freigaben setzen Grenzen | Aufgaben variieren und eine Arbeitsanweisung genügt |
+| LangGraph-Graph (dieser Workshop) | Der Graph legt Schritte und Prüfungen fest | Reihenfolge und Kontrollen verbindlich sein müssen |
+
 **Lernziele:**
 - LangGraph State Machines für kontrollierte Antwortpfade einsetzen
 - einen Projektkorpus (Protokolle, Entscheidungen, Risiken, Aufgaben) laden, strukturieren und durchsuchen
@@ -76,16 +85,9 @@ Der PMO-Assistent ist ein Assistenzsystem und kein vollständiges PMO-System ode
 - **Quellenpflicht und Out-of-Corpus-Regel:** Fachliche Antworten brauchen Quellenangaben oder den Hinweis „Nicht im Korpus“; fehlendes Wissen wird nicht erfunden.
 - **HITL bei Unsicherheit:** Niedrige Sicherheit oder folgenreiche Aussagen werden vor der finalen Ausgabe geprüft.
 - **Datenschutz und Logging:** Öffentliche Fachtexte oder synthetische Daten nutzen; sensible Inhalte nicht unbedacht protokollieren.
+- **Tool-Grenzen:** Tools laden, suchen, zitieren oder formatieren; Aktionen mit Außenwirkung brauchen eine Freigabe.
 - **Entscheidungsverantwortung:** Verbindliche Projektentscheidungen bleiben beim Menschen.
 
----|---|
-| Quellenpflicht | Fachliche Antworten brauchen Quellenangaben oder den Hinweis "Nicht im Korpus". |
-| Out-of-Corpus-Regel | Fehlendes Wissen wird nicht frei erfunden. |
-| HITL bei Unsicherheit | Niedrige Sicherheit oder folgenreiche Aussagen werden vor der finalen Ausgabe geprüft. |
-| Tool-Grenzen | Tools laden, suchen, zitieren oder formatieren; offene Seiteneffekte brauchen Freigabe. |
-| Datenschutz | Beispiele nutzen öffentliche Fachtexte oder synthetische Daten. |
-| Logging bewusst einsetzen | Tracing hilft beim Debugging, sensible Inhalte werden aber nicht unbedacht protokolliert. |
-| PMO-Abgrenzung | Der Assistent bereitet Informationen auf und verfolgt Aufgabenstände; verbindliche Projektentscheidungen bleiben beim Menschen. |
 
 ---
 

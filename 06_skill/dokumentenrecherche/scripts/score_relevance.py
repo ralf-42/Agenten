@@ -25,7 +25,7 @@ def score(query: str, source_text: str, source_url: str = "") -> dict:
 
     Faktoren:
     - Keyword-Overlap zwischen Query und Source-Text (Hauptfaktor)
-    - Dokumenttyp-Bonus für Protokolle, Entscheidungsprotokoll, Risikoliste und Tracker
+    - Dokumenttyp-Bonus für verbindliche Unterlagen des eigenen Projekts, nicht für Fremdprojekte
     - Längenmalus bei sehr kurzen Texten (< 100 Zeichen)
     """
     query_tokens = tokenize(query)
@@ -45,8 +45,11 @@ def score(query: str, source_text: str, source_url: str = "") -> dict:
         "risikoliste",
         "follow_up_tracker",
         "projektauftrag",
+        "statusbericht_",
     ]
-    url_bonus = 0.1 if any(source_url.lower().startswith(p) for p in trusted_prefixes) else 0.0
+    filename = source_url.lower().replace("\\", "/").rsplit("/", 1)[-1]
+    is_trusted = any(filename.startswith(p) for p in trusted_prefixes) and "fremdprojekt" not in filename
+    url_bonus = 0.1 if is_trusted else 0.0
 
     # Längenmalus
     length_penalty = -0.2 if len(source_text.strip()) < 100 else 0.0

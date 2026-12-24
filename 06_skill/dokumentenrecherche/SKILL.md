@@ -53,6 +53,15 @@ Nutzeranfrage
 - Strukturierten Recherche-Output erzeugen
 - Keine eigenen Interpretationen — nur belegte Aussagen
 
+## Referenzen
+
+Bei Bedarf nachlesen, nicht vorab vollständig laden:
+
+- `references/search_rules.md` — Suchstrategie und Korpusgrenze
+- `references/format_rules.md` — Regeln für die Darstellung der Befunde
+- `references/writer-format.md` — Aufbau des Rechercheberichts
+- `references/examples.md` — Beispiele für belegte und abgelehnte Antworten
+
 ## Quellenzählung und Nachweise
 
 `Quellen ausgewertet` zählt unterschiedliche Quelldateien, deren Fundstellen tatsächlich gelesen und mit `score_relevance` bewertet wurden. `Relevante Quellen` zählt davon die Dateien mit mindestens einer passenden Fundstelle und Score ≥ 0.4. Mehrere Chunks oder wiederholte Bewertungen derselben Datei zählen nicht als zusätzliche Quelle. Beide Anzahlen werden aus den tatsächlichen Tool-Ergebnissen ermittelt, nicht geschätzt. Die Zahl relevanter Quellen darf die Zahl ausgewerteter Quellen nicht überschreiten.

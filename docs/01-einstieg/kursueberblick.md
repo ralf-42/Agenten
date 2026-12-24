@@ -61,7 +61,7 @@ Das praktische Ergebnis ist kein loses Beispielset, sondern ein **wachsendes Zie
 
 Der erste Block am Montag stellt Ziele und Ablauf vor, richtet die Umgebung ein und grenzt Agenten von Chatbots und einzelnen Modellaufrufen ab. Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) liefert dafür die Bausicht: Vier Verantwortungsbereiche und zwei Querschnitte zeigen, woraus das Zielsystem besteht, bevor das erste Notebook läuft.
 
-Dieser Einstieg beantwortet die Frage „Was ist an einem Agenten anders?" strukturell statt definitorisch — mit den vorausgesetzten Begriffen Python-Funktion, Modellaufruf und JSON, ohne Kursbegriffe vorwegzunehmen. Er erklärt außerdem, warum die LangSmith-Zugänge schon im ersten Block eingerichtet werden, bevor ein Agent existiert: Beobachtung und Nachweis sind ein Querschnitt über alle Verantwortungsbereiche, keine Abschlussstufe. Das erste Notebook selbst ruft noch kein Modell auf und läuft ohne Tracing; der erste Agentenlauf mit Trace folgt am Nachmittag.
+Dieser Einstieg beantwortet die Frage „Was ist an einem Agenten anders?" strukturell statt definitorisch — mit den vorausgesetzten Begriffen Python-Funktion, Modellaufruf und JSON, ohne Kursbegriffe vorwegzunehmen. Er erklärt außerdem, warum die LangSmith-Zugänge schon im ersten Block eingerichtet werden, bevor ein Agent existiert: Beobachtung und Nachweis sind ein Querschnitt über alle Verantwortungsbereiche, keine Abschlussstufe. Das erste Notebook selbst ruft noch kein Modell auf und läuft ohne Tracing; der erste Agentenlauf folgt noch am Vormittag, der erste Trace am Nachmittag.
 
 Die Landkarte ist keine Baureihenfolge. Der Kurs arbeitet von innen nach außen — Werkzeuge und Agentenschleife zuerst, eigene Oberfläche und Evaluation später.
 
@@ -88,11 +88,11 @@ Der gemeinsame Grundlagenpfad führt von M01 bis M17. M20–M33 bieten Aufbauauf
 
 | Tag | Gemeinsam | Grundlagen | Wahlangebote |
 | --- | --- | --- | --- |
-| Montag | Eigene Werkzeuge und erster Agent | M01–M02 | M80 als Demo |
-| Dienstag | Prompts, strukturierte Ausgaben, Ketten und erster Graph | M03–M07 | M20, M21, M40 |
-| Mittwoch | Routing, Tool-Schleife, Checkpoints, Freigabe und erster Deep Agent | M08–M12 | M22, M23 |
-| Donnerstag | Recherche, Evaluation und Supervisor | M13–M16 | M24–M29 |
-| Freitag | Skill ändern, Belege prüfen, Export ablehnen oder freigeben | M17 | Eigener Skill, M44 oder M30. M33 im Selbststudium |
+| Montag | Eigene Werkzeuge, erster Agent und Prompts | M01–M03 | M20, M80 als Demo |
+| Dienstag | Strukturierte Ausgaben, mehrere Werkzeuge, Ketten, erster Graph und Routing | M04–M08 | M21, M40 |
+| Mittwoch | Tool-Schleife, Checkpoints, Freigabe, erster Deep Agent und Suchindex | M09–M13 | M22, M23, M32, M45 |
+| Donnerstag | Recherche, manipulierte Quellen, Evaluation und Supervisor | M14–M16 | M24–M29, M31 |
+| Freitag | Skill ändern, Belege prüfen, Export ablehnen oder freigeben, MCP als Demo | M17 | Eigener Skill, M44 oder M30. M33 (nach der Demo) und M41–M43 im Selbststudium |
 
 Am Donnerstag spielen die Teilnehmenden im Supervisor-Block eine KI-Delegation-Poker-Runde. Am Anwendungsfall **PMO-Assistenten** entscheiden sie, welche Schritte autonom laufen dürfen und wo eine menschliche Freigabe nötig ist.
 
@@ -145,7 +145,7 @@ Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative
 | **Kontext und Wissen** | M10, M13–M14 | M23–M25 |
 | **Zugang und Oberfläche** | M80 als Begleitdemo | M30, M41 |
 | **Kontrollkette** | M04, M08, M11, M15–M17 | M26, M30, M32, M41, M43, M45 |
-| **Betrieb und Nachweis** | M15 | M26–M27, M31, M91–M92 |
+| **Betrieb und Nachweis** | M15 | M26–M27, M31, M90–M93 |
 
 In M10 bleibt der Verlauf eines Threads erhalten. M13 und M14 liefern zusätzlich überprüfbare Quellen. In M17 führst du beides mit einer Freigabe zusammen und prüfst, ob eine Ablehnung den Export tatsächlich verhindert.
 

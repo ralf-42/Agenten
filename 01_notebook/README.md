@@ -4,10 +4,10 @@ Der gemeinsame Kursweg führt von M01 bis M17. Im Abschlussprojekt erstellt der 
 
 | Tag | Grundlagen | Schwerpunkt | Ergebnis |
 |---|---|---|---|
-| Montag | M01–M02 | Werkzeuge und erster Agent | Ein eigenes Werkzeug aufrufen und das Ergebnis im Trace erklären. |
-| Dienstag | M03–M07 | Prompts, Schemas und erster Graph | Ein Briefing strukturieren und die Zustandsänderung im Graphen zeigen. |
-| Mittwoch | M08–M12 | Routing, Checkpoints, Freigabe und erster Deep Agent | Einen Lauf pausieren und die Delegation an einen lesenden Subagenten prüfen. |
-| Donnerstag | M13–M16 | Recherche, Evaluation und Supervisor | Eine Antwort am Beleg prüfen und zwei Architekturen vergleichen. |
+| Montag | M01–M03 | Werkzeuge, erster Agent und Prompts | Ein eigenes Werkzeug aufrufen und das Ergebnis im Trace erklären. |
+| Dienstag | M04–M08 | Schemas, mehrere Werkzeuge, erster Graph und Routing | Ein Briefing strukturieren und die Zustandsänderung im Graphen zeigen. |
+| Mittwoch | M09–M13 | Checkpoints, Freigabe, erster Deep Agent und Suchindex | Einen Lauf pausieren und die Delegation an einen lesenden Subagenten prüfen. |
+| Donnerstag | M14–M16 | Recherche, manipulierte Quellen, Evaluation und Supervisor | Eine Antwort am Beleg prüfen, eine manipulierte Quelle aussperren und zwei Architekturen vergleichen. |
 | Freitag | M17 | Skill, Belegprüfung, Freigabe und Transfer | Einen falschen Beleg sperren, einen Export ablehnen und nach Freigabe ausführen. |
 
 M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M29 besteht aus zwei eigenständigen Notebooks. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M93 helfen bei der Einrichtung und bei LangSmith.

@@ -97,7 +97,7 @@ result = chain.invoke({"variable1": "Wert"})
 | Modul | Dateien |
 |-------|---------|
 | Prompt Engineering für Agenten | `m03_pmo_system_prompt.md`, `m03_pmo_template_prompt.md` |
-| Structured Output | `m04_citation_format_prompt.md`, `m04_pmo_review_prompt.md`, `m04_protokollnotiz_prompt.md` |
+| Structured Output | `m04_citation_format_prompt.md`, `m04_protokollnotiz_prompt.md` |
 | Multi-Tool Agents | `m05_multi_tool_system_prompt.md` |
 | LangGraph · StateGraph und Routing | `m08_pmo_routing_prompt.md` |
 | RAG: Grundlagen, Indexierung und Retrieval | `m13_query_rewrite_prompt.md` |
@@ -107,7 +107,7 @@ result = chain.invoke({"variable1": "Wert"})
 | RAG-Pipeline und Optimierung | `m24_rag_prompt.md` |
 | MCP Local | `m42_multi_agent_prompt.md`, `m42_notiz_agent_prompt.md`, `m42_termin_agent_prompt.md` |
 
-`_backups/` enthält nicht mehr genutzte Prompts (kein Notebook lädt sie per `load_prompt`; Stand 2026-10-23: `quality_judge_prompt`, `security_gate_prompt` (früher Integration Pipeline); Stand 2026-10-06: StateGraph Basics, LangSmith Evaluations Basics, Supervisor Pattern bis Agent Security Best Practices, `agent_system`, `research_few_shot`, `research_zero_shot`, `research_query`, `format_check`, `crypto_agent` sowie ältere Varianten). Rückfall-Sicherung, nicht löschen.
+`_backups/` enthält nicht mehr genutzte Prompts (kein Notebook lädt sie per `load_prompt`; Stand 2026-12-24: der frühere PMO-Review-Prompt (Structured Output); Stand 2026-10-23: `quality_judge_prompt`, `security_gate_prompt` (früher Integration Pipeline); Stand 2026-10-06: StateGraph Basics, LangSmith Evaluations Basics, Supervisor Pattern bis Agent Security Best Practices, `agent_system`, `research_few_shot`, `research_zero_shot`, `research_query`, `format_check`, `crypto_agent` sowie ältere Varianten). Rückfall-Sicherung, nicht löschen.
 
 ## Weiterführend
 

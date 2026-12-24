@@ -127,23 +127,35 @@ def extract_actions(text: str) -> list[dict]:
     return results
 
 
-def prioritize(items: list[dict], max_items: int = 5) -> dict:
-    """
-    Priorisiert Action Items nach Fälligkeit.
-    Gibt Top-N zurück und Rest als Backlog.
-    """
-    # Items mit konkretem Datum zuerst
-    dated = [i for i in items if i["due"] != "[offen]"]
-    undated = [i for i in items if i["due"] == "[offen]"]
+def _due_key(item: dict) -> tuple:
+    """Sortierschlüssel: Kalenderdatum aufsteigend, dann relative Fristen, zuletzt offene."""
+    due = item["due"]
+    if due == "[offen]":
+        return (2,)
+    iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", due)
+    if iso:
+        return (0, *map(int, iso.groups()))
+    german = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{2,4})?", due)
+    if german and german.group(3):
+        year = int(german.group(3))
+        return (0, year if year > 99 else 2000 + year, int(german.group(2)), int(german.group(1)))
+    return (1,)  # "bis Freitag" oder Datum ohne Jahr: Reihenfolge nicht sicher bestimmbar
 
-    sorted_items = dated + undated
 
-    if len(sorted_items) <= max_items:
+def prioritize(items: list[dict], threshold: int = 10, top_n: int = 5) -> dict:
+    """
+    Sortiert Action Items nach Fälligkeit (Regel: references/action_rules.md).
+    Bis `threshold` Einträge bleiben alle erhalten; darüber gehen die ersten
+    `top_n` in die Ausgabe und der Rest ins Backlog.
+    """
+    sorted_items = sorted(items, key=_due_key)
+
+    if len(sorted_items) <= threshold:
         return {"top": sorted_items, "backlog": []}
 
     return {
-        "top": sorted_items[:max_items],
-        "backlog": sorted_items[max_items:],
+        "top": sorted_items[:top_n],
+        "backlog": sorted_items[top_n:],
     }
 
 

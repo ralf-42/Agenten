@@ -13,7 +13,7 @@ redirect_from: ["/05-frameworks/"]
 
 Diese Orientierungsseite sammelt die konkreten Werkzeug- und Framework-Guides. Die konzeptionellen Grundlagen stehen im Bereich [Entwicklung]({{ '/03-entwicklung/' | relative_url }}); hier geht es um die praktische Nutzung einzelner Bibliotheken und Plattformbausteine.
 
-**LangChain**, **LangGraph** und **LangSmith** begleiten den gesamten Kurs. **Deep Agents** gehören ab Mittwoch zum Grundlagenpfad. **ChromaDB** unterstützt die Rechercheübungen am Donnerstag.
+**LangChain**, **LangGraph** und **LangSmith** begleiten den gesamten Kurs. **Deep Agents** gehören ab Mittwoch zum Grundlagenpfad. **ChromaDB** unterstützt den Suchindex am Mittwoch und die Rechercheübungen am Donnerstag.
 
 - **Grundlagen** mit LangChain, LangGraph und DeepAgents umfassen Werkzeuge, Kontrollfluss und die Arbeit mit einem Harness.
 - **Empfohlen**: LangSmith, ChromaDB – Tracing, Evaluation und Retrieval im Leitprojekt.

@@ -58,6 +58,7 @@ Die Abhängigkeit läuft nur in eine Richtung: `pmo_assistent` nutzt `genai_lib`
 ```python
 from pmo_assistent.data import load_project_facts
 from pmo_assistent.rag import open_existing_pmo_database, format_retrieval_context
+from pmo_assistent.rag import restore_pmo_database  # nur bei fehlender oder unvollständiger Datenbank
 from pmo_assistent.evidence import check_citations
 ```
 

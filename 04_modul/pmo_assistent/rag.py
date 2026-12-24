@@ -43,6 +43,7 @@ import csv
 import hashlib
 import re
 import json
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -55,10 +56,11 @@ from genai_lib.model_config import EMBEDDINGS
 from pmo_assistent.korpus_metadaten import (
     IGNORED_FILENAMES, SUPPORTED_EXTENSIONS, build_document_metadata, derive_path_metadata,
 )
-from genai_lib.utilities import mprint
+from genai_lib.utilities import copy_from_github, mprint
 
 DEFAULT_COLLECTION_NAME = "pmo_korpus"
 DEFAULT_PERSIST_DIRECTORY = "/content/drive/MyDrive/Agenten/02_daten/05_sonstiges/chroma_pmo"
+KORPUS_SOURCE = "ralf-42/Agenten/02_daten/01_text/korpus_pmo_assistent"
 KORPUS_METADATA_URL = (
     "https://raw.githubusercontent.com/ralf-42/Agenten/main/"
     "02_daten/01_text/korpus_pmo_assistent/metadata.json"
@@ -291,7 +293,11 @@ def _index_pmo_corpus(
     return len(chunks)
 
 
-AUFBAU_HINWEIS = "Zuerst im Notebook RAG Grundlagen die Zelle „PMO-Datenbank aufbauen“ ausführen."
+AUFBAU_HINWEIS = (
+    "Zuerst im Notebook RAG Grundlagen die Zelle „PMO-Datenbank aufbauen“ ausführen. "
+    "Schneller Ersatz in diesem Notebook: "
+    "from pmo_assistent.rag import restore_pmo_database; restore_pmo_database()"
+)
 
 
 def build_or_update_pmo_database(
@@ -326,6 +332,22 @@ def build_or_update_pmo_database(
     else:
         mprint(f"PMO-Datenbank aktualisiert: {neu} Chunks neu indexiert (vorher {vorher}).")
     return vectorstore
+
+
+def restore_pmo_database(
+    persist_directory: str = DEFAULT_PERSIST_DIRECTORY,
+    collection_name: str = DEFAULT_COLLECTION_NAME,
+) -> Chroma:
+    """Stellt eine fehlende oder unvollständige PMO-Datenbank mit einem Aufruf wieder her.
+
+    Lädt den Korpus aus dem Kurs-Repository in ein temporäres Verzeichnis und ruft
+    ``build_or_update_pmo_database`` auf. Ein vollständiger, aktueller Bestand bleibt
+    unverändert. Bricht der Download ab, wird die vorhandene Datenbank nicht angetastet.
+    """
+    _require_drive_mounted(persist_directory)
+    with tempfile.TemporaryDirectory(prefix="pmo_korpus_") as directory:
+        copy_from_github(KORPUS_SOURCE, target=directory, mask="*")
+        return build_or_update_pmo_database(directory, persist_directory, collection_name)
 
 
 def open_existing_pmo_database(

@@ -119,6 +119,107 @@
     .bar-mini-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
     .bar-mini-fill { position: absolute; top: 0; bottom: 0; background: var(--emerald); }
     .bar-mini-fill.neg { background: #f43f5e; }
+  
+    /* === Einheitlicher Verfahren-Info-Tooltip === */
+    .viz-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .viz-info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .viz-info-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: inherit;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .viz-info-btn:hover,
+    .viz-info-wrap.open .viz-info-btn {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .viz-info-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 28px));
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      z-index: 1000;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .viz-info-popover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+    }
+    .viz-info-wrap.open .viz-info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (hover: hover) {
+      .viz-info-wrap:hover .viz-info-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+    .viz-info-popover h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin: 0 0 7px 0;
+      color: #818cf8;
+    }
+    html[data-theme="light"] .viz-info-popover h4 {
+      color: #4f46e5;
+    }
+    .viz-info-popover p {
+      margin: 0 0 6px 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .viz-info-popover p:last-child { margin-bottom: 0; }
+    html[data-theme="light"] .viz-info-popover p {
+      color: #334155;
+    }
+    .viz-info-popover strong {
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .viz-info-popover strong {
+      color: #0f172a;
+    }
+
   </style>
 </head>
 <body>
@@ -128,9 +229,9 @@
         <h1>🧊 Embeddings 3D – Fahrzeuge &amp; Kosinus-Ähnlichkeit</h1>
         <p>Frei drehbarer 3D-Vektorraum: Wie eine zusätzliche Dimension (Langstrecke/Medium) Ähnlichkeiten feiner trennt</p>
       </div>
-      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+      <span class="viz-header-actions"><span class="viz-info-wrap" id="viz-info-wrap"><button class="viz-info-btn" id="viz-info-btn" type="button" aria-expanded="false" aria-controls="viz-info-popover" aria-label="Kurze Erläuterung zum Verfahren">ℹ️ Info</button><div class="viz-info-popover" id="viz-info-popover" role="tooltip"><h4>Word Embeddings in 3D</h4><p><strong>Wofür nutzt man das?</strong> Veranschaulicht, warum KI-Modelle Sprache nicht nur in 2D, sondern in vielen Dimensionen gleichzeitig abbilden – z. B. Größe, Geschwindigkeit und Einsatzort parallel.</p><p><strong>Wie funktioniert es?</strong> Jede zusätzliche Dimension erlaubt eine weitere feine Unterscheidung. Was auf einer flachen Karte noch nah zusammenliegt, lässt sich im Raum sauber trennen.</p><p><strong>Worauf achten?</strong> Echte Sprachmodelle nutzen hunderte bis tausende solcher Dimensionen, um feine Bedeutungsnuancen auseinanderzuhalten.</p></div></span><button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
         <span id="theme-icon">☀️</span><span id="theme-text">Hell</span>
-      </button>
+      </button></span>
     </div>
   </header>
 
@@ -211,6 +312,7 @@
     let rotX = 0.38;
     let autoRotate = true;
     let dragging = false;
+    let rafId = null;
     let dragMoved = false;
     let lastX = 0, lastY = 0;
     let projectedPoints = [];
@@ -244,6 +346,7 @@
     }
 
     function updateInfo() {
+      requestTick();
       const a = VEHICLES.find(v => v.id === idA);
       const b = VEHICLES.find(v => v.id === idB);
       const cos = cosine3D(a, b);
@@ -388,9 +491,15 @@
     }
 
     function tick() {
+      rafId = null;
       if (autoRotate && !dragging) rotY += 0.0045;
       draw();
-      requestAnimationFrame(tick);
+      if (autoRotate) requestTick();
+    }
+
+    // Zeichnet nur bei Bedarf: laufende Rotation, Ziehen, Auswahl oder neue Größe.
+    function requestTick() {
+      if (rafId === null) rafId = requestAnimationFrame(tick);
     }
 
     canvas.addEventListener('pointerdown', (e) => {
@@ -410,6 +519,7 @@
       rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.008));
       lastX = e.clientX;
       lastY = e.clientY;
+      requestTick();
     });
 
     canvas.addEventListener('pointerup', (e) => {
@@ -438,11 +548,13 @@
     function toggleAutoRotate() {
       autoRotate = !autoRotate;
       document.getElementById('btn-rot').classList.toggle('active', autoRotate);
+      requestTick();
     }
 
     function resetView() {
       rotY = -0.62;
       rotX = 0.38;
+      requestTick();
     }
 
     function applyTheme(theme) {
@@ -461,7 +573,29 @@
       try { saved = localStorage.getItem('embedding_3d_theme') || 'light'; } catch (_) {}
       applyTheme(saved === 'dark' ? 'dark' : 'light');
       updateInfo();
-      requestAnimationFrame(tick);
+      new ResizeObserver(requestTick).observe(canvas);
+    })();
+  </script>
+
+  <script id="viz-info-script">
+    (function () {
+      const wrap = document.getElementById('viz-info-wrap');
+      const btn = document.getElementById('viz-info-btn');
+      if (!wrap || !btn) return;
+      const setOpen = (open) => {
+        wrap.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!wrap.classList.contains('open'));
+      });
+      document.addEventListener('click', (e) => {
+        if (wrap.classList.contains('open') && !wrap.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) setOpen(false);
+      });
     })();
   </script>
 </body>

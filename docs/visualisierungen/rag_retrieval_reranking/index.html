@@ -919,6 +919,175 @@
     html[data-theme="light"] svg text[fill="#a7f3d0"],
     html[data-theme="light"] svg text[fill="#6ee7b7"] { fill: #047857; }
     html[data-theme="light"] svg text[fill="#94a3b8"] { fill: #475569; }
+  
+    /* === Einheitlicher Verfahren-Info-Tooltip === */
+    .viz-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .viz-info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .viz-info-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: inherit;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .viz-info-btn:hover,
+    .viz-info-wrap.open .viz-info-btn {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .viz-info-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 28px));
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      z-index: 1000;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .viz-info-popover,
+    body[data-theme="light"] .viz-info-popover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+    }
+    .viz-info-wrap.open .viz-info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (hover: hover) {
+      .viz-info-wrap:hover .viz-info-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+    .viz-info-popover h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin: 0 0 7px 0;
+      color: #818cf8;
+    }
+    html[data-theme="light"] .viz-info-popover h4,
+    body[data-theme="light"] .viz-info-popover h4 {
+      color: #4f46e5;
+    }
+    .viz-info-popover p {
+      margin: 0 0 6px 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .viz-info-popover p:last-child { margin-bottom: 0; }
+    html[data-theme="light"] .viz-info-popover p,
+    body[data-theme="light"] .viz-info-popover p {
+      color: #334155;
+    }
+    .viz-info-popover strong {
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .viz-info-popover strong,
+    body[data-theme="light"] .viz-info-popover strong {
+      color: #0f172a;
+    }
+
+  
+    /* === Einheitliche Parameter-Tooltips === */
+    .viz-param-help {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-left: 5px;
+      border-radius: 50%;
+      font-size: 0.68rem;
+      font-weight: 800;
+      font-family: inherit;
+      line-height: 1;
+      background: rgba(99, 102, 241, 0.16);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      cursor: help;
+      vertical-align: middle;
+      flex-shrink: 0;
+      user-select: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    html[data-theme="light"] .viz-param-help {
+      background: rgba(79, 70, 229, 0.10);
+      color: #4f46e5;
+      border-color: rgba(79, 70, 229, 0.32);
+    }
+    .viz-param-help:hover,
+    .viz-param-help:focus {
+      outline: none;
+      background: #6366f1;
+      color: #ffffff;
+      border-color: #6366f1;
+    }
+    #viz-param-float {
+      position: fixed;
+      max-width: min(300px, calc(100vw - 24px));
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      z-index: 2000;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+    }
+    html[data-theme="light"] #viz-param-float {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+    #viz-param-float.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
   </style>
 </head>
 <body>
@@ -964,10 +1133,10 @@
           </div>
         </div>
 
-        <button id="theme-toggle-btn" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+        <span class="viz-header-actions"><button class="viz-info-btn" type="button" onclick="resetAll()" title="Alles auf den Ausgangszustand setzen">↺ Zurücksetzen</button><span class="viz-info-wrap" id="viz-info-wrap"><button class="viz-info-btn" id="viz-info-btn" type="button" aria-expanded="false" aria-controls="viz-info-popover" aria-label="Kurze Erläuterung zum Verfahren">ℹ️ Info</button><div class="viz-info-popover" id="viz-info-popover" role="tooltip"><h4>RAG Retrieval &amp; Reranking</h4><p><strong>Wofür nutzt man das?</strong> Zeigt, wie man aus tausenden Textabschnitten wirklich die besten Treffer für eine Frage nach oben sortiert.</p><p><strong>Wie funktioniert es?</strong> Hybrid Search kombiniert Stichwortsuche (BM25) mit Bedeutungssuche (Vektoren); ein anschließender Reranker prüft die Top-Kandidaten noch einmal besonders gründlich.</p><p><strong>Worauf achten?</strong> Gute Antworten in RAG stehen und fallen mit dem Retrieval – ein Reranker verbessert die Trefferqualität oft spürbar bei überschaubarem Mehraufwand.</p></div></span><button id="theme-toggle-btn" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
           <span id="theme-toggle-icon">☀️</span>
           <span id="theme-toggle-text">Hell</span>
-        </button>
+        </button></span>
       </div>
     </div>
   </header>
@@ -2346,6 +2515,22 @@
       render();
     }
 
+    function resetAll() {
+      Object.assign(state, {
+        scenarioId: 'err4092', retrievalMode: 'dense', alpha: 0.5, useRerank: false, useMMR: false,
+        lambda: 0.55, topN: 8, topK: 3, customQuery: '', expandedIds: new Set(), solvedExperiments: new Set()
+      });
+      document.getElementById('alpha-slider').value = state.alpha;
+      document.getElementById('lambda-slider').value = state.lambda;
+      document.getElementById('topn-slider').value = state.topN;
+      document.getElementById('topk-slider').value = state.topK;
+      document.getElementById('toggle-rerank').checked = false;
+      document.getElementById('toggle-mmr').checked = false;
+      document.getElementById('custom-bm25-input').value = '';
+      renderScenarios();
+      render();
+    }
+
     function toggleExpand(id) {
       if (state.expandedIds.has(id)) state.expandedIds.delete(id);
       else state.expandedIds.add(id);
@@ -2462,6 +2647,142 @@
     initTooltips();
     renderScenarios();
     render();
+  </script>
+
+  <script id="viz-info-script">
+    (function () {
+      const wrap = document.getElementById('viz-info-wrap');
+      const btn = document.getElementById('viz-info-btn');
+      if (!wrap || !btn) return;
+      const setOpen = (open) => {
+        wrap.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!wrap.classList.contains('open'));
+      });
+      document.addEventListener('click', (e) => {
+        if (wrap.classList.contains('open') && !wrap.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) setOpen(false);
+      });
+    })();
+  </script>
+
+  <script id="viz-param-tips-script">
+    (function () {
+      const TIPS = {"alpha-slider":"Hybrid-Gewichtung α: Steuert die Mischung aus Stichwortsuche (BM25, α = 0) und Bedeutungssuche (Vektoren, α = 1).","lambda-slider":"Vielfalt vs. Relevanz (MMR λ): Hohes λ liefert die ähnlichsten Treffer; niedrigeres λ vermeidet doppelte Inhalte und bringt breitere Perspektiven.","topn-slider":"Kandidaten vor Reranking (Top-N): Wie viele Treffer die erste schnelle Suche an den gründlichen Reranker weiterreicht.","topk-slider":"Finale Treffer (Top-k): Wie viele der bestbewerteten Textabschnitte am Ende tatsächlich ins Kontextfenster des Sprachmodells gelangen."};
+      const DYNAMIC = [];
+      let floatEl = document.getElementById('viz-param-float');
+      if (!floatEl) {
+        floatEl = document.createElement('div');
+        floatEl.id = 'viz-param-float';
+        floatEl.setAttribute('role', 'tooltip');
+        document.body.appendChild(floatEl);
+      }
+      let activeBadge = null;
+
+      function positionFloat(anchor) {
+        const rect = anchor.getBoundingClientRect();
+        floatEl.style.left = '0px';
+        floatEl.style.top = '0px';
+        floatEl.classList.add('visible');
+        const fw = floatEl.offsetWidth;
+        const fh = floatEl.offsetHeight;
+        let left = rect.left + rect.width / 2 - fw / 2;
+        left = Math.max(12, Math.min(window.innerWidth - fw - 12, left));
+        let top = rect.top - fh - 8;
+        if (top < 12) top = rect.bottom + 8;
+        floatEl.style.left = Math.round(left) + 'px';
+        floatEl.style.top = Math.round(top) + 'px';
+      }
+
+      function showTip(anchor, text) {
+        floatEl.textContent = text;
+        activeBadge = anchor;
+        positionFloat(anchor);
+      }
+
+      function hideTip() {
+        floatEl.classList.remove('visible');
+        activeBadge = null;
+      }
+
+      function findLabelTarget(input) {
+        if (input.id) {
+          const byFor = document.querySelector('label[for="' + input.id + '"]');
+          if (byFor) return byFor;
+        }
+        let cur = input.parentElement;
+        for (let depth = 0; depth < 3 && cur; depth++) {
+          const head = cur.querySelector('.slider-head, .control-label, .slider-label, .param-label, label');
+          if (head && !head.contains(input)) {
+            const firstSpan = head.querySelector('span:first-child');
+            return firstSpan || head;
+          }
+          const prev = input.previousElementSibling;
+          if (prev && (prev.tagName === 'LABEL' || prev.tagName === 'SPAN' || prev.tagName === 'DIV')) {
+            const sp = prev.querySelector && prev.querySelector('span:first-child');
+            return sp || prev;
+          }
+          cur = cur.parentElement;
+        }
+        return null;
+      }
+
+      function attachBadge(input, key, text) {
+        input.setAttribute('title', text);
+        const target = findLabelTarget(input);
+        if (!target || target.querySelector('.viz-param-help[data-for="' + key + '"]')) return;
+        const badge = document.createElement('span');
+        badge.className = 'viz-param-help';
+        badge.setAttribute('tabindex', '0');
+        badge.setAttribute('data-for', key);
+        badge.setAttribute('aria-label', text);
+        badge.textContent = '?';
+        badge.addEventListener('mouseenter', function () { showTip(badge, text); });
+        badge.addEventListener('mouseleave', hideTip);
+        badge.addEventListener('focus', function () { showTip(badge, text); });
+        badge.addEventListener('blur', hideTip);
+        badge.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (activeBadge === badge) hideTip();
+          else showTip(badge, text);
+        });
+        target.appendChild(badge);
+      }
+
+      function wireAll() {
+        Object.keys(TIPS).forEach(function (id) {
+          const input = document.getElementById(id);
+          if (input) attachBadge(input, id, TIPS[id]);
+        });
+        if (DYNAMIC.length) {
+          document.querySelectorAll('input[type="range"]').forEach(function (inp) {
+            const onin = inp.getAttribute('oninput') || '';
+            DYNAMIC.forEach(function (rule) {
+              if (onin.indexOf(rule.match) >= 0) attachBadge(inp, rule.match, rule.tip);
+            });
+          });
+        }
+      }
+
+      wireAll();
+      if (DYNAMIC.length) {
+        new MutationObserver(function () { wireAll(); }).observe(document.body, { childList: true, subtree: true });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (activeBadge && !activeBadge.contains(e.target)) hideTip();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && activeBadge) hideTip();
+      });
+      window.addEventListener('scroll', hideTip, true);
+    })();
   </script>
 </body>
 </html>

@@ -1,217 +1,905 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kontextfenster · Was sieht das Modell?</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:light;--bg:#f2f5fa;--card:white;--ink:#172944;--soft:#51657c;--line:#d6e0ea;--accent:#2456bf;--wash:#edf4ff;--warn:#a34009;--ok:#087364;--system:#8251bd;--history:#3675dc;--question:#0c9686;--reserve:#e99c2c}
-[data-theme=dark]{color-scheme:dark;--bg:#101926;--card:#192639;--ink:#edf5ff;--soft:#b6c6d9;--line:#374a62;--accent:#98bbff;--wash:#213654;--warn:#ffba81;--ok:#6ddfc9;--system:#ac83eb;--history:#5897ff}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-main{width:min(1120px,94%);margin:28px auto}
-header,.row,.pair,.controls,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1,h2,p{margin:0}
-h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em}
-h2{font-size:19px}
-small,.hint,details{font-size:14px;color:var(--soft)}
-.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:750}
-button,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;font:inherit;padding:8px 12px;cursor:pointer}
-button:hover,select:hover{border-color:var(--accent)}
-button:disabled{opacity:.45;cursor:default}
-.primary{background:#2456bf;border-color:#2456bf;color:white;font-weight:600}
-section,.controls{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.controls{margin:20px 0 14px;flex-wrap:wrap;padding:14px 20px}
-label,nav{font-size:14px;font-weight:600}
-select{margin-left:5px}
-input{accent-color:var(--accent);vertical-align:middle;width:18px;height:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
-.legend,.row{flex-wrap:wrap}
-.legend{font-size:14px;justify-content:flex-start;gap:8px 22px}
-i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
-#bar{display:flex;position:relative;background:var(--bg);height:26px;border-radius:7px;overflow:hidden;margin:13px 0}
-#bar span{border-right:2px solid var(--card)}
-#bar b{position:absolute;height:100%;border-left:3px dashed var(--ink)}
-#calculation{margin-top:10px}
-.pair{border-top:1px solid var(--line);padding:11px 0;font-size:15px}
-.pair small{flex:none;color:var(--ok);font-weight:600;text-align:right}
-.out,.out small,.warning{color:var(--warn)}
-.out{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--bg) 6px 8px)}
-.box{padding:12px 14px;border-radius:10px;background:var(--wash);margin:12px 0}
-.box strong{display:block;color:var(--accent);font-size:13px;margin-bottom:3px}
-#result{border-left:4px solid var(--ok)}
-#result.warning{border-color:var(--warn)}
-#reply{font-size:20px;font-weight:700}
-#reason{margin-top:6px;font-size:15px}
-summary{cursor:pointer;color:var(--accent);font-weight:650}
-details p{max-width:90ch;margin:10px 0}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.controls{align-items:flex-start;flex-direction:column}main{margin:16px auto}section,.controls{padding:14px}header{align-items:flex-start}nav{width:100%;flex-wrap:wrap}.pair{font-size:14px}}
-.theme-toggle-btn{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;border-radius:8px;font:600 .82rem/1.45 system-ui,sans-serif;cursor:pointer;flex-shrink:0}
-.theme-toggle-btn:hover{border-color:var(--accent)}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Kontext-Verlust Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #0f172a;
+            font-size: 2.1em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+
+        .control-group label {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .control-group input {
+            padding: 8px 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .control-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .chat-section {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chat-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin-left: 50px;
+        }
+
+        .message.bot {
+            background: #e9ecef;
+            color: #333;
+            margin-right: 50px;
+        }
+
+        .message.forgotten {
+            opacity: 0.3;
+            transform: scale(0.95);
+            transition: all 0.5s ease;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-container input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .input-container input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-container button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .input-container button:hover {
+            transform: translateY(-2px);
+        }
+
+        .context-visualizer {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+        }
+
+        .context-visualizer h3 {
+            margin-bottom: 15px;
+            color: #333;
+            text-align: center;
+        }
+
+        .context-bar {
+            background: #e9ecef;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .context-fill {
+            background: linear-gradient(90deg, #28a745, #ffc107, #dc3545);
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .context-percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .context-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .context-stat {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+
+        .context-stat .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .context-stat .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .memory-visualization {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+        }
+
+        .memory-slot {
+            background: #f8f9fa;
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .memory-slot.fading {
+            border-left-color: #ffc107;
+            opacity: 0.7;
+        }
+
+        .memory-slot.forgotten {
+            border-left-color: #dc3545;
+            opacity: 0.3;
+            text-decoration: line-through;
+        }
+
+        .reset-button {
+            width: 100%;
+            padding: 12px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .reset-button:hover {
+            background: #5a6268;
+        }
+
+        @media (max-width: 768px) {
+            .chat-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .theme-controls { display:flex; justify-content:flex-end; margin-bottom:8px; }
+        .theme-toggle-btn { --bg:#f2f5fa; --line:#d6e0ea; --ink:#172944; --accent:#2456bf; }
+        .theme-toggle-btn{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:7px 11px;border-radius:8px;font:600 .82rem/1.45 system-ui,sans-serif;cursor:pointer;flex-shrink:0}
+        .theme-toggle-btn:hover{border-color:var(--accent)}
+        [data-theme="dark"] { color-scheme:dark; }
+        [data-theme="dark"] .theme-toggle-btn { --bg:#101926; --line:#374a62; --ink:#edf5ff; --accent:#98bbff; }
+        [data-theme="dark"] body { background:#101926; color:#edf5ff; }
+        [data-theme="dark"] .container { background:#192639; }
+        [data-theme="dark"] :is(.header h1,.context-visualizer h3,.context-stat .value) { color:#edf5ff; }
+        [data-theme="dark"] :is(.header p,.control-group label,.context-stat .label) { color:#b6c6d9; }
+        [data-theme="dark"] :is(.control-group,.chat-container,.context-visualizer) { background:#21324a; border-color:#374a62; }
+        [data-theme="dark"] :is(.chat-messages,.context-stat,.memory-visualization,input) { background:#101926; color:#edf5ff; border-color:#476382; }
+        [data-theme="dark"] :is(.message.bot,.memory-slot,.context-bar) { background:#293f5d; color:#edf5ff; }
+        [data-theme="dark"] input:focus { border-color:#98bbff; }
+    
+    /* === Einheitlicher Verfahren-Info-Tooltip === */
+    .viz-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .viz-info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .viz-info-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: inherit;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .viz-info-btn:hover,
+    .viz-info-wrap.open .viz-info-btn {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .viz-info-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 28px));
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      z-index: 1000;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .viz-info-popover,
+    body[data-theme="light"] .viz-info-popover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+    }
+    .viz-info-wrap.open .viz-info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (hover: hover) {
+      .viz-info-wrap:hover .viz-info-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+    .viz-info-popover h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin: 0 0 7px 0;
+      color: #818cf8;
+    }
+    html[data-theme="light"] .viz-info-popover h4,
+    body[data-theme="light"] .viz-info-popover h4 {
+      color: #4f46e5;
+    }
+    .viz-info-popover p {
+      margin: 0 0 6px 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .viz-info-popover p:last-child { margin-bottom: 0; }
+    html[data-theme="light"] .viz-info-popover p,
+    body[data-theme="light"] .viz-info-popover p {
+      color: #334155;
+    }
+    .viz-info-popover strong {
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .viz-info-popover strong,
+    body[data-theme="light"] .viz-info-popover strong {
+      color: #0f172a;
+    }
+
+  
+    /* === Einheitliche Parameter-Tooltips === */
+    .viz-param-help {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-left: 5px;
+      border-radius: 50%;
+      font-size: 0.68rem;
+      font-weight: 800;
+      font-family: inherit;
+      line-height: 1;
+      background: rgba(99, 102, 241, 0.16);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      cursor: help;
+      vertical-align: middle;
+      flex-shrink: 0;
+      user-select: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    html[data-theme="light"] .viz-param-help {
+      background: rgba(79, 70, 229, 0.10);
+      color: #4f46e5;
+      border-color: rgba(79, 70, 229, 0.32);
+    }
+    .viz-param-help:hover,
+    .viz-param-help:focus {
+      outline: none;
+      background: #6366f1;
+      color: #ffffff;
+      border-color: #6366f1;
+    }
+    #viz-param-float {
+      position: fixed;
+      max-width: min(300px, calc(100vw - 24px));
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      z-index: 2000;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+    }
+    html[data-theme="light"] #viz-param-float {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+    #viz-param-float.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+  </style>
 </head>
 <body>
-<main>
-<header>
-<div><div class="kicker">Kontextfenster · Simulation</div>
-<h1>Was sieht das Modell?</h1></div>
-<button type="button" class="theme-toggle-btn" id="theme" aria-label="Farbschema umschalten"><span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Dunkel</span></button>
-</header>
-<p>Verlängere den Chat und prüfe nach jeder Runde, ob das Modell deinen Namen noch nennen kann.</p>
-<div class="controls">
-<nav aria-label="Gesprächsrunden">
-<button id="prev" aria-label="Eine Runde zurück">←</button>
-<span id="step"></span>
-<button id="next" class="primary">Nächste Runde →</button>
-</nav>
-<label>Fenster <select id="limit" aria-label="Kontextfenster in Tokens">
-<option>48</option><option>64</option><option selected>80</option><option>96</option><option>128</option></select> Tokens</label>
-<label>Antwortreserve <select id="reserve" aria-label="Antwortreserve in Tokens">
-<option>12</option><option selected>16</option><option>24</option><option>32</option></select></label>
-<button id="reset">Zurücksetzen</button>
-</div>
-<section aria-label="Tokenbudget">
-<div class="row"><h2 id="budget"></h2>
-<label><input id="trim" type="checkbox" checked> Älteste Gesprächsrunden bei Bedarf weglassen</label></div>
-<div id="bar" aria-hidden="true"></div>
-<div class="legend" id="legend"></div>
-<p id="calculation" class="hint"></p>
-</section>
-<div class="grid">
-<section>
-<h2>1 · Gespeicherter Chat</h2>
-<p class="hint">Jede Runde umfasst deine Nachricht und die Antwort.</p>
-<div id="chat"></div>
-<div class="box"><strong>Aktuelle Testfrage · 5 Tokens</strong>Wie heiße ich?</div>
-<p class="hint">Die Testfrage bleibt gleich. Sie und die Testantwort werden nicht im Verlauf gespeichert.</p>
-</section>
-<section>
-<h2 id="request">2 · Eingabe für das Modell</h2>
-<div class="box"><strong>Systemanweisung · 13 Tokens</strong>Antworte kurz. Nutze nur Angaben aus diesem Gespräch.</div>
-<div id="active"></div>
-<div class="box"><strong>Aktuelle Testfrage · 5 Tokens</strong>Wie heiße ich?</div>
-<div id="result" class="box" role="status">
-<strong id="status"></strong>
-<p id="reply"></p><p id="reason"></p>
-</div>
-</section>
-</div>
-<details><summary>Wie werden die Tokens gezählt?</summary>
-<p>Das Kontextfenster begrenzt die Tokens eines Modellaufrufs. Die Anwendung stellt dafür die Eingabe zusammen. Hier reserviert sie zusätzlich Platz für die Antwort. Unverbrauchte Reserve ist kein tatsächlicher Tokenverbrauch.</p>
-<p>Die Textlängen wurden einzeln mit dem Tokenizer <code>o200k_base</code> berechnet. Die kleinen Fenstergrößen dienen dem Experiment. Rollenmarkierungen, Nachrichtenformat und mögliche zusätzliche Reasoning-Tokens sind ausgeklammert. Reale Anfragen können deshalb mehr Tokens benötigen.</p>
-<p>Diese lokale Simulation verwendet feste Dialoge und eine einfache Regel für die Antwort. Sie ruft kein Sprachmodell auf. Ein echtes Modell kann auch verfügbare Informationen übersehen. Das Weglassen älterer Runden ist eine Entscheidung der Anwendung. Der gespeicherte Chat bleibt hier vollständig erhalten.</p>
-</details>
-</main>
-<script>
-const byId = id => document.getElementById(id);
-const rounds = [
-  {user:'Mein Name ist Ralf.', bot:'Hallo! Wie kann ich helfen?', tokens:6+7},
-  {user:'Ich plane einen Ausflug nach Hamburg.', bot:'Am Hafen kannst du die Landungsbrücken besuchen.', tokens:8+11},
-  {user:'Was kann ich bei Regen machen?', bot:'Besuche das Maritime Museum in der Speicherstadt.', tokens:7+10},
-  {user:'Wie komme ich dorthin?', bot:'Nimm die U-Bahn bis zur Haltestelle Überseequartier.', tokens:7+15}
-];
-let step = 1;
+    <div class="container">
+        <div class="theme-controls"><span class="viz-header-actions"><span class="viz-info-wrap" id="viz-info-wrap"><button class="viz-info-btn" id="viz-info-btn" type="button" aria-expanded="false" aria-controls="viz-info-popover" aria-label="Kurze Erläuterung zum Verfahren">ℹ️ Info</button><div class="viz-info-popover" id="viz-info-popover" role="tooltip"><h4>Kontextfenster (Kurzzeitgedächtnis eines LLM)</h4><p><strong>Wofür nutzt man das?</strong> Veranschaulicht, wie viel Text ein Sprachmodell gleichzeitig „im Kopf behalten“ kann – inklusive Systemprompt, Chatverlauf, Dokumenten und Antwort.</p><p><strong>Wie funktioniert es?</strong> Jedes Modell hat eine feste Obergrenze an Tokens. Ist das Fenster voll, fallen ältere Nachrichten heraus oder müssen vorher zusammengefasst werden.</p><p><strong>Worauf achten?</strong> Auch bei sehr großen Kontextfenstern sinkt die Aufmerksamkeit in der Mitte langer Texte („Lost in the Middle“) – relevante Fakten knapp und klar platzieren.</p></div></span><button type="button" class="theme-toggle-btn" id="theme" aria-label="Farbschema umschalten"><span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Dunkel</span></button></span></div>
+        <div class="header">
+            <h1>🤖 Chatbot Kontext-Verlust Demo</h1>
+            <p>Die Demo zeigt, wie ein Chatbot bei begrenzter Kontextkapazität ältere Informationen "vergisst"</p>
+        </div>
 
-function render() {
-  const limit = Number(byId('limit').value);
-  const reserve = Number(byId('reserve').value);
-  const history = rounds.slice(0, step);
-  const active = history.slice();
-  const required = 13 + 5 + reserve;
-  let total = required + history.reduce((sum, round) => sum + round.tokens, 0);
-  const original = total;
-  if (byId('trim').checked) {
-    while (total > limit && active.length) total -= active.shift().tokens;
-  }
-  const blocked = total > limit;
-  const removed = step - active.length;
-  byId('step').textContent = 'Runde ' + step + ' von ' + rounds.length;
-  byId('prev').disabled = step === 1;
-  byId('next').disabled = step === rounds.length;
-  byId('budget').textContent = total + ' von ' + limit + ' Tokens eingeplant';
-  const parts = [
-    ['System', 'system', 13], ['Verlauf', 'history', total-required],
-    ['Frage', 'question', 5], ['Antwortreserve', 'reserve', reserve],
-    ['Frei', 'line', Math.max(0, limit-total)]
-  ];
-  byId('bar').replaceChildren();
-  byId('legend').replaceChildren();
-  for (const [label, color, size] of parts) {
-    const item = document.createElement('span');
-    const dot = document.createElement('i');
-    dot.style.background = 'var(--' + color + ')';
-    item.append(dot, label + ' ' + size);
-    byId('legend').append(item);
-    if (!size) continue;
-    const segment = document.createElement('span');
-    segment.style.width = (100 * size / Math.max(limit,total)) + '%';
-    segment.style.background = dot.style.background;
-    byId('bar').append(segment);
-  }
-  if (blocked) {
-    const marker = document.createElement('b');
-    marker.style.left = (100 * limit / total) + '%';
-    byId('bar').append(marker);
-  }
-  const info = byId('calculation');
-  info.classList.toggle('warning', blocked);
-  if (blocked) {
-    info.textContent = 'Die gestrichelte Linie markiert das Limit. Der Entwurf überschreitet es um ' + (total-limit) + ' Tokens.';
-  } else if (removed) {
-    info.textContent = 'Mit ganzem Verlauf wären es ' + original + ' Tokens. Die Anwendung lässt ' + (removed === 1 ? 'die älteste Runde' : 'die ältesten ' + removed + ' Runden') + ' weg und spart ' + (original-total) + ' Tokens.';
-  } else {
-    info.textContent = 'Der gesamte Verlauf passt zusammen mit Systemanweisung, Frage und Antwortreserve ins Fenster.';
-  }
-  byId('request').textContent = blocked ? '2 · Entwurf der Eingabe' : '2 · Eingabe für das Modell';
-  byId('chat').replaceChildren();
-  byId('active').replaceChildren();
-  for (const round of history) {
-    const row = document.createElement('div');
-    row.className = 'pair';
-    const text = document.createElement('div');
-    text.append('Du · ' + round.user, document.createElement('br'), 'Bot · ' + round.bot);
-    const count = document.createElement('small');
-    count.textContent = round.tokens + ' Tokens';
-    row.append(text,count);
-    if (active.includes(round)) {
-      byId('active').append(row.cloneNode(true));
-    } else {
-      row.classList.add('out');
-      count.append(document.createElement('br'), 'ausgelassen');
-    }
-    byId('chat').append(row);
-  }
-  if (!active.length) byId('active').textContent = 'Keine früheren Nachrichten in der Eingabe.';
-  const known = active.some(round => round.user === 'Mein Name ist Ralf.');
-  byId('result').classList.toggle('warning', blocked || !known);
-  byId('status').textContent = blocked ? 'Kein Modellaufruf' : 'Simulierte Antwort · ' + (known ? 5 : 9) + ' Tokens';
-  if (blocked) {
-    byId('reply').textContent = 'Das Budget reicht nicht aus.';
-    byId('reason').textContent = required > limit ? 'Schon Systemanweisung, Frage und Reserve sind zu groß. Verkleinere die Reserve oder vergrößere das Fenster.' : 'Die Anwendung stoppt vor dem Senden. Aktiviere das Kürzen oder vergrößere das Fenster.';
-  } else {
-    byId('reply').textContent = known ? 'Du heißt Ralf.' : 'Dein Name steht nicht in meinem Kontext.';
-    byId('reason').textContent = known ? 'Die erste Runde enthält deinen Namen und liegt in der Eingabe vor.' : 'Dein Name steht nur noch im gespeicherten Chat. Wähle 128 Tokens, um die erste Runde wieder einzubeziehen.';
-  }
-}
-byId('prev').onclick = () => { step--; render(); };
-byId('next').onclick = () => { step++; render(); };
-for (const id of ['limit','reserve','trim']) byId(id).onchange = render;
-byId('reset').onclick = () => {
-  step = 1;
-  byId('limit').value = '80';
-  byId('reserve').value = '16';
-  byId('trim').checked = true;
-  render();
-};
+        <div class="controls">
+            <div class="control-group">
+                <label for="maxContext">Max. Kontext (Zeichen)</label>
+                <input type="number" id="maxContext" value="300" min="100" max="2000" step="50">
+            </div>
+            <div class="control-group">
+                <label for="forgetThreshold">Vergessen bei (%)</label>
+                <input type="number" id="forgetThreshold" value="80" min="50" max="100" step="5">
+            </div>
+            <div class="control-group">
+                <label for="simulationSpeed">Simulation Speed</label>
+                <input type="range" id="simulationSpeed" value="1000" min="500" max="3000" step="250">
+            </div>
+        </div>
+
+        <div class="chat-section">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="input-container">
+                    <input type="text" id="messageInput" placeholder="Nachricht eingeben..." maxlength="200">
+                    <button onclick="sendMessage()">Senden</button>
+                </div>
+            </div>
+
+            <div class="context-visualizer">
+                <h3>📊 Kontext-Monitor</h3>
+                
+                <div class="context-bar">
+                    <div class="context-fill" id="contextFill">
+                        <div class="context-percentage" id="contextPercentage">0%</div>
+                    </div>
+                </div>
+
+                <div class="context-info">
+                    <div class="context-stat">
+                        <div class="label">Aktuelle Größe</div>
+                        <div class="value" id="currentSize">0</div>
+                    </div>
+                    <div class="context-stat">
+                        <div class="label">Verfügbar</div>
+                        <div class="value" id="availableSize">500</div>
+                    </div>
+                    <div class="context-stat">
+                        <div class="label">Nachrichten</div>
+                        <div class="value" id="messageCount">0</div>
+                    </div>
+                    <div class="context-stat">
+                        <div class="label">Vergessen</div>
+                        <div class="value" id="forgottenCount">0</div>
+                    </div>
+                </div>
+
+                <div class="memory-visualization">
+                    <h4 style="margin-bottom: 10px; text-align: center;">💭 Speicher-Status</h4>
+                    <div id="memorySlots"></div>
+                </div>
+
+                <button class="reset-button" onclick="resetChat()">🔄 Chat zurücksetzen</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class ChatbotContextDemo {
+            constructor() {
+                this.messages = [];
+                this.maxContext = parseInt(document.getElementById('maxContext').value);
+                this.forgetThreshold = parseInt(document.getElementById('forgetThreshold').value);
+                this.currentContextSize = 0;
+                this.forgottenCount = 0;
+                
+                this.setupEventListeners();
+                this.updateDisplay();
+            }
+
+            setupEventListeners() {
+                document.getElementById('messageInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.sendMessage();
+                    }
+                });
+
+                document.getElementById('maxContext').addEventListener('change', (e) => {
+                    this.maxContext = parseInt(e.target.value);
+                    this.updateDisplay();
+                    this.checkContextOverflow();
+                });
+
+                document.getElementById('forgetThreshold').addEventListener('change', (e) => {
+                    this.forgetThreshold = parseInt(e.target.value);
+                });
+            }
+
+            sendMessage() {
+                const input = document.getElementById('messageInput');
+                const messageText = input.value.trim();
+                
+                if (!messageText) return;
+
+                // User message hinzufügen
+                this.addMessage('user', messageText);
+                input.value = '';
+
+                // Bot response nach kurzer Verzögerung
+                setTimeout(() => {
+                    const botResponse = this.generateBotResponse(messageText);
+                    this.addMessage('bot', botResponse);
+                }, parseInt(document.getElementById('simulationSpeed').value));
+            }
+
+            addMessage(sender, text) {
+                const message = {
+                    id: Date.now() + Math.random(),
+                    sender: sender,
+                    text: text,
+                    timestamp: new Date(),
+                    forgotten: false,
+                    size: text.length + 50 // Zusätzlicher Overhead für Metadaten
+                };
+
+                this.messages.push(message);
+                this.updateContextSize();
+                this.renderMessages();
+                this.checkContextOverflow();
+                this.updateDisplay();
+            }
+
+            generateBotResponse(userMessage) {
+                const responses = [
+                    `Ich verstehe, Sie haben "${userMessage}" gesagt. Wie kann ich Ihnen weiterhelfen?`,
+                    `Das ist interessant! Bezüglich "${userMessage}" kann ich sagen, dass...`,
+                    `Vielen Dank für Ihre Nachricht über "${userMessage}". Hier ist meine Antwort:`,
+                    `Ich erinnere mich an unsere bisherige Unterhaltung und zu "${userMessage}" möchte ich ergänzen...`,
+                    `Basierend auf unserem Gespräch und Ihrer Frage zu "${userMessage}" schlage ich vor...`
+                ];
+
+                const baseResponse = responses[Math.floor(Math.random() * responses.length)];
+                const additionalContext = this.getMemoryContext();
+                
+                return baseResponse + (additionalContext ? ` ${additionalContext}` : '');
+            }
+
+            getMemoryContext() {
+                const recentMessages = this.messages
+                    .filter(m => !m.forgotten)
+                    .slice(-3)
+                    .filter(m => m.sender === 'user')
+                    .map(m => m.text);
+
+                if (recentMessages.length > 1) {
+                    return `Ich erinnere mich noch an: ${recentMessages.slice(0, -1).join(', ')}.`;
+                }
+                return '';
+            }
+
+            updateContextSize() {
+                this.currentContextSize = this.messages
+                    .filter(m => !m.forgotten)
+                    .reduce((sum, message) => sum + message.size, 0);
+            }
+
+            checkContextOverflow() {
+                const threshold = (this.maxContext * this.forgetThreshold) / 100;
+                
+                while (this.currentContextSize > threshold && this.messages.some(m => !m.forgotten)) {
+                    // Älteste nicht-vergessene Nachricht finden und als vergessen markieren
+                    const oldestMessage = this.messages.find(m => !m.forgotten);
+                    if (oldestMessage) {
+                        oldestMessage.forgotten = true;
+                        this.forgottenCount++;
+                        this.updateContextSize();
+                        
+                        // Visuell als vergessen markieren
+                        setTimeout(() => {
+                            this.renderMessages();
+                        }, 500);
+                    }
+                }
+            }
+
+            renderMessages() {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML = '';
+
+                this.messages.forEach((message, index) => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${message.sender}`;
+                    messageDiv.textContent = message.text;
+                    
+                    if (message.forgotten) {
+                        messageDiv.classList.add('forgotten');
+                    }
+
+                    chatMessages.appendChild(messageDiv);
+                });
+
+                // Auto-scroll nach unten
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            renderMemorySlots() {
+                const memorySlots = document.getElementById('memorySlots');
+                memorySlots.innerHTML = '';
+
+                this.messages.slice(-8).forEach((message, index) => {
+                    const slot = document.createElement('div');
+                    slot.className = 'memory-slot';
+                    
+                    if (message.forgotten) {
+                        slot.classList.add('forgotten');
+                    } else if (this.currentContextSize > (this.maxContext * 0.7)) {
+                        slot.classList.add('fading');
+                    }
+
+                    const preview = message.text.length > 30 ? 
+                        message.text.substring(0, 30) + '...' : 
+                        message.text;
+                    
+                    slot.textContent = `${message.sender.toUpperCase()}: ${preview}`;
+                    memorySlots.appendChild(slot);
+                });
+            }
+
+            updateDisplay() {
+                const percentage = Math.min(100, (this.currentContextSize / this.maxContext) * 100);
+                
+                document.getElementById('contextFill').style.width = `${percentage}%`;
+                document.getElementById('contextPercentage').textContent = `${Math.round(percentage)}%`;
+                document.getElementById('currentSize').textContent = this.currentContextSize;
+                document.getElementById('availableSize').textContent = this.maxContext - this.currentContextSize;
+                document.getElementById('messageCount').textContent = this.messages.length;
+                document.getElementById('forgottenCount').textContent = this.forgottenCount;
+
+                this.renderMemorySlots();
+            }
+
+            resetChat() {
+                this.messages = [];
+                this.currentContextSize = 0;
+                this.forgottenCount = 0;
+                this.renderMessages();
+                this.updateDisplay();
+                
+                // Willkommensnachricht
+                setTimeout(() => {
+                    this.addMessage('bot', 'Hallo! Ich bin ein Chatbot mit begrenztem Kontext. Im Verlauf einer Unterhaltung wird sichtbar, wie ich ältere Nachrichten vergesse, wenn mein Speicher voll wird.');
+                }, 500);
+            }
+        }
+
+        // App initialisieren
+        let chatDemo;
+
+        window.onload = function() {
+            chatDemo = new ChatbotContextDemo();
+            
+            // Willkommensnachricht
+            setTimeout(() => {
+                chatDemo.addMessage('bot', 'Willkommen! Ich bin ein Chatbot mit begrenztem Kontext. Nach mehreren Nachrichten wird sichtbar, wie ich bei Erreichen der Kapazitätsgrenze ältere Informationen vergesse.');
+            }, 1000);
+        };
+
+        // Globale Funktionen für HTML-Event-Handler
+        function sendMessage() {
+            chatDemo.sendMessage();
+        }
+
+        function resetChat() {
+            chatDemo.resetChat();
+        }
+    </script>
+    <script>
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  byId('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
-  byId('theme-label').textContent = theme === 'dark' ? 'Hell' : 'Dunkel';
+  document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  document.getElementById('theme-label').textContent = theme === 'dark' ? 'Hell' : 'Dunkel';
   try { localStorage.setItem('kontextfenster_theme', theme); } catch {}
 }
-byId('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+document.getElementById('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 try { setTheme(localStorage.getItem('kontextfenster_theme') || 'light'); } catch { setTheme('light'); }
-render();
-</script>
+    </script>
+
+  <script id="viz-info-script">
+    (function () {
+      const wrap = document.getElementById('viz-info-wrap');
+      const btn = document.getElementById('viz-info-btn');
+      if (!wrap || !btn) return;
+      const setOpen = (open) => {
+        wrap.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!wrap.classList.contains('open'));
+      });
+      document.addEventListener('click', (e) => {
+        if (wrap.classList.contains('open') && !wrap.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) setOpen(false);
+      });
+    })();
+  </script>
+
+  <script id="viz-param-tips-script">
+    (function () {
+      const TIPS = {"simulationSpeed":"Animations-Tempo: Steuert, wie schnell neue Nachrichten ins Kontextfenster hinzugefügt werden."};
+      const DYNAMIC = [];
+      let floatEl = document.getElementById('viz-param-float');
+      if (!floatEl) {
+        floatEl = document.createElement('div');
+        floatEl.id = 'viz-param-float';
+        floatEl.setAttribute('role', 'tooltip');
+        document.body.appendChild(floatEl);
+      }
+      let activeBadge = null;
+
+      function positionFloat(anchor) {
+        const rect = anchor.getBoundingClientRect();
+        floatEl.style.left = '0px';
+        floatEl.style.top = '0px';
+        floatEl.classList.add('visible');
+        const fw = floatEl.offsetWidth;
+        const fh = floatEl.offsetHeight;
+        let left = rect.left + rect.width / 2 - fw / 2;
+        left = Math.max(12, Math.min(window.innerWidth - fw - 12, left));
+        let top = rect.top - fh - 8;
+        if (top < 12) top = rect.bottom + 8;
+        floatEl.style.left = Math.round(left) + 'px';
+        floatEl.style.top = Math.round(top) + 'px';
+      }
+
+      function showTip(anchor, text) {
+        floatEl.textContent = text;
+        activeBadge = anchor;
+        positionFloat(anchor);
+      }
+
+      function hideTip() {
+        floatEl.classList.remove('visible');
+        activeBadge = null;
+      }
+
+      function findLabelTarget(input) {
+        if (input.id) {
+          const byFor = document.querySelector('label[for="' + input.id + '"]');
+          if (byFor) return byFor;
+        }
+        let cur = input.parentElement;
+        for (let depth = 0; depth < 3 && cur; depth++) {
+          const head = cur.querySelector('.slider-head, .control-label, .slider-label, .param-label, label');
+          if (head && !head.contains(input)) {
+            const firstSpan = head.querySelector('span:first-child');
+            return firstSpan || head;
+          }
+          const prev = input.previousElementSibling;
+          if (prev && (prev.tagName === 'LABEL' || prev.tagName === 'SPAN' || prev.tagName === 'DIV')) {
+            const sp = prev.querySelector && prev.querySelector('span:first-child');
+            return sp || prev;
+          }
+          cur = cur.parentElement;
+        }
+        return null;
+      }
+
+      function attachBadge(input, key, text) {
+        input.setAttribute('title', text);
+        const target = findLabelTarget(input);
+        if (!target || target.querySelector('.viz-param-help[data-for="' + key + '"]')) return;
+        const badge = document.createElement('span');
+        badge.className = 'viz-param-help';
+        badge.setAttribute('tabindex', '0');
+        badge.setAttribute('data-for', key);
+        badge.setAttribute('aria-label', text);
+        badge.textContent = '?';
+        badge.addEventListener('mouseenter', function () { showTip(badge, text); });
+        badge.addEventListener('mouseleave', hideTip);
+        badge.addEventListener('focus', function () { showTip(badge, text); });
+        badge.addEventListener('blur', hideTip);
+        badge.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (activeBadge === badge) hideTip();
+          else showTip(badge, text);
+        });
+        target.appendChild(badge);
+      }
+
+      function wireAll() {
+        Object.keys(TIPS).forEach(function (id) {
+          const input = document.getElementById(id);
+          if (input) attachBadge(input, id, TIPS[id]);
+        });
+        if (DYNAMIC.length) {
+          document.querySelectorAll('input[type="range"]').forEach(function (inp) {
+            const onin = inp.getAttribute('oninput') || '';
+            DYNAMIC.forEach(function (rule) {
+              if (onin.indexOf(rule.match) >= 0) attachBadge(inp, rule.match, rule.tip);
+            });
+          });
+        }
+      }
+
+      wireAll();
+      if (DYNAMIC.length) {
+        new MutationObserver(function () { wireAll(); }).observe(document.body, { childList: true, subtree: true });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (activeBadge && !activeBadge.contains(e.target)) hideTip();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && activeBadge) hideTip();
+      });
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
 </body>
 </html>

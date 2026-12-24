@@ -104,6 +104,111 @@
       background: #060a12; color: #e2e8f0; border: 1px solid var(--border); border-radius: 10px;
       padding: 12px 14px; font-family: var(--font-mono); font-size: 0.76rem; min-height: 92px; white-space: pre-line;
     }
+  
+    /* === Einheitlicher Verfahren-Info-Tooltip === */
+    .viz-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .viz-info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .viz-info-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: inherit;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .viz-info-btn:hover,
+    .viz-info-wrap.open .viz-info-btn {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .viz-info-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 28px));
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      z-index: 1000;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .viz-info-popover,
+    body[data-theme="light"] .viz-info-popover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+    }
+    .viz-info-wrap.open .viz-info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (hover: hover) {
+      .viz-info-wrap:hover .viz-info-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+    .viz-info-popover h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin: 0 0 7px 0;
+      color: #818cf8;
+    }
+    html[data-theme="light"] .viz-info-popover h4,
+    body[data-theme="light"] .viz-info-popover h4 {
+      color: #4f46e5;
+    }
+    .viz-info-popover p {
+      margin: 0 0 6px 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .viz-info-popover p:last-child { margin-bottom: 0; }
+    html[data-theme="light"] .viz-info-popover p,
+    body[data-theme="light"] .viz-info-popover p {
+      color: #334155;
+    }
+    .viz-info-popover strong {
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .viz-info-popover strong,
+    body[data-theme="light"] .viz-info-popover strong {
+      color: #0f172a;
+    }
+
   </style>
 </head>
 <body>
@@ -113,9 +218,9 @@
         <h1>🐳 Docker-Architektur: Vom Bauplan zur isolierten Instanz</h1>
         <p>Wie KI-Agenten reproduzierbar verpackt (Image) und isoliert betrieben (Container) werden</p>
       </div>
-      <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
+      <span class="viz-header-actions"><span class="viz-info-wrap" id="viz-info-wrap"><button class="viz-info-btn" id="viz-info-btn" type="button" aria-expanded="false" aria-controls="viz-info-popover" aria-label="Kurze Erläuterung zum Verfahren">ℹ️ Info</button><div class="viz-info-popover" id="viz-info-popover" role="tooltip"><h4>Docker (Anwendungen sauber verpacken)</h4><p><strong>Wofür nutzt man das?</strong> Erklärt, wie man KI-Apps und Agenten so verpackt, dass sie auf jedem Rechner und Server exakt gleich laufen („läuft bei mir“-Probleme vermeiden).</p><p><strong>Wie funktioniert es?</strong> Ein Docker-Image bündelt Code, Python-Version und Bibliotheken wie ein Bauplan; ein Container ist die laufende, isolierte Instanz davon.</p><p><strong>Worauf achten?</strong> API-Keys und Passwörter niemals fest ins Image bauen, sondern erst beim Start als Umgebungsvariablen (.env) übergeben.</p></div></span><button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Farbschema umschalten">
         <span id="theme-icon">☀️</span><span id="theme-text">Hell</span>
-      </button>
+      </button></span>
     </div>
   </header>
 
@@ -238,6 +343,28 @@ Ein Image kann beliebig oft als isolierter Container gestartet werden.</div>
       try { saved = localStorage.getItem('docker_viz_theme') || 'light'; } catch (_) {}
       applyTheme(saved === 'dark' ? 'dark' : 'light');
       resetAll();
+    })();
+  </script>
+
+  <script id="viz-info-script">
+    (function () {
+      const wrap = document.getElementById('viz-info-wrap');
+      const btn = document.getElementById('viz-info-btn');
+      if (!wrap || !btn) return;
+      const setOpen = (open) => {
+        wrap.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!wrap.classList.contains('open'));
+      });
+      document.addEventListener('click', (e) => {
+        if (wrap.classList.contains('open') && !wrap.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) setOpen(false);
+      });
     })();
   </script>
 </body>

@@ -4,7 +4,7 @@
   <tr>
     <td><a href="./04_modul/requirements.txt"><img src="https://img.shields.io/badge/LangGraph-Workflows-brightgreen" alt="LangGraph für Workflows"></a></td>
     <td><a href="https://smith.langchain.com"><img src="https://img.shields.io/badge/LangSmith-Tracing-blue" alt="LangSmith für Tracing"></a></td>
-    <td><a href="./docs/04-frameworks/einsteiger-deepagents.md"><img src="https://img.shields.io/badge/DeepAgents-Vertiefung-brightgreen" alt="DeepAgents-Vertiefung"></a></td>
+    <td><a href="./docs/04-frameworks/deepagents/index.md"><img src="https://img.shields.io/badge/DeepAgents-Harness-brightgreen" alt="DeepAgents-Harness"></a></td>
     <td><a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License MIT"></a></td>
   </tr>
 </table>
@@ -36,7 +36,7 @@ Teilnehmer mit **soliden Python-Kenntnissen** und ersten **AI/API-Basics**.
 ```
 Agenten/
 ├── 00_admin/       # Kursorganisation und Planung
-├── 01_notebook/    # Jupyter Notebooks (KI-Agenten und Tool Use bis DeepAgents-Vertiefung)
+├── 01_notebook/    # Jupyter Notebooks (KI-Agenten und Tool Use bis DeepAgents-Harness)
 ├── 02_daten/       # Datasets (Text, Bild, Audio, Video)
 ├── 03_skript/      # Kursfolien & Intro-Präsentation
 ├── 04_modul/       # Python-Module (genai_lib)

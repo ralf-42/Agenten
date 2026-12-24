@@ -201,7 +201,8 @@ Nicht notwendig ist zu Beginn ein umfassendes Multi-Agent-System. Planning, Memo
 |---|---|
 | [Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html' | relative_url }}) | Welche Architektur passt zur Aufgabe? |
 | [Checkliste Agentensystem]({{ '/03-entwicklung/checkliste-agentensystem.html' | relative_url }}) | Welche Prüfpunkte gelten vor Review und Freigabe? |
-| [Einsteiger DeepAgents]({{ '/04-frameworks/einsteiger-deepagents.html' | relative_url }}) | Wie stellt ein konkretes Framework Planning, Filesystem und Sub-Agenten bereit? |
+| [Einsteiger DeepAgents]({{ '/04-frameworks/deepagents/einsteiger-deepagents.html' | relative_url }}) | Wie stellt ein konkretes Framework Planning, Filesystem und Sub-Agenten bereit? |
+| [DeepAgents Best Practices]({{ '/04-frameworks/deepagents/deepagents-best-practices.html' | relative_url }}) | Wie prüfe ich Skill-Auswahl, Berechtigungen und Belege? |
 | [Minimum Viable Agent Stack]({{ '/06-praxis-betrieb/minimum-viable-agent-stack.html' | relative_url }}) | Welche technischen Schichten braucht ein betreibbarer Agent? |
 | [Produktionsreife Agentenanwendung]({{ '/06-praxis-betrieb/aus-entwicklung-ins-deployment.html' | relative_url }}) | Wie wird aus einem Prototyp eine deploybare Anwendung? |
 

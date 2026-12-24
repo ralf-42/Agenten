@@ -126,7 +126,7 @@ Für den Wechsel zwischen Frameworks sind zwei Schnittstellen relevant. Das [Mod
 | Wie greifen Agentenschleife, Graph und Ablaufprotokoll ineinander? | [LangChain-Ökosystem]({{ '/04-frameworks/langchain-oekosystem.html' | relative_url }}) |
 | Wie wird ein erster Agent mit Werkzeugen aufgebaut? | [Einsteiger LangChain]({{ '/04-frameworks/langchain/einsteiger-langchain.html' | relative_url }}) |
 | Wie lassen sich Zustände und Freigaben umsetzen? | [LangGraph Best Practices]({{ '/04-frameworks/langgraph/langgraph-best-practices.html' | relative_url }}) |
-| Wie plant ein Agent Teilaufgaben und delegiert sie? | [Einsteiger Deep Agents]({{ '/04-frameworks/einsteiger-deepagents.html' | relative_url }}) |
+| Wie plant ein Agent Teilaufgaben und delegiert sie? | [Einsteiger Deep Agents]({{ '/04-frameworks/deepagents/einsteiger-deepagents.html' | relative_url }}) |
 | Wie lassen sich Agentenläufe untersuchen und bewerten? | [LangSmith]({{ '/04-frameworks/langsmith/' | relative_url }}) |
 
 ---

@@ -142,7 +142,7 @@ Die praktische Faustregel:
 
 - [LangChain]({{ '/04-frameworks/langchain/' | relative_url }}) für Einstieg und Best Practices zu LangChain.
 - [LangGraph]({{ '/04-frameworks/langgraph/' | relative_url }}) für StateGraph, Routing und robuste Graph-Patterns.
-- [DeepAgents]({{ '/04-frameworks/einsteiger-deepagents.html' | relative_url }}) für Einstieg, Harness-Bausteine, Skills, Sub-Agenten und Abgrenzung zu LangGraph.
+- [DeepAgents]({{ '/04-frameworks/deepagents/' | relative_url }}) für Einstieg, Harness-Bausteine, Skills, Sub-Agenten und Abgrenzung zu LangGraph.
 - [LangSmith]({{ '/04-frameworks/langsmith/' | relative_url }}) für Tracing, Evaluation, Datasets und Monitoring.
 - [Cheatsheet]({{ '/04-frameworks/langchain-langgraph-cheatsheet.html' | relative_url }}) als kompakte Arbeitsreferenz.
 

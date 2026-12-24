@@ -15,9 +15,9 @@ Diese Orientierungsseite sammelt die konkreten Werkzeug- und Framework-Guides. D
 
 **LangChain**, **LangGraph** und **LangSmith** begleiten den gesamten Kurs. **Deep Agents** gehören ab Mittwoch zum Grundlagenpfad. **ChromaDB** unterstützt die Rechercheübungen am Donnerstag.
 
-- **Pflicht**: LangChain, LangGraph – Agenten bauen, Tools anbinden, State und Routing verstehen.
+- **Grundlagen** mit LangChain, LangGraph und DeepAgents umfassen Werkzeuge, Kontrollfluss und die Arbeit mit einem Harness.
 - **Empfohlen**: LangSmith, ChromaDB – Tracing, Evaluation und Retrieval im Leitprojekt.
-- **Optional**: DeepAgents, Kursbibliothek, weitere Tools – Vorgefertigte Agent-Harnesses, Komfortfunktionen, Transfer und Nachschlagewerk.
+- **Optional** sind die Vertiefung in M45 und die ergänzenden Werkzeugreferenzen.
 
 ## Themen
 
@@ -27,7 +27,7 @@ Diese Orientierungsseite sammelt die konkreten Werkzeug- und Framework-Guides. D
 | [LangChain]({{ '/04-frameworks/langchain/' | relative_url }}) | Einstieg und Best Practices für Chains, Werkzeuge und Agenten. |
 | [LangGraph]({{ '/04-frameworks/langgraph/' | relative_url }}) | Einstieg, Best Practices und Aufbau von Graphen mit Zuständen und Verzweigungen. |
 | [LangSmith]({{ '/04-frameworks/langsmith/' | relative_url }}) | Agentenläufe nachvollziehen und Ergebnisse bewerten. |
-| [DeepAgents]({{ '/04-frameworks/einsteiger-deepagents.html' | relative_url }}) | *DeepAgents erstmals nutzen:* Optionaler Harness für Planning, Filesystem, Sub-Agenten und Backends |
+| [DeepAgents]({{ '/04-frameworks/deepagents/' | relative_url }}) | Einstieg und Best Practices für Planung, Dateien, Skills und Delegation. |
 | [ChromaDB]({{ '/04-frameworks/einsteiger-chromadb.html' | relative_url }}) | Dokumente in Collections speichern und nach ähnlichen Textstellen suchen. |
 | [GenAI Lib]({{ '/04-frameworks/einsteiger-genai-lib.html' | relative_url }}) | Hilfsfunktionen der Kursbibliothek in Notebooks einsetzen. |
 | [LangChain-Cheatsheet]({{ '/04-frameworks/langchain-langgraph-cheatsheet.html' | relative_url }}) | *Code-Bausteine schnell finden:* Kurzreferenz; ersetzt keine Einführung oder Standards |

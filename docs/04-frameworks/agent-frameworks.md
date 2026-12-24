@@ -3,16 +3,16 @@ layout: default
 title: "Agenten-Frameworks im Vergleich"
 parent: Frameworks
 nav_order: 9
-description: "Alternativen und Ergänzungen zu LangChain und LangGraph für Python, TypeScript, Dokumentensuche, Code-Agenten und Cloud-Anwendungen."
+description: "Warum LangChain und LangGraph die erste Wahl für den Kurs sind und wann sich andere Frameworks für Python, Web, Dokumentensuche oder Cloud besser eignen."
 has_toc: true
 ---
 
 # Agenten-Frameworks im Vergleich
 {: .no_toc }
 
-Für ein Python-Backend mit streng typisierten Antworten lohnt sich ein Blick auf **Pydantic AI**, für ein Team aus spezialisierten Agenten auf **CrewAI**. Wer bereits mit LangChain arbeitet und die Dokumentensuche verbessern möchte, kann **Haystack** oder **LlamaIndex** als eigenen Baustein einsetzen und die bestehende Ablaufsteuerung behalten.
+**Für den Kurs und für Python-Projekte, die vom ersten Chat-Agenten bis zu komplexen Produktionsabläufen reichen, ist die Kombination aus LangChain und LangGraph derzeit die beste Wahl.** Mit LangChain lässt sich ein Agent mit wenigen Werkzeugen aufbauen. LangGraph bietet die Kontrolle über den Ablauf, sobald einzelne Entscheidungen, Freigaben und Wiederholungen ausdrücklich festgelegt werden müssen.
 
-Diese Übersicht ergänzt das [LangChain-Ökosystem]({{ '/04-frameworks/langchain-oekosystem.html' | relative_url }}). Sie bewertet eine Auswahl verfügbarer Frameworks, Bibliotheken und Entwicklungskits (SDKs) nach Einsatzgebiet, Integrationsaufwand und Grenzen. Die verlinkten Projektseiten belegen die Funktionen. Die Empfehlungen sind eine fachliche Einordnung mit Stand Dezember 2026. Über Marktanteile oder die Zahl produktiver Installationen geben die Quellen keine verlässliche Auskunft.
+Der entscheidende Vorteil ist der gemeinsame technische Unterbau. [LangChain-Agenten](https://docs.langchain.com/oss/python/langchain/agents) laufen bereits auf LangGraph. Wer mit `create_agent` startet, kann den Agenten später als Schritt in einen eigenen [LangGraph-Workflow](https://docs.langchain.com/oss/python/langgraph/overview) einbinden. Für einen gewöhnlichen Chat wäre der zusätzliche Aufwand eines selbst entworfenen Graphen meist zu hoch.
 
 ## Inhaltsverzeichnis
 {: .no_toc .text-delta }
@@ -22,15 +22,33 @@ Diese Übersicht ergänzt das [LangChain-Ökosystem]({{ '/04-frameworks/langchai
 
 ---
 
-## Orientierung nach Einsatzgebiet
+## Welches Framework ist die beste Wahl?
 
-Als Vergleichsmaßstab dienen [LangChain 1.x](https://docs.langchain.com/oss/python/langchain/agents) und [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview). In Python verbindet LangChain mit `create_agent` ein Modell und seine Werkzeuge. LangGraph steuert die Ausführung und speichert bei entsprechender Konfiguration Zwischenstände für spätere Freigaben oder Wiederholungen.
+Die Empfehlungen gelten für Dezember 2026. Ausschlaggebend sind der Aufwand für den Einstieg, die Kontrolle über den Ablauf und die Integration in vorhandene Anwendungen. Die Auswahl konzentriert sich auf aktiv dokumentierte Werkzeuge mit einem konkreten Vorteil für eine häufige Entwicklungsaufgabe. Die verlinkten Projektseiten belegen die Funktionen. Die Gewichtung ist eine redaktionelle Einschätzung.
+
+| Aufgabe | Erste Wahl | Ausschlaggebender Vorteil |
+|---|---|---|
+| Einen Chat-Agenten mit Werkzeugen entwickeln | **LangChain** | Die Agentenschleife ist vorgegeben. Das Team kann sich auf Werkzeuge und Antworten konzentrieren. |
+| Komplexe Dialoge und Geschäftsprozesse steuern | **LangGraph** | Verzweigungen und Freigaben sind im Graphen sichtbar. Gespeicherte Zwischenstände ermöglichen die Fortsetzung nach einer Unterbrechung. |
+| Aufgaben auf spezialisierte Rollen verteilen | **CrewAI** | Rollen, Aufgaben und Übergaben lassen sich direkt beschreiben. |
+| Strukturierte Ergebnisse in einem Python-Backend verarbeiten | **Pydantic AI** | Die Anwendung kann die erwarteten Datentypen festlegen und Antworten dagegen prüfen. |
+| Einen Chat in eine bestehende Webanwendung integrieren | **Vercel AI SDK** | Die Oberfläche kann Antworten schrittweise anzeigen und Tool-Aufrufe darstellen. |
+| Eine vollständige Agentenanwendung in TypeScript entwickeln | **Mastra** | Workflows, Gesprächsspeicher und automatisierte Bewertungen stehen im selben Framework bereit. |
+| Einen Team-Chat über Tage und Freigaben hinweg fortsetzen | **eve** | Die Unterhaltung selbst bildet den dauerhaft gespeicherten Vorgang. |
+| Lokale Modelle für Code-Aktionen einsetzen | **smolagents** | Python-Code und strukturierte Werkzeugaufrufe lassen sich mit demselben Modell erproben. |
+| Änderungen in einem Softwareprojekt automatisieren | **Claude Agent SDK** | Dateizugriff, Bearbeitung und Testausführung sind bereits integriert. |
+| Dokumentbestände für Fragen erschließen | **LlamaIndex** | Vorgefertigte Komponenten verbinden Index, Suche und Antworterzeugung. |
+| Die einzelnen Stufen der Dokumentensuche optimieren | **Haystack** | Suchverfahren und Sortierung der Treffer lassen sich unabhängig prüfen und austauschen. |
+
+**Wann lohnt sich der Wechsel zu einem eigenen Graphen?** Ein Support-Agent kann mit LangChain eine Bestellung suchen und Rückfragen beantworten. Soll er zusätzlich Erstattungen veranlassen, kann der Betrieb feste Regeln verlangen. Ab einem bestimmten Betrag muss eine zweite Person zustimmen, bei einer Ablehnung geht der Vorgang an den Support zurück. Für diese verbindlichen Pfade ist LangGraph die erste Wahl. Auch LangChain unterstützt [menschliche Freigaben](https://docs.langchain.com/oss/python/langchain/human-in-the-loop). Den Mehraufwand für einen eigenen Graphen rechtfertigen hier die unterschiedlichen Folgeprozesse.
+
+## Alternativen zum LangChain-Ökosystem
 
 Das Diagramm ordnet die Alternativen nach ihrem jeweiligen Schwerpunkt. Einige übernehmen die gesamte Agentensteuerung, andere ergänzen eine vorhandene Anwendung um eine einzelne Fähigkeit.
 
 ```mermaid
 flowchart LR
-    A["Einsatzgebiet"] --> B["Rollen und Datenprüfung"] --> C["CrewAI, AG2,<br/>Pydantic AI"]
+    A["Einsatzgebiet"] --> B["Rollen und Datenprüfung"] --> C["CrewAI,<br/>Pydantic AI"]
     A --> D["Web und Chat"] --> E["Vercel AI SDK,<br/>Mastra, eve"]
     A --> F["Code ausführen"] --> G["smolagents,<br/>Claude Agent SDK"]
     A --> H["Dokumente durchsuchen"] --> I["LlamaIndex, Haystack"]
@@ -48,9 +66,8 @@ flowchart LR
 |---|---|---|---|
 | [CrewAI](https://docs.crewai.com/en/introduction) | Python | Eine Crew verteilt Recherche und Prüfung auf Rollen. Ein Flow legt fest, wann die Ergebnisse zusammenlaufen. | Bei vielen Übergaben muss erkennbar bleiben, welche Rolle welche Quelle gesehen hat. |
 | [Pydantic AI](https://ai.pydantic.dev/agents/) | Python | Ein Backend erwartet geprüfte Felder für Betrag und Währung. `UsageLimits` begrenzt Modellaufrufe oder Token-Verbrauch. | Auch ein formal gültiger Betrag kann von der Rechnung abweichen. Dafür braucht es einen fachlichen Abgleich. |
-| [AG2](https://github.com/ag2ai/ag2) | Python | Mehrere Agenten führen ein Gespräch, etwa um einen Lösungsvorschlag zu diskutieren und zu überarbeiten. | Gesprächsregeln und Abbruchbedingungen entscheiden darüber, wie viele Runden und Modellaufrufe entstehen. |
 
-**Auswahlhilfe.** CrewAI eignet sich für eine Arbeitsteilung mit festen Aufgaben, AG2 für wechselnde Gesprächsbeiträge. Wenn vor allem das Datenformat an der Grenze zu einer Anwendung zählt, etwa bei einer FastAPI-Schnittstelle, ist Pydantic AI der direktere Einstieg.
+**Auswahlhilfe.** CrewAI ist für einen ersten Entwurf mit klaren Rollen wie Recherche und Redaktion besonders geeignet. Wenn der Prozess für jeden Prüffall einen festen nächsten Schritt vorsieht, lässt sich diese Regel in LangGraph direkter abbilden. Für eine FastAPI-Schnittstelle mit verbindlichen Ausgabefeldern bietet Pydantic AI den kürzeren Weg.
 
 ## Webanwendungen und langlebige TypeScript-Agenten
 
@@ -91,28 +108,9 @@ Bei **Retrieval-Augmented Generation (RAG)** sucht die Anwendung zuerst passende
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | .NET, Python, [Go](https://github.com/microsoft/agent-framework-go) | Ein bestehender Microsoft-Stack soll Agenten und mehrstufige Workflows mit Foundry verbinden. | Welche gespeicherten Zustände und Werkzeugschnittstellen müssen bei der Migration übernommen werden? |
 | [Strands Agents](https://strandsagents.com/latest/) | Python, TypeScript | Das Modell steuert die Tool-Auswahl. Amazon Bedrock und AgentCore passen zur vorhandenen AWS-Infrastruktur. | Welche Teile des Betriebs hängen von AWS-Diensten und deren Berechtigungen ab? |
 
-**Auswahlhilfe.** Wer bereits Identitäten, Berechtigungen und Überwachung in einer Cloud verwaltet, sollte zuerst die Integration in diese Dienste prüfen. Für eine Anwendung mit wenigen Werkzeugen und gezielten Übergaben zwischen Agenten ist das OpenAI Agents SDK auch ohne umfassende Cloud-Plattform eine Option.
+**Auswahlhilfe.** Wenn ein Team bereits Identitäten, Berechtigungen und Überwachung in einer Cloud verwaltet, ist die Integration in diese Dienste oft wichtiger als die freie Wahl der Ablaufsteuerung. Dann empfehlen sich **Google ADK** für Vertex AI, **Microsoft Agent Framework** für .NET und Foundry sowie **Strands Agents** für Amazon Bedrock. Für gezielte Übergaben zwischen Agenten in einer bestehenden OpenAI-Anwendung ist das **OpenAI Agents SDK** die erste Wahl.
 
 Für den Wechsel zwischen Frameworks sind zwei Schnittstellen relevant. Das [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro) bindet Werkzeuge und Datenquellen an. Das [Agent2Agent-Protokoll (A2A)](https://a2a-protocol.org/latest/) ermöglicht die Zusammenarbeit eigenständiger Agentendienste. Ob die benötigten Funktionen verfügbar sind, hängt vom jeweiligen SDK und der Sprachversion ab.
-
-## Spezialprojekte und ältere Frameworks
-
-| Projekt | Einordnung für die Auswahl |
-|---|---|
-| [MetaGPT](https://github.com/FoundationAgents/MetaGPT) | Modelliert die Rollen eines Softwareteams. Interessant für Experimente mit der Übergabe von Anforderungen, Entwürfen und Code. Für fachfremde Abläufe müssen die Rollen angepasst werden. |
-| [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | Die Plattform richtet sich an wiederkehrende Automatisierungen. Für die Einbettung in eine bestehende Anwendung ist zu prüfen, ob der Betrieb der Plattform den Aufwand rechtfertigt. |
-| [Microsoft AutoGen](https://github.com/microsoft/autogen) | Das Repository ist archiviert. Für Bestandsanwendungen gibt es einen [Migrationsleitfaden zum Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/migration-guide/from-autogen). Die [Abspaltung AG2](https://github.com/ag2ai/ag2-classic/blob/main/NOTICE.md) ist ein eigenständiges Projekt. |
-| [Semantic Kernel](https://github.com/microsoft/semantic-kernel) | Für bestehende Integrationen bleibt der Support des eingesetzten Pakets relevant. Für neue Projekte im Microsoft-Umfeld empfiehlt sich die Prüfung des Microsoft Agent Frameworks. |
-
-[Nebula](https://www.nebula.gg/features/agents) und [OpenClaw](https://docs.openclaw.ai/help/faq/what-is-openclaw) adressieren einen anderen Bedarf. Nebula ist eine Plattform zum Konfigurieren von Agenten, OpenClaw ein selbst gehosteter Assistent. Beide sind vor allem dann interessant, wenn bereits verfügbare Funktionen den Anwendungsfall abdecken.
-
-## Aussagekraft von Leistungstests
-
-[AgentMail](https://www.agentmail.to/blog/best-ai-agent-frameworks-2026) ließ einen Rechnungsassistenten mit demselben Modell und derselben Frage jeweils zehnmal ein einziges Werkzeug aufrufen. Das Werkzeug lieferte eine vorbereitete Antwort. Die Fassung vom 8. Juli 2026 beschreibt neun Frameworks und 90 Läufe. Die erweiterte Fassung mit eve nennt zehn Frameworks und 100 Läufe. In beiden Fassungen gelangen alle Aufrufe samt Antwort.
-
-Bei CrewAI dauerte der erste Start in dieser Testumgebung rund 28 Sekunden. Das Claude Agent SDK verbrauchte dort rund 35.000 Eingabetokens pro Lauf. Der erste Wert betrifft den Kaltstart, der zweite die Größe des mitgegebenen Kontexts. Beide hängen vom Versuchsaufbau ab. Bei den schnelleren Kandidaten machte die Wartezeit auf das Modell einen großen Teil der Gesamtdauer aus.
-
-Für die eigene Auswahl empfiehlt sich ein Vergleich mit denselben Aufgaben, Modellzugängen und Werkzeugen. Kaltstart, Antwortzeit im laufenden Betrieb und Kosten pro erfolgreich gelöster Aufgabe sollten getrennt erfasst werden. Ein zweiter Agent lohnt sich, wenn er die Qualität gegenüber einem einzelnen Agenten messbar verbessert und der zusätzliche Aufwand vertretbar bleibt.
 
 ## Weiterführende Kursseiten
 

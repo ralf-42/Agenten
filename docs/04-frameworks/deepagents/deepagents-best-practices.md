@@ -13,7 +13,7 @@ has_toc: true
 
 Ein Bericht kann den richtigen Skill verwenden und trotzdem eine Freigabe erfinden. Prüfe deshalb drei Dinge getrennt. **Welche Anleitung wurde gelesen? Welche Quelle stützt die Aussage? Welche Aktion hat das System tatsächlich ausgeführt?**
 
-Die Beispiele bauen auf [Einsteiger DeepAgents]({{ '/04-frameworks/deepagents/einsteiger-deepagents.html' | relative_url }}) auf. Sie beziehen sich auf die Kursversion `deepagents==0.7.55`. Die Module M43 bis M45 vertiefen Prüfregeln, Skill-Auswahl und Ausführungsumgebungen.
+Die Beispiele bauen auf [Einsteiger DeepAgents]({{ '/04-frameworks/deepagents/einsteiger-deepagents.html' | relative_url }}) auf. Sie beziehen sich auf die Kursversion `deepagents==0.7.55`. Die folgenden Abschnitte vertiefen Prüfregeln, Skill-Auswahl und Ausführungsumgebungen.
 
 ## Inhaltsverzeichnis
 {: .no_toc .text-delta }
@@ -42,7 +42,7 @@ Entscheide vor dem Lauf, wem eine Datei gehört und wann sie wieder verschwinden
 | `StateBackend` | Entwurf für einen einzelnen Gesprächsverlauf | Ein frischer Thread startet ohne den alten Entwurf. |
 | `StoreBackend` | Wiederverwendbare Unterlagen über mehrere Threads | Teste getrennte Benutzer und Projekte mit gleichnamigen Dateien. |
 | `FilesystemBackend` | Kontrollierter Zugriff auf lokale Projektdateien | Beschränke Betriebssystemrechte und prüfe die tatsächlich erreichbaren Pfade. |
-| Sandbox mit Ausführungswerkzeug | Isolierter Test fremden Codes in M45 | Prüfe Netzwerkzugriff, Laufzeit, verfügbare Geheimnisse und Aufräumen nach dem Lauf. |
+| Sandbox mit Ausführungswerkzeug | Isolierter Test fremden Codes | Prüfe Netzwerkzugriff, Laufzeit, verfügbare Geheimnisse und Aufräumen nach dem Lauf. |
 
 Ein virtueller Pfad allein garantiert keine Isolation. Ein Checkpointer speichert den Zustand eines Threads. Ob er einen Neustart überlebt, hängt vom Speichermedium ab. `InMemorySaver` eignet sich für die Übung.
 
@@ -50,7 +50,7 @@ Ein virtueller Pfad allein garantiert keine Isolation. Ein Checkpointer speicher
 
 ## Skills auswählen und prüfen
 
-In M17 und M44 bezeichnet `skills=['/skills/']` ein Verzeichnis im verwendeten Backend. Für den folgenden Übungsfall liegen dort zwei Anleitungen.
+In den Skill-Übungen bezeichnet `skills=['/skills/']` ein Verzeichnis im verwendeten Backend. Für den folgenden Übungsfall liegen dort zwei Anleitungen.
 
 ```text
 /skills/
@@ -70,7 +70,7 @@ Starte jede Gegenprobe mit einem frischen Thread und denselben Quelldateien. Pr�
 
 ## Regeln außerhalb des Modells prüfen
 
-M43 zeigt, wie sich fachliche Regeln als Code prüfen lassen. Für P7 reicht eine kleine Übung mit strukturierten Angaben. Die freigegebenen Kennungen stammen hier aus einer separat gepflegten Testmenge. In einer Anwendung muss die zuständige Stelle den Beschluss für die konkrete Aktion und Dokumentversion bestätigen.
+Für P7 reicht eine kleine Übung mit strukturierten Angaben. Die freigegebenen Kennungen stammen hier aus einer separat gepflegten Testmenge. In einer Anwendung muss die zuständige Stelle den Beschluss für die konkrete Aktion und Dokumentversion bestätigen.
 
 ```python
 def check_report(report: dict, approved_sources: set[str]) -> str:
@@ -115,7 +115,7 @@ Vergleiche bei ausbleibender Delegation die Beschreibung mit der Nutzerfrage. Pr
 
 ## Middleware, Profile und Modellwechsel
 
-**Middleware** greift in den Ablauf ein. M12 aktiviert mit `TodoListMiddleware()` die Planung. Prüfe nach einem Wechsel, ob das Werkzeug `write_todos` verfügbar ist und ein Aufruf die Aufgabenliste verändert. Bei eigener Middleware für Tool-Aufrufe sollten Fehler im Protokoll erkennbar bleiben.
+**Middleware** greift in den Ablauf ein. Der Einstieg aktiviert mit `TodoListMiddleware()` die Planung. Prüfe nach einem Wechsel, ob das Werkzeug `write_todos` verfügbar ist und ein Aufruf die Aufgabenliste verändert. Bei eigener Middleware für Tool-Aufrufe sollten Fehler im Protokoll erkennbar bleiben.
 
 Ein **Harness-Profil** kann modellabhängig Werkzeuge, Prompt-Zusätze und Middleware anpassen. Die Profiles API ist in der Kursversion experimentell. Vergleiche bei einem Modellwechsel mit derselben Eingabe, welche Tools und Beschreibungen das Modell tatsächlich erhält. Verwende im Kurs die Modellrollen aus `genai_lib.model_config`.
 
@@ -136,7 +136,7 @@ Vergleiche für dieselbe Aufgabe einen direkten Lauf und einen Lauf mit Delegati
 | Beobachtung im Trace | Nächster Prüfschritt |
 |---|---|
 | Die Antwort nennt P7, aber der Quellenaufruf fehlt. | Prüfe, ob die Information schon im bisherigen Verlauf stand. |
-| Der Skill wird gelesen, das Ergebnis verletzt die Regel. | Vergleiche die Felder mit der unabhängigen Prüfung aus M43. |
+| Der Skill wird gelesen, das Ergebnis verletzt die Regel. | Vergleiche die Felder mit der unabhängigen Prüfung aus dem Abschnitt zu Prüfregeln. |
 | Der Agent sucht wiederholt dieselbe Datei. | Vergleiche Backend, Pfad, Leserecht und Fehlermeldung. |
 | Der Lauf erreicht `recursion_limit`. | Suche die wiederholte Aktion und ergänze eine Abbruchbedingung. Das Limit zählt Graphschritte und begrenzt keine Kosten in Euro. |
 

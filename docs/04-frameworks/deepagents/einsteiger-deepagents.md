@@ -14,7 +14,7 @@ redirect_from:
 # Einsteiger DeepAgents
 {: .no_toc }
 
-„Ist der Pilot schon freigegeben?“ Dieses kleine Beispiel überträgt das Vorgehen aus **M12** von der Budgettabelle auf eine Projektnotiz. Ein Werkzeug liefert die Quelle. Das Modell entscheidet, wann es das Werkzeug aufruft und wie es das Ergebnis formuliert. In **M17** kommt ein Skill hinzu, der festlegt, wie ein Bericht aufgebaut sein soll.
+„Ist der Pilot schon freigegeben?“ Dieses kleine Beispiel überträgt das Vorgehen aus der Harness-Übung von der Budgettabelle auf eine Projektnotiz. Ein Werkzeug liefert die Quelle. Das Modell entscheidet, wann es das Werkzeug aufruft und wie es das Ergebnis formuliert. Im PMO-Assistenten kommt ein Skill hinzu, der festlegt, wie ein Bericht aufgebaut sein soll.
 
 ## Inhaltsverzeichnis
 {: .no_toc .text-delta }
@@ -24,7 +24,7 @@ redirect_from:
 
 ## Was leistet das Harness?
 
-Ein **Harness** ist der Rahmen, in dem das Modell arbeitet. DeepAgents baut auf LangGraph auf und stellt unter anderem Werkzeuge für Dateien und die Übergabe von Teilaufgaben bereit. In M12 schalten wir die Aufgabenliste ausdrücklich hinzu.
+Ein **Harness** ist der Rahmen, in dem das Modell arbeitet. DeepAgents baut auf LangGraph auf und stellt unter anderem Werkzeuge für Dateien und die Übergabe von Teilaufgaben bereit. Im Beispiel schalten wir die Aufgabenliste ausdrücklich hinzu.
 
 | Aufgabe | Geeigneter Einstieg |
 |---|---|
@@ -35,7 +35,7 @@ Ein **Harness** ist der Rahmen, in dem das Modell arbeitet. DeepAgents baut auf 
 
 ## Erster Lauf mit einer Projektquelle
 
-Die folgenden Blöcke bauen aufeinander auf. Verwende die eingerichtete Kursumgebung aus M12 mit `deepagents==0.7.55`, der Kursbibliothek `genai_lib` und dem konfigurierten Modellzugang. In einer eigenen Notebook-Umgebung installiert `%pip install deepagents==0.7.55` das Framework. Der Modellaufruf kann Kosten verursachen.
+Die folgenden Blöcke bauen aufeinander auf. Verwende die eingerichtete Kursumgebung mit `deepagents==0.7.55`, der Kursbibliothek `genai_lib` und dem konfigurierten Modellzugang. In einer eigenen Notebook-Umgebung installiert `%pip install deepagents==0.7.55` das Framework. Der Modellaufruf kann Kosten verursachen.
 
 ### Die Quelle bereitstellen
 
@@ -140,18 +140,18 @@ print(team_result['messages'][-1].text)
 
 Suche im Verlauf des Hauptagenten nach dem Werkzeug `task`. Welchen Auftrag erhielt der Rechercheur? Vergleiche seinen Beleg mit P7. Wenn die Delegation ausbleibt, prüfe zuerst die Beschreibung und den Auftrag.
 
-## Vom Werkzeug zum Skill in M17
+## Vom Werkzeug zum Skill
 
 Das Werkzeug liefert die Projektnotiz. Ein **Skill** beschreibt, wie der Assistent sie verarbeitet. Für einen Statusbericht könnte die Anweisung lauten „Nenne Status, Quelle und offene Entscheidung in getrennten Zeilen.“
 
-M17 stellt die Datei `SKILL.md` unterhalb von `/skills/` bereit. Mit `skills=['/skills/']` erhält der Agent das Verzeichnis. Prüfe im Protokoll, ob er die passende Datei gelesen hat. Vergleiche danach alle drei geforderten Zeilen mit der Quelle. Auch ein formal vollständiger Bericht kann die Freigabe falsch darstellen.
+Die Übung zum PMO-Assistenten stellt die Datei `SKILL.md` unterhalb von `/skills/` bereit. Mit `skills=['/skills/']` erhält der Agent das Verzeichnis. Prüfe im Protokoll, ob er die passende Datei gelesen hat. Vergleiche danach alle drei geforderten Zeilen mit der Quelle. Auch ein formal vollständiger Bericht kann die Freigabe falsch darstellen.
 
 ## Weiterlernen
 
 - [Skills]({{ '/03-entwicklung/prompts-werkzeuge/skills.html' | relative_url }}) erklärt den Aufbau der Arbeitsanweisung.
 - [DeepAgents Best Practices]({{ '/04-frameworks/deepagents/deepagents-best-practices.html' | relative_url }}) zeigt, wie man falsche Skill-Wahl, fehlende Belege und unerlaubte Aktionen erkennt.
 - [Agent Harness]({{ '/05-qualitaet-sicherheit/agent-harness.html' | relative_url }}) ordnet die Kontrollmechanismen ein.
-- Der [offizielle Einstieg](https://docs.langchain.com/oss/python/deepagents/quickstart) zeigt weitere Beispiele. Die Kursbeispiele beziehen sich auf die in M12 installierte Version.
+- Der [offizielle Einstieg](https://docs.langchain.com/oss/python/deepagents/quickstart) zeigt weitere Beispiele. Die Kursbeispiele beziehen sich auf die oben angegebene Version.
 
 ---
 

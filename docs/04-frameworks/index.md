@@ -17,7 +17,7 @@ Diese Orientierungsseite sammelt die konkreten Werkzeug- und Framework-Guides. D
 
 - **Grundlagen** mit LangChain, LangGraph und DeepAgents umfassen Werkzeuge, Kontrollfluss und die Arbeit mit einem Harness.
 - **Empfohlen**: LangSmith, ChromaDB – Tracing, Evaluation und Retrieval im Leitprojekt.
-- **Optional** sind die Vertiefung in M45 und die ergänzenden Werkzeugreferenzen.
+- **Optional** sind die Vertiefung zu DeepAgents und die ergänzenden Werkzeugreferenzen.
 
 ## Themen
 

@@ -134,14 +134,14 @@ Für providerneutrale Architekturentscheidungen bleibt die Rollenlogik erhalten:
 | ---------------------------------- | ------------------------ | ---------------------------------------------------- | ----------------------------- | ------------------------------- | ------------------------------------------------------------------- |
 | **Baseline / Demo**                | `gpt-6-luna`             | `mistral-small-2603`                                 | `gemini-3.5-flash-lite`       | `claude-haiku-5-5`              | schnell, günstig, gut für Grundlagen                                |
 | **Router / leichter Reasoner**     | `gpt-6-luna`             | `mistral-small-2603`                                 | `gemini-3.5-flash-lite`       | `claude-haiku-5-5`              | für Routing und einfache Auswahlentscheidungen                      |
-| **Judge / starker Reasoner**       | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | für Supervisor, Security, Bewertung                                 |
-| **Worker / Synthese**              | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Standard-Worker: starke Ausgabe, kostensensitiv                     |
-| **Worker / Synthese (hochwertig)** | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-5`                 | hohe Qualität: komplexe RAG, finale Reports                         |
+| **Judge / starker Reasoner**       | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-6`                 | für Supervisor, Security, Bewertung                                 |
+| **Worker / Synthese**              | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-helium`                | `claude-sonnet-5-6`               | Standard-Worker: starke Ausgabe, kostensensitiv                     |
+| **Worker / Synthese (hochwertig)** | `gpt-6.2-sol`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-opus-5-6`                 | hohe Qualität: komplexe RAG, finale Reports                         |
 | **Frontier / maximale Qualität**   | `gpt-6.3-astra`            | `mistral-large-4-0`                                  | `gemini-4-carbon`              | `claude-fable-5-2`                | maximale Qualität für schwierige Coding-, Judge- und Agenten-Aufgaben |
-| **Coding-Worker**                  | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-3.8-flash`            | `claude-sonnet-5-5`               | Codestral wird am 31.12.2026 abgeschaltet; Large 4 übernimmt Coding |
+| **Coding-Worker**                  | `gpt-6.1-terra`          | `mistral-large-4-0`                                  | `gemini-helium`                | `claude-sonnet-5-6`               | Codestral wird am 31.12.2026 abgeschaltet; Large 4 übernimmt Coding |
 | **Embeddings**                     | `text-embedding-3-small` | `mistral-embed`                                      | `gemini-embedding-2`          | externer Provider nötig         | Anthropic bietet hier keinen direkten Standardersatz |
 
-Modellnamen: Stand Dezember 2026, geprüft am 13.12.2026 auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter.
+Modellnamen: Stand Dezember 2026, geprüft am 23.12.2026 (Anthropic und Gemini; OpenAI und Mistral Stand 13.12.2026) auf den verlinkten offiziellen Modellübersichten. Abschaltungen und Ersatzmodelle stehen auf den Deprecation-Seiten der Anbieter.
 
 > [!NOTE] Provider-Mapping ist Planung, keine automatische Migration<br>
 > Das Mapping ist funktionsorientiert, nicht benchmark-orientiert. Ein anderes Chat-Modell ersetzt nicht automatisch Embeddings, Logging, Kostenmodell oder API-spezifische Parameter. Chat-Modell und Embedding-Modell sind **zwei getrennte Entscheidungen** — ein Wechsel des einen zieht den anderen nicht nach sich.
@@ -188,7 +188,8 @@ Mistral ist besonders interessant, wenn ein **breiter Single-Provider-Pfad** ang
 Google Gemini eignet sich gut für **multimodale und skalierbare Workloads**:
 
 - Flaggschiff für komplexe Reasoning- und Agenten-Aufgaben (`gemini-4-carbon`)
-- Flash-Modelle für günstige, schnelle Läufe (`gemini-3.8-flash`, `gemini-3.5-flash-lite`)
+- Effizientes Mittelklasse-Modell für Coding-Agenten, parallele Subagenten und hohes Anfragevolumen (`gemini-helium`)
+- Flash-Lite-Modell für günstige, schnelle Baseline- und Router-Läufe (`gemini-3.5-flash-lite`)
 - Eigene Embedding-Modelle (`gemini-embedding-2`)
 - Langer Kontext für Dokument-Handoffs
 - Eingabe von Text, Bild, Video, Audio und PDF
@@ -199,7 +200,6 @@ Google Gemini eignet sich gut für **multimodale und skalierbare Workloads**:
 - Google Cloud / Vertex AI als Deployment-Plattform geplant ist
 
 **Einschränkung**
-- kein spezialisiertes Coding-Modell
 - Preview-Modelle können sich ändern; `gemini-embedding-2` ist die stabile Version. Die [Gemini Deprecations-Seite](https://ai.google.dev/gemini-api/docs/deprecations) führt Abschaltungen und Ersatzmodelle auf.
 - ältere Modelle wie `gemini-3-pro-preview` und `gemini-2.0-flash` sind bereits abgeschaltet
 
@@ -208,8 +208,8 @@ Google Gemini eignet sich gut für **multimodale und skalierbare Workloads**:
 Anthropic passt oft sehr gut auf die **Rollenlogik** des Kurses:
 
 - Haiku als schnelle Baseline (`claude-haiku-5-5`)
-- Sonnet als starker Standard-Worker (`claude-sonnet-5-5`)
-- Opus als Judge / Supervisor / hochwertiger Worker (`claude-opus-5-5`)
+- Sonnet als starker Standard-Worker (`claude-sonnet-5-6`)
+- Opus als Judge / Supervisor / hochwertiger Worker (`claude-opus-5-6`)
 - Fable als Frontier-Modell für anspruchsvolles Reasoning (`claude-fable-5-2`)
 
 Anthropic veröffentlicht Status und Retirement-Termine auf der [Model Deprecations-Seite](https://platform.claude.com/docs/en/about-claude/model-deprecations); für die hier genannten IDs nennt die Modellübersicht Retirement-Termine frühestens ab dem 22. September 2027.
@@ -358,6 +358,6 @@ Wenn ein Agent mehrere Rollen umfasst, sollte jede Rolle ein Modell erhalten, da
 
 ---
 
-**Version:** 1.8<br>
+**Version:** 1.9<br>
 **Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

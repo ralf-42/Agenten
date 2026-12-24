@@ -1,11 +1,12 @@
 ---
 layout: default
-title: "LangChain/LangGraph-Cheatsheet"
-parent: "Frameworks"
+title: LangChain-Cheatsheet
+parent: Frameworks
 nav_order: 8
 description: Kompakte Referenz für LangChain, LangGraph, State, Routing, Checkpointing, Memory und LangSmith im Agenten-Kurs
 has_toc: true
-redirect_from: ["/05-frameworks/langchain-langgraph-cheatsheet.html"]
+redirect_from:
+  - /05-frameworks/langchain-langgraph-cheatsheet.html
 ---
 
 # Cheatsheet

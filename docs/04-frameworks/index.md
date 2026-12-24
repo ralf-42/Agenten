@@ -23,6 +23,7 @@ Diese Orientierungsseite sammelt die konkreten Werkzeug- und Framework-Guides. D
 
 | Thema | Inhalt |
 |---|---|
+| [Agenten-Frameworks im Vergleich]({{ '/04-frameworks/agent-frameworks.html' | relative_url }}) | *Alternativen und Ergänzungen zu LangChain bewerten:* Python, TypeScript, Code-Agenten, Dokumentensuche und Cloud-Dienste |
 | [LangChain-Ökosystem]({{ '/04-frameworks/langchain-oekosystem.html' | relative_url }}) | *LangChain, LangGraph und LangSmith einordnen:* Zusammenspiel und Aufgaben der Kernkomponenten |
 | [Einsteiger LangChain]({{ '/04-frameworks/langchain/einsteiger-langchain.html' | relative_url }}) | *LangChain erstmals nutzen:* Lernweg und erste Chains, Tools und Agenten |
 | [LangChain Best Practices]({{ '/04-frameworks/langchain/langchain-best-practices.html' | relative_url }}) | *Verbindliche LangChain-Muster nachschlagen:* Projektstandards und robuste API-Muster |

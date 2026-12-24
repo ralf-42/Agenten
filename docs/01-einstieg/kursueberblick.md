@@ -80,7 +80,7 @@ Das Agent Lab läuft im Mock-Modus ohne Modellaufruf. Der Start-Reiter zeigt die
 
 ## Kursstruktur
 
-Der gemeinsame Grundlagenpfad führt von M01 bis M17. M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. Zu M29 gehören zwei Notebooks. M80 begleitet das Leitprojekt. M90–M92 helfen bei Einrichtung und Projektpflege. M46 bleibt bis nach dem Pilotkurs reserviert.
+Der gemeinsame Grundlagenpfad führt von M01 bis M17. M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. Zu M29 gehören zwei Notebooks. M80 begleitet das Leitprojekt. M90–M93 helfen bei Einrichtung und Projektpflege. M46 bleibt bis nach dem Pilotkurs reserviert.
 
 [Alle Notebooks und Zuordnung der bisherigen Nummern](https://github.com/ralf-42/Agenten/blob/main/01_notebook/README.md)
 

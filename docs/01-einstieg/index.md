@@ -49,6 +49,7 @@ Quellen, Tool-Aufrufe und Zustandswechsel müssen nachvollziehbar bleiben. Tests
 | [Lohnt sich KI?]({{ '/01-einstieg/lohnt-es-sich.html' | relative_url }}) | Nutzen, Datenlage, Aufwand und Risiken eines Vorhabens prüfen. |
 | [Grundbegriffe]({{ '/01-einstieg/terminologie.html' | relative_url }}) | Gemeinsame Begriffe für Tools, State, Memory und Kontrollschritte. |
 | [PMO-Assistent]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}) | Aufgaben, Daten und Grenzen des durchgehenden Beispiels. |
+| [Kursordner einrichten]({{ '/01-einstieg/kursordner-einrichten.html' | relative_url }}) | Alle Kursdateien mit einem Klick im eigenen Google Drive ablegen. |
 
 ## Weiterführend
 

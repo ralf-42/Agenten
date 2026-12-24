@@ -15,6 +15,12 @@ Ein deutschsprachiger, praxisorientierter Kurs zu **Agenten-Systemen** mit Fokus
 
 Der durchgehende Anwendungsfall ist ein **PMO-Assistent**, den die Teilnehmenden schrittweise entwickeln. Die fiktive Projektleiterin Mara Vogt nutzt ihn für Meeting-Vorbereitung, Aufgabenverfolgung und Statusreporting. Das System durchsucht einen Projektkorpus aus Protokollen, Entscheidungen, Risiken und Aufgaben, belegt Antworten mit Quellen, macht Unsicherheit sichtbar und hält kritische Ausgaben zur menschlichen Prüfung an. Tool Use, Structured Output, RAG als Evidence Tool, Evaluation und Multi-Agent-Patterns werden dadurch nicht als Einzeltechniken, sondern als Bausteine desselben kontrollierten Arbeitssystems erarbeitet.
 
+## 🚀 Kursordner einrichten
+
+**[→ Kursordner in Google Drive einrichten (Colab)](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M93_Kursordner_einrichten.ipynb)**
+
+Das Notebook legt alle Kursdateien im eigenen Google Drive ab, ohne Herunterladen und Entpacken. Die [Anleitung](https://ralf-42.github.io/Agenten/01-einstieg/kursordner-einrichten.html) zeigt jeden Schritt.
+
 ## 🌐 Kurs-Website
 
 **[→ Agenten Kurs-Website (GitHub Pages)](https://ralf-42.github.io/Agenten/)**
@@ -102,7 +108,7 @@ Der gemeinsame Kursweg führt von M01 bis M17. Im Abschlussprojekt erstellt der 
 | Donnerstag | M13–M16 | Recherche, Evaluation und Supervisor | Eine Antwort am Beleg prüfen und zwei Architekturen vergleichen. |
 | Freitag | M17 | Skill, Belegprüfung, Freigabe und Transfer | Einen falschen Beleg sperren, einen Export ablehnen und nach Freigabe ausführen. |
 
-M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M29 besteht aus zwei eigenständigen Notebooks. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M92 helfen bei der Einrichtung und bei LangSmith.
+M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M29 besteht aus zwei eigenständigen Notebooks. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M93 helfen bei der Einrichtung und bei LangSmith.
 
 **M46 · PMO-Assistent live mit Deep Agents** ist für die Zeit nach dem Pilotkurs reserviert. M18 und M19 bleiben frei.
 

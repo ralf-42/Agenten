@@ -145,7 +145,7 @@ Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative
 | **Kontext und Wissen** | M10, M13–M14 | M23–M25 |
 | **Zugang und Oberfläche** | M80 als Begleitdemo | M30, M41 |
 | **Kontrollkette** | M04, M08, M11, M15–M17 | M26, M30, M32, M41, M43, M45 |
-| **Betrieb und Nachweis** | M15 | M26–M27, M31, M90–M91 |
+| **Betrieb und Nachweis** | M15 | M26–M27, M31, M91–M92 |
 
 In M10 bleibt der Verlauf eines Threads erhalten. M13 und M14 liefern zusätzlich überprüfbare Quellen. In M17 führst du beides mit einer Freigabe zusammen und prüfst, ob eine Ablehnung den Export tatsächlich verhindert.
 
@@ -164,7 +164,7 @@ Google Colab und Google Drive sind vor allem für den gemeinsamen Kursbetrieb pr
 
 Bei Business-Laptops sollte vorab geprüft werden, ob Cloud-Dienste, API-Zugriffe, GitHub, Google Colab und LangSmith durch die IT-Richtlinien erlaubt sind.
 
-Alle drei Schlüssel werden in Google Colab als Secrets hinterlegt und nie in den Notebook-Code geschrieben. Das Notebook **Accounts und API-Keys einrichten und testen** legt sie an und prüft jeden Zugang einmal: [auf GitHub ansehen](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M90_API_Keys_einrichten_und_testen.ipynb) oder [in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M90_API_Keys_einrichten_und_testen.ipynb). Dieser Schritt gehört vor den Kurs — ein Schlüsselproblem mitten im Vormittag unterbricht sonst den inhaltlichen Faden.
+Alle drei Schlüssel werden in Google Colab als Secrets hinterlegt und nie in den Notebook-Code geschrieben. Das Notebook **Accounts und API-Keys einrichten und testen** legt sie an und prüft jeden Zugang einmal: [auf GitHub ansehen](https://github.com/ralf-42/Agenten/blob/main/01_notebook/M91_API_Keys_einrichten_und_testen.ipynb) oder [in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M91_API_Keys_einrichten_und_testen.ipynb). Dieser Schritt gehört vor den Kurs — ein Schlüsselproblem mitten im Vormittag unterbricht sonst den inhaltlichen Faden.
 
 Nützliche Einstiege:
 

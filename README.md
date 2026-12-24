@@ -17,7 +17,7 @@ Der durchgehende Anwendungsfall ist ein **PMO-Assistent**, den die Teilnehmenden
 
 ## 🚀 Kursordner einrichten
 
-**[→ Kursordner in Google Drive einrichten (Colab)](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M93_Kursordner_einrichten.ipynb)**
+**[→ Kursordner in Google Drive einrichten (Colab)](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M90_Kursordner_einrichten.ipynb)**
 
 Das Notebook legt alle Kursdateien im eigenen Google Drive ab, ohne Herunterladen und Entpacken. Die [Anleitung](https://ralf-42.github.io/Agenten/01-einstieg/kursordner-einrichten.html) zeigt jeden Schritt.
 
@@ -145,7 +145,8 @@ Die linke Spalte nennt die frühere Nummer. Bei geteilten Modulen steht der Grun
 | M50 | M12, M14 und M31 | Harness, Recherche und Kostenhinweis |
 | M51 | M17 und M44 | Skill mit Freigabe und manuelle Prüfung |
 | M52, M53 | M44, M45 | Multi-Skill, Backends und Sandbox |
-| M90–M92 | unverändert | Hilfsnotebooks |
+| M90–M92 | M91–M93 | Hilfsnotebooks |
+| neu | M90 | Kursordner in Google Drive einrichten |
 | neu | M33 | MCP-Werkzeuge einbinden |
 
 ## 🔑 Voraussetzungen

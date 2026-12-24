@@ -27,7 +27,7 @@ Ein Notebook legt alle Kursdateien im eigenen Google Drive ab. Herunterladen, En
 
 ## In vier Schritten zum Kursordner
 
-1. **Notebook öffnen:** [Kursordner einrichten in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M93_Kursordner_einrichten.ipynb){:target="_blank" rel="noopener"}. Falls Colab danach fragt, mit dem Google-Konto anmelden.
+1. **Notebook öffnen:** [Kursordner einrichten in Colab öffnen](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M90_Kursordner_einrichten.ipynb){:target="_blank" rel="noopener"}. Falls Colab danach fragt, mit dem Google-Konto anmelden.
 2. **Starten:** In der ersten Code-Zelle links auf **▶** klicken. Colab weist darauf hin, dass das Notebook von GitHub stammt. **Trotzdem ausführen** wählen.
 3. **Zugriff erlauben:** **Mit Google Drive verbinden** und das eigene Konto wählen, dann die Anfragen bestätigen. Falls Google einzelne Berechtigungen auflistet, die Häkchen setzen. Das Notebook braucht den Zugriff, um den Ordner anzulegen.
 4. **Warten:** Sobald **✅ Fertig!** erscheint, liegt der Ordner **Agenten** im eigenen Drive.
@@ -37,7 +37,7 @@ Die Beschriftungen können je nach Sprache und Version von Colab leicht abweiche
 ## Mit dem Kurs beginnen
 
 1. [Google Drive](https://drive.google.com/drive/my-drive){:target="_blank" rel="noopener"} und dort **Agenten** → **01_notebook** öffnen.
-2. **M90_API_Keys_einrichten_und_testen.ipynb** doppelklicken und die Zugänge einrichten.
+2. **M91_API_Keys_einrichten_und_testen.ipynb** doppelklicken und die Zugänge einrichten.
 3. Danach **M01_KI_Agenten_und_Tool_Use.ipynb** öffnen.
 
 Im Kurs immer mit den Notebooks aus diesem Ordner arbeiten. Dort bleiben Änderungen gespeichert. Den Ordner **Agenten** bitte weder umbenennen noch verschieben, weil einige Notebooks dort nach Dateien suchen.

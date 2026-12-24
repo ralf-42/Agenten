@@ -81,10 +81,10 @@ Alle Teilnehmenden arbeiten auf die gemeinsamen Mindestlernziele der Grundlagenm
 
 | Modul | Notebook | Öffnen |
 |---|---|---|
-| M90 | [Accounts und API-Keys einrichten und testen](M90_API_Keys_einrichten_und_testen.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M90_API_Keys_einrichten_und_testen.ipynb) |
-| M91 | [LangSmith-Project sicher löschen](M91_LangSmith_Project_loeschen.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M91_LangSmith_Project_loeschen.ipynb) |
-| M92 | [LangSmith Tracing Count](M92_LangSmith_Tracing_Count.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M92_LangSmith_Tracing_Count.ipynb) |
-| M93 | [Kursordner in Google Drive einrichten](M93_Kursordner_einrichten.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M93_Kursordner_einrichten.ipynb) |
+| M90 | [Kursordner in Google Drive einrichten](M90_Kursordner_einrichten.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M90_Kursordner_einrichten.ipynb) |
+| M91 | [Accounts und API-Keys einrichten und testen](M91_API_Keys_einrichten_und_testen.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M91_API_Keys_einrichten_und_testen.ipynb) |
+| M92 | [LangSmith-Project sicher löschen](M92_LangSmith_Project_loeschen.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M92_LangSmith_Project_loeschen.ipynb) |
+| M93 | [LangSmith Tracing Count](M93_LangSmith_Tracing_Count.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M93_LangSmith_Tracing_Count.ipynb) |
 
 ## Übergang von der bisherigen Nummerierung
 
@@ -117,5 +117,6 @@ Die linke Spalte nennt die frühere Nummer. Bei geteilten Modulen steht der Grun
 | M50 | M12, M14 und M31 | Harness, Recherche und Kostenhinweis |
 | M51 | M17 und M44 | Skill mit Freigabe und manuelle Prüfung |
 | M52, M53 | M44, M45 | Multi-Skill, Backends und Sandbox |
-| M90–M92 | unverändert | Hilfsnotebooks |
+| M90–M92 | M91–M93 | Hilfsnotebooks |
+| neu | M90 | Kursordner in Google Drive einrichten |
 | neu | M33 | MCP-Werkzeuge einbinden |

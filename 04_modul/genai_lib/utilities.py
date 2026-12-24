@@ -697,8 +697,8 @@ def show_trace(project_name: str, limit: int = 5, show_steps: bool = False, days
     Beispiel:
     ---------
     >>> from genai_lib.utilities import show_trace
-    >>> show_trace("mXX_mein_projekt", limit=3)
-    >>> show_trace("mXX_mein_projekt", show_steps=True)
+    >>> show_trace(os.environ["LANGSMITH_PROJECT"], limit=3)
+    >>> show_trace(os.environ["LANGSMITH_PROJECT"], show_steps=True)
     """
     try:
         from langsmith import Client

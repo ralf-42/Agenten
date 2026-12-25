@@ -119,7 +119,7 @@ agent = create_agent(
     system_prompt="Du bist ein PMO-Assistent. Nutze Tools für Korpusfragen.",
 )
 
-result = agent.invoke({"messages": [{"role": "user", "content": "Prüfe RAG-Evaluation."}]})
+result = agent.invoke({"messages": [("user", "Prüfe RAG-Evaluation.")]})
 print(result["messages"][-1].text)
 ```
 
@@ -294,12 +294,12 @@ agent = agent_builder.compile(checkpointer=checkpointer)
 config = {"configurable": {"thread_id": "research-pia-rag-01"}}
 
 agent.invoke(
-    {"messages": [{"role": "user", "content": "Merke: Thema ist RAG-Evaluation."}]},
+    {"messages": [("user", "Merke: Thema ist RAG-Evaluation.")]},
     config=config,
 )
 
 result = agent.invoke(
-    {"messages": [{"role": "user", "content": "Was war das Thema?"}]},
+    {"messages": [("user", "Was war das Thema?")]},
     config=config,
 )
 ```

@@ -70,7 +70,7 @@ run_config = {
 }
 
 result = agent.invoke(
-    {"messages": [{"role": "user", "content": "Wie ist der Status meiner Anfrage?"}]},
+    {"messages": [("user", "Wie ist der Status meiner Anfrage?")]},
     config=run_config,
 )
 ~~~

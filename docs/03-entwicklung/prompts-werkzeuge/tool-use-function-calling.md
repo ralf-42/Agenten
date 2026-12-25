@@ -320,7 +320,7 @@ agent = create_agent(
 )
 
 response = agent.invoke({
-    "messages": [{"role": "user", "content": "Berechne 15 mal 23"}]
+    "messages": [("user", "Berechne 15 mal 23")]
 })
 ```
 

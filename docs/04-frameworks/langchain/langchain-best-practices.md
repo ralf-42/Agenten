@@ -102,7 +102,7 @@ agent = create_agent(
 )
 
 result = agent.invoke({
-    "messages": [{"role": "user", "content": "Nenne die Hauptstadt von Frankreich."}]
+    "messages": [("user", "Nenne die Hauptstadt von Frankreich.")]
 })
 answer = result["structured_response"]
 ~~~
@@ -134,7 +134,7 @@ agent = create_agent(
 )
 
 result = agent.invoke({
-    "messages": [{"role": "user", "content": "Wie ist der Stand der Bestellung A-1042?"}]
+    "messages": [("user", "Wie ist der Stand der Bestellung A-1042?")]
 })
 antwort = result["messages"][-1].text
 ~~~

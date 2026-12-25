@@ -84,12 +84,12 @@ Die `thread_id` entscheidet, ob ein neuer Aufruf als Fortsetzung oder als neue S
 config = {"configurable": {"thread_id": "nutzer-123-session-1"}}
 
 result1 = agent.invoke(
-    {"messages": [{"role": "user", "content": "Mein Name ist Mara Vogt."}]},
+    {"messages": [("user", "Mein Name ist Mara Vogt.")]},
     config=config
 )
 
 result2 = agent.invoke(
-    {"messages": [{"role": "user", "content": "Wie heisse ich?"}]},
+    {"messages": [("user", "Wie heisse ich?")]},
     config=config
 )
 ```
@@ -197,12 +197,12 @@ briefing_agent = agent_builder.compile(checkpointer=checkpointer)
 config = {"configurable": {"thread_id": "user-42"}}
 
 briefing_agent.invoke(
-    {"messages": [{"role": "user", "content": "Mein Name ist Mara Vogt."}]},
+    {"messages": [("user", "Mein Name ist Mara Vogt.")]},
     config=config
 )
 
 result = briefing_agent.invoke(
-    {"messages": [{"role": "user", "content": "Wie heisse ich?"}]},
+    {"messages": [("user", "Wie heisse ich?")]},
     config=config
 )
 ```
@@ -281,7 +281,7 @@ history = list(briefing_agent.get_state_history(config))
 earlier = history[3]
 
 result = briefing_agent.invoke(
-    {"messages": [{"role": "user", "content": "Versuche es anders."}]},
+    {"messages": [("user", "Versuche es anders.")]},
     config=earlier.config
 )
 ```

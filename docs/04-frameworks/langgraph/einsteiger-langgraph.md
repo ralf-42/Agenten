@@ -139,7 +139,7 @@ flowchart LR
 ### Ausführen
 
 ```python
-initial_state = {"messages": [{"role": "user", "content": "Was ist LangGraph?"}], "step": 0}
+initial_state = {"messages": [("user", "Was ist LangGraph?")], "step": 0}
 result = briefing_agent.invoke(initial_state)
 result
 ```
@@ -429,7 +429,7 @@ Später:
 
 ```python
 new_input = {
-    "messages": [{"role": "user", "content": "Fahre mit der nächsten Frage fort."}],
+    "messages": [("user", "Fahre mit der nächsten Frage fort.")],
     "step": 0,
 }
 result2 = briefing_agent.invoke(new_input, config)

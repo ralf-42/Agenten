@@ -83,7 +83,7 @@ run_cfg = {
 }
 question = 'Ist der Pilot schon freigegeben? Nenne die Quelle.'
 result = agent.invoke(
-    {'messages': [{'role': 'user', 'content': question}]},
+    {'messages': [('user', question)]},
     config=run_cfg,
 )
 
@@ -105,7 +105,7 @@ task = (
     'in /pilot.md und lies die Datei zur Kontrolle zurück.'
 )
 follow_up = agent.invoke(
-    {'messages': [{'role': 'user', 'content': task}]},
+    {'messages': [('user', task)]},
     config=run_cfg,
 )
 print(follow_up.get('todos', []))
@@ -132,7 +132,7 @@ team = create_deep_agent(
     checkpointer=InMemorySaver(),
 )
 team_result = team.invoke(
-    {'messages': [{'role': 'user', 'content': question}]},
+    {'messages': [('user', question)]},
     config={**run_cfg, 'configurable': {'thread_id': 'm12_team_01'}, 'run_name': 'm12_team'},
 )
 print(team_result['messages'][-1].text)

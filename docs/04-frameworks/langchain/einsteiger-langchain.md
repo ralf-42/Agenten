@@ -26,7 +26,7 @@ redirect_from: ["/05-frameworks/einsteiger-langchain.html"]
 
 ## Kurzüberblick: Warum LangChain?
 
-Große Sprachmodelle (LLMs) wie GPT-5 sind beeindruckend – doch für den Einsatz in der Praxis stoßen sie schnell an Grenzen:
+Für den praktischen Einsatz reicht ein großes Sprachmodell (LLM) allein oft nicht aus. Schnell stellen sich Fragen wie:
 
 - **Wie verbindet man ein LLM mit eigenen Datenquellen?** (Dokumente, Datenbanken, APIs)
 - **Wie wechselt man zwischen verschiedenen Anbietern?** (OpenAI, Anthropic, Google – ohne Code-Änderungen)
@@ -34,15 +34,15 @@ Große Sprachmodelle (LLMs) wie GPT-5 sind beeindruckend – doch für den Einsa
 - **Wie erweitert man die Fähigkeiten eines LLMs?** (Rechnen, Websuche, Dateizugriff)
 - **Wie baut man mehrstufige Workflows?** (Erst recherchieren, dann zusammenfassen, dann bewerten)
 
-LangChain löst diese Herausforderungen durch:
+LangChain bietet dafür:
 
 - **Einheitliche Modell-Schnittstelle** – ein Interface für alle LLM-Anbieter
 - **Tool-Integration** – LLMs können externe Funktionen aufrufen (Taschenrechner, APIs, Datenbanken)
 - **Strukturierte Ausgaben** – garantiert valide Datenstrukturen statt unvorhersehbarem Text
 - **Verkettung von Schritten** – komplexe Workflows als lesbare Pipelines
-- **RAG-Unterstützung** – nahtlose Integration von Vektordatenbanken für Wissenserweiterung
+- **RAG-Unterstützung** – Integration von Vektordatenbanken für Wissenserweiterung
 
-**Kernprinzip:** LangChain abstrahiert die Komplexität der LLM-Integration und bietet wiederverwendbare Bausteine – vom einfachen Prompt bis zum autonomen Agenten mit Werkzeugen.
+**Kernprinzip:** LangChain kapselt die LLM-Integration in wiederverwendbare Bausteine, vom einfachen Prompt bis zum autonomen Agenten mit Werkzeugen.
 
 ### LangChain Architektur-Überblick
 

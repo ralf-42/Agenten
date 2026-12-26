@@ -31,9 +31,9 @@ Interaktive Demo: [ReAct-Loop im Agent Lab]({{ '/visualisierungen/agent_patterns
 
 ## Warum ein Modell allein oft nicht reicht
 
-Sprachmodelle sind stark im Formulieren, Zusammenfassen und Interpretieren von Text. Sie haben aber klare Grenzen. Sie kennen nicht automatisch aktuelle Informationen, können nicht zuverlässig rechnen, greifen nicht selbst auf Dateien zu und führen keine Aktionen in externen Systemen aus. Genau an dieser Stelle beginnt Tool Use.
+Sprachmodelle sind stark im Formulieren, Zusammenfassen und Interpretieren von Text. Sie kennen aber nicht automatisch aktuelle Informationen, können nicht zuverlässig rechnen, greifen nicht selbst auf Dateien zu und führen keine Aktionen in externen Systemen aus.
 
-Werkzeuge erweitern die Fähigkeiten eines Modells über reines Sprachwissen hinaus. Das Modell entscheidet, ob ein Werkzeug gebraucht wird und welche Parameter dafür sinnvoll sind. Der eigentliche Aufruf wird danach von der Anwendung oder dem Agentensystem ausgeführt.
+Diese Lücken lassen sich mit Werkzeugen schließen. Das Modell entscheidet, ob ein Werkzeug gebraucht wird und welche Parameter dafür sinnvoll sind. Den eigentlichen Aufruf führt danach die Anwendung oder das Agentensystem aus.
 
 | Grenze des Modells | Typisches Beispiel | Werkzeug löst das Problem |
 |---|---|---|
@@ -47,9 +47,9 @@ Werkzeuge erweitern die Fähigkeiten eines Modells über reines Sprachwissen hin
 
 ## Ein einfaches Beispiel
 
-Ein Assistent soll die Anfrage `Multipliziere 7 mit 8` beantworten. Ohne Tool könnte das Modell korrekt antworten, aber die Antwort wäre nicht verlässlich aus einer kontrollierten Operation abgeleitet. Mit Tool Use erkennt das Modell, dass eine Berechnung nötig ist, erzeugt einen Aufruf an `multiply(a=7, b=8)` und nutzt das Ergebnis danach in der Antwort.
+Ein Assistent soll die Anfrage `Multipliziere 7 mit 8` beantworten. Ohne Tool könnte das Modell zwar korrekt antworten, die Antwort wäre aber nicht verlässlich aus einer kontrollierten Operation abgeleitet. Mit Tool Use erkennt das Modell, dass eine Berechnung nötig ist, erzeugt einen Aufruf an `multiply(a=7, b=8)` und nutzt das Ergebnis danach in der Antwort.
 
-Genau dieses Muster skaliert später auf realere Fälle: Datenbankabfragen, Websuche, Dateilesen oder Freigabeprozesse.
+Datenbankabfragen, Websuche, Dateilesen oder Freigabeprozesse folgen später demselben Muster.
 
 ## Was Function Calling eigentlich bedeutet
 
@@ -69,7 +69,7 @@ sequenceDiagram
     LLM->>User: "Das Ergebnis ist 56."
 ```
 
-Für das Modell ist ein Tool letztlich ein Schema mit Name, Beschreibung und Parametern. Anhand dieser Informationen entscheidet es, ob ein Tool passt.
+Für das Modell ist ein Tool ein Schema mit Name, Beschreibung und Parametern. Anhand dieser Informationen entscheidet es, ob ein Tool passt.
 
 ```json
 {
@@ -86,7 +86,7 @@ Für das Modell ist ein Tool letztlich ein Schema mit Name, Beschreibung und Par
 }
 ```
 
-**Typischer Fehler:** Zu denken, dass das Modell damit bereits sicher und korrekt gehandelt hat. In Wahrheit beginnt Sicherheit erst bei Validierung, Begrenzung und kontrollierter Ausführung.
+**Typischer Fehler:** Zu denken, dass das Modell damit bereits sicher und korrekt gehandelt hat. Sicherheit entsteht erst durch Validierung, Begrenzung und kontrollierte Ausführung.
 
 ## Tools definieren mit `@tool`
 
@@ -109,7 +109,7 @@ def multiply(a: int, b: int) -> int:
     return a * b
 ```
 
-Dieses Minimalbeispiel zeigt bereits zwei Grundregeln: Type Hints sind notwendig und der Docstring steuert das Modell und dokumentiert nebenbei für Menschen.
+Zwei Grundregeln sind hier bereits sichtbar: Type Hints sind notwendig, und der Docstring steuert das Modell. Nebenbei dokumentiert er das Tool für Menschen.
 
 ## Warum gute Docstrings über die Tool-Auswahl entscheiden
 
@@ -122,9 +122,9 @@ def search(q: str) -> str:
     return do_search(q)
 ```
 
-Dieses Beispiel ist zu vage. Es bleibt offen, wonach gesucht wird, in welchem Bereich gesucht wird und wann das Tool überhaupt verwendet werden soll.
+Dieser Docstring ist zu vage. Es bleibt offen, wonach und in welchem Bereich gesucht wird und wann das Tool überhaupt verwendet werden soll.
 
-Ein deutlich besserer Docstring grenzt den Zweck, die typischen Anwendungsfälle und die Ausschlüsse explizit ein.
+Deutlich besser ist ein Docstring, der Zweck, typische Anwendungsfälle und Ausschlüsse explizit nennt.
 
 ```python
 @tool
@@ -147,11 +147,11 @@ def search_project_documents(query: str) -> str:
     return document_retriever.search(query)
 ```
 
-Gute Docstrings helfen, wenn mehrere ähnliche Tools zur Wahl stehen. Sie erklären dem Modell, wofür jedes Werkzeug gedacht ist.
+Solche Docstrings helfen, wenn mehrere ähnliche Tools zur Wahl stehen: Das Modell erkennt daran, wofür jedes Werkzeug gedacht ist.
 
 ## Negative Boundaries verhindern Tool-Verwechslungen
 
-Sobald ein Agent mehrere ähnliche Werkzeuge verwaltet, entsteht leicht Tool-Overlap. Zwei Tools „suchen“ beide etwas, aber in unterschiedlichen Datenräumen. Ohne klare Ausschlüsse kann das Modell schwer entscheiden, welches Werkzeug gemeint ist.
+Sobald ein Agent mehrere ähnliche Werkzeuge verwaltet, überschneiden sich deren Aufgaben leicht (Tool-Overlap). Zwei Tools „suchen“ dann beide etwas, aber in unterschiedlichen Datenräumen. Ohne klare Ausschlüsse kann das Modell schwer entscheiden, welches Werkzeug gemeint ist.
 
 ```python
 @tool
@@ -173,7 +173,7 @@ def search_risks(query: str) -> str:
     ...
 ```
 
-Gerade bei Agenten mit vielen Tools gehört diese Negativabgrenzung zum Architekturentwurf. Sie reduziert Fehlgriffe des Modells deutlich.
+Bei Agenten mit vielen Tools gehört diese Negativabgrenzung zum Architekturentwurf. Sie reduziert Fehlgriffe des Modells deutlich.
 
 ## Type Hints sind Pflicht
 
@@ -219,7 +219,7 @@ def update_task_priority(task_id: str, priority: int, reason: str) -> dict:
     return {"status": "processed", "priority": priority}
 ```
 
-Der Vorteil liegt darin, dass Schema und Validierung nicht auseinanderdriften. Genau deshalb ist Pydantic für höherwertige Tool-Schnittstellen oft sinnvoll.
+Schema und Validierung stammen damit aus derselben Definition und driften nicht auseinander. Für höherwertige Tool-Schnittstellen ist Pydantic deshalb oft sinnvoll.
 
 ## Fehlerbehandlung gehört in jedes Tool
 
@@ -256,13 +256,13 @@ def query_database(sql: str) -> str:
         return f"Unerwarteter Fehler: {str(e)}"
 ```
 
-**Typischer Fehler:** Nur `Error` zurückzugeben. Ein Agent braucht eine informative Fehlermeldung, sonst kann er weder sinnvoll erklären noch sinnvoll weiterfragen.
+**Typischer Fehler:** Nur `Error` zurückzugeben. Ein Agent braucht eine informative Fehlermeldung, sonst kann er den Fehler weder erklären noch gezielt nachfragen.
 
 ## Tool-Ausgaben vor dem Weitergeben filtern
 
-Was ein Werkzeug zurückgibt, ist nicht automatisch das, was in den Agenten-Kontext fließen sollte. Rohe API-Antworten enthalten oft Statusfelder, verschachtelte Metadaten oder große Mengen irrelevanter Daten. Fließt all das ungefiltert in das Kontextfenster, verbraucht es Token, kann das Modell ablenken und erhöht das Risiko, dass nachfolgende Entscheidungen auf Nebeninformationen statt auf dem Kern basieren.
+Nicht alles, was ein Werkzeug zurückgibt, gehört in den Agenten-Kontext. Rohe API-Antworten enthalten oft Statusfelder, verschachtelte Metadaten oder große Mengen irrelevanter Daten. Fließt all das ungefiltert in das Kontextfenster, verbraucht es Token, kann das Modell ablenken und erhöht das Risiko, dass nachfolgende Entscheidungen auf Nebeninformationen statt auf dem Kern basieren.
 
-**Typischer Fehler:** Die Rückgabe eines API-Aufrufs wird direkt als Tool-Ergebnis übergeben, ohne dass geprüft wird, welche Felder für den nächsten Schritt tatsächlich gebraucht werden. Ein Agent, der zehn Suchresultate mit je fünfzig Feldern erhält, wird keinen dieser Einträge besser auswerten als einen, der fünf Treffer mit drei relevanten Feldern bekommt — er wird es aber langsamer und unzuverlässiger tun.
+**Typischer Fehler:** Die Rückgabe eines API-Aufrufs wird direkt als Tool-Ergebnis übergeben, ohne dass geprüft wird, welche Felder für den nächsten Schritt tatsächlich gebraucht werden. Ein Agent, der zehn Suchresultate mit je fünfzig Feldern erhält, wird keinen dieser Einträge besser auswerten als einen, der fünf Treffer mit drei relevanten Feldern bekommt. Er arbeitet aber langsamer und unzuverlässiger.
 
 ```python
 @tool
@@ -276,7 +276,7 @@ def search_tasks(query: str) -> str:
     return json.dumps(results, ensure_ascii=False)
 ```
 
-Das Filterverhalten gehört zur Tool-Implementierung, nicht zur Prompt-Gestaltung. Eine saubere Abgrenzung zwischen dem, was die externe API liefert, und dem, was der Agent für seine Entscheidung braucht, ist Teil des Harness-Designs.
+Gefiltert wird in der Tool-Implementierung, nicht im Prompt. Die Abgrenzung zwischen dem, was die externe API liefert, und dem, was der Agent für seine Entscheidung braucht, ist Teil des Harness-Designs.
 
 ## Werkzeuge zunächst isoliert testen
 
@@ -291,7 +291,7 @@ result = multiply.invoke({"a": 7, "b": 8})
 print(f"Ergebnis: {result}")
 ```
 
-Gerade in Entwicklerprojekten spart dieser Zwischenschritt viel Zeit, weil unklare Schemas oder fehlerhafte Parameter nicht erst im Agentenverbund auffallen.
+Das spart viel Zeit, weil unklare Schemas oder fehlerhafte Parameter nicht erst im Agentenverbund auffallen.
 
 ## Tools an das Modell binden
 
@@ -444,11 +444,11 @@ if tool_result.get("action_required") == "escalate_to_human":
 Nicht geeignet, wenn: Tool-Auswahl generell durch Zwang gesteuert wird. Forced `tool_choice` ist für klare Sonderfälle gedacht, nicht als Dauerersatz für gutes Routing.
 
 ## Mit einem kleinen Toolset starten
-Für einen ersten Agenten reichen meist wenige, klar benannte Werkzeuge mit guten Docstrings und sauberer Fehlerbehandlung. Zu viele Tools auf einmal überfordern das Modell und erschweren das eigene Debugging. Ein kleines, klar abgegrenztes Toolset ist fast immer der bessere Start.
+Für einen ersten Agenten reichen meist wenige, klar benannte Werkzeuge mit guten Docstrings und sauberer Fehlerbehandlung. Zu viele Tools auf einmal überfordern das Modell und erschweren das eigene Debugging.
 
-Entwickler unterschätzen oft, dass Tool Use nicht nur neue Fähigkeiten bringt, sondern auch neue Verantwortung. Sobald ein Agent lesen, suchen, schreiben oder externe Systeme verändern kann, wird Tool-Design zur Sicherheitsfrage.
+Mit den neuen Fähigkeiten wächst auch die Verantwortung. Sobald ein Agent lesen, suchen, schreiben oder externe Systeme verändern kann, wird Tool-Design zur Sicherheitsfrage.
 
-Progressive Disclosure eignet sich, wenn ein Agent viele Werkzeuge nutzen kann, aber pro Aufgabe nur wenige davon braucht. Gib ihm zuerst eine kleine Auswahl klar beschriebener Einstiegs-Tools. Lade spezialisierte Werkzeuge und Parameterschemata nach, sobald der erste Tool-Aufruf die Richtung erkennen lässt. So bleiben weniger Optionen gleichzeitig im Kontext; das senkt Token-Verbrauch und erleichtert die Fehlersuche.
+Progressive Disclosure eignet sich, wenn ein Agent viele Werkzeuge nutzen kann, aber pro Aufgabe nur wenige davon braucht. Er erhält zuerst eine kleine Auswahl klar beschriebener Einstiegs-Tools. Spezialisierte Werkzeuge und Parameterschemata werden nachgeladen, sobald der erste Tool-Aufruf die Richtung erkennen lässt. So bleiben weniger Optionen gleichzeitig im Kontext; das senkt Token-Verbrauch und erleichtert die Fehlersuche.
 
 ## Abgrenzung zu verwandten Dokumenten
 

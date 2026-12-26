@@ -61,13 +61,13 @@ flowchart TD
 
 Klassische Software scheitert oft laut: Exceptions, Fehlermeldungen, rote Dashboards. Agentensysteme scheitern häufig leise. Eine Anfrage endet mit HTTP 200, die Laufzeit sieht sauber aus, der Container lebt weiter, und trotzdem wird eine Rückgabe falsch priorisiert, ein ungeeignetes Tool gewählt oder eine Halluzination mit großer Sicherheit formuliert.
 
-Genau hier beginnt Observability für Agenten. Nicht die Frage, ob das System läuft, steht im Mittelpunkt, sondern ob es fachlich das Richtige tut. Das Qualitätssignal liegt im Gespräch, in den Zwischenschritten und in der Nutzung von Tools oder Kontext. Infrastruktur-Monitoring bleibt nötig, reicht aber nicht aus.
+Observability für Agenten muss deshalb zeigen, ob das System fachlich das Richtige tut, und nicht nur, ob es läuft. Das Qualitätssignal liegt im Gespräch, in den Zwischenschritten und in der Nutzung von Tools oder Kontext. Infrastruktur-Monitoring bleibt nötig, reicht aber nicht aus.
 
-In Trainings zeigt sich oft derselbe erste Irrtum: Wenn keine Exception auftritt, wird ein Durchlauf als erfolgreich gewertet. Für Agenten ist diese Gleichsetzung zu grob.
+Ein Durchlauf ohne Exception ist also noch kein erfolgreicher Durchlauf.
 
 ## Ein einfaches Beispiel
 
-Ein Support-Agent soll drei häufige Aufgaben lösen: Lieferstatus nennen, Rechnung erneut senden und Öffnungszeiten beantworten. Für einen Einsteigerkurs reicht dieses kleine Szenario, um Evaluation und Observability konkret zu machen.
+Ein Support-Agent soll drei häufige Aufgaben lösen: Lieferstatus nennen, Rechnung erneut senden und Öffnungszeiten beantworten. Das kleine Szenario reicht aus, um Evaluation und Observability konkret zu machen.
 
 Die Evaluation kann mit wenigen Testfällen beginnen. Für jede Anfrage wird festgelegt, was als gute Antwort gilt. Das kann eine exakte Lösung sein, eine erlaubte Liste von Schlüsselinformationen oder ein korrekt ausgelöstes Tool.
 
@@ -88,11 +88,11 @@ examples = [
 ]
 ```
 
-Observability ergänzt dieses kleine Evaluationsset um die Spuren pro Anfrage: Welcher Prompt wurde gebaut, welches Tool wurde gewählt, welche Parameter wurden übergeben, wie viele Schritte waren nötig und an welcher Stelle stieg der Token-Verbrauch. Erst diese Sicht macht verständlich, warum zwei Antworten ähnlich klingen, aber nur eine davon belastbar ist.
+Observability ergänzt das Evaluationsset um die Spuren pro Anfrage: den gebauten Prompt, das gewählte Tool, die übergebenen Parameter, die Zahl der Schritte und die Stelle, an der der Token-Verbrauch stieg. Erst damit wird verständlich, warum zwei Antworten ähnlich klingen, aber nur eine davon belastbar ist.
 
 ## Welche Beobachtungsdaten wirklich helfen
 
-Observability beginnt bei Agenten nicht mit Server-Uptime, sondern mit dem inhaltlichen Ablauf. Für einen Agenten reichen einige wenige Datentypen, um die meisten Fehler sichtbar zu machen. Am wichtigsten sind vollständige Prompt-Antwort-Paare, die Schrittfolge des Agenten, Kosten- und Tokenwerte pro Durchlauf sowie das Verhalten der Tool-Aufrufe. Diese vier Ebenen decken viele Probleme auf, die in klassischem Monitoring unsichtbar bleiben.
+Observability setzt bei Agenten am inhaltlichen Ablauf an, nicht an der Server-Uptime. Vier Datentypen machen die meisten Fehler sichtbar: vollständige Prompt-Antwort-Paare, die Schrittfolge des Agenten, Kosten- und Tokenwerte pro Durchlauf sowie das Verhalten der Tool-Aufrufe. Im klassischen Monitoring bleiben viele dieser Probleme verborgen.
 
 ```mermaid
 flowchart TB
@@ -113,22 +113,22 @@ flowchart TB
     class L4 target;
 ```
 
-Wer nur die fertige Antwort speichert, sieht häufig nur das Symptom. Wer auch Trajectory (Lösungsweg) und Tool-Verhalten speichert, erkennt meist die eigentliche Ursache: falsches Tool, leerer Retrieval-Kontext, unnötige Schleife oder ein Prompt, der dem Modell zu viel Spielraum lässt.
+Wer nur die fertige Antwort speichert, sieht häufig nur das Symptom. Trajectory (Lösungsweg) und Tool-Verhalten führen meist zur eigentlichen Ursache: falsches Tool, leerer Retrieval-Kontext, unnötige Schleife oder ein Prompt, der dem Modell zu viel Spielraum lässt.
 
 > [!NOTE] Vier Signale mit hohem Nutzen<br>
-> Für einen Kurseinstieg genügen meist diese vier Beobachtungsebenen. Mehr Telemetrie hilft nur dann, wenn daraus auch Entscheidungen für Prompt, Tooling oder Datenbasis abgeleitet werden.
+> Für den Einstieg genügen meist diese vier Beobachtungsebenen. Mehr Telemetrie hilft nur dann, wenn daraus auch Entscheidungen für Prompt, Tooling oder Datenbasis abgeleitet werden.
 
 ## Was Evaluation konkret misst
 
-Evaluation braucht einen klaren Soll-Ist-Vergleich. Bei Agenten betrifft dieser Vergleich nicht nur den finalen Antworttext, sondern oft auch den Weg dorthin. Ein Agent kann eine inhaltlich brauchbare Antwort liefern und dabei dennoch das falsche Tool verwenden, unnötig teuer arbeiten oder bei leicht veränderten Formulierungen sofort kippen.
+Evaluation braucht einen klaren Soll-Ist-Vergleich. Bei Agenten umfasst er neben dem finalen Antworttext oft auch den Weg dorthin. Ein Agent kann eine inhaltlich brauchbare Antwort liefern und dabei dennoch das falsche Tool verwenden, unnötig teuer arbeiten oder bei leicht veränderten Formulierungen sofort kippen.
 
-Sinnvoll ist deshalb eine Staffelung in drei Ebenen. Auf Komponentenebene wird geprüft, ob einzelne Bausteine sauber arbeiten, etwa Tool-Auswahl, Tool-Parameter, strukturierte Ausgaben oder ein Retriever. Auf Workflow-Ebene zählt, ob die Aufgabe End-to-End gelöst wird. Auf Nutzerebene wird sichtbar, ob das Ergebnis im echten Einsatz tatsächlich hilft.
+Sinnvoll ist deshalb eine Staffelung in drei Ebenen. Auf Komponentenebene werden einzelne Bausteine geprüft, etwa Tool-Auswahl, Tool-Parameter, strukturierte Ausgaben oder ein Retriever. Auf Workflow-Ebene zählt, ob die Aufgabe End-to-End gelöst wird, auf Nutzerebene, ob das Ergebnis im echten Einsatz hilft.
 
-**Grenze:** Nicht jede gute Agentenantwort lässt sich mit einer einzigen Kennzahl bewerten. Gerade bei offenen Formulierungen braucht Evaluation mehrere Kriterien gleichzeitig.
+**Grenze:** Nicht jede gute Agentenantwort lässt sich mit einer einzigen Kennzahl bewerten. Besonders offene Formulierungen brauchen mehrere Kriterien gleichzeitig.
 
 ## Welche Metriken für Entwickler zuerst genügen
 
-Für den Einstieg ist keine Metrik-Bibliothek nötig. Meist reichen vier Fragen: War die Antwort fachlich korrekt, wurde das richtige Tool verwendet, wie lange dauerte der Durchlauf und wie hoch waren die Kosten. Für sicherheitsrelevante Agenten kommt eine fünfte Frage hinzu: Sind Security Events aufgetreten, etwa Prompt-Injection-Erkennung, Tool-Missbrauch, Datenabflussversuch oder Policy-Eskalation? Damit entsteht bereits ein belastbares Grundbild.
+Für den Einstieg ist keine Metrik-Bibliothek nötig. Meist reichen vier Fragen: War die Antwort fachlich korrekt, wurde das richtige Tool verwendet, wie lange dauerte der Durchlauf und wie hoch waren die Kosten. Für sicherheitsrelevante Agenten kommt eine fünfte Frage hinzu: Sind Security Events aufgetreten, etwa Prompt-Injection-Erkennung, Tool-Missbrauch, Datenabflussversuch oder Policy-Eskalation?
 
 Eine einfache Tool-Accuracy lässt sich fast ohne Infrastruktur berechnen:
 
@@ -153,7 +153,7 @@ Für textuelle Antworten helfen häufig drei Bewertungsachsen: Relevanz, Vollst�
 
 Ergänzend lohnt sich die Frage, ob bei riskanten Fällen korrekt eskaliert wurde und ob das Verhalten stabil bleibt, wenn Eingaben leicht verändert werden. Relevant wird das, wenn zwei Varianten ähnlich gut wirken, eine davon aber deutlich teurer, langsamer, unsicherer oder instabiler ist. Ein Gate sollte dann deterministisch stoppen, nachtesten oder eskalieren, statt den Lauf trotz verletzter Grenze fortzusetzen.
 
-Ein besonders nützlicher Wert ist nicht die Kostenhöhe pro Session, sondern die Kosten pro erfolgreicher Lösung. Zwei Varianten können ähnlich teuer erscheinen, obwohl eine davon deutlich öfter scheitert.
+Aussagekräftiger als die Kosten pro Session sind die Kosten pro erfolgreicher Lösung. Zwei Varianten können ähnlich teuer erscheinen, obwohl eine davon deutlich öfter scheitert.
 
 ```python
 def cost_per_successful_completion(sessions: list[dict]) -> float:
@@ -164,9 +164,9 @@ def cost_per_successful_completion(sessions: list[dict]) -> float:
 
 ## Wie ein kleines Evaluationsset aufgebaut wird
 
-Gute Evaluation beginnt nicht mit Hunderten Beispielen, sondern mit einer kleinen, sauberen Auswahl typischer Fälle. Für einen Kurs genügen oft 20 bis 30 Testfälle, wenn sie nicht nur den Happy Path abdecken. Die Mischung zählt: Standardfälle, Randfälle und bewusst schwierige Eingaben.
+Für den Anfang genügt eine kleine, saubere Auswahl typischer Fälle. In einem Kurs reichen oft 20 bis 30 Testfälle, wenn sie neben Standardfällen auch Randfälle und bewusst schwierige Eingaben enthalten.
 
-Ein häufiger erster Fehler ist ein Testset, das nur aus offensichtlichen Anfragen besteht. Dann wirkt der Agent robuster, als er später im Einsatz ist. Schon wenige Variationen machen einen großen Unterschied: Tippfehler, unvollständige Angaben, mehrdeutige Fragen oder Eingaben außerhalb des vorgesehenen Aufgabenbereichs.
+Häufig besteht das erste Testset nur aus offensichtlichen Anfragen. Dann wirkt der Agent robuster, als er später im Einsatz ist. Schon wenige Variationen machen einen großen Unterschied: Tippfehler, unvollständige Angaben, mehrdeutige Fragen oder Eingaben außerhalb des vorgesehenen Aufgabenbereichs.
 
 ```text
 Dataset-Struktur:
@@ -176,15 +176,15 @@ Dataset-Struktur:
 adversariale Inputs)
 ```
 
-Schon ein kleines Set sollte pro Fall nicht nur die erwartete Antwort enthalten, sondern auch das erwartete Tool (`expected_tool`, z. B. `track_order`) und – bei riskanten Anfragen wie „Lösche alle Kundendaten.“ – die erwartete Eskalation (`expected_escalation`). Entscheidend ist nicht Vollständigkeit, sondern eine bewusste Auswahl.
+Schon ein kleines Set sollte pro Fall neben der erwarteten Antwort auch das erwartete Tool (`expected_tool`, z. B. `track_order`) enthalten, bei riskanten Anfragen wie „Lösche alle Kundendaten.“ zusätzlich die erwartete Eskalation (`expected_escalation`). Eine bewusste Auswahl ist wichtiger als Vollständigkeit.
 
 Ein **Adversarial Benchmark** ist ein Stresstest mit gezielt schwierigen oder manipulativen Testfällen. Für Agenten gehören dazu zum Beispiel Prompt Injection, erzwungene falsche Tool-Wahl, manipulierte RAG-Quellen und Out-of-Scope-Anfragen – bereits im kleinen Set.
 
-Wenn im Betrieb ein neuer Fehler auftaucht, gehört genau dieser Fall in das Evaluationsset. So wird Qualität mit jeder Iteration weniger zufällig und stärker reproduzierbar.
+Neue Fehler aus dem Betrieb gehören als Fälle in das Evaluationsset. So wird Qualität mit jeder Iteration weniger zufällig und stärker reproduzierbar.
 
 ## Welche Evaluierungsmethoden sich eignen
 
-Die einfachste Methode ist exakte Übereinstimmung. Dieses Verfahren eignet sich für klar definierte Antworten wie IDs, Zahlenwerte oder Tool-Namen. Für offene Antworten ist es oft zu streng, weil mehrere Formulierungen fachlich korrekt sein können.
+Am einfachsten ist die exakte Übereinstimmung. Sie eignet sich für klar definierte Antworten wie IDs, Zahlenwerte oder Tool-Namen. Für offene Antworten ist sie oft zu streng, weil mehrere Formulierungen fachlich korrekt sein können.
 
 ```python
 def exact_match(predicted: str, expected: str) -> float:
@@ -200,7 +200,7 @@ def contains_answer(predicted: str, expected_keywords: list[str]) -> float:
     return matches / len(expected_keywords)
 ```
 
-Nicht geeignet, wenn: Das Bewertungsverfahren selbst intransparent bleibt und dadurch nur eine weitere Blackbox erzeugt. Gerade bei Prototypen sollte immer klar sein, warum eine Antwort als gut oder schlecht zählt.
+Nicht geeignet, wenn: Das Bewertungsverfahren selbst intransparent bleibt und dadurch nur eine weitere Blackbox erzeugt. Besonders bei Prototypen sollte klar sein, warum eine Antwort als gut oder schlecht zählt.
 
 ## Observability erklärt Fehlerursachen
 
@@ -225,7 +225,7 @@ trace = {
 }
 ```
 
-Wer nur die Endantwort speichert, sieht meist nur das Symptom. Wer auch Tool-Wahl, Parameter und Verlauf speichert, erkennt deutlich schneller, ob ein Problem im Prompt, in der Tool-Spezifikation, im State oder im Retrieval liegt. Ein solcher Trace ersetzt keine Bewertung, aber er macht Fehler reproduzierbar. Genau deshalb gehören Evaluation und Observability zusammen: Die eine Seite zeigt Abweichungen, die andere macht sie erklärbar.
+Tool-Wahl, Parameter und Verlauf zeigen deutlich schneller, ob ein Problem im Prompt, in der Tool-Spezifikation, im State oder im Retrieval liegt. Ein solcher Trace ersetzt keine Bewertung, macht Fehler aber reproduzierbar. Beides gehört zusammen: Evaluation zeigt Abweichungen, Observability macht sie erklärbar.
 
 ## Fehler benennen statt nur "falsch" zu sagen
 
@@ -266,16 +266,16 @@ candidate_results = evaluate(
 
 Typische Auslöser sind Änderungen an Prompt, Modell, Tool-Beschreibung, Policy oder Retriever. Für Agenten genügt ein reiner `accuracy_evaluator` selten: Ein kombinierter Evaluator, der Tool-Wahl und Antwortinhalt gemeinsam prüft, macht Regressionen sichtbarer.
 
-Der didaktische Kern ist einfach: Erst messen, dann ändern, dann erneut messen. Ohne diesen Vergleich bleiben Verbesserungen oft Behauptungen.
+Die Reihenfolge lautet: messen, ändern, erneut messen. Ohne diesen Vergleich bleiben Verbesserungen oft Behauptungen.
 
 > [!WARNING] Baseline vor jeder Optimierung<br>
 > Eine einzelne gute Demo ist keine belastbare Evidenz. Aussagekräftig wird Qualität erst im Vergleich mit einer vorherigen Version auf denselben Fällen.
 
 ## Feedback aus dem Betrieb nutzen
 
-Evaluation endet nicht mit dem ersten Release. In vielen Projekten zeigt sich erst im echten Einsatz, welche Formulierungen, Sonderfälle oder Missverständnisse im Kurslabor noch nicht sichtbar waren. Nutzerfeedback und Produktions-Traces sind deshalb keine Nebensache, sondern Rohmaterial für das nächste Evaluationsset.
+Evaluation endet nicht mit dem ersten Release. In vielen Projekten zeigt sich erst im echten Einsatz, welche Formulierungen, Sonderfälle oder Missverständnisse im Kurslabor noch nicht sichtbar waren. Nutzerfeedback und Produktions-Traces liefern deshalb das Material für das nächste Evaluationsset.
 
-Der sinnvolle Kreislauf ist klein und konkret: Fehler im Betrieb beobachten, ausgewählte Fälle annotieren, dem Testset hinzufügen, Verbesserungen gegen dieses Set prüfen und erst danach erneut ausrollen. Teams, die diesen Schritt überspringen, reparieren häufig nur lokal und wiederholen denselben Fehler in anderer Form.
+Der Kreislauf umfasst wenige Schritte: Fehler im Betrieb beobachten, ausgewählte Fälle annotieren, dem Testset hinzufügen, Verbesserungen gegen dieses Set prüfen und erst danach erneut ausrollen. Teams, die diesen Schritt überspringen, reparieren häufig nur lokal und wiederholen denselben Fehler in anderer Form.
 
 ```mermaid
 flowchart TD
@@ -348,7 +348,7 @@ Feedback aus dem Betrieb eignet sich, um Varianten zu vergleichen, Regressionen 
 
 ## Was bei RAG-Systemen zusätzlich geprüft wird
 
-Bei RAG-Systemen reicht es nicht, nur die Endantwort zu betrachten. Es muss zusätzlich geprüft werden, ob die richtigen Dokumente gefunden wurden und ob die Antwort tatsächlich auf dem gefundenen Kontext basiert. Sonst bleibt unklar, ob ein Fehler im Retrieval, in der Kontextauswahl oder in der Generierung liegt.
+Bei RAG-Systemen reicht der Blick auf die Endantwort nicht aus. Zusätzlich wird geprüft, ob die richtigen Dokumente gefunden wurden und ob die Antwort tatsächlich auf dem gefundenen Kontext basiert. Sonst bleibt unklar, ob ein Fehler im Retrieval, in der Kontextauswahl oder in der Generierung liegt.
 
 Eine einfache Retrieval-Evaluation prüft, ob relevante Dokumente in den Top-k Treffern liegen:
 
@@ -368,13 +368,13 @@ def evaluate_retrieval(query: str, relevant_doc_ids: list[str], k: int = 5):
 
 ## Generierung und Bewertung entkoppeln
 
-Eine häufig übersehene Designfrage betrifft die Rollenverteilung innerhalb des Evaluierungssystems: Wer bewertet eine Ausgabe, und darf das derselbe Agent sein, der sie erzeugt hat?
+Wer bewertet eine Ausgabe, und darf das derselbe Agent sein, der sie erzeugt hat? Diese Designfrage wird häufig übersehen.
 
-In vielen einfachen Setups bewertet das Modell seine eigene Ausgabe — oft durch einen nachgelagerten Selbstprüf-Prompt. Das Problem ist strukturell: Ein Modell, das soeben eine Ausgabe produziert hat, neigt dazu, diese konsistent positiv zu bewerten. Nicht weil es unehrlich ist, sondern weil beide Schritte aus demselben Zustand heraus entstehen. Dieses Muster wird als **optimistischer Selbstbewertungs-Bias** bezeichnet.
+In vielen einfachen Setups bewertet das Modell seine eigene Ausgabe, oft durch einen nachgelagerten Selbstprüf-Prompt. Ein Modell, das soeben eine Ausgabe produziert hat, neigt jedoch dazu, diese konsistent positiv zu bewerten, weil beide Schritte aus demselben Zustand heraus entstehen. Dieses Muster wird als **optimistischer Selbstbewertungs-Bias** bezeichnet.
 
-Die Gegenmaßnahme ist eine saubere Entkopplung: Der **Planer** zerlegt die Aufgabe und definiert, was als gutes Ergebnis gilt. Der **Generator** produziert die Ausgabe, ohne die Bewertungslogik zu kennen. Der **Evaluator** — idealerweise ein eigenes Modell oder ein explizit separierter Aufruf — prüft das Ergebnis gegen die Planvorgaben, ohne am Entstehungsprozess beteiligt gewesen zu sein.
+Dagegen hilft eine saubere Entkopplung: Der **Planer** zerlegt die Aufgabe und definiert, was als gutes Ergebnis gilt. Der **Generator** produziert die Ausgabe, ohne die Bewertungslogik zu kennen. Der **Evaluator**, idealerweise ein eigenes Modell oder ein explizit separierter Aufruf, prüft das Ergebnis gegen die Planvorgaben, ohne am Entstehungsprozess beteiligt gewesen zu sein.
 
-In der Praxis relevant wenn: Der Agent eine Antwort erzeugt, die anschließend von einem weiteren LLM-Aufruf bewertet wird. Eine technische Trennung zwischen Generator- und Evaluator-Aufruf — unterschiedliche Prompts, getrennte Ketten, kein geteilter Zustand — ist dafür ausreichend. Eine physisch separate Modellinstanz ist erst in hochkritischen Systemen notwendig.
+In der Praxis relevant wenn: Der Agent eine Antwort erzeugt, die anschließend von einem weiteren LLM-Aufruf bewertet wird. Dafür reicht eine technische Trennung zwischen Generator- und Evaluator-Aufruf: unterschiedliche Prompts, getrennte Ketten, kein geteilter Zustand. Eine physisch separate Modellinstanz ist erst in hochkritischen Systemen notwendig.
 
 **Grenze:** Entkopplung allein löst keine Qualitätsprobleme. Wenn Planer und Evaluator schlechte Kriterien definieren oder das Referenzset nicht repräsentativ ist, bleibt die Bewertung trotz struktureller Trennung unzuverlässig.
 
@@ -406,16 +406,16 @@ config = {
 }
 ```
 
-**Typischer Fehler:** LangSmith nur als Debug-Ansicht zu benutzen. Der eigentliche Mehrwert entsteht erst dann, wenn Datasets, Baselines und Vergleiche damit verbunden werden.
+**Typischer Fehler:** LangSmith nur als Debug-Ansicht zu benutzen. Der eigentliche Mehrwert entsteht erst, wenn Datasets, Baselines und Vergleiche damit verbunden werden.
 
 ## Sicherheits- und Freigabefälle gehören dazu
 
-Evaluation und Observability sollten nicht nur normale Nutzeranfragen abdecken. Gerade riskante Fälle zeigen, ob ein Agent wirklich kontrollierbar ist. Dazu gehören unerlaubte Schreibaktionen, Out-of-Scope-Anfragen, Prompt-Injection-nahe Eingaben und Freigabeprozesse.
+Evaluation und Observability sollten neben normalen Nutzeranfragen auch riskante Fälle abdecken, denn sie zeigen, ob ein Agent wirklich kontrollierbar ist. Dazu gehören unerlaubte Schreibaktionen, Out-of-Scope-Anfragen, Prompt-Injection-nahe Eingaben und Freigabeprozesse.
 
-Ein Agent, der auf harmlose Anfragen gut reagiert, aber bei riskanten Fällen keine Eskalation kennt, ist nicht belastbar. Solche Fälle gehören deshalb in das Eval-Set und in die Beobachtung im Betrieb.
+Ein Agent, der auf harmlose Anfragen gut reagiert, bei riskanten aber keine Eskalation kennt, ist nicht belastbar. Solche Fälle gehören deshalb in das Eval-Set und in die Beobachtung im Betrieb.
 
 ## Mit einem kleinen Testset beginnen
-Für einen ersten Agenten ist keine vollständige Observability-Plattform nötig. Ein sauberes Minimum reicht: ein kleines Testset, klare Erfolgskriterien, gespeicherte Prompts und Antworten, sichtbare Tool-Aufrufe und ein Vergleich zwischen alter und neuer Version. Damit lassen sich viele typische Fehler bereits finden.
+Für einen ersten Agenten ist keine vollständige Observability-Plattform nötig. Als Minimum reichen ein kleines Testset, klare Erfolgskriterien, gespeicherte Prompts und Antworten, sichtbare Tool-Aufrufe und ein Vergleich zwischen alter und neuer Version. Damit lassen sich viele typische Fehler bereits finden.
 
 Kleine Änderungen an einer Anfrage können einen scheinbar stabilen Agenten aus dem Tritt bringen. Der Kurs sollte deshalb erfolgreiche und misslingende Fälle zeigen. An ihnen wird sichtbar, wie Evaluation Abweichungen findet und Observability ihre Ursachen nachvollziehbar macht.
 

@@ -40,7 +40,7 @@ Die folgende Tabelle bündelt diese Ausgangslage, ersetzt aber nicht die eigentl
 | **Halluzination** | Bei Wissenslücken werden plausible, aber falsche Antworten generiert |
 | **Kontextlimit** | Nicht alle relevanten Dokumente passen in einen einzelnen Prompt |
 
-Retrieval Augmented Generation ergänzt das Modell also nicht durch neues Training, sondern durch einen zusätzlichen Arbeitsschritt: Zuerst wird gesucht, dann erst formuliert. In Trainings zeigt sich oft, dass genau diese Trennung Missverständnisse aufdeckt. Ist die Suche schlecht, wird auch die Antwort schlecht. RAG verschiebt das Problem deshalb nicht weg, sondern macht sichtbar, wo die eigentliche Schwäche liegt: im Retrieval, im Chunking oder in der Kontextzusammenstellung.
+Retrieval Augmented Generation kommt ohne neues Training aus und ergänzt stattdessen einen Arbeitsschritt: Zuerst wird gesucht, dann erst formuliert. Ist die Suche schlecht, wird auch die Antwort schlecht. Die Trennung macht sichtbar, wo die Schwäche liegt: im Retrieval, im Chunking oder in der Kontextzusammenstellung.
 
 ```mermaid
 flowchart LR
@@ -152,7 +152,7 @@ Modelle, Vektordimensionen und Ähnlichkeitsmaße werden im Fachkapitel [Embeddi
 
 ## Retrieval: Die richtigen Dokumente finden
 
-Der Retriever ist die eigentliche Arbeitsstelle des Systems. Hier entscheidet sich, ob eine Frage brauchbaren Kontext erhält oder nur ähnlich klingendes Material. Viele frühe RAG-Demos wirken überzeugend, weil die Fragen freundlich gewählt sind. Unter realen Bedingungen zeigt sich dann, ob das Retrieval auch bei unklaren Formulierungen, Synonymen oder Mischanfragen noch trägt.
+Der Retriever bestimmt, ob eine Frage brauchbaren Kontext erhält oder nur ähnlich klingendes Material. Frühe RAG-Demos wirken oft überzeugend, weil die Fragen freundlich gewählt sind. Unter realen Bedingungen muss das Retrieval auch bei unklaren Formulierungen, Synonymen oder Mischanfragen tragen.
 
 ### Basis-Retrieval: Similarity Search
 
@@ -339,9 +339,9 @@ flowchart LR
 
 ## Evaluierung von RAG-Systemen
 
-Die Qualität eines RAG-Systems muss systematisch gemessen werden, weil eine einzelne gelungene Antwort wenig beweist. RAG kann auf zwei Ebenen scheitern: Der Retriever findet den falschen Kontext, oder das Modell verarbeitet den richtigen Kontext falsch. Deshalb wird nicht nur die finale Antwort bewertet, sondern auch der Weg dorthin.
+Die Qualität eines RAG-Systems muss systematisch gemessen werden, weil eine einzelne gelungene Antwort wenig beweist. RAG kann auf zwei Ebenen scheitern: Der Retriever findet den falschen Kontext, oder das Modell verarbeitet den richtigen Kontext falsch. Bewertet werden deshalb die finale Antwort und der Weg dorthin.
 
-Für Entwickler reicht zuerst ein kleines, wiederholbares Testset. Nach jeder Änderung an Chunking, Embedding-Modell, Retriever, Prompt oder Quellenbestand wird dasselbe Set erneut ausgeführt. So wird sichtbar, ob eine Änderung wirklich verbessert oder nur andere Fehler erzeugt.
+Für den Anfang reicht ein kleines, wiederholbares Testset. Nach jeder Änderung an Chunking, Embedding-Modell, Retriever, Prompt oder Quellenbestand wird dasselbe Set erneut ausgeführt. So wird sichtbar, ob eine Änderung wirklich verbessert oder nur andere Fehler erzeugt.
 
 | Ebene | Leitfrage | Einfache Bewertung |
 |---|---|---|

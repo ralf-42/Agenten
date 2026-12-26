@@ -26,12 +26,12 @@ redirect_from: ["/08-deployment-betrieb/minimum-viable-agent-stack.html"]
 
 ## Überblick
 
-Ein Agent ist nicht ein Chatbot mit mehr Prompts. Ein Chatbot braucht Inferenz und vielleicht RAG. Ein Agent benötigt Zustandsverwaltung über mehrstufige Ausführung, Werkzeugzugriff der von Protokollen gesteuert wird, Speicher der über Sitzungen hinweg erhalten bleibt, autonome Schlussschleifen und Leitplanken, die das Verhalten in Echtzeit einschränken. Das sind grundlegend andere Infrastrukturprobleme.
+Ein Agent stellt andere Anforderungen an die Infrastruktur als ein Chatbot. Ein Chatbot braucht Inferenz und vielleicht RAG. Ein Agent muss zusätzlich seinen Zustand über mehrere Schritte verwalten, über Protokolle auf Werkzeuge zugreifen, Wissen über Sitzungen hinweg speichern und in eigenen Schleifen über nächste Schritte entscheiden. Leitplanken begrenzen sein Verhalten in Echtzeit.
 
-**Faustregel**: Komplexität wird hinzugefügt, wenn etwas Bestimmtes kaputtgeht — nicht vorher.
+**Faustregel**: Eine Komponente kommt erst hinzu, wenn ein konkretes Problem sie nötig macht.
 
 > [!NOTE] Abgrenzung<br>
-> Diese Seite ordnet **Infrastruktur und Produkte** je Schicht ein: Einstiegspunkt, Anbieter, Wechselkriterium. Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) beschreibt die Verantwortungsbereiche im eigenen Code; dort steht auch die Zuordnung der Begriffe beider Modelle. Die Begriffe der beiden Modelle sind nicht deckungsgleich, weil die Leitfragen verschieden sind: hier „Welches Produkt wähle ich?", dort „Welche Verantwortung baue ich?".
+> Diese Seite ordnet **Infrastruktur und Produkte** je Schicht ein: Einstiegspunkt, Anbieter, Wechselkriterium. Die [Systemarchitektur]({{ '/02-architekturen/systemarchitektur.html' | relative_url }}) beschreibt die Verantwortungsbereiche im eigenen Code; dort steht auch die Zuordnung der Begriffe beider Modelle. Die Begriffe der beiden Modelle sind nicht deckungsgleich, weil die Leitfragen verschieden sind: hier die Wahl des Produkts, dort die Verantwortung im eigenen Code.
 
 ### Die sechs Schichten
 
@@ -46,10 +46,10 @@ Ein Agent ist nicht ein Chatbot mit mehr Prompts. Ein Chatbot braucht Inferenz u
 
 ### Übersichtstabelle
 
-| Schicht                     | Hier beginnen                                       | Wann aktualisieren                                               |
+| Schicht                     | Hier beginnen                                       | Wann wechseln                                                    |
 | --------------------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
-| **Model Serving**           | Anthropic oder OpenAI API                           | Selbst-hosten, wenn Kosten oder Latenz es erfordern              |
-| **Protokolle & Werkzeuge**  | MCP                                                 | Nicht ändern — es ist der Standard                               |
+| **Model Serving**           | Anthropic oder OpenAI API                           | Selbst hosten, wenn Kosten oder Latenz es erfordern              |
+| **Protokolle & Werkzeuge**  | MCP                                                 | Kein Wechsel nötig, MCP ist Standard                               |
 | **Speicher & Wissen**       | ChromaDB, Postgres (pgvector) + In-Context-Speicher | Dedizierte Vektor-DB ab 10M+ Embeddings                          |
 | **Frameworks**              | Provider SDK (einfach) oder LangGraph (komplex)     | Wenn das SDK zu eng wird                                         |
 | **Eval & Observability**    | LangSmith, Langfuse oder Braintrust                 | Wenn benutzerdefinierte Evals im großen Maßstab gebraucht werden |
@@ -59,34 +59,34 @@ Ein Agent ist nicht ein Chatbot mit mehr Prompts. Ein Chatbot braucht Inferenz u
 
 Bei der Werkzeugauswahl auf jeder Schicht helfen drei Fragen:
 
-**Wie viel Zustand muss verwaltet werden?** Ein zustandsloser Tool-Aufruf und ein Agent mit mehreren Sitzungen stellen unterschiedliche technische Anforderungen. Speicher und Frameworks verdienen besondere Aufmerksamkeit, wenn Zustand über mehrere Schritte oder Sitzungen erhalten bleiben soll.
+**Wie viel Zustand muss verwaltet werden?** Ein zustandsloser Tool-Aufruf und ein Agent mit mehreren Sitzungen stellen unterschiedliche technische Anforderungen. Soll Zustand über mehrere Schritte oder Sitzungen erhalten bleiben, kommt es besonders auf Speicher und Framework an.
 
-**Wie viel Vendor-Lock-in ist tolerierbar?** MCP ist ein offener Standard, Provider-SDKs sind es nicht. Jede Werkzeugwahl erhöht oder verringert, wie schmerzhaft die nächste Migration sein wird.
+**Wie viel Vendor-Lock-in ist tolerierbar?** MCP ist ein offener Standard, Provider-SDKs sind es nicht. Jede Werkzeugwahl beeinflusst, wie aufwendig die nächste Migration wird.
 
-**Wie groß ist die Lücke zwischen Demo und Produktion?** Einige Schichten (Modell-Serving) haben fast keinen Spalt. Andere (Bewertung, Leitplanken) haben eine erhebliche. Die Schicht, in der die Lücke am deutlichsten spürbar ist, verdient die erste Investition.
+**Wie groß ist die Lücke zwischen Demo und Produktion?** Beim Modell-Serving ist sie sehr klein, bei Bewertung und Leitplanken erheblich. Der Ausbau sollte bei der Schicht mit der größten Lücke beginnen.
 
 ---
 
 ## Schicht 1: Modelle & Inferenz
 
-Wie das Modell ausgeführt wird, das den Agenten antreibt: API-Aufruf, verwalteter Open-Weight-Anbieter oder selbst gehostet.
+Diese Schicht legt fest, wie das Modell ausgeführt wird: per API-Aufruf, über einen verwalteten Open-Weight-Anbieter oder selbst gehostet.
 
-| Ansatz | Key Players | Am besten für |
+| Ansatz | Anbieter | Am besten für |
 |---|---|---|
 | **Closed APIs** | OpenAI, Anthropic, Google | Schnellster Start, neueste Fähigkeiten |
 | **Open-weight APIs** | Together AI, Fireworks, Groq | Günstigere Kosten, offene Modelle auf verwalteter Infrastruktur |
-| **Self-hosted** | vLLM, SGLang, Ollama | Volle Kontrolle, niedrigste Stückkosten bei Skalierung |
+| **Self-hosted** | vLLM, SGLang, Ollama | Volle Kontrolle, niedrigste Kosten pro Aufruf bei hohem Volumen |
 
-Diese Schicht wird zur Ware gemacht. Modellunterschiede sind jedes Quartal weniger wichtig — die eigentliche Entscheidung ist die Abwägung von Kosten und Latenz, nicht welches Modell "am klügsten" ist. API-Aufrufe sind zustandslos und damit die am einfachsten zu verwaltende Schicht. Das Lock-in-Risiko ist bei geschlossenen APIs hoch (ein Anbieterwechsel bedeutet, Prompts neu abzustimmen und die Eval-Suite erneut zu testen) und bei Open-Weight niedrig. Die Lücke zwischen Demo und Produktion ist die kleinste im Stack: der Demo-API-Aufruf ist identisch mit dem Produktions-Aufruf.
+Modelle werden zunehmend austauschbar, ihre Unterschiede verlieren von Quartal zu Quartal an Gewicht. Bei der Auswahl zählt deshalb vor allem die Abwägung von Kosten und Latenz. API-Aufrufe sind zustandslos, das macht diese Schicht am einfachsten zu verwalten. Bei geschlossenen APIs ist das Lock-in-Risiko hoch, weil nach einem Anbieterwechsel Prompts neu abgestimmt und die Eval-Suite erneut ausgeführt werden müssen. Bei Open-Weight-Modellen ist es niedrig. Die Lücke zwischen Demo und Produktion ist hier am kleinsten: Der API-Aufruf ist in beiden Fällen derselbe.
 
 > [!TIP] Modellschicht<br>
-> Selbsthosten lohnt sich, wenn der Umfang der Agentenanrufe API-Preise unmöglich macht oder wenn Latenzen unter 100 ms benötigt werden, die API-Roundtrips nicht liefern können.
+> Eigenes Hosting lohnt sich, wenn API-Preise bei der Zahl der Agentenaufrufe nicht mehr tragbar sind oder Latenzen unter 100 ms nötig sind, die ein API-Roundtrip nicht erreicht.
 
 ---
 
 ## Schicht 2: Protokolle & Werkzeuge
 
-Wie der Agent externe Tools und APIs aufruft — über MCP-Server, Browser-Automatisierung oder Agent-zu-Agent-Protokolle.
+Diese Schicht regelt, wie der Agent externe Tools und APIs aufruft: über MCP-Server, Browser-Automatisierung oder Agent-zu-Agent-Protokolle.
 
 | Protokoll / Tool | Einsatz | Einordnung |
 |---|---|---|
@@ -95,7 +95,7 @@ Wie der Agent externe Tools und APIs aufruft — über MCP-Server, Browser-Autom
 | **Browser Use** | Webseiten über einen Browser bedienen | Nur mit klar begrenzten Aktionen und Berechtigungen einsetzen. |
 | **ACP / A2A** | Agenten über definierte Nachrichten kommunizieren lassen | Implementierungen und Kompatibilität vor der Nutzung prüfen. |
 
-MCP standardisiert die Verbindung zwischen Agent und Tool. Die Protokollwahl löst jedoch keine Sicherheitsfragen: Server, Tool-Beschreibungen, Eingaben und Berechtigungen bleiben Teil der Anwendung und müssen geprüft werden. Die Zustandsverwaltung liegt meist in einer übergeordneten Framework- oder Anwendungsschicht.
+MCP standardisiert die Verbindung zwischen Agent und Tool. Sicherheitsfragen löst die Protokollwahl nicht: Server, Tool-Beschreibungen, Eingaben und Berechtigungen müssen weiterhin in der Anwendung geprüft werden. Die Zustandsverwaltung liegt meist in einer übergeordneten Framework- oder Anwendungsschicht.
 
 > [!TIP] Protokollschicht<br>
 > MCP beschreibt die Verbindung zu Werkzeugen. Für Agent-zu-Agent-Kommunikation unterscheiden sich Protokolle und Implementierungen; die benötigte Koordination muss zur Anwendung passen.
@@ -104,26 +104,26 @@ MCP standardisiert die Verbindung zwischen Agent und Tool. Die Protokollwahl lö
 
 ## Schicht 3: Gedächtnis & Wissen
 
-Wie der Agent speichert und abruft, was er weiß — In-Context-Zustand, Vektorsuche oder persistente Speicher über Sitzungen hinweg. Alle drei Stufen führen in denselben Bereich: das Kontextfenster, das der Agent bei jedem Aufruf sieht.
+Diese Schicht regelt, wie der Agent Wissen speichert und abruft: als In-Context-Zustand, per Vektorsuche oder in persistenten Speichern über Sitzungen hinweg. In allen drei Fällen landet das Ergebnis im Kontextfenster, das der Agent bei jedem Aufruf sieht.
 
-| Stufe | Key Players | Am besten für |
+| Stufe | Beispiele | Am besten für |
 |---|---|---|
 | **In-context memory** | Memory blocks, System-Prompt-Zustand | Strukturierter Zustand, der bei jeder Runde gelesen und geschrieben wird |
-| **External recall** | pgvector, Pinecone, Qdrant, Neo4j GraphRAG | Relevanten Kontext auf Abruf abrufen (RAG) |
-| **Persistent learned state** | Mem0, Zep, Letta | Agenten, die Nutzer und Aufgaben über Sitzungen hinweg erinnern |
+| **External recall** | pgvector, Pinecone, Qdrant, Neo4j GraphRAG | Relevanten Kontext bei Bedarf abrufen (RAG) |
+| **Persistent learned state** | Mem0, Zep, Letta | Agenten, die sich über Sitzungen hinweg an Nutzer und Aufgaben erinnern |
 
 Für einen ersten Agenten reicht oft der Gesprächsverlauf. Eine Vektorsuche wird sinnvoll, wenn der relevante Bestand nicht mehr in den verfügbaren Kontext passt. Sitzungsübergreifendes Gedächtnis braucht zusätzlich Regeln für Aktualität, Zugriff und Löschung. Vor der Wahl eines spezialisierten Speichers sollten Datenmodell, Exportmöglichkeiten und spätere Wechselkosten geprüft werden.
 
 > [!TIP] Speicherschicht<br>
-> Dedizierte Speicherinfrastruktur (Letta, Zep, Mem0) verdient sich dort, wo Agenten Speicher zwischen Instanzen teilen oder den Zustand zwischen Modellanbieter-Wechseln aufrechterhalten müssen.
+> Dedizierte Speicherinfrastruktur (Letta, Zep, Mem0) lohnt sich, wenn mehrere Agenteninstanzen einen Speicher teilen oder der Zustand einen Wechsel des Modellanbieters überstehen muss.
 
 ---
 
 ## Schicht 4: Frameworks & SDKs
 
-Wie Modellaufrufe, Werkzeugnutzung und Steuerfluss miteinander verbunden werden — über das integrierte Toolkit eines Anbieters, ein graphbasiertes Framework wie LangGraph oder Rohcode.
+Diese Schicht verbindet Modellaufrufe, Werkzeugnutzung und Steuerfluss: über das SDK eines Anbieters, ein graphbasiertes Framework wie LangGraph oder eigenen Code.
 
-| Ansatz | Key Players | Am besten für |
+| Ansatz | Beispiele | Am besten für |
 |---|---|---|
 | **Provider SDKs** | OpenAI Agents SDK, Google ADK | Binden die Anwendung an die jeweilige Anbieter-Schnittstelle. |
 | **Graph-based orchestration** | LangGraph | Für zustandsbehaftete Abläufe und explizite Verzweigungen. |
@@ -143,18 +143,18 @@ Ein einfacher Agent mit wenigen Tools benötigt nicht automatisch ein Graph-Fram
 
 ## Schicht 5: Bewertung & Beobachtbarkeit
 
-Wie gemessen wird, ob der Agent seine Arbeit erfüllt — Läufe nachverfolgen, Ergebnisse bewerten und Regressionen erkennen, bevor Nutzer es tun.
+Auf dieser Schicht wird gemessen, ob der Agent seine Aufgabe erfüllt. Dazu werden Läufe nachverfolgt, Ergebnisse bewertet und Regressionen erkannt, bevor sie Nutzern auffallen.
 
-Viele Teams überspringen Evaluation, bis in der Produktion etwas sichtbar schiefgeht. Bis dahin wird oft anhand einzelner Traces debuggt. Das Problem bei Agenten: Ein Lauf kann zwölf Schritte haben, in Schritt 3 das falsche Werkzeug wählen und danach trotzdem sauber weiterlaufen. Wer nur das Endergebnis prüft, findet die Ursache kaum. Das Lock-in-Risiko ist moderat, weil viele Tools OpenTelemetry-Traces exportieren. Die Demo-Produktions-Lücke ist auf dieser Schicht besonders groß.
+Evaluation wird leicht aufgeschoben, bis in der Produktion etwas sichtbar schiefgeht. Bis dahin bleibt nur das Debugging einzelner Traces. Bei Agenten ist das riskant: Ein Lauf kann zwölf Schritte haben, in Schritt 3 das falsche Werkzeug wählen und danach trotzdem sauber weiterlaufen. Am Endergebnis allein ist die Ursache kaum zu erkennen. Das Lock-in-Risiko ist moderat, weil viele Tools OpenTelemetry-Traces exportieren. Die Lücke zwischen Demo und Produktion ist auf dieser Schicht besonders groß.
 
 > [!TIP] Evaluierungsschicht<br>
-> Aktuelle Evaluierungswerkzeuge sind am stärksten für Einzelrunden- und Werkzeugaufruf-Bewertungen. Multi-Agenten-Bewertung und Long-Horizon-Task-Assessment sind ungelöste Probleme — wer diese Anforderungen hat, braucht eine maßgeschneiderte Evaluierungsinfrastruktur.
+> Aktuelle Werkzeuge bewerten einzelne Gesprächsrunden und Werkzeugaufrufe am zuverlässigsten. Für Multi-Agenten-Systeme und Aufgaben mit sehr vielen Schritten (Long-Horizon Tasks) gibt es noch keine fertige Lösung. Dort ist eine eigene Evaluierungsinfrastruktur nötig.
 
 ---
 
 ## Schicht 6: Leitplanken & Sicherheit
 
-Wie der Agent davon abgehalten wird, Dinge zu tun, die er nicht sollte — Eingaben filtern, Toolaufrufe autorisieren und Ausgaben validieren.
+Diese Schicht verhindert unerwünschte Aktionen des Agenten: Eingaben werden gefiltert, Tool-Aufrufe autorisiert und Ausgaben validiert.
 
 Leitplanken können an mehreren Stellen eingreifen: bei Eingaben, im Dialog, beim Abruf von Wissen, bei Tool-Aufrufen und bei der Ausgabe.
 
@@ -236,16 +236,16 @@ flowchart LR
     linkStyle 8 stroke:#16a34a,stroke-width:2px;
 ```
 
-Dies ist die am wenigsten ausgereifte Schicht im Stack. Es gibt noch kein dominantes Rahmenwerk und nur wenige breit etablierte Muster. 2024 bedeuteten Leitplanken oft Ein- und Ausgabefilter bei einem Modell. 2026 ruft ein Agent Werkzeuge auf, verändert Daten und startet Prozesse. Leitplanken müssen deshalb Tool-Aufrufe autorisieren, Raten begrenzen und prüfen, was der Agent tatsächlich getan hat. Die OWASP MCP Top 10 (Beta) liefern dafür eine erste Sicherheitscheckliste für tool-verbundene Agenten. Das Zustandsproblem: Leitplanken müssen wissen, was der Agent gerade tut, um den nächsten Schritt begrenzen zu können. Das erfordert Statusverfolgung zur Laufzeit.
+Diese Schicht ist die am wenigsten ausgereifte im Stack. Es gibt noch kein dominantes Framework und nur wenige breit etablierte Muster. 2024 bedeuteten Leitplanken oft Ein- und Ausgabefilter bei einem Modell. 2026 ruft ein Agent Werkzeuge auf, verändert Daten und startet Prozesse. Leitplanken müssen deshalb Tool-Aufrufe autorisieren, ihre Häufigkeit begrenzen und prüfen, was der Agent tatsächlich getan hat. Dafür müssen sie zur Laufzeit verfolgen, was er gerade tut. Eine erste Sicherheitscheckliste für Agenten mit Tool-Anbindung liefern die OWASP MCP Top 10 (Beta).
 
 > [!TIP] Sicherheitsschicht<br>
-> Bei Multi-Agenten-Workflows, bei denen Agenten sich gegenseitig delegieren, ist die Leitplanken-Propagation über Agentengrenzen hinweg ein ungelöstes Problem. Es braucht benutzerdefinierte Autorisierungslogik.
+> Wenn Agenten Aufgaben aneinander delegieren, werden Leitplanken nicht automatisch weitergegeben. Dafür gibt es noch keine allgemeine Lösung, die Autorisierung muss selbst entwickelt werden.
 
 ---
 
 ## Stack nach Agententyp
 
-Der Agententyp bestimmt, in welche Schichten investiert wird und welche Werkzeuge jeweils gewählt werden:
+Der Agententyp bestimmt, welche Schichten Aufwand brauchen und welche Werkzeuge infrage kommen:
 
 ```mermaid
 flowchart TD
@@ -286,7 +286,7 @@ flowchart TD
 ---
 
 
-## Das große Ganze
+## Schichten im Betrieb
 
 Für den Betrieb braucht es wiederholbare Evaluation, Kontrollen an den Werkzeugaufrufen und eine bewusst gewählte Speicherstrategie. Einzelne gelungene Demos reichen nicht aus, um diese Punkte zu beurteilen.
 

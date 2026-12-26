@@ -15,11 +15,11 @@ redirect_from: ["/04-agenten-implementierung/entwurf/agent-architekturen.html"]
 
 > **Im Agent Lab ausprobieren:** [Agenten-Architekturen]({{ '/visualisierungen/agent_patterns_lab/#augmented' | relative_url }}){:target="_blank" rel="noopener"}  .
 
-> **Wähle die einfachste Struktur, die deine Aufgabe zuverlässig löst.**
+> **Die einfachste Struktur wählen, die die Aufgabe zuverlässig löst.**
 
-Dieses Kapitel ist die gemeinsame Übersicht über die wichtigsten Muster. Es hilft dir zu entscheiden, wer den Ablauf bestimmt, welche Rollen gebraucht werden und wo Ergebnisse geprüft werden. Die praktische Teamumsetzung folgt in [Multi-Agent-Systeme umsetzen]({{ '/02-architekturen/multi-agent-systeme.html' | relative_url }}).
+Dieses Kapitel ist die gemeinsame Übersicht über die wichtigsten Muster. Es hilft bei der Entscheidung, wer den Ablauf bestimmt, welche Rollen gebraucht werden und wo Ergebnisse geprüft werden. Die praktische Teamumsetzung folgt in [Multi-Agent-Systeme umsetzen]({{ '/02-architekturen/multi-agent-systeme.html' | relative_url }}).
 
-**Einstieg:** Wähle mit der folgenden Tabelle eine passende Struktur und lies zunächst nur den zugehörigen Abschnitt. Erprobe dieses Muster anschließend im [Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#augmented' | relative_url }}){:target="_blank" rel="noopener"}. Das Lab enthält 16 Architektur-Demos: 15 Muster und die sequenzielle PMO-Agenten-Pipeline als Kursbeispiel. Hinzu kommen zwei Harness-Kontrollen für menschliche Freigabe und deterministische Regeln. Die Architektur-Demos sind ein Nachschlageangebot, keine vollständig abzuarbeitende Übungsliste. Beginne im Mock-Modus; WebGPU ist optional.
+**Einstieg:** Mit der folgenden Tabelle eine passende Struktur wählen und zunächst nur den zugehörigen Abschnitt lesen. Zum Erproben eignet sich anschließend das [Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#augmented' | relative_url }}){:target="_blank" rel="noopener"}. Das Lab enthält 16 Architektur-Demos: 15 Muster und die sequenzielle PMO-Agenten-Pipeline als Kursbeispiel. Hinzu kommen zwei Harness-Kontrollen für menschliche Freigabe und deterministische Regeln. Die Architektur-Demos sind ein Nachschlageangebot, keine vollständig abzuarbeitende Übungsliste. Für den Anfang genügt der Mock-Modus; WebGPU ist optional.
 
 ---
 
@@ -44,7 +44,7 @@ Ein Meeting- und Research-Briefing-Agent soll vor einem Projekttermin Quellen zu
 | Erst gefundene Quellen zeigen, welche Recherche als Nächstes nötig ist. | Einzelner Agent mit ReAct-Schleife |
 | Getrennte Fachkontexte, Tools oder Verantwortlichkeiten sind erforderlich. | Mehrere spezialisierte Agenten |
 
-Diese Möglichkeiten sind **keine aufeinanderfolgenden Entwicklungsstufen**. Unterscheide drei Fragen:
+Diese Möglichkeiten sind **keine aufeinanderfolgenden Entwicklungsstufen**. Drei Fragen helfen bei der Unterscheidung:
 
 - **Ablauf:** Gibt Code die Schritte vor oder entscheidet das Modell über die nächsten Aktionen?
 - **Verantwortung:** Bearbeitet eine Rolle die Aufgabe oder werden Aufgaben an getrennte Rollen delegiert?
@@ -103,7 +103,7 @@ flowchart LR
 
 **Beispiel:** Protokolle einlesen, Beschlüsse und offene Aufgaben extrahieren, anschließend das Briefing formulieren.
 
-**Einsatzgrenze:** Das Muster passt bei stabiler Reihenfolge. Übergib neben Zusammenfassungen auch Quellenverweise: Bei jeder Verdichtung können wichtige Details verloren gehen.
+**Einsatzgrenze:** Das Muster passt bei stabiler Reihenfolge. Neben Zusammenfassungen sollten auch Quellenverweise übergeben werden, denn bei jeder Verdichtung können wichtige Details verloren gehen.
 
 ### Routing: die passende Bearbeitung auswählen
 
@@ -124,7 +124,7 @@ flowchart TD
 
 **Beispiel:** Eine Terminvorbereitung nutzt interne Protokolle, eine Marktfrage startet eine Recherche.
 
-**Einsatzgrenze:** Eine falsche Zuordnung führt zur falschen Bearbeitung. Validiere Kategorien und plane einen Fallback ein. Die Ziele können Funktionen, Modellaufrufe oder eigenständige Agenten sein; Routing setzt kein Agententeam voraus.
+**Einsatzgrenze:** Eine falsche Zuordnung führt zur falschen Bearbeitung. Deshalb Kategorien validieren und einen Fallback einplanen. Die Ziele können Funktionen, Modellaufrufe oder eigenständige Agenten sein; Routing setzt kein Agententeam voraus.
 
 Interaktive Variante: [Modellstufen-Routing]({{ '/visualisierungen/agent_patterns_lab/#model_tiers' | relative_url }}){:target="_blank" rel="noopener"} vergleicht kleine, stärkere und regelbasiert gewählte Modellstufen an denselben PMO-Fällen. Ein Aufrufbudget begrenzt Fallbacks; fehlende Quellen führen zum Stopp. Ladezeiten werden getrennt ausgewiesen. Die vorgegebenen Mock-Unterschiede belegen keine reale Überlegenheit einer Strategie.
 
@@ -173,9 +173,9 @@ flowchart LR
 
 **Beispiel:** Das Review prüft Beschlüsse, offene Fragen und nachvollziehbare Belege. Fehlende Belege führen zur Überarbeitung.
 
-**Einsatzgrenze:** Ohne klare Kriterien produziert die Schleife bloß weitere Formulierungen. Begrenze die Durchläufe; eine Modellbewertung garantiert keine sachliche Richtigkeit. Getrennte Generator- und Reviewer-Rollen sind möglich, aber nicht zwingend eigenständige Agenten.
+**Einsatzgrenze:** Ohne klare Kriterien produziert die Schleife bloß weitere Formulierungen. Die Zahl der Durchläufe muss begrenzt sein; eine Modellbewertung garantiert keine sachliche Richtigkeit. Getrennte Generator- und Reviewer-Rollen sind möglich, aber nicht zwingend eigenständige Agenten.
 
-**Debate** ergänzt unabhängige Lösungsvorschläge und eine bewertende Instanz. Nutze diese Variante, wenn unterschiedliche Perspektiven den Mehraufwand rechtfertigen; eine Einigung ersetzt keine Evidenz.
+**Debate** ergänzt unabhängige Lösungsvorschläge und eine bewertende Instanz. Die Variante passt, wenn unterschiedliche Perspektiven den Mehraufwand rechtfertigen; eine Einigung ersetzt keine Evidenz.
 
 ## Ein Agent entscheidet den nächsten Schritt
 
@@ -248,7 +248,7 @@ flowchart LR
 
 **Beispiel:** Aus einer Protokollfrage entsteht ein Rechercheauftrag, den die Research-Rolle weiterführt.
 
-**Einsatzgrenze:** Übergib Ziel, belegte Ergebnisse, Quellen, offene Fragen und verbleibendes Budget. Bloße Gesprächsweitergabe lässt Verantwortung und Bearbeitungsstand unklar.
+**Einsatzgrenze:** Zur Übergabe gehören Ziel, belegte Ergebnisse, Quellen, offene Fragen und verbleibendes Budget. Bloße Gesprächsweitergabe lässt Verantwortung und Bearbeitungsstand unklar.
 
 Interaktive Demo: [Handoff im Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#handoff' | relative_url }}){:target="_blank" rel="noopener"} – der Übergabe-Check prüft diese Pflichtfelder deterministisch; das kleine Modell reicht nur das Gespräch weiter und fällt durch.
 
@@ -256,7 +256,7 @@ Interaktive Demo: [Handoff im Agent Lab]({{ '/visualisierungen/agent_patterns_la
 
 - **Hierarchie:** Leitrollen koordinieren Unterteams. Das lohnt sich erst bei getrennten Teilbereichen; jede zusätzliche Ebene erhöht den Abstimmungsaufwand.
 - **Swarm / Peer-to-Peer:** Rollen koordinieren sich ohne festen Supervisor, etwa durch Handoffs. Handoff ist der Übergabemechanismus; Swarm beschreibt eine mögliche Teamorganisation. Globale Abschluss- und Kostenregeln bleiben erforderlich.
-- **Skills statt weiterer Agenten:** Ein Agent lädt Fachwissen oder Werkzeuge nach. Prüfe diese Alternative, wenn nur der aktive Kontext zu groß wird. Siehe [Skills]({{ '/03-entwicklung/prompts-werkzeuge/skills.html' | relative_url }}) und [Capability-Loading im Lab]({{ '/visualisierungen/agent_patterns_lab/#skills' | relative_url }}){:target="_blank" rel="noopener"}. Dort lädt derselbe Agent aus einer festen Registry eine Fachanweisung und ein begrenztes Tool; die Anwendung prüft die Berechtigungen.
+- **Skills statt weiterer Agenten:** Ein Agent lädt Fachwissen oder Werkzeuge nach. Diese Alternative kommt infrage, wenn nur der aktive Kontext zu groß wird. Siehe [Skills]({{ '/03-entwicklung/prompts-werkzeuge/skills.html' | relative_url }}) und [Capability-Loading im Lab]({{ '/visualisierungen/agent_patterns_lab/#skills' | relative_url }}){:target="_blank" rel="noopener"}. Dort lädt derselbe Agent aus einer festen Registry eine Fachanweisung und ein begrenztes Tool; die Anwendung prüft die Berechtigungen.
 
 Rollen, Übergaben, gemeinsamer State und Fehlerbehandlung werden in [Multi-Agent-Systeme umsetzen]({{ '/02-architekturen/multi-agent-systeme.html' | relative_url }}) praktisch ausgearbeitet.
 
@@ -297,7 +297,7 @@ Details stehen in [Agent Harness]({{ '/05-qualitaet-sicherheit/agent-harness.htm
 | Handoff | Eine andere Rolle übernimmt die weitere Bearbeitung | Ein unvollständiges Übergabepaket kann den Arbeitsstand verlieren. | – | [Handoff]({{ '/visualisierungen/agent_patterns_lab/#handoff' | relative_url }}){:target="_blank" rel="noopener"} |
 | Swarm | Mehrere Rollen koordinieren sich über Übergaben und gemeinsamen Zustand | Abschlussverantwortung und offene Aufgaben müssen sichtbar bleiben. | – | [Swarm]({{ '/visualisierungen/agent_patterns_lab/#swarm' | relative_url }}){:target="_blank" rel="noopener"} |
 
-Die Tabelle ist eine Auswahlhilfe, keine Rangfolge. Prüfe zuerst den Bedarf an freien Entscheidungen und getrennten Rollen. Ergänze anschließend die notwendigen Kontrollen.
+Die Tabelle ist eine Auswahlhilfe, keine Rangfolge. Zuerst den Bedarf an freien Entscheidungen und getrennten Rollen prüfen, anschließend die notwendigen Kontrollen ergänzen.
 
 ### Kosten und Latenz abschätzen
 
@@ -314,9 +314,9 @@ Die Tabelle ist eine Auswahlhilfe, keine Rangfolge. Prüfe zuerst den Bedarf an 
 
 Das sind qualitative Erwartungen bei vergleichbarer Aufgabe und Modellwahl. Tokenmenge, Kontextlänge, Tool-Laufzeiten und Wiederholungen bestimmen die tatsächlichen Kosten. Weniger Wartezeit bedeutet bei parallelen Aufrufen nicht automatisch geringere Kosten.
 
-**Für den ersten Kursagenten:** Beginne mit einem Briefing aus bereitgestellten Quellen. Ergänze feste Extraktions- und Prüfschritte. Öffne die Recherche für freie Tool-Entscheidungen, wenn diese nötig sind. Teile die Verantwortung erst auf, wenn getrennte Rollen einen messbaren Nutzen bringen.
+**Für den ersten Kursagenten:** Am Anfang steht ein Briefing aus bereitgestellten Quellen, ergänzt um feste Extraktions- und Prüfschritte. Freie Tool-Entscheidungen bei der Recherche kommen hinzu, wenn sie nötig sind. Die Verantwortung wird erst aufgeteilt, wenn getrennte Rollen einen messbaren Nutzen bringen.
 
-Vergleiche Varianten mit denselben Aufgaben, Quellen und Qualitätskriterien. Erfasse Modell- und Tool-Aufrufe, Token-Verbrauch, Laufzeit und akzeptierte Ergebnisse. Einzelne Demo-Läufe mit unterschiedlichen Aufgaben belegen keine allgemeine Überlegenheit eines Musters.
+Varianten mit denselben Aufgaben, Quellen und Qualitätskriterien vergleichen und dabei Modell- und Tool-Aufrufe, Token-Verbrauch, Laufzeit und akzeptierte Ergebnisse erfassen. Einzelne Demo-Läufe mit unterschiedlichen Aufgaben belegen keine allgemeine Überlegenheit eines Musters.
 
 Interaktive Übung: [Evaluation im Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#evaluation' | relative_url }}){:target="_blank" rel="noopener"} – Verkettung, ReAct und die sequenzielle Agenten-Pipeline mit denselben Fällen und festen Regelchecks vergleichen. Mock-Ergebnisse sind vorgegeben; die automatischen Checks ersetzen keine fachliche Bewertung des freien Antworttexts.
 

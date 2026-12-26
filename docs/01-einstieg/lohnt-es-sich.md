@@ -29,19 +29,19 @@ Viele KI-Diskussionen starten mit Modellen, Frameworks oder direkt mit Agenten. 
 
 Diese Seite beantwortet deshalb nicht, welches Werkzeug gebaut werden soll. Sie prüft, ob das Vorhaben als Projektgrundlage tragfähig ist. Danach hilft die Entscheidungsseite [Aufgaben & Lösungswege]({{ '/02-architekturen/aufgabenklassen-und-loesungswege.html' | relative_url }}) bei der Architekturwahl.
 
-**Typischer Fehler:** `Wir wollen KI einsetzen` als Problemformulierung zu behandeln. Das ist noch kein Ziel, sondern eher eine Idee.
+**Typischer Fehler:** `Wir wollen KI einsetzen` als Problemformulierung zu behandeln. Das ist eher eine Idee als ein Ziel.
 
 ## Problemklärung zuerst
 
 Eine sinnvolle Bewertung beginnt mit dem heutigen Ablauf. Wer macht die Arbeit bisher? Wo entsteht Aufwand? Was ist fehleranfällig? Und woran erkennt das Team später, dass es besser geworden ist?
 
-Wenn sich das Problem nicht sauber beschreiben lässt, wird später auch die Bewertung schwierig. Genau hier kippen Projekte oft: Aus einer konkreten Aufgabe wird ein offenes Experiment. Dann passen Erwartungen und Rahmenbedingungen nicht mehr zueinander.
+Wenn sich das Problem nicht sauber beschreiben lässt, wird später auch die Bewertung schwierig. Aus einer konkreten Aufgabe wird dann oft ein offenes Experiment, und Erwartungen und Rahmenbedingungen passen nicht mehr zueinander.
 
 Warnsignale sind deshalb: ein Ziel, das sich nicht genau festhalten lässt; fehlende Erfolgskriterien; oder Formulierungen wie `Wir wollen mal sehen, was KI kann`.
 
 ## Datenlage entscheidet mit
 
-KI funktioniert nicht im luftleeren Raum. Ein System braucht Daten: Texte, Dokumente, strukturierte Informationen, Bilder oder Prozessdaten. Es reicht nicht, dass Daten irgendwo existieren. Sie müssen zugänglich, aktuell genug, konsistent und rechtlich nutzbar sein.
+Ein KI-System braucht Daten: Texte, Dokumente, strukturierte Informationen, Bilder oder Prozessdaten. Es reicht nicht, dass Daten irgendwo existieren. Sie müssen zugänglich, aktuell genug, konsistent und rechtlich nutzbar sein.
 
 | Typisches Problem | Warum es wichtig ist |
 |---|---|
@@ -56,7 +56,7 @@ KI funktioniert nicht im luftleeren Raum. Ein System braucht Daten: Texte, Dokum
 
 Ein Vorhaben lohnt sich nicht, weil es nach moderner KI klingt. Es lohnt sich, wenn ein messbarer Mehrwert entsteht: weniger Suchzeit, bessere Qualität, mehr Durchsatz oder eine Fähigkeit, die ohne KI vorher nicht erreichbar war.
 
-Wichtig ist der Vergleich mit dem Status quo. Wenn ein regelbasierter Prozess oder ein kleines Skript die Aufgabe bereits gut löst, ist KI oft nicht die beste Wahl. KI ist besonders dann naheliegend, wenn natürliche Sprache, unstrukturierte Informationen, unscharfe Entscheidungsräume oder ein hohes Volumen eine Rolle spielen.
+Maßstab ist der Status quo: Löst ein regelbasierter Prozess oder ein kleines Skript die Aufgabe bereits gut, ist KI oft nicht die beste Wahl. KI ist besonders dann naheliegend, wenn natürliche Sprache, unstrukturierte Informationen, unscharfe Entscheidungsräume oder ein hohes Volumen eine Rolle spielen.
 
 KI lohnt sich eher bei sprachlastigen Aufgaben mit hohem Volumen oder wenn starre Regeln zu wenig Spielraum lassen.
 
@@ -64,7 +64,7 @@ KI lohnt sich eher bei sprachlastigen Aufgaben mit hohem Volumen oder wenn starr
 
 Auch ein kleiner Prototyp kann Kosten verursachen. Dazu gehören Modellnutzung, Infrastruktur, Vektordatenbanken, Monitoring, Entwicklungszeit und später auch der laufende Betrieb. Der Fehler liegt selten nur in zu teuren API-Aufrufen. Oft unterschätzen Teams Aufwand durch Integration, Evaluation, Pflege und Monitoring.
 
-Ein einfacher Agent auf einem kleinen Modell kann pro Anfrage günstig sein. Ein Multi-Agent-Setup mit teureren Modellen, vielen Tool-Aufrufen und mehrstufigem Monitoring hat eine andere Kostenstruktur. Deshalb sollte man früh nicht nur nach technischer Machbarkeit fragen, sondern nach dem laufenden Aufwand.
+Ein einfacher Agent auf einem kleinen Modell kann pro Anfrage günstig sein. Ein Multi-Agent-Setup mit teureren Modellen, vielen Tool-Aufrufen und mehrstufigem Monitoring hat eine andere Kostenstruktur. Neben der technischen Machbarkeit sollte deshalb früh der laufende Aufwand geklärt werden.
 
 ## Risiken realistisch einordnen
 
@@ -80,7 +80,7 @@ Zusätzlich gibt es regulatorische Fragen. In sensiblen Bereichen wie HR, Gesund
 
 ## Erwartungen müssen vor dem Start korrigiert werden
 
-Viele Projekte scheitern nicht zuerst an der Technik, sondern an falschen Erwartungen. Ein Prototyp ist nicht automatisch produktionsreif. Ein Agent ersetzt nicht von heute auf morgen ein ganzes Team. Und ein KI-System wird nicht automatisch besser, nur weil es im Betrieb mehr Anfragen sieht.
+Projekte können auch an falschen Erwartungen scheitern. Ein Prototyp ist nicht automatisch produktionsreif. Ein Agent ersetzt nicht von heute auf morgen ein ganzes Team. Und ein KI-System wird nicht automatisch besser, nur weil es im Betrieb mehr Anfragen sieht.
 
 Gute Kommunikation klärt deshalb früh, was das System leisten kann – und was nicht. Weniger Fehler zu machen ist nicht dasselbe wie fehlerfrei zu sein. Unterstützung ist nicht dasselbe wie vollständiger Ersatz.
 
@@ -101,7 +101,7 @@ Kurzcheck:
 ```
 
 ## Vorhaben nüchtern vorprüfen
-Für Entwickler reicht oft eine nüchterne Vorprüfung. Wenn ein Vorhaben vor allem auf Begeisterung für KI basiert, aber Problem, Daten und Erfolgskriterien unklar bleiben, ist Architekturarbeit zu früh. Der nächste Schritt ist dann Problemklärung.
+Oft reicht eine nüchterne Vorprüfung. Wenn ein Vorhaben vor allem auf Begeisterung für KI basiert, aber Problem, Daten und Erfolgskriterien unklar bleiben, ist Architekturarbeit zu früh. Der nächste Schritt ist dann Problemklärung.
 
 Außerdem unterschätzen viele, wie viel Wert ein klares No-Go haben kann. Ein nicht gestartetes Projekt, das sauber verworfen wurde, spart oft mehr Zeit und Geld als ein vorschnell gebauter Prototyp.
 

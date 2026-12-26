@@ -35,7 +35,7 @@ Ein **Embedding** ist eine numerische Darstellung eines Wortes, Satzes oder Bild
 - Das Wort <b><mark style="background: #FF5582A6;">Queen</mark></b> könnte **[0.98, 0.07, 0.93, 0.71]** haben.
 - Das Wort <b><mark style="background: #ADCCFFA6;">Girl</mark></b> könnte **[0.56, 0.09, 0.91, 0.11]** haben.
 
-→ Die Zahlen von „King“ und „Queen“ sind **ähnlicher** als die von „Man“ und „Girl“. Dies zeigt, dass die KI die inhaltliche Nähe dieser Begriffe versteht.
+→ „King“ und „Queen“ stimmen im ersten und im letzten Wert fast überein, „Queen“ und „Girl“ dagegen im zweiten und dritten. Ähnlichkeit hängt also davon ab, welche Merkmale übereinstimmen. Wofür die vier Werte in diesem Beispiel stehen, zeigt die Tabelle weiter unten.
 
 **Beispiel für Bilder:**
 

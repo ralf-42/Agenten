@@ -19,7 +19,7 @@ redirect_from: ["/04-agenten-implementierung/ablauf-zustand/state-management.htm
 > [!NOTE] Bezug zum Kursprojekt<br>
 > Beim [PMO-Assistenten]({{ '/01-einstieg/pmo-assistent.html' | relative_url }}) hält der State zum Beispiel Anfrage, gefundene Quellen, Antwortentwurf und Prüfstatus zusammen. So lässt sich nachvollziehen, was der Agent bereits weiß und welcher Schritt als Nächstes ansteht.
 
-**Einstieg:** Lies zunächst, welche Felder ein State braucht und wie Knoten sie ändern. Das [Lab: State & Checkpoints]({{ '/visualisierungen/agent_patterns_lab/#checkpoints' | relative_url }}){:target="_blank" rel="noopener"} führt durch vier Schritte: Lauf starten, Arbeitsstand verändern, Checkpoint speichern und nach dem Neuladen fortsetzen. Klartext-Zusammenfassungen zeigen Phase, Prüfstatus, Freigabe und ungespeicherte Änderungen; vollständiges JSON bleibt als Detailansicht verfügbar. Die Demo verwendet keinen LangGraph-Checkpointer.
+**Einstieg:** Zunächst geht es darum, welche Felder ein State braucht und wie Knoten sie ändern. Das [Lab: State & Checkpoints]({{ '/visualisierungen/agent_patterns_lab/#checkpoints' | relative_url }}){:target="_blank" rel="noopener"} führt durch vier Schritte: Lauf starten, Arbeitsstand verändern, Checkpoint speichern und nach dem Neuladen fortsetzen. Klartext-Zusammenfassungen zeigen Phase, Prüfstatus, Freigabe und ungespeicherte Änderungen; vollständiges JSON bleibt als Detailansicht verfügbar. Die Demo verwendet keinen LangGraph-Checkpointer.
 
 ---
 
@@ -35,17 +35,17 @@ redirect_from: ["/04-agenten-implementierung/ablauf-zustand/state-management.htm
 
 Bei einem mehrstufigen Ablauf muss feststehen, welche Informationen vorhanden sind und welcher Knoten sie ändern darf. Der State bündelt diese Arbeitsdaten und führt sie von Schritt zu Schritt mit. Dadurch bleiben Tool-Ergebnisse, Entwürfe und Entscheidungen nachvollziehbar.
 
-**Typischer Fehler:** State nur als technische Nebensache zu behandeln. In der Praxis entscheidet die Qualität des State-Designs oft darüber, ob ein LangGraph-Workflow nachvollziehbar oder fragil wird.
+**Typischer Fehler:** State nur als technische Nebensache zu behandeln. Ein schlecht entworfener State macht einen LangGraph-Workflow oft schwer nachvollziehbar und fragil.
 
 ## Ein einfaches Beispiel
 
-Ein Support-Agent soll eine Anfrage klassifizieren, dann entweder an einen Technikpfad oder einen Rechnungs-Pfad weiterleiten und am Ende eine Antwort erzeugen. Dafür muss er mindestens wissen, welche Nachricht zuletzt einging, welcher Typ erkannt wurde und ob die Bearbeitung bereits abgeschlossen ist. Diese Informationen entstehen nicht alle auf einmal. Sie werden während des Workflows aufgebaut.
+Ein Support-Agent soll eine Anfrage klassifizieren, dann entweder an einen Technikpfad oder einen Rechnungs-Pfad weiterleiten und am Ende eine Antwort erzeugen. Dafür muss er mindestens wissen, welche Nachricht zuletzt einging, welcher Typ erkannt wurde und ob die Bearbeitung bereits abgeschlossen ist. Diese Informationen entstehen erst nach und nach im Workflow.
 
-Genau deshalb braucht ein Agent einen State. Er ist das gemeinsame Arbeitsgedächtnis des Graphen. Jeder Knoten liest daraus, was bisher bekannt ist, und schreibt zurück, was neu hinzugekommen ist.
+Dafür braucht der Agent einen State, das gemeinsame Arbeitsgedächtnis des Graphen. Jeder Knoten liest daraus, was bisher bekannt ist, und schreibt zurück, was neu hinzugekommen ist.
 
 ## Was mit „State“ gemeint ist
 
-Der State ist das zentrale Datenobjekt eines Workflows – anschaulich das **gemeinsame Whiteboard des Graphen**. Knoten reichen sich keine Ergebnisse direkt von Hand zu Hand weiter. Stattdessen tritt jeder Knoten an das Whiteboard, liest die für ihn relevanten Felder ab und trägt am Ende nur seine neuen oder geänderten Werte ein.
+Der State ist das zentrale Datenobjekt eines Workflows, vergleichbar mit einem **gemeinsamen Whiteboard des Graphen**. Knoten übergeben ihre Ergebnisse nicht direkt aneinander. Jeder Knoten liest die für ihn relevanten Felder vom Whiteboard ab und trägt am Ende nur seine neuen oder geänderten Werte ein.
 
 ```mermaid
 flowchart LR
@@ -68,13 +68,13 @@ flowchart LR
     class NC output;
 ```
 
-An dieser Whiteboard-Metapher lassen sich auch die weiteren Bausteine von LangGraph direkt einordnen:
+Auch die weiteren Bausteine von LangGraph lassen sich mit diesem Bild einordnen:
 - **Standard-Update (Wegwischen und Überschreiben):** Gibt ein Knoten einen neuen Wert für ein einfaches Feld wie `current_step` zurück, wird der alte Eintrag auf dem Whiteboard ersetzt.
 - **Reducer (Werte zusammenführen):** Ein Reducer legt fest, wie ein neues Feld mit seinem bisherigen Wert zusammengeführt wird. Ohne Reducer wird der bisherige Wert ersetzt.
-- **Router (Nur ablesen):** Ein Router schreibt selbst nichts auf das Whiteboard, sondern schaut auf ein Feld (z. B. `query_type`) und entscheidet, welcher Knoten als Nächstes an die Reihe kommt.
+- **Router (Nur ablesen):** Ein Router schreibt selbst nichts auf das Whiteboard. Er liest ein Feld (z. B. `query_type`) und entscheidet, welcher Knoten als Nächstes an die Reihe kommt.
 - **Checkpointer (Foto vom Whiteboard):** Nach jedem abgeschlossenen Schritt wird der aktuelle Stand des Whiteboards fotografiert und gespeichert (siehe [Checkpointing & Persistenz](checkpointing-persistenz.html)).
 
-Ein guter State ist nicht einfach nur groß, sondern passend zugeschnitten. Er speichert nur, was wirklich benötigt wird, ist typisiert, bleibt möglichst serialisierbar und vermeidet unnötige Seiteneffekte.
+Ein guter State enthält nur, was wirklich benötigt wird. Er ist typisiert, bleibt möglichst serialisierbar und vermeidet unnötige Seiteneffekte.
 
 | Eigenschaft | Warum sie wichtig ist |
 |---|---|
@@ -85,7 +85,7 @@ Ein guter State ist nicht einfach nur groß, sondern passend zugeschnitten. Er s
 
 ## Ein erster State in LangGraph
 
-Ein einfacher Chat-State kann bereits mehrere nützliche Felder enthalten: Nachrichtenverlauf, Benutzerkennung und einen kleinen Zähler oder Statuswert. Damit wird sichtbar, dass State mehr ist als nur `messages`.
+Ein einfacher Chat-State kann neben dem Nachrichtenverlauf in `messages` bereits eine Benutzerkennung und einen kleinen Zähler oder Statuswert enthalten.
 
 ```python
 from typing import TypedDict, Annotated
@@ -97,11 +97,11 @@ class ChatState(TypedDict):
     step_count: int
 ```
 
-Dieses Muster ist für Entwickler besonders hilfreich, weil es klar trennt zwischen Gesprächsverlauf und zusätzlichen Ablaufdaten.
+Gesprächsverlauf und zusätzliche Ablaufdaten bleiben so getrennt.
 
 ## Warum TypedDict für den Graph-State meist die beste Wahl ist
 
-Für den internen State eines LangGraph-Workflows ist `TypedDict` in der Regel die beste Wahl. Es ist leichtgewichtig, gehört zur Standardbibliothek und reicht aus, um dem Code klare Feldnamen und Typen zu geben. Gerade in mehrstufigen Graphen hilft das enorm bei Lesbarkeit und IDE-Unterstützung.
+Für den internen State eines LangGraph-Workflows ist `TypedDict` in der Regel die beste Wahl. Es ist leichtgewichtig, gehört zur Standardbibliothek und gibt dem Code klare Feldnamen und Typen. In mehrstufigen Graphen verbessert das Lesbarkeit und IDE-Unterstützung.
 
 ```python
 from typing import TypedDict, Annotated
@@ -113,7 +113,7 @@ class ApprovalState(TypedDict):
     approved: bool
 ```
 
-Pydantic ist dagegen besonders nützlich an Schnittstellen, also bei API-Eingaben oder strukturierten LLM-Ausgaben. Dort zählt Laufzeitvalidierung stärker als maximale Leichtgewichtigkeit.
+Pydantic eignet sich dagegen besonders für Schnittstellen, also für API-Eingaben oder strukturierte LLM-Ausgaben. Dort ist Laufzeitvalidierung wichtiger als ein möglichst schlanker Typ.
 
 ```python
 from pydantic import BaseModel, Field
@@ -134,7 +134,7 @@ class UserInput(BaseModel):
 
 ## Reducer: warum Werte nicht einfach überschrieben werden dürfen
 
-Sobald mehrere Knoten an denselben Feldern arbeiten, reicht ein einfaches „letzter Wert gewinnt“ oft nicht mehr aus. Genau hier kommen Reducer ins Spiel. Sie bestimmen, wie neue Werte mit bestehenden Werten kombiniert werden.
+Arbeiten mehrere Knoten an denselben Feldern, reicht „letzter Wert gewinnt“ oft nicht mehr aus. Ein Reducer bestimmt dann, wie neue Werte mit bestehenden kombiniert werden.
 
 Ohne Reducer wird ein Feld bei jeder Rückgabe ersetzt. Für Nachrichtenverläufe ist das meist unerwünscht, weil frühere Nachrichten verloren gehen können. `add_messages` fügt neue Nachrichten normalerweise hinzu, aktualisiert aber eine vorhandene Nachricht, wenn ihre ID übereinstimmt; mit `RemoveMessage` lassen sich Nachrichten gezielt entfernen.
 
@@ -145,7 +145,7 @@ return_value = {"messages": ["Wie geht's?"]}
 # Ergebnis: ["Wie geht's?"]  # die erste Nachricht ist weg
 ```
 
-Mit `add_messages` verhält sich das Feld wie ein kontrolliert wachsender Verlauf.
+Mit `add_messages` wächst der Verlauf dagegen kontrolliert weiter.
 
 ```python
 from typing import Annotated
@@ -156,11 +156,11 @@ class ChatState(TypedDict):
 ```
 
 > [!WARNING] Reducer sind kein Detail<br>
-> Bei Feldern wie `messages` ist ein passender Reducer keine Komfortfunktion, sondern notwendig, damit der Graph korrekt arbeitet.
+> Felder wie `messages` brauchen einen passenden Reducer, damit der Graph korrekt arbeitet.
 
 ## Welche Reducer typischerweise gebraucht werden
 
-Für Chat-Verläufe wird meist `add_messages` verwendet. Für Zähler, Listen von Funden oder Log-Einträge reicht oft `operator.add`. Damit lassen sich Ergebnisse akkumulieren, statt sie bei jedem Schritt zu überschreiben.
+Für Chat-Verläufe wird meist `add_messages` verwendet. Für Zähler, Listen von Funden oder Log-Einträge reicht oft `operator.add`.
 
 ```python
 from typing import Annotated
@@ -172,11 +172,11 @@ class AnalysisState(TypedDict):
     total_tokens: Annotated[int, operator.add]
 ```
 
-Der praktische Effekt ist einfach: Ein Knoten fügt neue Findings hinzu, statt die vorhandenen zu ersetzen. Ein Token-Zähler wächst weiter, statt bei jedem Schritt neu zu starten.
+Ein Knoten fügt damit neue Findings hinzu, ohne die vorhandenen zu ersetzen, und der Token-Zähler läuft über alle Schritte weiter.
 
 ## Wie ein Knoten mit State arbeitet
 
-In LangGraph empfängt jeder Knoten den aktuellen State und gibt danach nur die Änderungen zurück. Genau dieses Prinzip hält den Workflow übersichtlich.
+In LangGraph empfängt jeder Knoten den aktuellen State und gibt nur die Änderungen zurück. Das hält den Workflow übersichtlich.
 
 ```python
 from langgraph.graph import StateGraph, START, END
@@ -202,11 +202,11 @@ agent_builder.add_edge("process", END)
 briefing_agent = agent_builder.compile()
 ```
 
-**Typischer Fehler:** Den gesamten State zurückzugeben oder ihn direkt zu mutieren, obwohl sich nur ein Feld geändert hat. Dadurch wird der Code unnötig unübersichtlich und kann spätere Checkpoints oder Reducer-Mechanismen stören.
+**Typischer Fehler:** Den gesamten State zurückzugeben oder ihn direkt zu mutieren, obwohl sich nur ein Feld geändert hat. Das macht den Code unnötig unübersichtlich und kann spätere Checkpoints oder Reducer-Mechanismen stören.
 
 ## Ein mehrstufiger Analyse-Workflow
 
-Ein gutes Beispiel ist ein Workflow, der ein Dokument zusammenfasst, danach ein Sentiment bestimmt und am Ende Schlüsselwörter extrahiert. Hier zeigt sich, dass verschiedene Knoten nacheinander auf unterschiedliche Felder desselben States aufbauen.
+Der folgende Workflow fasst ein Dokument zusammen, bestimmt danach ein Sentiment und extrahiert am Ende Schlüsselwörter. Die Knoten arbeiten nacheinander mit unterschiedlichen Feldern desselben States.
 
 ```mermaid
 flowchart LR
@@ -256,11 +256,11 @@ def keywords_node(state: AnalysisState) -> AnalysisState:
     return {"keywords": keywords, "analysis_complete": True}
 ```
 
-An diesem Beispiel lässt sich gut zeigen, dass State Management nicht abstrakt ist. Ohne das Feld `summary` könnte der nächste Schritt nicht sauber auf dem Ergebnis des ersten aufbauen.
+Der Sentiment-Knoten liest `summary`, das der erste Knoten geschrieben hat. Ohne dieses Feld könnte er nicht auf dessen Ergebnis aufbauen.
 
 ## Routing funktioniert über State
 
-State ist nicht nur Speicher, sondern auch Entscheidungsgrundlage. Wenn ein Workflow nach einer Klassifikation unterschiedlich weiterlaufen soll, liest die Routing-Funktion den aktuellen State und entscheidet den nächsten Pfad.
+Auch Routing-Entscheidungen stützen sich auf den State. Soll ein Workflow nach einer Klassifikation unterschiedlich weiterlaufen, liest die Routing-Funktion den aktuellen State und wählt den nächsten Pfad.
 
 ```mermaid
 flowchart LR
@@ -303,7 +303,7 @@ Conditional Routing passt, wenn ein Graph nach Klassifikation, Freigabe, Risikos
 
 ## Was in der Praxis schnell schiefgeht
 
-Viele Probleme entstehen nicht im Modell, sondern im schlecht gepflegten State. Häufig wird `messages` ohne Reducer definiert. Oder ein Knoten mutiert Listen direkt im bestehenden State. Ebenso problematisch sind untypisierte States, bei denen Fehler erst zur Laufzeit auffallen.
+Viele Probleme gehen auf einen schlecht gepflegten State zurück und nicht auf das Modell. Häufig fehlt bei `messages` der Reducer, oder ein Knoten mutiert Listen direkt im bestehenden State. Bei untypisierten States fallen Fehler erst zur Laufzeit auf.
 
 ```python
 # Falsch: State direkt mutieren
@@ -330,13 +330,13 @@ class MessagesWithReducerState(TypedDict):
     messages: Annotated[list, add_messages]
 ```
 
-**Grenze:** Auch ein sauberer State ersetzt keine gute Workflow-Logik. Er sorgt nur dafür, dass die Logik nachvollziehbar und stabil mit Daten arbeiten kann.
+**Grenze:** Auch ein sauberer State ersetzt keine gute Workflow-Logik. Er sorgt nur dafür, dass sie nachvollziehbar und stabil mit Daten arbeiten kann.
 
 ## Best Practices für Entwicklerprojekte
 
-Der State sollte flach und sprechend benannt sein. Felder wie `user_query`, `current_step` oder `analysis_complete` sind hilfreicher als kryptische Kurzformen. Sensible personenbezogene Daten gehören nicht unreflektiert in den State, besonders wenn Checkpointing oder Logging mitgedacht wird.
+Der State sollte flach und sprechend benannt sein. Felder wie `user_query`, `current_step` oder `analysis_complete` sind hilfreicher als kryptische Kurzformen. Sensible personenbezogene Daten gehören nicht ungeprüft in den State, besonders wenn Checkpointing oder Logging aktiv ist.
 
-Reducer sollten nur dort eingesetzt werden, wo wirklich akkumuliert wird. Knoten sollten nur Änderungen zurückgeben. Und Debugging wird einfacher, wenn eingehender State und Rückgabe im Zweifel kurz protokolliert werden.
+Reducer sind nur dort nötig, wo tatsächlich akkumuliert wird. Knoten sollten nur Änderungen zurückgeben. Beim Debugging hilft es, eingehenden State und Rückgabe kurz zu protokollieren.
 
 ```python
 def debug_node(state: InventoryState) -> InventoryState:
@@ -347,9 +347,9 @@ def debug_node(state: InventoryState) -> InventoryState:
 ```
 
 ## State und Nodes konsistent gestalten
-Für einen ersten LangGraph-Workflow reichen meist drei Regeln. Erstens: State explizit definieren, statt mit beliebigen Dictionaries zu arbeiten. Zweitens: `messages` fast immer mit `add_messages` absichern. Drittens: Knoten geben nur die Änderungen zurück, nicht den gesamten State.
+Für einen ersten LangGraph-Workflow reichen meist drei Regeln: den State explizit definieren, statt mit beliebigen Dictionaries zu arbeiten, `messages` fast immer mit `add_messages` absichern und aus Knoten nur die Änderungen zurückgeben, nicht den gesamten State.
 
-Entwickler unterschätzen oft, wie stark diese drei Regeln spätere Erweiterungen erleichtern. Wer sie früh sauber anlegt, kann Routing, Checkpointing, Human-in-the-Loop und Memory wesentlich einfacher ergänzen.
+Diese Regeln zahlen sich bei Erweiterungen aus: Routing, Checkpointing, Human-in-the-Loop und Memory lassen sich dann wesentlich einfacher ergänzen.
 
 ## Abgrenzung zu verwandten Dokumenten
 

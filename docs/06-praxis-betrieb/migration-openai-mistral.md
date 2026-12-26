@@ -217,7 +217,7 @@ Die Notebooks dienen nur dazu, die Typen von Migrationsarbeit anschaulich zu mac
 - **provider-spezifische Module** zeigen, wo Migration bewusst nicht das Ziel ist
 
 > [!NOTE] Einordnung der Notebooks<br>
-> Die Notebooks sind keine Migrationsliste, sondern Beleg dafür, dass die bestehende LangChain-Struktur die Migration systematisch vereinfacht.
+> Die Notebooks sind nicht als Migrationsliste gedacht. Sie belegen, dass die bestehende LangChain-Struktur die Migration systematisch vereinfacht.
 
 ---
 
@@ -277,20 +277,9 @@ Für jede Migration auf Mistral bleiben dieselben Kernfragen relevant:
 ---
 
 ## Was den Providerwechsel handhabbar macht
-Der Wechsel von OpenAI zu Mistral wird im Projekt `Agenten` nicht deshalb handhabbar, weil Provider austauschbar wären, sondern weil LangChain und LangGraph die LLM-Schicht bereits stark standardisieren.
+Provider sind nicht ohne Weiteres austauschbar. Handhabbar wird der Wechsel von OpenAI zu Mistral im Projekt `Agenten`, weil LangChain und LangGraph die LLM-Schicht bereits stark standardisieren.
 
-Damit verschiebt sich die Arbeit weg von:
-
-- komplettem Neuaufbau der Workflows
-
-hin zu:
-
-- Provider-Mapping
-- Rollenmapping
-- Embedding-Entscheidungen
-- gezielten Qualitätsvergleichen
-
-Genau darin liegt der architektonische Vorteil des bestehenden Ökosystems.
+Die Workflows müssen deshalb nicht komplett neu aufgebaut werden. Die Arbeit liegt im Provider-Mapping, im Rollenmapping, in den Embedding-Entscheidungen und in gezielten Qualitätsvergleichen.
 
 ## Abgrenzung zu verwandten Dokumenten
 

@@ -81,9 +81,10 @@ Stand des Trackers: 19.05.2026.
 
 ## Fundstellen
 
-| Stichwort | Quelldateien |
-|---|---|
-| risiko r2 | risikoliste_v1.pdf, protokoll_steuerkreis_2026-04-28.pdf |
-| entscheidung d2 | protokoll_steuerkreis_2026-04-14.pdf, entscheidungsprotokoll_gesamt.pdf |
-| chromadb | protokoll_steuerkreis_2026-03-17.pdf, protokoll_steuerkreis_2026-04-14.pdf |
-| rollen | protokoll_steuerkreis_2026-05-19.pdf, follow_up_tracker.pdf |
+| Stichwort       | Quelldateien                                                               |
+| --------------- | -------------------------------------------------------------------------- |
+| risiko r2       | risikoliste_v1.pdf, protokoll_steuerkreis_2026-04-28.pdf                   |
+| entscheidung d2 | protokoll_steuerkreis_2026-04-14.pdf, entscheidungsprotokoll_gesamt.pdf    |
+| chromadb        | protokoll_steuerkreis_2026-03-17.pdf, protokoll_steuerkreis_2026-04-14.pdf |
+| rollen          | protokoll_steuerkreis_2026-05-19.pdf, follow_up_tracker.pdf                |
+|                 |                                                                            |

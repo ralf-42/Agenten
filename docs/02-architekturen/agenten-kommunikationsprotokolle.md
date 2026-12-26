@@ -13,7 +13,7 @@ redirect_from: ["/06-multi-agent-erweiterungen/agenten-kommunikationsprotokolle.
 
 <a href="{{ '/02-architekturen/systemarchitektur.html' | relative_url }}"><img src="https://img.shields.io/badge/Systemarchitektur-Fähigkeiten_und_Aktionen-ea580c" alt="Systemarchitektur: Fähigkeiten und Aktionen"></a>
 
-Aus Sicht des Agenten ist ein Server hinter einem Protokoll ein Werkzeug. Als eigener Prozess ist er zugleich eine Systemgrenze mit eigenen Berechtigungen — die Prüfung dieser Grenze gehört nicht in das Protokoll, sondern in die Steuerung und die Kontrollkette.
+Aus Sicht des Agenten ist ein Server hinter einem Protokoll ein Werkzeug. Als eigener Prozess ist er zugleich eine Systemgrenze mit eigenen Berechtigungen. Geprüft wird diese Grenze in der Steuerung und der Kontrollkette, nicht im Protokoll.
 
 > [!NOTE] Kernfrage<br>
 > Wann brauchen Agenten eigene Kommunikationsprotokolle statt direkter Tool-Aufrufe oder gewöhnlicher APIs?
@@ -30,21 +30,21 @@ Aus Sicht des Agenten ist ein Server hinter einem Protokoll ein Werkzeug. Als ei
 
 ## Warum Agenten überhaupt Protokolle brauchen
 
-Ein einzelner Agent kann bereits Texte schreiben, Fragen beantworten oder ein Werkzeug aufrufen. In realen Systemen endet es aber selten bei einem einzigen Modell. Ein Agent holt Daten aus einer Quelle, delegiert Teilaufgaben an andere Agenten und zeigt dem Nutzer parallel den Bearbeitungsstand an. Spätestens dann stellt sich nicht mehr nur die Frage nach dem Prompt, sondern nach einer gemeinsamen Sprache.
+Ein einzelner Agent kann bereits Texte schreiben, Fragen beantworten oder ein Werkzeug aufrufen. In realen Systemen bleibt es aber selten bei einem einzigen Modell. Ein Agent holt Daten aus einer Quelle, delegiert Teilaufgaben an andere Agenten und zeigt dem Nutzer parallel den Bearbeitungsstand an. Dafür brauchen die Beteiligten eine gemeinsame Sprache.
 
 Ein Protokoll legt Nachrichtenformat, Bedeutung und Reihenfolge fest. Ohne gemeinsame Regeln müsste jede Verbindung einzeln entwickelt und gewartet werden. Für Agentensysteme sind Protokolle daher eine Grundvoraussetzung für den Austausch zwischen Komponenten.
 
-Ein Vergleich mit dem Web hilft: TCP/IP und HTTP haben nicht einzelne Anwendungen intelligent gemacht, sondern ihre Zusammenarbeit verlässlich organisiert. Agentenprotokolle übernehmen heute eine ähnliche Rolle für Systeme, die mit Tools, anderen Agenten und Benutzeroberflächen verbunden werden.
+Im Web übernehmen TCP/IP und HTTP diese Aufgabe: Sie machen einzelne Anwendungen nicht intelligenter, organisieren aber ihre Zusammenarbeit verlässlich. Agentenprotokolle haben heute eine ähnliche Rolle für Systeme, die mit Tools, anderen Agenten und Benutzeroberflächen verbunden werden.
 
 ## Ein einfaches Beispiel
 
 Ein Reiseassistent soll eine Anfrage bearbeiten. Ein Agent spricht mit dem Nutzer im Frontend, ein zweiter fragt Flugdaten ab, ein dritter sucht Hotels, und ein Tool greift auf eine Datenbank mit Reiserichtlinien zu. Schon in diesem kleinen Beispiel entstehen mehrere Kommunikationsbeziehungen: Agent mit Mensch, Agent mit Agent und Agent mit Tool.
 
-Genau an diesen Übergängen setzen unterschiedliche Protokolle an. Ein Protokoll wie MCP regelt den Zugriff auf Werkzeuge und Datenquellen. A2A oder ACP regeln die Kommunikation zwischen Agenten. AG-UI beschreibt, wie Fortschritt und Ergebnisse an die Oberfläche zurückfließen. Für Entwickler ist diese Trennung wichtiger als die Detailtiefe einzelner Spezifikationen.
+Für diese Beziehungen gibt es unterschiedliche Protokolle. MCP regelt den Zugriff auf Werkzeuge und Datenquellen, A2A oder ACP die Kommunikation zwischen Agenten. AG-UI beschreibt, wie Fortschritt und Ergebnisse an die Oberfläche zurückfließen. Diese Trennung ist wichtiger als die Details einzelner Spezifikationen.
 
 ## Drei Kommunikationsebenen
 
-Die Protokoll-Landschaft lässt sich zuerst danach ordnen, wer mit wem spricht. Diese Einteilung ist didaktisch hilfreicher als eine reine Auflistung von Namen, weil sie sofort den praktischen Einsatz sichtbar macht.
+Die Protokolle lassen sich danach ordnen, wer mit wem spricht. So ist sofort erkennbar, wofür sie eingesetzt werden.
 
 ```mermaid
 flowchart TD
@@ -81,9 +81,9 @@ flowchart TD
 
 ## Ein kurzer historischer Blick
 
-Die Idee einer gemeinsamen Agentensprache ist älter als heutige LLM-Systeme. Bereits in den 1990er Jahren entstanden Protokolle wie KQML und später FIPA-ACL. Beide gingen davon aus, dass Nachrichten mehr sind als rohe Daten. Ein Agent informiert, fragt, delegiert oder fordert etwas an. Das war konzeptionell stark, traf damals aber auf eine Infrastruktur, die für flexible, semantisch reichere Agentensysteme noch nicht bereit war.
+Die Idee einer gemeinsamen Agentensprache ist älter als heutige LLM-Systeme. Bereits in den 1990er Jahren entstanden Protokolle wie KQML und später FIPA-ACL. Beide gingen davon aus, dass Nachrichten mehr sind als rohe Daten. Ein Agent informiert, fragt, delegiert oder fordert etwas an. Das Konzept war stark, die damalige Infrastruktur für flexible, semantisch reichere Agentensysteme aber noch nicht bereit.
 
-Mit großen Sprachmodellen hat sich die Lage verändert. LLMs können strukturierte Nachrichten und Aufgabenbeschreibungen wesentlich robuster interpretieren als frühere regelbasierte Systeme. Deshalb erleben Agentenprotokolle seit 2024 eine neue Relevanz.
+LLMs können strukturierte Nachrichten und Aufgabenbeschreibungen wesentlich robuster interpretieren als frühere regelbasierte Systeme. Deshalb haben Agentenprotokolle seit 2024 wieder an Bedeutung gewonnen.
 
 | Protokoll | Zeit | Wofür es steht |
 |---|---|---|
@@ -94,7 +94,7 @@ Mit großen Sprachmodellen hat sich die Lage verändert. LLMs können strukturie
 
 ## MCP: wenn Agenten mit Tools und Datenquellen sprechen
 
-Das Model Context Protocol dient dazu, Agenten mit externen Werkzeugen, Datenquellen und wiederverwendbaren Prompt-Bausteinen zu verbinden. Der praktische Nutzen liegt weniger in einem einzelnen Tool als in der Vereinheitlichung. Statt jede Integration separat zu bauen, entsteht eine gemeinsame Schnittstelle, über die sehr unterschiedliche Quellen angesprochen werden können.
+Das Model Context Protocol verbindet Agenten mit externen Werkzeugen, Datenquellen und wiederverwendbaren Prompt-Bausteinen. Der praktische Nutzen liegt vor allem in der Vereinheitlichung: Statt jede Integration separat zu bauen, lassen sich sehr unterschiedliche Quellen über eine gemeinsame Schnittstelle ansprechen.
 
 ```mermaid
 flowchart LR
@@ -119,7 +119,7 @@ flowchart LR
     class SERVER,DB,API,FS target;
 ```
 
-Für Entwickler reicht zunächst eine einfache Sicht: MCP stellt lesende Zugriffe, ausführbare Aktionen und wiederverwendbare Prompt-Vorlagen bereit. Damit lassen sich viele typische Integrationsfälle sauber abbilden.
+MCP stellt lesende Zugriffe, ausführbare Aktionen und wiederverwendbare Prompt-Vorlagen bereit. Damit lassen sich viele typische Integrationsfälle abbilden.
 
 | MCP-Typ | Wofür er dient | Beispiel |
 |---|---|---|
@@ -133,9 +133,7 @@ Ein Support-Agent kann etwa ein Tool zur Rechnungserstellung nutzen und zusätzl
 
 MCP ersetzt klassische APIs nicht. Viele MCP-Server kapseln intern sogar genau solche APIs. Der Unterschied liegt in der Perspektive. REST (Representational State Transfer) ist ein Architekturstil für Webschnittstellen: Programme sprechen darin Ressourcen über URLs an und greifen mit HTTP-Methoden wie `GET` (lesen) oder `POST` (Daten übermitteln) darauf zu. REST ist allgemein für Softwareintegration gedacht. MCP ist darauf ausgelegt, dass ein Agent zur **Laufzeit** entdecken kann, welche Fähigkeiten verfügbar sind und wie sie genutzt werden.
 
-Dadurch entsteht ein wichtiger Vorteil: Neue Fähigkeiten eines Servers können verfügbar werden, ohne dass auf Agentenseite sofort ein individueller Adapter geschrieben werden muss. Für Agentensysteme ist diese **Discovery-Fähigkeit** oft wertvoller als die reine Transporttechnik.
-
-MCP spart Anpassungsarbeit, wenn viele Tools angebunden werden oder sich serverseitige Fähigkeiten ändern. Der Agent muss dafür nicht jedes Mal neu entwickelt werden.
+Neue Fähigkeiten eines Servers können dadurch verfügbar werden, ohne dass auf Agentenseite sofort ein individueller Adapter geschrieben werden muss. Das spart Anpassungsarbeit, wenn viele Tools angebunden werden oder sich serverseitige Fähigkeiten ändern. Für Agentensysteme ist diese **Discovery-Fähigkeit** oft wertvoller als die reine Transporttechnik.
 
 ## MCP und Function Calling sind nicht dasselbe
 
@@ -152,7 +150,7 @@ Nicht geeignet, wenn eine Anwendung nur ein oder zwei stabile lokale Funktionen 
 
 ## Was bei MCP schnell zum Problem wird
 
-Sobald ein Agent Dateisysteme, APIs oder Codeausführung erreichen kann, wird Sicherheit zu einer Architekturfrage. Freigaben, Berechtigungen und Eingabekontrolle sind dann kein Zusatz, sondern Teil des Designs. Besonders heikel wird es, wenn ein Modell über natürliche Sprache dazu gebracht werden soll, auf sensitive Werkzeuge zuzugreifen.
+Sobald ein Agent Dateisysteme, APIs oder Codeausführung erreichen kann, wird Sicherheit zu einer Architekturfrage. Freigaben, Berechtigungen und Eingabekontrolle gehören dann zum Design. Besonders heikel wird es, wenn ein Modell über natürliche Sprache dazu gebracht werden soll, auf sensitive Werkzeuge zuzugreifen.
 
 **Grenze:** Ein einheitliches Protokoll macht Integrationen leichter, aber es macht gefährliche Aktionen nicht automatisch sicher. Explizite Freigaben und klare Tool-Grenzen bleiben notwendig.
 
@@ -163,7 +161,7 @@ Für Kurs- und Projektkontexte reichen drei Regeln als Mindeststandard: Nur nach
 
 ## A2A: wenn Agenten mit anderen Agenten sprechen
 
-A2A regelt die Kommunikation zwischen autonomen Agenten. Das zentrale Ziel besteht darin, dass Agenten verschiedener Hersteller oder Frameworks zusammenarbeiten können, ohne dieselbe interne Implementierung zu teilen. Für Entwickler ist vor allem wichtig, dass A2A Aufgabenübergabe strukturiert: Ein Agent beschreibt, was er kann, ein anderer entdeckt diese Fähigkeiten und delegiert dann einen Task.
+A2A regelt die Kommunikation zwischen autonomen Agenten. Agenten verschiedener Hersteller oder Frameworks sollen zusammenarbeiten können, ohne dieselbe interne Implementierung zu teilen. Die Aufgabenübergabe ist strukturiert: Ein Agent beschreibt, was er kann, ein anderer entdeckt diese Fähigkeiten und delegiert dann einen Task.
 
 Eine typische A2A-Interaktion beginnt mit Discovery, setzt Authentifizierung voraus und geht danach in die eigentliche Aufgabenkommunikation über.
 
@@ -251,11 +249,11 @@ A2A nennt übertragbare Arbeitsergebnisse Artifacts. Sie können Text, Dokumente
 | Strukturierte Daten | JSON mit Such- oder Analyseergebnissen |
 | Bild | Diagramm, Screenshot, Visualisierung |
 
-Für Entwickler ist daran vor allem eines wichtig: Sobald Agenten arbeitsteilig zusammenarbeiten, müssen Ergebnisse nicht nur lesbar, sondern anschlussfähig sein.
+Sobald Agenten arbeitsteilig zusammenarbeiten, müssen Ergebnisse anschlussfähig sein. Dass sie lesbar sind, reicht nicht.
 
 ## ACP: wenn Agenten über klassisches HTTP sprechen sollen
 
-ACP verfolgt einen pragmatischen Ansatz und nutzt konsequent REST und Standard-HTTP. Dadurch wirkt es für viele Entwickler vertrauter als stärker spezialisierte Agentenprotokolle. Wer bereits mit cURL, Postman oder Web-APIs gearbeitet hat, erkennt viele Muster sofort wieder.
+ACP nutzt konsequent REST und Standard-HTTP. Auf viele Entwickler wirkt es dadurch vertrauter als stärker spezialisierte Agentenprotokolle. Wer bereits mit cURL, Postman oder Web-APIs gearbeitet hat, erkennt viele Muster sofort wieder.
 
 | Merkmal | Bedeutung in der Praxis |
 |---|---|
@@ -264,17 +262,17 @@ ACP verfolgt einen pragmatischen Ansatz und nutzt konsequent REST und Standard-H
 | Multimodal | Nicht nur Text, sondern auch Audio oder Bilder |
 | Zustandsbehaftet | Mehrteilige Gespräche über Sessions |
 
-ACP ist deshalb interessant, weil es die Hürde für Agentenkommunikation senkt. Gerade in bestehenden Unternehmenslandschaften kann das ein Vorteil sein, wenn bereits viel Infrastruktur auf klassischem HTTP aufbaut.
+Das senkt die Hürde für Agentenkommunikation und kann in bestehenden Unternehmenslandschaften ein Vorteil sein, wenn bereits viel Infrastruktur auf klassischem HTTP aufbaut.
 
 ## ACP und A2A ergänzen sich
 
-ACP und A2A stehen nicht zwingend in Konkurrenz. A2A betont stärker Discovery, Aufgabensteuerung und standardisierte Agentenrollen. ACP bringt die Nähe zur gewohnten REST-Welt ein. In realen Systemen können genau diese Eigenschaften zusammen sinnvoll sein.
+ACP und A2A stehen nicht zwingend in Konkurrenz. A2A betont stärker Discovery, Aufgabensteuerung und standardisierte Agentenrollen, ACP die Nähe zur gewohnten REST-Welt. In realen Systemen kann beides zusammen sinnvoll sein.
 
-**Typischer Fehler:** Zu fragen, welches der beiden Protokolle „gewinnt“. Die sinnvollere Frage lautet meist, ob eher offene Agentenkoordination oder eher einfache HTTP-Integration im Vordergrund steht.
+**Typischer Fehler:** Zu fragen, welches der beiden Protokolle „gewinnt“. Sinnvoller ist meist die Frage, ob offene Agentenkoordination oder einfache HTTP-Integration im Vordergrund steht.
 
 ## AG-UI: wenn der Nutzer sehen soll, was der Agent gerade tut
 
-AG-UI betrifft nicht die Kommunikation zwischen Agenten, sondern zwischen Agenten-Backend und Benutzeroberfläche. Diese Ebene wird oft unterschätzt. Gerade agentische Aufgaben dauern länger als eine einfache Chatantwort. Nutzer wollen deshalb nicht nur das Endergebnis sehen, sondern auch Fortschritt, Tool-Nutzung oder Zwischenstände.
+AG-UI betrifft die Kommunikation zwischen Agenten-Backend und Benutzeroberfläche. Diese Ebene wird oft unterschätzt. Agentische Aufgaben dauern länger als eine einfache Chatantwort. Nutzer wollen deshalb neben dem Endergebnis auch Fortschritt, Tool-Nutzung oder Zwischenstände sehen.
 
 ```mermaid
 sequenceDiagram
@@ -299,11 +297,9 @@ AG-UI arbeitet dafür mit Ereignissen. Text, Tool-Starts, Tool-Enden und Zustand
 | `TOOL_CALL_END` | das Werkzeug ist fertig |
 | `STATE_DELTA` | der sichtbare Zustand ändert sich |
 
-Bei längeren Aufgaben hilft AG-UI, Nutzern Fortschritt und aktuelle Agentenaktionen sichtbar zu machen.
-
 ## Frameworks lösen Kommunikation teils intern anders
 
-Nicht jedes Framework nutzt für interne Zusammenarbeit sofort ein offenes Protokoll. LangGraph arbeitet häufig mit einem geteilten State, in den Knoten lesen und schreiben. AutoGen kennt eher direkte Nachrichten und Broadcast-Muster. Das ist wichtig, weil offene Protokolle und interne Framework-Mechanismen unterschiedliche Ebenen adressieren.
+Nicht jedes Framework nutzt für interne Zusammenarbeit sofort ein offenes Protokoll. LangGraph arbeitet häufig mit einem geteilten State, in den Knoten lesen und schreiben. AutoGen kennt eher direkte Nachrichten und Broadcast-Muster. Offene Protokolle und interne Framework-Mechanismen betreffen unterschiedliche Ebenen.
 
 ```mermaid
 flowchart LR
@@ -322,11 +318,11 @@ flowchart LR
     class S target;
 ```
 
-Ein LangGraph-System kann intern also über State kommunizieren und nach außen trotzdem MCP oder A2A einsetzen. Diese Ebenen widersprechen sich nicht.
+Ein LangGraph-System kann deshalb intern über State kommunizieren und nach außen trotzdem MCP oder A2A einsetzen.
 
 ## Wann welches Protokoll naheliegt
 
-Für Entwickler hilft eine einfache Auswahlfrage: Geht es um Tool-Zugriff, um Agentenkoordination oder um Nutzeroberflächen? Meist ist damit schon ein Großteil der Auswahl geklärt.
+Eine Frage klärt meist schon einen Großteil der Auswahl: Geht es um Tool-Zugriff, um Agentenkoordination oder um Nutzeroberflächen?
 
 ```mermaid
 flowchart TD
@@ -378,11 +374,11 @@ flowchart LR
     class DB target;
 ```
 
-Ein solches Beispiel zeigt die eigentliche Architekturidee: MCP gibt Agenten Zugriff auf Kontext und Werkzeuge. A2A gibt ihnen Kollegen.
+Vereinfacht gesagt gibt MCP Agenten Zugriff auf Kontext und Werkzeuge. A2A gibt ihnen Kollegen.
 
 ## Ressourcensteuerung bleibt auch bei Protokollen wichtig
 
-Sobald Agenten autonom Aufgaben annehmen und weiterreichen, stellt sich eine betriebliche Frage: Wer begrenzt Laufzeit, Budget und Erfolgsbedingungen? Hier setzt die Idee der Agent Contracts an. Gemeint ist ein formaler Rahmen, der Eingaben, Ergebnisse, Zeitgrenzen und Ressourcenlimits festlegt.
+Sobald Agenten autonom Aufgaben annehmen und weiterreichen, stellt sich eine betriebliche Frage: Wer begrenzt Laufzeit, Budget und Erfolgsbedingungen? Eine Antwort darauf sind Agent Contracts, ein formaler Rahmen, der Eingaben, Ergebnisse, Zeitgrenzen und Ressourcenlimits festlegt.
 
 ```mermaid
 stateDiagram-v2
@@ -398,12 +394,12 @@ stateDiagram-v2
     Terminated --> [*]
 ```
 
-Zunächst genügt die Grundidee: Offene Kommunikation braucht immer auch Grenzen. Sonst entstehen Endlosschleifen, unklare Verantwortlichkeiten oder ausufernde Kosten.
+Offene Kommunikation braucht immer auch Grenzen. Sonst entstehen Endlosschleifen, unklare Verantwortlichkeiten oder ausufernde Kosten.
 
 ## Protokolle passend zum Projekt kombinieren
 Nicht jedes Projekt braucht sofort alle hier genannten Protokolle. Für viele erste Agentensysteme reicht eine einfache Kombination: MCP für Tools, gegebenenfalls A2A oder ACP für klar abgegrenzte Delegation und AG-UI nur dann, wenn ein eigenes Frontend längere Prozesse sichtbar machen soll.
 
-Entwickler unterschätzen oft, dass Protokolle vor allem dann wertvoll werden, wenn ein System wächst. Solange nur ein Agent lokal mit einem einzigen Tool arbeitet, kann vieles noch implizit bleiben. Sobald mehrere Agenten, externe Dienste und Nutzeroberflächen zusammenspielen, wird ohne klare Kommunikationsregeln jedes neue Element überproportional teuer.
+Wertvoll werden Protokolle vor allem, wenn ein System wächst. Solange nur ein Agent lokal mit einem einzigen Tool arbeitet, kann vieles noch implizit bleiben. Sobald mehrere Agenten, externe Dienste und Nutzeroberflächen zusammenspielen, wird ohne klare Kommunikationsregeln jedes neue Element überproportional teuer.
 
 ## Abgrenzung zu verwandten Dokumenten
 

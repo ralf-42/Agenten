@@ -67,7 +67,7 @@ Empfohlener Einstieg:
 2. [Tokenizing & Chunking]({{ '/03-entwicklung/kontext-wissen/tokenizing-chunking.html' | relative_url }})
 3. [Embeddings]({{ '/03-entwicklung/kontext-wissen/embeddings.html' | relative_url }})
 4. [Wie erinnern sich Agenten über mehrere Schritte und Sitzungen hinweg?]({{ '/03-entwicklung/state-checkpoints/memory-systeme.html' | relative_url }})
-5. [Woher zeigt sich, ob ein Agent gut arbeitet?]({{ '/05-qualitaet-sicherheit/evaluation-observability.html' | relative_url }})
+5. [Wie zeigt sich, ob ein Agent gut arbeitet?]({{ '/05-qualitaet-sicherheit/evaluation-observability.html' | relative_url }})
 6. [ChromaDB Guide]({{ '/04-frameworks/einsteiger-chromadb.html' | relative_url }})
 
 ### Robustheit und Kontrolle

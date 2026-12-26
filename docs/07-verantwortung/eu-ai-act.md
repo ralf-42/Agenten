@@ -82,7 +82,7 @@ Für Entwickler im Kurs gilt ein Unterschied: Wer ein externes Modell über eine
 
 KI-Agenten verschärfen einige Fragen des AI Act, weil sie über die Textgenerierung hinaus Zwischenschritte ausführen können: Tools aufrufen, externe Daten abfragen, Dateien erzeugen, Workflows starten oder Vorschläge an andere Systeme übergeben. Je mehr Autonomie ein Agent erhält, desto wichtiger werden Begrenzung und Nachvollziehbarkeit.
 
-In Trainings zeigt sich häufig, dass Entwickler Agenten zuerst nach Funktionsumfang beurteilen: Kann das System suchen, zusammenfassen, entscheiden und handeln? Aus regulatorischer Sicht ist die bessere Frage: Welche Handlung darf der Agent ohne Freigabe ausführen, welche Daten darf er sehen, welche Zwischenergebnisse werden gespeichert, und wo ist eine menschliche Entscheidung zwingend?
+Agenten lassen sich zunächst nach ihrem Funktionsumfang beurteilen: Kann das System suchen, zusammenfassen, entscheiden und handeln? Aus regulatorischer Sicht ist die bessere Frage: Welche Handlung darf der Agent ohne Freigabe ausführen, welche Daten darf er sehen, welche Zwischenergebnisse werden gespeichert, und wo ist eine menschliche Entscheidung zwingend?
 
 Für technische Kursbeispiele ergeben sich daraus fünf Mindestmuster:
 

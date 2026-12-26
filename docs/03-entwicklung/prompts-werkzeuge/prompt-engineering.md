@@ -26,9 +26,9 @@ redirect_from: ["/04-agenten-implementierung/entwurf/prompt-engineering.html"]
 
 ## Überblick
 
-Ein Prompt ist die Schnittstelle zwischen Mensch und Sprachmodell. Die Qualität der Antwort hängt maßgeblich davon ab, **wie** eine Aufgabe formuliert wird – nicht nur **was** gefragt wird.
+Ein Prompt ist die Schnittstelle zwischen Mensch und Sprachmodell. Die Qualität der Antwort hängt neben dem Inhalt der Frage maßgeblich von ihrer Formulierung ab.
 
-Für KI-Agenten ist Prompt Engineering besonders relevant:
+In Agentensystemen betrifft Prompt Engineering mehrere Stellen:
 
 | Kontext | Bedeutung |
 |---------|-----------|
@@ -39,14 +39,11 @@ Für KI-Agenten ist Prompt Engineering besonders relevant:
 
 **Kernprinzip:** Ein gut formulierter Prompt reduziert Fehler, verbessert die Konsistenz und macht das Verhalten eines Agenten vorhersagbar.
 
-> [!NOTE] Kernbotschaft<br>
-> Prompt-Qualität ist in Agentensystemen ein zentraler Steuerhebel für Zuverlässigkeit und Reproduzierbarkeit.
-
 ---
 
 ## Grundlegende Prompt-Strukturen
 
-Effektive Prompts folgen einer klaren Struktur. Drei Grundmuster haben sich etabliert.
+Drei Grundmuster haben sich etabliert: Zero-Shot, Few-Shot und Chain-of-Thought.
 
 Ein robuster Prompt trennt Anweisung, Kontext, Beispiele, Eingabe und Ausgabeformat. Diese Trennung ist wichtiger als eine bestimmte Schablone, weil Agenten bei längeren Aufgaben sonst Regeln, Daten und Nutzereingaben vermischen können.
 
@@ -70,7 +67,7 @@ AUSGABEFORMAT:
 - In welchem Format soll die Antwort erscheinen?
 ```
 
-Bei komplexen Prompts helfen klare Abschnittsnamen oder XML-ähnliche Tags wie `<instructions>`, `<context>`, `<examples>` und `<input>`. Entscheidend ist nicht das Tag selbst, sondern die eindeutige Trennung der Funktionen.
+Bei komplexen Prompts helfen klare Abschnittsnamen oder XML-ähnliche Tags wie `<instructions>`, `<context>`, `<examples>` und `<input>`. Wichtig ist die eindeutige Trennung der Funktionen, nicht das Tag selbst.
 
 ### Zero-Shot Prompting
 
@@ -186,7 +183,7 @@ Du bist der PMO-Assistent für Projekt Kompass.
 
 ## Tool-Beschreibungen optimieren
 
-Die Beschreibung eines Tools bestimmt, ob und wann ein Agent es korrekt einsetzt. Eine präzise Beschreibung ist entscheidender als der Code dahinter.
+Die Beschreibung eines Tools bestimmt, ob und wann ein Agent es korrekt einsetzt. Eine präzise Beschreibung zählt dabei mehr als der Code dahinter.
 
 ### Anatomie einer guten Tool-Beschreibung
 
@@ -373,16 +370,6 @@ Interaktive Demo: [Programmatische Prompt-Optimierung mit DSPy]({{ '/visualisier
 
 ### Iteratives Prompt-Design
 
-```python
-few_shot_prompt = ChatPromptTemplate([
-    ("system", "Klassifiziere E-Mails nach Dringlichkeit."),
-    ("human", "Betreff: Server ausgefallen"),
-    ("assistant", "dringend"),
-    ("human", "Betreff: Quartalsbericht verfügbar"),
-    ("assistant", "normal"),
-    ("human", "Betreff: {email_subject}")
-])
-```
 **Empfohlener Workflow:**
 
 1. **Baseline erstellen** – Einfachster funktionierender Prompt
@@ -428,7 +415,7 @@ Prioritäten festlegen, zum Beispiel: kurze Antwort mit höchstens zwei Belegen.
 ---
 
 ## Prompts als Verhaltensvertrag prüfen
-Prompt Engineering ist bei Agenten kein Schreibtrick, sondern ein Verhaltensvertrag zwischen Modell, Werkzeugen und Anwendungscode. Drei Aspekte tragen diesen Vertrag:
+Ein Prompt legt fest, wie Modell, Werkzeuge und Anwendungscode zusammenarbeiten, und wirkt damit wie ein Verhaltensvertrag. Drei Aspekte tragen diesen Vertrag:
 
 | Säule | Kernaspekt |
 |-------|------------|
@@ -436,9 +423,9 @@ Prompt Engineering ist bei Agenten kein Schreibtrick, sondern ein Verhaltensvert
 | **Kontext** | Relevante Informationen und Beispiele |
 | **Kontrolle** | Explizite Formatvorgaben und Grenzen |
 
-Für KI-Agenten besonders wichtig sind System-Prompts, Tool-Beschreibungen, strukturierte Ausgaben und iteratives Testen. System-Prompts definieren das Gesamtverhalten, Tool-Beschreibungen steuern die Werkzeugnutzung, strukturierte Ausgaben ermöglichen Weiterverarbeitung, und Tests zeigen, ob das gewünschte Verhalten auch bei Grenzfällen stabil bleibt.
+System-Prompts definieren das Gesamtverhalten, Tool-Beschreibungen steuern die Werkzeugnutzung, und strukturierte Ausgaben ermöglichen die Weiterverarbeitung. Iterative Tests zeigen, ob das gewünschte Verhalten auch bei Grenzfällen stabil bleibt.
 
-**Typischer Fehler:** Prompts werden wie reine Textanweisungen behandelt. In Agentensystemen sind sie Teil der Architektur. Was zuverlässig gelten muss, gehört entweder in strukturierte Ausgaben, Tool-Schemas, Validierung oder Code — nicht nur in eine gut klingende Formulierung.
+**Typischer Fehler:** Prompts werden wie reine Textanweisungen behandelt. In Agentensystemen sind sie Teil der Architektur. Was zuverlässig gelten muss, gehört entweder in strukturierte Ausgaben, Tool-Schemas, Validierung oder Code, nicht nur in eine gut klingende Formulierung.
 
 ---
 

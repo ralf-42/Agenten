@@ -28,14 +28,14 @@ redirect_from: ["/04-agenten-implementierung/kontext-wissen/context-engineering.
 ## Was ist Context Engineering?
 **Context Engineering** sorgt dafür, dass ein KI-System zur richtigen Zeit die passenden Informationen bekommt. In einfachen Demos fällt das oft kaum auf. In Anwendungen mit längeren Abläufen, mehreren Datenquellen oder wiederkehrenden Anfragen bestimmt der Kontext aber oft stärker die Qualität als der eigentliche Prompt.
 
-In der Praxis wird schnell sichtbar: Viele vermeintliche Modellfehler sind Kontextfehler. Es fehlen Daten, unwichtige Informationen verdrängen die wichtigen, oder alte Angaben landen zusammen mit neuen Informationen im Prompt. Context Engineering kümmert sich genau um diese Ebene.
+Viele vermeintliche Modellfehler sind Kontextfehler. Es fehlen Daten, unwichtige Informationen verdrängen die wichtigen, oder alte Angaben landen zusammen mit neuen Informationen im Prompt.
 
 Ein häufiger Fehler: Mehr Kontext wird mit besserem Kontext verwechselt. In vielen Agentensystemen sinkt die Antwortqualität, wenn relevante Signale in langen Historien, unpriorisierten Tool-Ausgaben und veralteten Informationen untergehen.
 
 Interaktive Demo: [Context Engineering für KI-Agenten]({{ '/visualisierungen/context_engineering/' | relative_url }}){:target="_blank" rel="noopener"} – zeigt das Kontextfenster eines Agenten und die vier typischen Kontextfehler (Poisoning, Distraction, Confusion, Clash) mit passenden Gegenmaßnahmen.
 
 > [!NOTE] Kernidee<br>
-> Nicht der "perfekte Prompt" allein entscheidet, sondern die Qualität und Struktur des gesamten Kontexts.
+> Qualität und Struktur des gesamten Kontexts zählen mehr als der "perfekte Prompt" allein.
 
 ### Der Unterschied zu Prompt Engineering
 
@@ -73,7 +73,7 @@ Nicht jeder Qualitätsgewinn entsteht durch bessere Formulierungen im Prompt. So
 
 ## Kontextqualität: Zugriff, Bedeutung, Präzision und Governance
 
-In vielen Anwendungen ist nicht das Modell der Engpass, sondern der Kontext, den es bekommt. Ein Modell kann sauber argumentieren und trotzdem falsch liegen, wenn relevante Informationen fehlen, alte Daten im Prompt stehen oder interne Informationen ohne Berechtigung einfließen.
+In vielen Anwendungen ist der Kontext der Engpass und nicht das Modell. Ein Modell kann sauber argumentieren und trotzdem falsch liegen, wenn relevante Informationen fehlen, alte Daten im Prompt stehen oder interne Informationen ohne Berechtigung einfließen.
 
 Ein Beispiel: Ein Agent soll ein Kundengespräch vorbereiten. Ohne Kontext entsteht meist eine ordentlich formatierte, aber allgemeine Besprechungsvorlage. Mit gutem Context Engineering erkennt das System den Kunden, berücksichtigt offene Support-Tickets, prüft die Vertragshistorie und beachtet Berechtigungen. Eine interne Preisdiskussion gehört dann nicht in die Ausgabe, wenn die anfragende Rolle keinen Zugriff darauf hat.
 
@@ -182,7 +182,7 @@ Agent B: Kundenberatung (hat Zugang zu Produktdaten)
 
 ## Die drei häufigsten Fehler
 > [!WARNING] Typische Ursache für Instabilität<br>
-> Instabile KI-Antworten sind oft kein Modellproblem, sondern ein Kontextproblem: zu viel, widersprüchlich oder veraltet.
+> Instabile KI-Antworten gehen oft auf den Kontext zurück und nicht auf das Modell: Er ist zu umfangreich, widersprüchlich oder veraltet.
 
 ### Context Overload
 **Problem:** Zu viele Informationen verwirren die KI

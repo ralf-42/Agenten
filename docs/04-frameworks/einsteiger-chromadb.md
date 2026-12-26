@@ -23,9 +23,9 @@ redirect_from: ["/05-frameworks/einsteiger-chromadb.html"]
 
 ---
 
-## Kurzüberblick: Warum ChromaDB Vektordatenbanken?
+## Kurzüberblick: Warum Vektordatenbanken?
 
-Large Language Models haben trotz ihrer beeindruckenden Fähigkeiten klare Limitierungen:
+Large Language Models haben ohne zusätzliche Wissensquellen klare Grenzen:
 
 - **Wissens-Cutoff:** Das Modell kennt nur Informationen bis zum Trainingszeitpunkt
 - **Kein Firmenwissen:** Interne Dokumente, Richtlinien oder aktuelle Daten sind unbekannt
@@ -35,7 +35,7 @@ Large Language Models haben trotz ihrer beeindruckenden Fähigkeiten klare Limit
 > [!WARNING] Ohne Retrieval riskant<br>
 > Bei wissensintensiven Aufgaben ohne RAG steigt das Risiko für Halluzinationen und veraltete Antworten deutlich.
 
-Vektordatenbanken lösen diese Probleme durch **semantische Suche**:
+Vektordatenbanken setzen hier mit **semantischer Suche** an:
 
 | Aspekt | Keyword-Suche | Semantische Suche |
 |--------|---------------|-------------------|
@@ -45,12 +45,12 @@ Vektordatenbanken lösen diese Probleme durch **semantische Suche**:
 | **Tippfehler** | ❌ Keine Treffer | ✅ Oft trotzdem Treffer |
 | **Kontext** | ❌ Ignoriert | ✅ Berücksichtigt |
 
-**Kernidee:** Texte werden in Vektoren umgewandelt. Ähnliche Bedeutungen führen zu ähnlichen Vektoren. Die Suche arbeitet dann nicht primär mit exakten Wörtern, sondern mit Nähe im Vektorraum.
+**Kernidee:** Texte werden in Vektoren umgewandelt. Ähnliche Bedeutungen führen zu ähnlichen Vektoren. Gesucht wird dann vor allem nach Nähe im Vektorraum statt nach exakten Wörtern.
 
-Gerade bei RAG-Systemen ist das oft der entscheidende Unterschied. Wer nur auf Keywords setzt, findet vor allem exakte Treffer. Semantische Suche wird dann interessant, wenn Formulierungen variieren, Synonyme vorkommen oder Fragen den Wortlaut der Quelle nicht direkt wiederholen.
+In RAG-Systemen macht das oft den Unterschied. Wer nur auf Keywords setzt, findet vor allem exakte Treffer. Semantische Suche hilft, wenn Formulierungen variieren, Synonyme vorkommen oder Fragen den Wortlaut der Quelle nicht direkt wiederholen.
 
 > [!NOTE] Merksatz<br>
-> Semantische Suche findet Bedeutung, nicht nur exakte Wörter. Das ermöglicht Treffer für Synonyme, verwandte Konzepte und paraphrasierte Satzstrukturen — selbst wenn kein Wort übereinstimmt.
+> Semantische Suche findet Bedeutung, nicht nur exakte Wörter. Das ermöglicht Treffer für Synonyme, verwandte Konzepte und paraphrasierte Satzstrukturen, selbst wenn kein Wort übereinstimmt.
 
 ---
 
@@ -69,9 +69,9 @@ Gerade bei RAG-Systemen ist das oft der entscheidende Unterschied. Wer nur auf K
 
 ## Quickstart: ChromaDB Basics
 
-ChromaDB ist eine leichtgewichtige, Open-Source-Vektordatenbank, die sich ideal für Entwicklung und Prototyping eignet.
+ChromaDB ist eine leichtgewichtige Open-Source-Vektordatenbank, die sich gut für Entwicklung und Prototyping eignet.
 
-ChromaDB vor allem deshalb nützlich, weil sich damit die Mechanik von Retrieval-Systemen gut nachvollziehen lässt. Für kleine bis mittlere Datenbestände funktioniert das meist unkompliziert. Die eigentlichen Qualitätsfragen entstehen nicht bei der Datenbank selbst, sondern bei Embeddings, Chunking und Retrieval-Parametern.
+Nützlich ist ChromaDB vor allem, weil sich damit die Mechanik von Retrieval-Systemen gut nachvollziehen lässt. Für kleine bis mittlere Datenbestände funktioniert das meist unkompliziert. Die eigentlichen Qualitätsfragen liegen bei Embeddings, Chunking und Retrieval-Parametern.
 
 ### Installation
 
@@ -146,12 +146,12 @@ print(client.list_collections())
 
 **Best Practice:** `get_or_create_collection()` verwenden, um Fehler bei wiederholter Ausführung zu vermeiden.
 
-Gerade in Notebooks zahlt sich das sofort aus. Viele Probleme entstehen nicht durch ChromaDB selbst, sondern durch wiederholt ausgeführte Setup-Zellen, inkonsistente Collection-Namen oder wechselnde Embedding-Konfigurationen.
+In Notebooks zahlt sich das sofort aus. Viele Probleme gehen dort auf wiederholt ausgeführte Setup-Zellen, inkonsistente Collection-Namen oder wechselnde Embedding-Konfigurationen zurück und nicht auf ChromaDB selbst.
 
 > [!SUCCESS] Idempotenz im Alltag<br>
 > `get_or_create_collection()` macht Notebooks robuster bei mehrfacher Ausführung und reduziert Setup-Fehler.     
 > 
-> *Idempotenz* = Operation kann mehrfach hintereinander ausgeführt werden kann, ohne dass sich das Ergebnis verändert
+> *Idempotenz* = Eine Operation kann mehrfach hintereinander ausgeführt werden, ohne dass sich das Ergebnis verändert.
 
 ### Dokumente hinzufügen
 
@@ -541,7 +541,7 @@ retriever = vectorstore.as_retriever(
 
 ### LangChain-Integration
 
-ChromaDB integriert sich nahtlos in LangChain für RAG-Systeme.
+Für RAG-Systeme lässt sich ChromaDB direkt in LangChain einbinden.
 
 ### Vectorstore erstellen (Zusammenfassung)
 

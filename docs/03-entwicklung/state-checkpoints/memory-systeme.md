@@ -56,7 +56,7 @@ Ein **Memory-Augmented Agent** ergänzt diese Fähigkeiten um eine externe Speic
 
 ## Zwei Grundformen von Memory
 
-Für Entwickler ist die Trennung zwischen Kurzzeit-Memory und persistentem Memory zentral. Kurzzeit-Memory hält fest, was in der aktuellen Sitzung gerade relevant ist. Persistentes Memory bewahrt Informationen über das Ende einer einzelnen Sitzung hinaus auf.
+Kurzzeit-Memory hält fest, was in der aktuellen Sitzung gerade relevant ist. Persistentes Memory bewahrt Informationen über das Ende einer einzelnen Sitzung hinaus auf.
 
 ```mermaid
 flowchart TB
@@ -99,7 +99,7 @@ Die Kurzzeit/Persistent-Unterscheidung ist pragmatisch — gut für den Einstieg
 
 Diese Begriffe beschreiben keine völlig neuen Speichertechnologien, sondern helfen bei der Einordnung: Working Memory liegt im aktiven Kontext. Semantic, Procedural und Episodic Memory können persistent gespeichert und je nach Bedarf in den Kontext geladen werden.
 
-Ein wichtiges Praxisdetail: Semantisches Wissen muss nicht immer automatisch im Prompt liegen. Projektdateien wie `AGENTS.md`, `CLAUDE.md` oder kursinterne Markdown-Notizen können als semantisches Memory dienen, wenn sie beim Start oder bei Bedarf geladen werden. Entscheidend ist nicht das Format, sondern die Funktion: Der Agent erhält stabiles Hintergrundwissen, damit er nicht in jeder Sitzung dieselben Grundlagen neu erschließen muss.
+Ein wichtiges Praxisdetail: Semantisches Wissen muss nicht immer automatisch im Prompt liegen. Projektdateien wie `AGENTS.md`, `CLAUDE.md` oder kursinterne Markdown-Notizen können als semantisches Memory dienen, wenn sie beim Start oder bei Bedarf geladen werden. Auf das Format kommt es dabei nicht an. Der Agent erhält stabiles Hintergrundwissen, damit er nicht in jeder Sitzung dieselben Grundlagen neu erschließen muss.
 
 ## Welche Agenten brauchen welche Memory-Typen?
 
@@ -191,7 +191,7 @@ Nicht geeignet, wenn: Frühe Informationen später wieder wichtig werden, etwa N
 
 ## Summarization: wenn Kontext erhalten bleiben soll
 
-Statt alte Nachrichten vollständig zu verwerfen, kann ein Agent sie zusammenfassen. Dadurch bleibt die inhaltliche Linie erhalten, ohne dass jede einzelne Nachricht im Modellkontext liegen muss. Genau hier beginnt Summarization Memory.
+Statt alte Nachrichten vollständig zu verwerfen, kann ein Agent sie zusammenfassen (Summarization Memory). Dadurch bleibt die inhaltliche Linie erhalten, ohne dass jede einzelne Nachricht im Modellkontext liegen muss.
 
 ```python
 from langchain_core.messages import RemoveMessage, SystemMessage
@@ -313,7 +313,7 @@ def memory_abrufen(frage: str) -> str:
     return "\n".join(f"- {doc.page_content}" for doc in docs)
 ```
 
-Der Vorteil liegt darin, dass nicht nur exakte Schlüssel gesucht werden, sondern inhaltlich ähnliche Informationen wieder auftauchen können. Das passt gut zu Präferenzen, Erfahrungswissen oder thematischen Fakten.
+So können auch inhaltlich ähnliche Informationen wieder auftauchen, nicht nur Treffer zu exakten Schlüsseln. Das passt gut zu Präferenzen, Erfahrungswissen oder thematischen Fakten.
 
 ### Präferenzen erfragen, merken und wiederverwenden
 
@@ -378,7 +378,7 @@ Das Thema dient als Schlüssel: Eine neue Antwort zum selben Thema ersetzt die a
 
 ## Entity Memory: wenn Informationen strukturiert bleiben sollen
 
-Manche Informationen sollen nicht nur auffindbar, sondern geordnet gespeichert werden. Genau dafür eignet sich Entity Memory. Personen, Projekte oder Orte werden als benannte Entitäten im State oder in einem Store abgelegt. Das ist besonders nützlich, wenn ein Agent mit Kundendaten, Projektnamen oder festen Objekten arbeitet.
+Entity Memory eignet sich für Informationen, die geordnet gespeichert werden sollen. Personen, Projekte oder Orte werden als benannte Entitäten im State oder in einem Store abgelegt. Das ist besonders nützlich, wenn ein Agent mit Kundendaten, Projektnamen oder festen Objekten arbeitet.
 
 ```python
 from pydantic import BaseModel, Field
@@ -559,7 +559,7 @@ def chat_with_memory_node(state: HybridMemoryState) -> HybridMemoryState:
     return {"messages": [response]}
 ```
 
-Genau darin liegt die eigentliche Architekturentscheidung: Nicht `ob` Memory eingesetzt wird, sondern `welche Art` von Memory für welche Information passend ist.
+Zu entscheiden ist also, `welche Art` von Memory für welche Information passt, und weniger, `ob` Memory eingesetzt wird.
 
 ## Agent Memory Core und Memory Manager
 
@@ -640,7 +640,7 @@ class LayeredMemory:
         self.archive.append(transcript)
 ```
 
-Der entscheidende Vorteil: Statt 50.000 Token auf einmal zu laden, ruft der Agent gezielt das ab, was gerade relevant ist. Das verhindert Kontextüberlastung und hält die Kosten stabil.
+Statt 50.000 Token auf einmal zu laden, ruft der Agent gezielt das ab, was gerade relevant ist. Das verhindert Kontextüberlastung und hält die Kosten stabil.
 
 Ein 3-Schicht-Speicher lohnt sich bei langen Sitzungen, mehreren Projekten oder Wissen, das länger verfügbar bleiben muss.
 

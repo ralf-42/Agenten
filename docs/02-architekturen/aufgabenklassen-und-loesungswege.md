@@ -25,7 +25,7 @@ redirect_from: ["/02-orientierung-entscheidung/aufgabenklassen-und-loesungswege.
 
 ## Worum es in dieser Entscheidungshilfe geht
 
-Viele Teams bauen schneller ein Agentensystem, als die Aufgabe es wirklich braucht. Das sieht dann zwar nach „modern“ aus, macht das Projekt aber oft unnötig kompliziert. In anderen Fällen passiert das Gegenteil: Man denkt das Problem zu klein und übersieht, dass mehrere Schritte, Werkzeugnutzung und Fehlerbehandlung eigentlich genau nach so einem System verlangen. Zwischen diesen beiden Extremen liegt der richtige Einstieg.
+Ein Agentensystem ist schnell gebaut, auch wenn die Aufgabe es nicht braucht. Das Projekt wird dadurch oft unnötig kompliziert. Umgekehrt lässt sich ein Problem auch zu klein einschätzen, obwohl mehrere Schritte, Werkzeugnutzung und Fehlerbehandlung für ein Agentensystem sprechen. Der richtige Einstieg liegt zwischen diesen beiden Extremen.
 
 Diese Entscheidung läuft in zwei Stufen. Zuerst wird geklärt, welcher Lösungsweg überhaupt sinnvoll ist. Nicht jede Aufgabe braucht einen Agenten. Wenn das geklärt ist, kommt erst die zweite Frage: Welche Agentenarchitektur passt dazu?
 
@@ -33,7 +33,7 @@ Typischer Stolperstein: Erst über ReAct, Multi-Agent oder LangGraph reden, bevo
 
 ## Die erste Frage: Braucht die Aufgabe überhaupt einen Agenten?
 
-Für Entwickler ist das die wichtigste Weichenstellung im ganzen Kurs. Ein Agent lohnt sich erst dann, wenn der Ablauf nicht vollständig im Voraus festgelegt werden kann und trotzdem eigenständig auf Daten, Tools oder Zwischenergebnisse reagieren muss. Wenn dagegen alles gut planbar ist, ist ein einfacherer Lösungsweg meistens robuster, günstiger und lässt sich besser testen.
+Ein Agent lohnt sich erst dann, wenn der Ablauf nicht vollständig im Voraus festgelegt werden kann und trotzdem eigenständig auf Daten, Tools oder Zwischenergebnisse reagieren muss. Wenn dagegen alles gut planbar ist, ist ein einfacherer Lösungsweg meistens robuster, günstiger und lässt sich besser testen.
 
 Ein einmaliger persönlicher Textentwurf ist in der Regel eine Chat-Aufgabe. Ein wiederkehrender Prozess mit Triggern passt eher zu Workflow-Automation. Wenn es um Fragen über eine eigene Wissensbasis geht, ist oft ein RAG-System der naheliegende Weg. Sehr datenintensive Verarbeitung ist meist eher etwas für Python und APIs. Ein Werkzeug für andere Nutzer mit Oberfläche ist typischerweise ein App-Builder oder eine gezielte Anwendung. Erst wenn das Vorgehen explorativ wird, mehrere Schritte zu koordinieren sind und Werkzeuge aktiv genutzt werden, wird ein Agentensystem wirklich plausibel.
 
@@ -53,7 +53,7 @@ Ein einmaliger persönlicher Textentwurf ist in der Regel eine Chat-Aufgabe. Ein
 
 Ein Agentensystem macht vor allem dann Sinn, wenn mehrere Punkte zusammenkommen. Dazu gehört, dass der Ablauf nicht vollständig vordefiniert werden kann. Außerdem müssen Werkzeuge oder externe Systeme eingebunden werden. Und spätere Schritte hängen tatsächlich von früheren Ergebnissen ab.
 
-Oft kommt noch hinzu, dass das System nicht nur Fehler anzeigt, sondern selbstständig darauf reagiert oder einen alternativen Weg wählt.
+Oft kommt hinzu, dass das System auf Fehler selbstständig reagieren oder einen alternativen Weg wählen soll, statt sie nur anzuzeigen.
 
 Ein guter Praxistest: Würde ein fester Ablauf mit klaren Regeln dieselbe Aufgabe zuverlässig lösen? Wenn ja, spricht meist mehr für Workflow oder Code als für einen Agenten.
 
@@ -68,7 +68,7 @@ Interaktive Demo: [Simulation: KI-Agenten]({{ '/visualisierungen/ki_agenten/' | 
 
 Wenn eine Aufgabe immer denselben festen Ablauf hat, ist Workflow-Automation meist die bessere Wahl. Wenn nur eigene Dokumente durchsucht und zusammengefasst werden sollen, reicht oft ein RAG-System. Wenn es keine echten Entscheidungspunkte gibt, genügt meist ein Skript oder eine API-Anwendung.
 
-Viele unterschätzen, was ein Agent zusätzlich kostet: Testaufwand, Fehlerdiagnose und laufende Komplexität. Ein Agent ist kein Qualitätsversprechen, sondern ein Werkzeug für einen bestimmten Aufgabentyp.
+Ein Agent verursacht zusätzlichen Aufwand für Tests, Fehlerdiagnose und laufende Komplexität. Er ist ein Werkzeug für einen bestimmten Aufgabentyp und garantiert keine Qualität.
 
 ## Denkmodell: System 1 und System 2
 
@@ -76,7 +76,7 @@ Daniel Kahneman unterscheidet in „Schnelles Denken, langsames Denken“ zwei A
 
 Ein Standard-LLM arbeitet eher System-1-artig, denn es erzeugt die Antwort autoregressiv, also Schritt für Schritt Token für Token auf Grundlage des bisher erzeugten Textes, meist ohne eine ausdrücklich getrennte Planungs- oder Prüfphase. Nachrechnen, Abwägen und Gegenprüfen entstehen erst durch Zusatzmaßnahmen (System-2-artig). Je nach Aufgabe kommen dafür ein Reasoning-Modell, ein Tool, ein Workflow oder – bei offenem Lösungsweg und mehreren Entscheidungspunkten – ein Agentensystem infrage.
 
-Das klassische Beispiel zeigt den Unterschied: Ein Buch und ein Stift kosten zusammen 11 Euro, das Buch kostet 10 Euro mehr als der Stift. Die spontane Antwort lautet 1 Euro für den Stift. Erst die Rechnung ergibt 0,50 Euro für den Stift und 10,50 Euro für das Buch. Genau diese Aufgabe kennen aktuelle Modelle meist aus dem Training. Der Effekt zeigt sich deutlicher bei unbekannten Varianten mit ähnlicher Struktur, in denen die naheliegende Antwort falsch ist.
+Das klassische Beispiel zeigt den Unterschied: Ein Buch und ein Stift kosten zusammen 11 Euro, das Buch kostet 10 Euro mehr als der Stift. Die spontane Antwort lautet 1 Euro für den Stift. Erst die Rechnung ergibt 0,50 Euro für den Stift und 10,50 Euro für das Buch. Aktuelle Modelle kennen diese Aufgabe meist aus dem Training. Der Effekt zeigt sich deutlicher bei unbekannten Varianten mit ähnlicher Struktur, in denen die naheliegende Antwort falsch ist.
 
 | Maßnahme | System-1-/System-2-artige Wirkung |
 |---|---|
@@ -134,7 +134,7 @@ Ein Multi-Agent-System verteilt Aufgaben auf spezialisierte Rollen wie Recherche
 
 Ein RAG-Agent verbindet Wissenszugriff mit weiterer Agentenlogik. Das ist mehr als nur Suche oder eine Antwortmaschine. Das System liest Informationen aus einer Wissensbasis, bewertet sie im Kontext der Aufgabe und leitet daraus weitere Schritte ab.
 
-Ein Beispiel: Ein interner Support-Agent, der nicht nur eine Richtlinie zitiert, sondern daraus eine passende Maßnahme vorbereitet oder einen Folgeprozess startet. Genau dort liegt der Mehrwert gegenüber einem reinen RAG-System.
+Ein Beispiel ist ein interner Support-Agent, der aus einer Richtlinie eine passende Maßnahme vorbereitet oder einen Folgeprozess startet. Ein reines RAG-System würde die Richtlinie nur zitieren.
 
 ## Ein vollständiger Entscheidungsbaum
 
@@ -194,7 +194,7 @@ Agenten für triviale Aufgaben sind einer der häufigsten Gründe, warum Projekt
 
 ReAct ohne Kostenkontrolle ist ein weiteres Risiko. Wenn es keine Iterationsgrenzen und Budgets gibt, kann die Schleife schnell ausufern. Ebenso problematisch: feste Schrittfolgen als Tool-Calling-Agent bauen. Dann landet ein frei entscheidendes System dort, wo eigentlich ein deterministischer Ablauf passender wäre.
 
-Datenschutz und Human-in-the-Loop werden ebenfalls oft zu spät berücksichtigt. Sobald sensible Daten, E-Mail-Versand, Löschaktionen oder Buchungen ins Spiel kommen, reicht eine gute Modellantwort nicht mehr aus. Dann braucht die Lösung klare Kontrollpunkte.
+Auch Datenschutz und Human-in-the-Loop werden oft zu spät berücksichtigt. Geht es um sensible Daten, E-Mail-Versand, Löschaktionen oder Buchungen, reicht eine gute Modellantwort nicht mehr aus. Dann braucht die Lösung klare Kontrollpunkte.
 
 ## Checkliste vor dem Agentenbau
 

@@ -94,7 +94,7 @@ result2 = agent.invoke(
 )
 ```
 
-In diesem einfachen Beispiel bleibt der Gesprächskontext erhalten, weil beide Aufrufe dieselbe Thread-ID verwenden. Genau daran hängen in der Praxis Sitzungsfortsetzung, Zuordnung zu Nutzern und spätere Wiederaufnahme.
+In diesem einfachen Beispiel bleibt der Gesprächskontext erhalten, weil beide Aufrufe dieselbe Thread-ID verwenden. Von ihr hängen in der Praxis auch Sitzungsfortsetzung, Zuordnung zu Nutzern und spätere Wiederaufnahme ab.
 
 Ein Checkpointer lohnt sich bei parallelen Nutzern, unterbrochenen Sitzungen oder Gesprächen über mehrere Anfragen hinweg.
 
@@ -274,7 +274,7 @@ flowchart LR
 
 ## Time Travel: warum frühere Zustände nützlich sind
 
-Der gespeicherte Verlauf erlaubt außerdem, zu einem früheren Punkt zurückzugehen und von dort einen neuen Pfad zu testen. Genau deshalb wird in LangGraph oft von Time Travel gesprochen.
+Der gespeicherte Verlauf erlaubt außerdem, zu einem früheren Punkt zurückzugehen und von dort einen neuen Pfad zu testen. In LangGraph heißt das Time Travel.
 
 ```python
 history = list(briefing_agent.get_state_history(config))
@@ -339,7 +339,7 @@ Checkpointer sind nützlich, wenn Multi-Turn-Sitzungen wachsen, der State viele 
 ## Checkpointing in der Praxis
 Für den Einstieg reicht meist schon ein klares mentales Modell: Ein Checkpointer macht aus einem flüchtigen Ablauf eine wiederaufnehmbare Sitzung. Wer Multi-Turn-Gespräche, HITL-Freigaben oder Fehlertoleranz bauen will, braucht diese Grundlage früh.
 
-Entwickler unterschätzen oft, dass Checkpointing kein Luxus für große Produktionssysteme ist. Schon kleine Kursprojekte mit Unterbrechung, Freigabe oder Sitzungsfortsetzung profitieren sofort davon.
+Checkpointing lohnt sich nicht erst bei großen Produktionssystemen. Schon kleine Kursprojekte mit Unterbrechung, Freigabe oder Sitzungsfortsetzung profitieren sofort davon.
 
 ## Abgrenzung zu verwandten Dokumenten
 

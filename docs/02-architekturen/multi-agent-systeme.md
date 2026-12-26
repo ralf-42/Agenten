@@ -17,7 +17,7 @@ redirect_from: ["/06-multi-agent-erweiterungen/multi-agent-systeme.html"]
 
 Die [Architekturübersicht]({{ '/02-architekturen/agent-architekturen.html' | relative_url }}) erklärt die Auswahl zwischen Workflows, einzelnen Agenten und Agententeams. Dieses Kapitel setzt eine begründete Rollenaufteilung voraus und zeigt ihre Umsetzung am Meeting- und Research-Briefing-Agenten.
 
-**Einstieg.** Beginne mit der festen Briefing-Pipeline in **Sequenzielle Pipeline für ein PMO-Briefing**. Die Variante mit begrenztem Review kannst du danach im [Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#briefing_team' | relative_url }}){:target="_blank" rel="noopener"} vergleichen. Weitere Muster sind in der [Kurskarte in Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html#muster-vergleichen-und-auswählen' | relative_url }}) eingeordnet.
+**Einstieg.** Den Anfang macht die feste Briefing-Pipeline in **Sequenzielle Pipeline für ein PMO-Briefing**. Die Variante mit begrenztem Review lässt sich danach im [Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#briefing_team' | relative_url }}){:target="_blank" rel="noopener"} vergleichen. Weitere Muster sind in der [Kurskarte in Agenten-Architekturen]({{ '/02-architekturen/agent-architekturen.html#muster-vergleichen-und-auswählen' | relative_url }}) eingeordnet.
 
 ---
 
@@ -31,7 +31,7 @@ Die [Architekturübersicht]({{ '/02-architekturen/agent-architekturen.html' | re
 
 ## Wann rechtfertigt der Nutzen mehrere Agenten?
 
-Prüfe vor der Umsetzung, welches konkrete Problem die Aufteilung löst:
+Vor der Umsetzung sollte feststehen, welches konkrete Problem die Aufteilung löst:
 
 | Problem | Nutzen getrennter Rollen | Einfachere Alternative zuerst prüfen |
 |---|---|---|
@@ -40,7 +40,7 @@ Prüfe vor der Umsetzung, welches konkrete Problem die Aufteilung löst:
 | Unabhängige Teilaufgaben | Fachanalysen können parallel laufen. | Parallele Modellaufrufe ohne eigenständige Agenten |
 | Gesonderte Prüfung des Entwurfs | Eine Prüf-Rolle bewertet nach eigenen Kriterien. | Deterministischer Validator oder einzelner Review-Aufruf |
 
-Für das Briefing trennen wir Recherche, Schreiben und Prüfung. Das macht Arbeitsstände und Rückmeldungen sichtbar. Ob drei Agenten die Qualität gegenüber einem einfacheren Workflow verbessern, muss mit denselben Testaufgaben gemessen werden.
+Beim Briefing sind Recherche, Schreiben und Prüfung getrennt. Das macht Arbeitsstände und Rückmeldungen sichtbar. Ob drei Agenten die Qualität gegenüber einem einfacheren Workflow verbessern, muss mit denselben Testaufgaben gemessen werden.
 
 ## Rollen, Aufträge und Berechtigungen festlegen
 
@@ -57,7 +57,7 @@ Ein Rollenprompt beschreibt die Aufgabe; Berechtigungen müssen technisch durchg
 
 Bei **Supervisor / Orchestrator-Workers** bleiben Auftrag und Abschluss bei der zentralen Rolle. Worker liefern Teilergebnisse zurück. Der Supervisor kann dynamisch delegieren; bei bekannter Reihenfolge darf die Ablaufsteuerung vollständig im Code liegen.
 
-Bei einem **Handoff** übernimmt die nächste Rolle die weitere Bearbeitung. Übergib mindestens:
+Bei einem **Handoff** übernimmt die nächste Rolle die weitere Bearbeitung. Zur Übergabe gehören mindestens:
 
 - Ziel und Umfang des Auftrags;
 - Ergebnisse mit Quellenverweisen und Artefakten;
@@ -65,7 +65,7 @@ Bei einem **Handoff** übernimmt die nächste Rolle die weitere Bearbeitung. Üb
 - zuständige Rolle und erlaubte nächste Aktionen;
 - verbleibende Aufruf-, Zeit- und Kostenbudgets.
 
-Ein Handoff überträgt weder automatisch neue Berechtigungen noch sämtliche bisherigen Nachrichten. Übergib prüfbare Ergebnisse und benötigte Originalstellen. Interne Gedankengänge des Modells sind kein Übergabeformat.
+Ein Handoff überträgt weder automatisch neue Berechtigungen noch sämtliche bisherigen Nachrichten. Übergeben werden prüfbare Ergebnisse und benötigte Originalstellen. Interne Gedankengänge des Modells sind kein Übergabeformat.
 
 Interaktive Demo: [Handoff im Agent Lab]({{ '/visualisierungen/agent_patterns_lab/#handoff' | relative_url }}){:target="_blank" rel="noopener"} – vollständige und unvollständige Übergabepakete am PMO-Beispiel vergleichen.
 
@@ -101,12 +101,12 @@ Die [Lab-Variante mit Modell-Review]({{ '/visualisierungen/agent_patterns_lab/#b
 
 Die Schreib-Rolle benötigt die Recherche; die Prüfung benötigt den Entwurf. Diese Schritte laufen nacheinander. Für Parallelität eignen sich unabhängige Recherchen zu Terminen und Risiken.
 
-Lege bei parallelen Workern fest:
+Bei parallelen Workern sind festzulegen:
 
 - **Getrennte Ausgaben:** Jeder Worker liefert Ergebnis, Quellen und Bearbeitungsstatus unter einer eindeutigen Aufgaben-ID.
 - **Zusammenführung:** Ein Aggregator wartet auf erforderliche Beiträge, prüft Widersprüche und benennt fehlende Teile.
-- **Schreibregeln:** Mehrere Worker dürfen nicht unkontrolliert dasselbe State-Feld überschreiben. Nutze getrennte Felder oder passende Reducer.
-- **Abschluss:** Bestimme, ob alle Teilergebnisse erforderlich sind oder ein gekennzeichnetes Teilergebnis genügt.
+- **Schreibregeln:** Mehrere Worker dürfen nicht unkontrolliert dasselbe State-Feld überschreiben. Dafür eignen sich getrennte Felder oder passende Reducer.
+- **Abschluss:** Sind alle Teilergebnisse erforderlich, oder genügt ein gekennzeichnetes Teilergebnis?
 
 Weitere Details bietet die [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api).
 
@@ -121,7 +121,7 @@ Weitere Details bietet die [LangGraph Graph API](https://docs.langchain.com/oss/
 | Handoffs laufen im Kreis | Übergabezähler, offene Aufgaben und Gesamtbudget prüfen; zentral abbrechen |
 | Zeit-, Token- oder Kostenbudget ist erschöpft | Arbeit stoppen und erreichten Stand nachvollziehbar ausgeben |
 
-Entscheide ausdrücklich zwischen **Fail Fast** und **Partial Results**. Bei Fail Fast beendet ein fehlender Pflichtbeitrag den Lauf. Bei Partial Results liefert das System vorhandene Beiträge mit sichtbaren Lücken. Für ein entscheidungsrelevantes Briefing darf eine fehlende Pflichtprüfung nicht stillschweigend als Erfolg gelten.
+Die Wahl zwischen **Fail Fast** und **Partial Results** muss ausdrücklich getroffen werden. Bei Fail Fast beendet ein fehlender Pflichtbeitrag den Lauf. Bei Partial Results liefert das System vorhandene Beiträge mit sichtbaren Lücken. Für ein entscheidungsrelevantes Briefing darf eine fehlende Pflichtprüfung nicht stillschweigend als Erfolg gelten.
 
 Bei größeren Teams helfen Hierarchien erst, wenn Unterteams eigene Aufgaben und Abschlusskriterien besitzen. Bei dezentralen Teams muss trotzdem feststehen, wer Vollständigkeit prüft und den Gesamtlauf beendet. Eine weitere Rolle allein löst kein Verantwortungsproblem.
 
@@ -137,7 +137,7 @@ Vor der Erweiterung des Teams sollten diese Fragen beantwortet sein:
 - Werden fachliche Akzeptanz und Freigabe einer externen Aktion getrennt geprüft?
 - Rechtfertigt der Gewinn an Qualität oder Laufzeit die zusätzlichen Aufrufe?
 
-Für die Auswertung nutze [Evaluation & Observability]({{ '/05-qualitaet-sicherheit/evaluation-observability.html' | relative_url }}). Trace Aufgaben, Tool-Aufrufe, Übergaben und Prüfergebnisse; speichere keine Secrets oder unnötigen vertraulichen Dokumentinhalte.
+Die Auswertung beschreibt [Evaluation & Observability]({{ '/05-qualitaet-sicherheit/evaluation-observability.html' | relative_url }}). In den Trace gehören Aufgaben, Tool-Aufrufe, Übergaben und Prüfergebnisse, aber keine Secrets oder unnötigen vertraulichen Dokumentinhalte.
 
 ## Quellen und nächste Schritte
 

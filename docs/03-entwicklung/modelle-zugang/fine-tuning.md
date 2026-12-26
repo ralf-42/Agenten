@@ -82,7 +82,7 @@ Kategorie: Rechnungskorrektur
 
 Supervised Fine-Tuning arbeitet mit kuratierten Eingabe-Ausgabe-Beispielen. Es eignet sich für Aufgaben, bei denen Fachleute eine richtige oder zumindest bevorzugte Antwort festlegen können. Datenqualität zählt dabei stärker als Menge: Wenige konsistente Beispiele sind hilfreicher als viele widersprüchliche Demonstrationen.
 
-Für erste Experimente reichen oft kleine Datensätze, solange sie echte Zielaufgaben abbilden. Entscheidend ist, dass Trainings-, Validierungs- und Testfälle getrennt bleiben. Wenn Beispiele aus der Evaluation im Training landen, wirkt das Modell besser, ohne tatsächlich besser geworden zu sein.
+Für erste Experimente reichen oft kleine Datensätze, solange sie echte Zielaufgaben abbilden. Trainings-, Validierungs- und Testfälle müssen dabei getrennt bleiben. Wenn Beispiele aus der Evaluation im Training landen, wirkt das Modell besser, ohne tatsächlich besser geworden zu sein.
 
 ### Preference- und Reinforcement-Verfahren
 
@@ -129,9 +129,9 @@ flowchart TB
     class H stop;
 ```
 
-Die Pipeline beginnt nicht mit dem Trainingsjob, sondern mit einer Baseline. Zuerst wird festgelegt, welche Fälle das aktuelle System nicht gut löst und welche Metriken diese Schwäche sichtbar machen. Erst danach lohnt sich Arbeit an Trainingsdaten, Hyperparametern und Modellvarianten.
+Vor dem ersten Trainingsjob steht die Baseline. Zuerst wird festgelegt, welche Fälle das aktuelle System nicht gut löst und welche Metriken diese Schwäche sichtbar machen. Erst danach lohnt sich Arbeit an Trainingsdaten, Hyperparametern und Modellvarianten.
 
-Zur Datenvorbereitung gehören Auswahl, Bereinigung, Formatierung und Split in Training, Validierung und Test. Für API-basiertes Fine-Tuning ist häufig ein JSONL-Format erforderlich; bei lokalen Trainingsläufen hängen Format und Struktur vom Framework ab. Entscheidend ist nicht das Dateiformat an sich, sondern die Konsistenz zwischen Zielaufgabe, Beispielqualität und Evaluation.
+Zur Datenvorbereitung gehören Auswahl, Bereinigung, Formatierung und Split in Training, Validierung und Test. Für API-basiertes Fine-Tuning ist häufig ein JSONL-Format erforderlich; bei lokalen Trainingsläufen hängen Format und Struktur vom Framework ab. Wichtiger als das Dateiformat ist, dass Zielaufgabe, Beispielqualität und Evaluation zusammenpassen.
 
 Als grobe Faustregel sollten etwa 10 bis 15 Prozent der Beispiele als Holdout-Set zurückgehalten werden. Diese Beispiele dürfen nicht in die Trainingsdaten zurückwandern, sonst misst die Evaluation eher Wiedererkennen als verlässliche Generalisierung.
 
@@ -167,7 +167,7 @@ Bei einem vollständigen Fine-Tuning können auch Embedding-Schichten verändert
 
 Datenqualität schlägt Datenmenge. Ein guter Trainingsdatensatz enthält realistische Eingaben, konsistente Zielantworten und genug Variation, damit das Modell nicht nur die einfachsten Fälle imitiert. Randfälle gehören bewusst in den Datensatz, wenn sie später im Betrieb relevant sind.
 
-Die Trainingsstrategie sollte klein beginnen. Ein begrenzter, gut kontrollierter Datensatz zeigt, ob das Verfahren überhaupt Wirkung hat. Danach können mehr Beispiele, andere Lernraten, zusätzliche Epochen oder PEFT-Varianten getestet werden. Checkpoints und Modellversionierung sind dabei keine Formalität, sondern Voraussetzung für nachvollziehbare Regressionstests.
+Die Trainingsstrategie sollte klein beginnen. Ein begrenzter, gut kontrollierter Datensatz zeigt, ob das Verfahren überhaupt Wirkung hat. Danach können mehr Beispiele, andere Lernraten, zusätzliche Epochen oder PEFT-Varianten getestet werden. Nachvollziehbare Regressionstests setzen Checkpoints und Modellversionierung voraus.
 
 In der Praxis entsteht ein guter Fine-Tuning-Datensatz häufig **iterativ**. Nach einem Trainingslauf werden Fehlermuster analysiert, unklare oder widersprüchliche Beispiele korrigiert und gezielt neue Beispiele ergänzt. Erst das trainierte Modell zeigt, welche Formulierungen es zu allgemein interpretiert, welche Pflichtdetails es auslässt und welche Randfälle fehlen.
 
@@ -189,7 +189,7 @@ In vielen produktiven Systemen ist Modell-Distillation oder ein kleineres spezia
 
 Fine-Tuning großer Modelle bleibt ressourcenintensiv. PEFT, Quantisierung und kleinere Spezialmodelle senken die Einstiegshürde, lösen aber nicht die methodischen Probleme. Datenqualität, Evaluation und Drift bleiben die entscheidenden Faktoren.
 
-Ethische Risiken entstehen vor allem über Trainingsdaten. Verzerrte Beispiele, unausgewogene betroffene Gruppen oder unklare Bewertungsregeln werden vom Modell nicht neutralisiert, sondern oft stabilisiert. Deshalb gehört die Dokumentation des Trainingsprozesses zur Qualitätssicherung.
+Ethische Risiken entstehen vor allem über Trainingsdaten. Verzerrte Beispiele, unausgewogene betroffene Gruppen oder unklare Bewertungsregeln gleicht das Modell nicht aus, oft verfestigt es sie. Deshalb gehört die Dokumentation des Trainingsprozesses zur Qualitätssicherung.
 
 Neue Einsatzfelder wie Edge Computing, IoT-Analysen oder verteiltes Training erweitern die technischen Möglichkeiten. Für die Methodenentscheidung ist aber wichtiger, ob die Zielaufgabe eng, messbar und stabil genug ist. Ohne diese drei Eigenschaften wird Fine-Tuning schnell zu einer teuren Form von Hoffnung.
 

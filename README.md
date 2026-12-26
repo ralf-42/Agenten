@@ -108,7 +108,7 @@ Der gemeinsame Kursweg führt von M01 bis M17. Im Abschlussprojekt erstellt der 
 | Donnerstag | M14–M16 | Recherche, manipulierte Quellen, Evaluation und Supervisor | Eine Antwort am Beleg prüfen, eine manipulierte Quelle aussperren und zwei Architekturen vergleichen. |
 | Freitag | M17 | Skill, Belegprüfung, Freigabe und Transfer | Einen falschen Beleg sperren, einen Export ablehnen und nach Freigabe ausführen. |
 
-M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M29 besteht aus zwei eigenständigen Notebooks. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M93 helfen bei der Einrichtung und bei LangSmith.
+M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M93 helfen bei der Einrichtung und bei LangSmith.
 
 **M46 · PMO-Assistent live mit Deep Agents** ist für die Zeit nach dem Pilotkurs reserviert. M18 und M19 bleiben frei.
 
@@ -132,8 +132,8 @@ Die linke Spalte nennt die frühere Nummer. Bei geteilten Modulen steht der Grun
 | M14 | M10 und M23 | Threads und persistenter Speicher |
 | M15 | M11 und M32 | Freigabe und Überarbeitung |
 | M16 | M28 | Sequenzielle Pipeline |
-| M17 | M16 und M29 Teil 2 | Supervisor und Delegation |
-| M18 | M29 Teil 1 und 2, Abschlussfall in M17 | Reflection, Parallelisierung und Hierarchie |
+| M17 | M16 und M29 | Supervisor und Delegation |
+| M18 | M29, Abschlussfall in M17 | Reflection, Parallelisierung und Hierarchie |
 | M19 | M25 | Nachrecherche |
 | M20 | M30 | Agent Security |
 | M21 | M26 | Evaluation und Tests |

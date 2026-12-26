@@ -10,7 +10,7 @@ Der gemeinsame Kursweg führt von M01 bis M17. Im Abschlussprojekt erstellt der 
 | Donnerstag | M14–M16 | Recherche, manipulierte Quellen, Evaluation und Supervisor | Eine Antwort am Beleg prüfen, eine manipulierte Quelle aussperren und zwei Architekturen vergleichen. |
 | Freitag | M17 | Skill, Belegprüfung, Freigabe und Transfer | Einen falschen Beleg sperren, einen Export ablehnen und nach Freigabe ausführen. |
 
-M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M29 besteht aus zwei eigenständigen Notebooks. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M93 helfen bei der Einrichtung und bei LangSmith.
+M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M80 zeigt die Oberfläche des PMO-Assistenten. M90–M93 helfen bei der Einrichtung und bei LangSmith.
 
 **M46 · PMO-Assistent live mit Deep Agents** ist für die Zeit nach dem Pilotkurs reserviert. M18 und M19 bleiben frei.
 
@@ -53,8 +53,7 @@ Alle Teilnehmenden arbeiten auf die gemeinsamen Mindestlernziele der Grundlagenm
 | M26 | [Evaluation und Testing vertiefen](M26_Agent_Evaluation_Testing.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M26_Agent_Evaluation_Testing.ipynb) |
 | M27 | [Learning Loop: Agenten systematisch verbessern](M27_Learning_Loop_Agentenverbesserung.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M27_Learning_Loop_Agentenverbesserung.ipynb) |
 | M28 | [Sequenzielle Pipeline für ein PMO-Briefing](M28_Sequential_Briefing_Pipeline.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M28_Sequential_Briefing_Pipeline.ipynb) |
-| M29 · Teil 1 | [Parallel recherchieren und Entwürfe überarbeiten](M29_Reflection_Parallel_Hierarchy.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M29_Reflection_Parallel_Hierarchy.ipynb) |
-| M29 · Teil 2 | [Hierarchie und Koordination](M29_Hierarchy_and_Coordination.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M29_Hierarchy_and_Coordination.ipynb) |
+| M29 | [Parallel recherchieren und Entwürfe überarbeiten](M29_Reflection_Parallel_Hierarchy.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M29_Reflection_Parallel_Hierarchy.ipynb) |
 | M30 | [Agent Security](M30_Agent_Security_Best_Practices.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M30_Agent_Security_Best_Practices.ipynb) |
 | M31 | [Model Routing & Cost Control](M31_Model_Routing_Cost_Control.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M31_Model_Routing_Cost_Control.ipynb) |
 | M32 | [Briefings prüfen, überarbeiten und freigeben](M32_Review_and_Revision.ipynb) | [Colab](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M32_Review_and_Revision.ipynb) |
@@ -104,8 +103,8 @@ Die linke Spalte nennt die frühere Nummer. Bei geteilten Modulen steht der Grun
 | M14 | M10 und M23 | Threads und persistenter Speicher |
 | M15 | M11 und M32 | Freigabe und Überarbeitung |
 | M16 | M28 | Sequenzielle Pipeline |
-| M17 | M16 und M29 Teil 2 | Supervisor und Delegation |
-| M18 | M29 Teil 1 und 2, Abschlussfall in M17 | Reflection, Parallelisierung und Hierarchie |
+| M17 | M16 und M29 | Supervisor und Delegation |
+| M18 | M29, Abschlussfall in M17 | Reflection, Parallelisierung und Hierarchie |
 | M19 | M25 | Nachrecherche |
 | M20 | M30 | Agent Security |
 | M21 | M26 | Evaluation und Tests |

@@ -117,9 +117,8 @@ briefing_agent = briefing_builder.compile()
 ### Graphen visualisieren
 
 ```python
-from IPython.display import Image
-
-display(Image(briefing_agent.get_graph(xray=True).draw_mermaid_png()))
+# Viz
+briefing_agent
 ```
 
 Dieser minimale Workflow sieht so aus:

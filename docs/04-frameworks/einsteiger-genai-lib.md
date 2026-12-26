@@ -664,7 +664,7 @@ from pmo_assistent import tools as pmo_helpers
 # Die Risikoliste enthält die Einträge selbst.
 risks = load_project_risks()
 
-# Die Suche nennt die Dokumente, in denen du R2 nachlesen kannst.
+# Die Suche nennt die Dokumente zu Risiko R2.
 print(pmo_helpers.find_project_source('Risiko R2'))
 ```
 
@@ -715,7 +715,7 @@ Das Muster hat drei Gründe:
 | `classify_request(text)` | Briefing-Signale wie Entscheidung, Risiko oder Frist in einem Text | Multi-Tool Agents, Deep Agents, Prompts und Ausgabeformate und weitere |
 | `assess_risk(question, has_sources)` | Risiko einer Antwort ohne ausreichende Quellen | Deep Agents |
 
-Beim ersten Aufruf ohne `sources` lädt `find_project_source` die Fundstellen aus dem Projektsteckbrief. Weitere Aufrufe verwenden dieselbe Tabelle bis zum Neustart des Python-Kernels. Für Tests kannst du der Bibliotheksfunktion ein eigenes Dictionary übergeben. Die Suche liefert Dateinamen und öffnet keine PDFs.
+Beim ersten Aufruf ohne `sources` lädt `find_project_source` die Fundstellen aus dem Projektsteckbrief. Weitere Aufrufe verwenden dieselbe Tabelle bis zum Neustart des Python-Kernels. Für Tests akzeptiert die Bibliotheksfunktion ein eigenes Dictionary mit Fundstellen. Die Suche liefert Dateinamen und öffnet keine PDFs.
 
 `report_risk_status` prüft dagegen die Risiko-ID und den angegebenen Status und formuliert eine Meldung. Ohne `risks` lädt es die Risikoliste bei jedem Aufruf neu.
 

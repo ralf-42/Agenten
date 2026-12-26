@@ -1,10 +1,10 @@
 """
 data.py — Projektsteckbrief, Dokumentenverzeichnis und Eval-Set des PMO-Assistenten
 
-Zwei Datenquellen liegen im GitHub-Repository unter 02_daten/05_sonstiges/:
-der Projektsteckbrief Kompass (projekt_kompass_steckbrief.md) für Module ohne
-Dokumentensuche und das gemeinsame Eval-Set (eval_pmo.json) für Tests und
-Evaluationen. Das Dokumentenverzeichnis nutzt die Pfade unter 02_daten/01_text/.
+Zwei Datenquellen liegen im GitHub-Repository unter 02_daten/: der
+Projektsteckbrief Kompass (01_text/projekt_kompass_steckbrief.md) für Module ohne
+Dokumentensuche und das gemeinsame Eval-Set (05_sonstiges/eval_pmo.json) für Tests
+und Evaluationen. Das Dokumentenverzeichnis nutzt die Pfade unter 02_daten/01_text/.
 
 Import im Notebook:
     from pmo_assistent.data import load_project_facts, load_eval_cases
@@ -74,7 +74,7 @@ def load_project_documents(directory_path: str | Path | None = None) -> list[dic
 
 PROJECT_FACTS_URL = (
     "https://raw.githubusercontent.com/ralf-42/Agenten/main/"
-    "02_daten/05_sonstiges/projekt_kompass_steckbrief.md"
+    "02_daten/01_text/projekt_kompass_steckbrief.md"
 )
 
 
@@ -112,7 +112,7 @@ def load_project_facts(section=None, as_dict=False, path=None):
 
     Der Steckbrief ist ein vereinfachter Auszug aus dem PMO-Korpus für Module ohne
     Dokumentensuche. Er liegt außerhalb des RAG-Korpus unter
-    02_daten/05_sonstiges/projekt_kompass_steckbrief.md.
+    02_daten/01_text/projekt_kompass_steckbrief.md.
 
     Args:
         section (str, optional): Abschnitt, z. B. "entscheidungen", "risiken",

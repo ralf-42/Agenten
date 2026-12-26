@@ -151,11 +151,10 @@ Orientierung im Ökosystem – für Vergleiche und weiterführende Projekte nach
 | Ressource | Beschreibung |
 |-----------|--------------|
 | [OpenCode](https://opencode.de/de) | Open-Source KI-Coding-Assistent für das Terminal – Alternative zu Claude Code |
-| [Microsoft AutoGen](https://microsoft.github.io/autogen/) | Bekannteste Alternative zu LangGraph für Multi-Agent-Systeme (→ Sequenzielle Pipeline für ein PMO-Briefing bis Supervisor Pattern) |
+| [Microsoft Agent Framework (GitHub)](https://github.com/microsoft/agent-framework) | Microsoft-Framework für Agenten und Multi-Agent-Systeme in Python und .NET, Nachfolger von AutoGen und Semantic Kernel (→ Sequenzielle Pipeline für ein PMO-Briefing bis Supervisor Pattern) |
 | [CrewAI](https://www.crewai.com/) | Populäres High-Level-Framework für rollenbasierte Multi-Agent-Teams (→ Sequenzielle Pipeline für ein PMO-Briefing) |
 | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | Offizielles OpenAI-Framework für Agenten (alternatives SDK) |
 | [OpenAI Skills Repository (GitHub)](https://github.com/openai/skills) | Offizielle Skill-Sammlung von OpenAI, kompatibel mit dem SKILL.md-Standard |
-| [Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) | Microsoft-Alternative mit Plugin-System und Enterprise-Fokus |
 | [Haystack](https://haystack.deepset.ai/) | RAG-orientiertes Framework von deepset – Vergleich zu LangChain RAG (→ RAG Grundlagen bis RAG-Toolwahl) |
 | [Awesome Agent Harness (GitHub)](https://github.com/RUCAIBox/awesome-agent-harness) | Kuratierte Liste zu Agent-Harness-Systemen (DeepAgents, Claude Code, Manus u. a.) – Ergänzung zu DeepAgents Harness bis DeepAgents Vertiefung |
 
@@ -217,8 +216,8 @@ Referenzwerke für verantwortungsvolle Agenten-Entwicklung.
 
 ---
 
-**Version:** 1.8<br>
-**Stand:** November 2026<br>
+**Version:** 1.9<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 
 

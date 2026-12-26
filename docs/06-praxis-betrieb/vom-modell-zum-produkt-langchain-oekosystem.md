@@ -147,10 +147,8 @@ Andere Frameworks verfolgen ähnliche Ziele:
 |-----------|-------|--------------|
 | **LlamaIndex** | Daten-fokussiert | Optimiert für RAG und Indexierung |
 | **Haystack** | Enterprise-Search | Fokus auf Dokumenten-Retrieval |
-| **AutoGen** | Multi-Agent | Microsoft-Framework für Agent-Kollaboration |
+| **Microsoft Agent Framework** | Multi-Agent, Microsoft-Integration | Nachfolger von AutoGen und Semantic Kernel für Python und .NET |
 | **CrewAI** | Spezialisierte Agents | Rollenbasierte Multi-Agent-Systeme |
-| **Semantic Kernel** | Microsoft-Integration | .NET und Azure-optimiert |
-
 Welches Framework passt, hängt von den spezifischen Anforderungen ab. LangChain verbindet Flexibilität und Struktur, spezialisierte Frameworks sind für bestimmte Use Cases optimiert.
 
 ---

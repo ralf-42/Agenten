@@ -3,7 +3,7 @@ layout: default
 title: Kommunikationsprotokolle
 parent: "Architekturen"
 nav_order: 4
-description: MCP, A2A, ACP und AG-UI als Kommunikationsprotokolle für KI-Agenten
+description: MCP, A2A und AG-UI als Kommunikationsprotokolle für KI-Agenten
 has_toc: true
 redirect_from: ["/06-multi-agent-erweiterungen/agenten-kommunikationsprotokolle.html"]
 ---
@@ -40,7 +40,7 @@ Im Web übernehmen TCP/IP und HTTP diese Aufgabe: Sie machen einzelne Anwendunge
 
 Ein Reiseassistent soll eine Anfrage bearbeiten. Ein Agent spricht mit dem Nutzer im Frontend, ein zweiter fragt Flugdaten ab, ein dritter sucht Hotels, und ein Tool greift auf eine Datenbank mit Reiserichtlinien zu. Schon in diesem kleinen Beispiel entstehen mehrere Kommunikationsbeziehungen: Agent mit Mensch, Agent mit Agent und Agent mit Tool.
 
-Für diese Beziehungen gibt es unterschiedliche Protokolle. MCP regelt den Zugriff auf Werkzeuge und Datenquellen, A2A oder ACP die Kommunikation zwischen Agenten. AG-UI beschreibt, wie Fortschritt und Ergebnisse an die Oberfläche zurückfließen. Diese Trennung ist wichtiger als die Details einzelner Spezifikationen.
+Für diese Beziehungen gibt es unterschiedliche Protokolle. MCP regelt den Zugriff auf Werkzeuge und Datenquellen, A2A die Kommunikation zwischen Agenten. AG-UI beschreibt, wie Fortschritt und Ergebnisse an die Oberfläche zurückfließen. Diese Trennung ist wichtiger als die Details einzelner Spezifikationen.
 
 ## Drei Kommunikationsebenen
 
@@ -56,8 +56,8 @@ flowchart TD
     T2[Web-API]
 
     H -->|AG-UI| O
-    O -->|A2A / ACP| W1
-    O -->|A2A / ACP| W2
+    O -->|A2A| W1
+    O -->|A2A| W2
     W1 -->|MCP| T1
     W2 -->|MCP| T2
 
@@ -74,7 +74,7 @@ flowchart TD
 | Ebene | Wer kommuniziert? | Typisches Protokoll |
 |---|---|---|
 | Tool-Integration | Agent mit Werkzeug oder Datenquelle | MCP |
-| Agenten-Kooperation | Agent mit Agent | A2A, ACP |
+| Agenten-Kooperation | Agent mit Agent | A2A |
 | Nutzer-Interaktion | Agent mit Frontend oder Mensch | AG-UI |
 
 **Typischer Fehler:** Protokolle als konkurrierende Alternativen zu betrachten. In der Praxis laufen sie meist nebeneinander auf unterschiedlichen Ebenen.
@@ -91,6 +91,7 @@ LLMs können strukturierte Nachrichten und Aufgabenbeschreibungen wesentlich rob
 | FIPA-ACL | ab 1997 | Stärker standardisierte Agentenkommunikation |
 | MCP | ab 2024 | Einheitliche Tool- und Datenquellenanbindung |
 | A2A | ab 2025 | Offene Agent-zu-Agent-Kommunikation |
+| ACP | 2025 | REST-basierte Agentenkommunikation, noch 2025 in A2A aufgegangen |
 
 ## MCP: wenn Agenten mit Tools und Datenquellen sprechen
 
@@ -251,24 +252,11 @@ A2A nennt übertragbare Arbeitsergebnisse Artifacts. Sie können Text, Dokumente
 
 Sobald Agenten arbeitsteilig zusammenarbeiten, müssen Ergebnisse anschlussfähig sein. Dass sie lesbar sind, reicht nicht.
 
-## ACP: wenn Agenten über klassisches HTTP sprechen sollen
+## ACP: in A2A aufgegangen
 
-ACP nutzt konsequent REST und Standard-HTTP. Auf viele Entwickler wirkt es dadurch vertrauter als stärker spezialisierte Agentenprotokolle. Wer bereits mit cURL, Postman oder Web-APIs gearbeitet hat, erkennt viele Muster sofort wieder.
+Das Agent Communication Protocol (ACP) stammt aus dem BeeAI-Projekt von IBM und setzte auf REST und Standard-HTTP. Im August 2025 wurde es unter dem Dach der Linux Foundation [mit A2A zusammengeführt](https://lfaidata.foundation/?p=7689). Die eigenständige Entwicklung ist beendet, das [ACP-Repository](https://github.com/i-am-bee/acp) ist archiviert.
 
-| Merkmal | Bedeutung in der Praxis |
-|---|---|
-| REST-basiert | Integration mit gewöhnlichen HTTP-Clients |
-| Kein SDK-Zwang | Einfache Tests und schnelle Prototypen |
-| Multimodal | Nicht nur Text, sondern auch Audio oder Bilder |
-| Zustandsbehaftet | Mehrteilige Gespräche über Sessions |
-
-Das senkt die Hürde für Agentenkommunikation und kann in bestehenden Unternehmenslandschaften ein Vorteil sein, wenn bereits viel Infrastruktur auf klassischem HTTP aufbaut.
-
-## ACP und A2A ergänzen sich
-
-ACP und A2A stehen nicht zwingend in Konkurrenz. A2A betont stärker Discovery, Aufgabensteuerung und standardisierte Agentenrollen, ACP die Nähe zur gewohnten REST-Welt. In realen Systemen kann beides zusammen sinnvoll sein.
-
-**Typischer Fehler:** Zu fragen, welches der beiden Protokolle „gewinnt“. Sinnvoller ist meist die Frage, ob offene Agentenkoordination oder einfache HTTP-Integration im Vordergrund steht.
+Für neue Projekte ist deshalb A2A die passende Wahl. In älteren Beiträgen und Tutorials wird ACP oft noch als eigenständige Alternative beschrieben.
 
 ## AG-UI: wenn der Nutzer sehen soll, was der Agent gerade tut
 
@@ -299,7 +287,7 @@ AG-UI arbeitet dafür mit Ereignissen. Text, Tool-Starts, Tool-Enden und Zustand
 
 ## Frameworks lösen Kommunikation teils intern anders
 
-Nicht jedes Framework nutzt für interne Zusammenarbeit sofort ein offenes Protokoll. LangGraph arbeitet häufig mit einem geteilten State, in den Knoten lesen und schreiben. AutoGen kennt eher direkte Nachrichten und Broadcast-Muster. Offene Protokolle und interne Framework-Mechanismen betreffen unterschiedliche Ebenen.
+Nicht jedes Framework nutzt für interne Zusammenarbeit sofort ein offenes Protokoll. LangGraph arbeitet häufig mit einem geteilten State, in den Knoten lesen und schreiben. AutoGen, dessen Entwicklung inzwischen eingestellt ist, setzte eher auf direkte Nachrichten und Broadcast-Muster. Offene Protokolle und interne Framework-Mechanismen betreffen unterschiedliche Ebenen.
 
 ```mermaid
 flowchart LR
@@ -329,7 +317,7 @@ flowchart TD
     F{Wer soll kommunizieren?}
 
     F -->|Agent mit Tool oder Datenquelle| MCP[MCP]
-    F -->|Agent mit Agent| A2A[A2A oder ACP]
+    F -->|Agent mit Agent| A2A[A2A]
     F -->|Agent mit Frontend| AGUI[AG-UI]
 
     classDef default fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;
@@ -344,7 +332,6 @@ flowchart TD
 |---|---|---|
 | MCP | Tool- und Datenquellenanbindung | Einheitliche Agent-Tool-Schnittstelle |
 | A2A | verteilte Agentenaufgaben | strukturierte Agentenkooperation |
-| ACP | Agentenkommunikation über HTTP | einfache Integration in Web-Infrastruktur |
 | AG-UI | Fortschrittsanzeige im Frontend | Streaming und Transparenz |
 
 ## Wie MCP und A2A zusammenwirken
@@ -397,7 +384,7 @@ stateDiagram-v2
 Offene Kommunikation braucht immer auch Grenzen. Sonst entstehen Endlosschleifen, unklare Verantwortlichkeiten oder ausufernde Kosten.
 
 ## Protokolle passend zum Projekt kombinieren
-Nicht jedes Projekt braucht sofort alle hier genannten Protokolle. Für viele erste Agentensysteme reicht eine einfache Kombination: MCP für Tools, gegebenenfalls A2A oder ACP für klar abgegrenzte Delegation und AG-UI nur dann, wenn ein eigenes Frontend längere Prozesse sichtbar machen soll.
+Nicht jedes Projekt braucht sofort alle hier genannten Protokolle. Für viele erste Agentensysteme reicht eine einfache Kombination: MCP für Tools, gegebenenfalls A2A für klar abgegrenzte Delegation und AG-UI nur dann, wenn ein eigenes Frontend längere Prozesse sichtbar machen soll.
 
 Wertvoll werden Protokolle vor allem, wenn ein System wächst. Solange nur ein Agent lokal mit einem einzigen Tool arbeitet, kann vieles noch implizit bleiben. Sobald mehrere Agenten, externe Dienste und Nutzeroberflächen zusammenspielen, wird ohne klare Kommunikationsregeln jedes neue Element überproportional teuer.
 
@@ -411,8 +398,8 @@ Wertvoll werden Protokolle vor allem, wenn ein System wächst. Solange nur ein A
 
 ---
 
-**Version:** 1.2<br>
-**Stand:** Oktober 2026<br>
+**Version:** 1.3<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 
 

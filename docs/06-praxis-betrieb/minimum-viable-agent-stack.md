@@ -37,11 +37,11 @@ Ein Agent stellt andere Anforderungen an die Infrastruktur als ein Chatbot. Ein 
 
 ```text
 1 · Models & Inference    →  Closed APIs · Open-weight APIs · Self-hosted
-2 · Protocols & Tools     →  MCP · Browser Use · ACP / A2A
+2 · Protocols & Tools     →  MCP · Browser Use · A2A
 3 · Memory & Knowledge    →  pgvector · Pinecone · Neo4j · Mem0
 4 · Frameworks & SDKs     →  LangGraph · OpenAI SDK · CrewAI · ADK
 5 · Eval & Observability  →  LangSmith · Langfuse · Braintrust · Arize
-6 · Guardrails & Safety   →  NeMo Guardrails · OWASP MCP Top 10
+6 · Guardrails & Safety   →  NeMo Guardrails · OWASP Agentic Top 10
 ```
 
 ### Übersichtstabelle
@@ -50,7 +50,7 @@ Ein Agent stellt andere Anforderungen an die Infrastruktur als ein Chatbot. Ein 
 | --------------------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
 | **Model Serving**           | Anthropic oder OpenAI API                           | Selbst hosten, wenn Kosten oder Latenz es erfordern              |
 | **Protokolle & Werkzeuge**  | MCP                                                 | Kein Wechsel nötig, MCP ist Standard                               |
-| **Speicher & Wissen**       | ChromaDB, Postgres (pgvector) + In-Context-Speicher | Dedizierte Vektor-DB ab 10M+ Embeddings                          |
+| **Speicher & Wissen**       | ChromaDB, Postgres (pgvector) + In-Context-Speicher | Wenn Latenz, Speicherbedarf oder Indexaufbau nicht mehr reichen  |
 | **Frameworks**              | Provider SDK (einfach) oder LangGraph (komplex)     | Wenn das SDK zu eng wird                                         |
 | **Eval & Observability**    | LangSmith, Langfuse oder Braintrust                 | Wenn benutzerdefinierte Evals im großen Maßstab gebraucht werden |
 | **Guardrails & Sicherheit** | NeMo Guardrails + eigene Richtlinienschicht         | Wenn die Agentenzahl die manuelle Überprüfung übersteigt         |
@@ -77,10 +77,10 @@ Diese Schicht legt fest, wie das Modell ausgeführt wird: per API-Aufruf, über 
 | **Open-weight APIs** | Together AI, Fireworks, Groq | Günstigere Kosten, offene Modelle auf verwalteter Infrastruktur |
 | **Self-hosted** | vLLM, SGLang, Ollama | Volle Kontrolle, niedrigste Kosten pro Aufruf bei hohem Volumen |
 
-Modelle werden zunehmend austauschbar, ihre Unterschiede verlieren von Quartal zu Quartal an Gewicht. Bei der Auswahl zählt deshalb vor allem die Abwägung von Kosten und Latenz. API-Aufrufe sind zustandslos, das macht diese Schicht am einfachsten zu verwalten. Bei geschlossenen APIs ist das Lock-in-Risiko hoch, weil nach einem Anbieterwechsel Prompts neu abgestimmt und die Eval-Suite erneut ausgeführt werden müssen. Bei Open-Weight-Modellen ist es niedrig. Die Lücke zwischen Demo und Produktion ist hier am kleinsten: Der API-Aufruf ist in beiden Fällen derselbe.
+Für viele Aufgaben kommen mehrere Modelle infrage. Bei der Auswahl zählt neben der Qualität vor allem die Abwägung von Kosten und Latenz. API-Aufrufe sind zustandslos, das macht diese Schicht am einfachsten zu verwalten. Bei geschlossenen APIs ist das Lock-in-Risiko hoch, weil nach einem Anbieterwechsel Prompts neu abgestimmt und die Eval-Suite erneut ausgeführt werden müssen. Bei Open-Weight-Modellen ist es niedrig. Die Lücke zwischen Demo und Produktion ist hier am kleinsten: Der API-Aufruf ist in beiden Fällen derselbe.
 
 > [!TIP] Modellschicht<br>
-> Eigenes Hosting lohnt sich, wenn API-Preise bei der Zahl der Agentenaufrufe nicht mehr tragbar sind oder Latenzen unter 100 ms nötig sind, die ein API-Roundtrip nicht erreicht.
+> Eigenes Hosting lohnt sich, wenn API-Preise bei der Zahl der Agentenaufrufe nicht mehr tragbar sind oder sehr niedrige Latenzen nötig sind, die ein API-Roundtrip nicht erreicht.
 
 ---
 
@@ -93,9 +93,9 @@ Diese Schicht regelt, wie der Agent externe Tools und APIs aufruft: über MCP-Se
 | **MCP** | Agenten mit externen Tools verbinden | Einheitliche Schnittstelle; Server und Berechtigungen müssen geprüft werden. |
 | **Function Calling** | Tools über die jeweilige Modell-API aufrufen | Abhängig von Modell und Provider. |
 | **Browser Use** | Webseiten über einen Browser bedienen | Nur mit klar begrenzten Aktionen und Berechtigungen einsetzen. |
-| **ACP / A2A** | Agenten über definierte Nachrichten kommunizieren lassen | Implementierungen und Kompatibilität vor der Nutzung prüfen. |
+| **A2A** | Agenten über definierte Nachrichten kommunizieren lassen | Offener Standard, in dem auch ACP aufgegangen ist. Implementierungen und Kompatibilität vor der Nutzung prüfen. |
 
-MCP standardisiert die Verbindung zwischen Agent und Tool. Sicherheitsfragen löst die Protokollwahl nicht: Server, Tool-Beschreibungen, Eingaben und Berechtigungen müssen weiterhin in der Anwendung geprüft werden. Die Zustandsverwaltung liegt meist in einer übergeordneten Framework- oder Anwendungsschicht.
+MCP standardisiert die Verbindung zwischen Agent und Tool. Sicherheitsfragen löst die Protokollwahl nicht: Server, Tool-Beschreibungen, Eingaben und Berechtigungen müssen weiterhin in der Anwendung geprüft werden. Die Zustandsverwaltung liegt in einer übergeordneten Framework- oder Anwendungsschicht, zumal der Protokollkern seit der [Spezifikation vom 28. Juli 2026](https://blog.modelcontextprotocol.io/posts/2026-07-28/) zustandslos ist.
 
 > [!TIP] Protokollschicht<br>
 > MCP beschreibt die Verbindung zu Werkzeugen. Für Agent-zu-Agent-Kommunikation unterscheiden sich Protokolle und Implementierungen; die benötigte Koordination muss zur Anwendung passen.
@@ -112,10 +112,10 @@ Diese Schicht regelt, wie der Agent Wissen speichert und abruft: als In-Context-
 | **External recall** | pgvector, Pinecone, Qdrant, Neo4j GraphRAG | Relevanten Kontext bei Bedarf abrufen (RAG) |
 | **Persistent learned state** | Mem0, Zep, Letta | Agenten, die sich über Sitzungen hinweg an Nutzer und Aufgaben erinnern |
 
-Für einen ersten Agenten reicht oft der Gesprächsverlauf. Eine Vektorsuche wird sinnvoll, wenn der relevante Bestand nicht mehr in den verfügbaren Kontext passt. Sitzungsübergreifendes Gedächtnis braucht zusätzlich Regeln für Aktualität, Zugriff und Löschung. Vor der Wahl eines spezialisierten Speichers sollten Datenmodell, Exportmöglichkeiten und spätere Wechselkosten geprüft werden.
+Für einen ersten Agenten reicht oft der Gesprächsverlauf. Eine Vektorsuche wird sinnvoll, wenn der relevante Bestand nicht mehr in den verfügbaren Kontext passt. Eine feste Zahl von Embeddings, ab der sich eine dedizierte Vektordatenbank lohnt, gibt es nicht. Maßgeblich sind Messungen mit den eigenen Daten. Sitzungsübergreifendes Gedächtnis braucht zusätzlich Regeln für Aktualität, Zugriff und Löschung. Vor der Wahl eines spezialisierten Speichers sollten Datenmodell, Exportmöglichkeiten und spätere Wechselkosten geprüft werden.
 
 > [!TIP] Speicherschicht<br>
-> Dedizierte Speicherinfrastruktur (Letta, Zep, Mem0) lohnt sich, wenn mehrere Agenteninstanzen einen Speicher teilen oder der Zustand einen Wechsel des Modellanbieters überstehen muss.
+> Dedizierte Speicherinfrastruktur (Letta, Zep, Mem0) lohnt sich, wenn mehrere Agenteninstanzen einen Speicher teilen oder der Zustand einen Wechsel des Modellanbieters überstehen muss. Die Projekte verändern sich schnell: [Letta](https://github.com/letta-ai/letta) hat seinen V1-Server eingestellt und entwickelt in `letta-code` weiter. [Zep](https://github.com/getzep/zep) ist ein Cloud-Dienst, quelloffen ist das zugrunde liegende Framework Graphiti.
 
 ---
 
@@ -125,10 +125,10 @@ Diese Schicht verbindet Modellaufrufe, Werkzeugnutzung und Steuerfluss: über da
 
 | Ansatz | Beispiele | Am besten für |
 |---|---|---|
-| **Provider SDKs** | OpenAI Agents SDK, Google ADK | Binden die Anwendung an die jeweilige Anbieter-Schnittstelle. |
+| **Provider SDKs** | OpenAI Agents SDK, Google ADK | Schneller Einstieg beim jeweiligen Anbieter; andere Modelle lassen sich über Adapter einbinden. |
 | **Graph-based orchestration** | LangGraph | Für zustandsbehaftete Abläufe und explizite Verzweigungen. |
-| **Multi-agent frameworks** | CrewAI, AutoGen/AG2, Smolagents | Rollenbasierte Kollaboration, Multi-Agenten-Systeme |
-| **Memory-first** | Letta | Agenten, die über Sitzungen hinweg lernen |
+| **Multi-agent frameworks** | CrewAI, Microsoft Agent Framework, AG2, Smolagents | Rollenbasierte Kollaboration, Multi-Agenten-Systeme |
+| **Memory-first** | Letta (`letta-code`) | Agenten, die über Sitzungen hinweg lernen |
 | **Build-it-yourself** | Provider API + MCP + thin wrapper | Einfache Agenten, maximale Kontrolle |
 
 > [!WARNING] LangChain ≠ LangGraph<br>
@@ -137,7 +137,7 @@ Diese Schicht verbindet Modellaufrufe, Werkzeugnutzung und Steuerfluss: über da
 Ein einfacher Agent mit wenigen Tools benötigt nicht automatisch ein Graph-Framework. LangGraph wird interessant, wenn Zustand, Verzweigungen, Wiederaufnahme oder menschliche Freigaben explizit gesteuert werden sollen. Frameworks unterscheiden sich in ihren APIs; ein Wechsel kann deshalb Anpassungen am Orchestrierungscode erfordern. Für den Betrieb sind außerdem Fehlerbehandlung, Wiederholungen und Ausfallpfade einzuplanen.
 
 > [!TIP] Framework-Schicht<br>
-> Die Wahl des Frameworks beeinflusst spätere Wechselkosten. Für jede Integration ist zu prüfen, welche Teile sich unverändert übertragen lassen.
+> Die Wahl des Frameworks beeinflusst spätere Wechselkosten. Für jede Integration ist zu prüfen, welche Teile sich unverändert übertragen lassen. Auch die Lebensdauer zählt: [AutoGen](https://github.com/microsoft/autogen) wurde im November 2026 archiviert, Nachfolger ist das [Microsoft Agent Framework](https://github.com/microsoft/agent-framework).
 
 ---
 
@@ -145,10 +145,10 @@ Ein einfacher Agent mit wenigen Tools benötigt nicht automatisch ein Graph-Fram
 
 Auf dieser Schicht wird gemessen, ob der Agent seine Aufgabe erfüllt. Dazu werden Läufe nachverfolgt, Ergebnisse bewertet und Regressionen erkannt, bevor sie Nutzern auffallen.
 
-Evaluation wird leicht aufgeschoben, bis in der Produktion etwas sichtbar schiefgeht. Bis dahin bleibt nur das Debugging einzelner Traces. Bei Agenten ist das riskant: Ein Lauf kann zwölf Schritte haben, in Schritt 3 das falsche Werkzeug wählen und danach trotzdem sauber weiterlaufen. Am Endergebnis allein ist die Ursache kaum zu erkennen. Das Lock-in-Risiko ist moderat, weil viele Tools OpenTelemetry-Traces exportieren. Die Lücke zwischen Demo und Produktion ist auf dieser Schicht besonders groß.
+Evaluation ist inzwischen verbreitet: In der LangChain-Umfrage [2027 State of Agent Engineering](https://www.langchain.com/state-of-agent-engineering) (1.106 Antworten, November bis Dezember 2026) nutzen 87 % der Teams Evals, im Vorjahr waren es 71 %. Regressionen in der Produktion zuverlässig zu erkennen, trauen sich die meisten trotzdem nicht zu. Bei Agenten sind Fehler auch schwer zu sehen: Ein Lauf kann zwölf Schritte ausführen, in Schritt 3 das falsche Werkzeug wählen und danach trotzdem sauber weiterlaufen. Am Endergebnis allein ist die Ursache kaum zu erkennen. Das Lock-in-Risiko ist moderat, weil viele Tools OpenTelemetry-Traces exportieren. Eigentümerwechsel sollten trotzdem eingeplant werden: 2026 gingen [Langfuse an ClickHouse](https://langfuse.com/blog/joining-clickhouse) und [Arize an Dynatrace](https://www.dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize/). Die Lücke zwischen Demo und Produktion ist auf dieser Schicht besonders groß.
 
 > [!TIP] Evaluierungsschicht<br>
-> Aktuelle Werkzeuge bewerten einzelne Gesprächsrunden und Werkzeugaufrufe am zuverlässigsten. Für Multi-Agenten-Systeme und Aufgaben mit sehr vielen Schritten (Long-Horizon Tasks) gibt es noch keine fertige Lösung. Dort ist eine eigene Evaluierungsinfrastruktur nötig.
+> Aktuelle Werkzeuge bewerten Werkzeugaufrufe und einzelne Gesprächsrunden, LangSmith auch [ganze Gespräche](https://docs.langchain.com/langsmith/online-evaluations-multi-turn). Für Multi-Agenten-Systeme und Aufgaben mit sehr vielen Schritten (Long-Horizon Tasks) gibt es noch keine etablierte Standardlösung. Dort ist meist eine eigene Evaluierungsinfrastruktur nötig.
 
 ---
 
@@ -236,7 +236,9 @@ flowchart LR
     linkStyle 8 stroke:#16a34a,stroke-width:2px;
 ```
 
-Diese Schicht ist die am wenigsten ausgereifte im Stack. Es gibt noch kein dominantes Framework und nur wenige breit etablierte Muster. 2024 bedeuteten Leitplanken oft Ein- und Ausgabefilter bei einem Modell. 2026 ruft ein Agent Werkzeuge auf, verändert Daten und startet Prozesse. Leitplanken müssen deshalb Tool-Aufrufe autorisieren, ihre Häufigkeit begrenzen und prüfen, was der Agent tatsächlich getan hat. Dafür müssen sie zur Laufzeit verfolgen, was er gerade tut. Eine erste Sicherheitscheckliste für Agenten mit Tool-Anbindung liefern die OWASP MCP Top 10 (Beta).
+Diese Schicht ist die am wenigsten ausgereifte im Stack. Es gibt noch kein dominantes Framework und nur wenige breit etablierte Muster. 2024 bedeuteten Leitplanken oft Ein- und Ausgabefilter bei einem Modell. 2026 ruft ein Agent Werkzeuge auf, verändert Daten und startet Prozesse. Leitplanken müssen deshalb Tool-Aufrufe autorisieren, ihre Häufigkeit begrenzen und prüfen, was der Agent tatsächlich getan hat. Dafür müssen sie zur Laufzeit verfolgen, was er gerade tut. Als Sicherheitscheckliste eignen sich die [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/). Speziell für MCP gibt es die [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/), die noch im Beta-Stadium sind.
+
+NeMo Guardrails kann in [Version 0.25.0](https://docs.nvidia.com/nemo/guardrails/latest/about/release-notes.html) auch Argumente und Ergebnisse einzelner Tool-Aufrufe prüfen. Die ältere `LLMRails`-Engine und Colang gelten als veraltet und sollen frühestens mit Version 0.27.0 entfallen. Neue Projekte sollten darauf nicht mehr aufbauen.
 
 > [!TIP] Sicherheitsschicht<br>
 > Wenn Agenten Aufgaben aneinander delegieren, werden Leitplanken nicht automatisch weitergegeben. Dafür gibt es noch keine allgemeine Lösung, die Autorisierung muss selbst entwickelt werden.
@@ -305,8 +307,8 @@ Anbieter und Frameworks verändern ihre Schnittstellen laufend. Bei einer Störu
 
 ---
 
-**Version:** 1.2<br>
-**Stand:** November 2026<br>
+**Version:** 1.3<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 
 

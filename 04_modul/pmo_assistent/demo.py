@@ -18,7 +18,7 @@ def collect_documents(sections_data: dict) -> list[list[str]]:
 
 
 def records_to_source_cards(sections_data: dict, section_name: str, limit: int | None = None) -> list[dict]:
-    '''Wandelt Tabellenzeilen aus load_project_facts(..., as_dict=True) in Quellenkarten um.'''
+    '''Wandelt Tabellenzeilen aus dem Projektsteckbrief in Quellenkarten um.'''
     records = sections_data[section_name]
     if limit is not None:
         records = records[-limit:]
@@ -66,7 +66,7 @@ def build_demo_scenario(
             'reject_label': 'Überarbeiten',
             'sources': records_to_source_cards(sections_data, 'entscheidungen') + records_to_source_cards(sections_data, 'offene punkte', limit=1),
             'checks': [
-                {'ok': True, 'title': 'Quellenpflicht erfüllt', 'desc': 'Alle Angaben stammen aus load_project_facts() mit Quelldatei.'},
+                {'ok': True, 'title': 'Quellenpflicht erfüllt', 'desc': 'Alle Angaben stammen aus dem Projektsteckbrief und enthalten eine Quelldatei.'},
                 {'ok': True, 'title': 'Scope-Grenze beachtet', 'desc': f"Nicht im Scope: {project_info['Nicht im Scope']}."},
                 {'ok': True, 'title': 'Freigabe-Gate aktiv', 'desc': 'Kein automatischer Versand ohne Bestätigung durch Mara Vogt.'},
             ],
@@ -200,7 +200,7 @@ def build_demo_scenario(
                 'schema': 'list[ActionItemResult]',
                 'steps': [
                     '1. Planen (ROUTER): action_tracking -> Schema ActionItemResult',
-                    "2. Handeln (WORKER): Lädt Abschnitt 'offene punkte' über load_project_facts()",
+                    "2. Handeln (WORKER): Lädt Abschnitt 'offene punkte' aus dem Projektsteckbrief",
                     '3. Prüfen (JUDGE): Schreibaktion an HITL-Gate gebunden',
                 ],
                 'payload': {'schema': 'list[ActionItemResult]', 'request_type': 'action_tracking', 'offene_punkte': 1},

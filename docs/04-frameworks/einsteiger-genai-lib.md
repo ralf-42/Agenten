@@ -44,7 +44,7 @@ Die Abhängigkeit läuft nur in eine Richtung: `pmo_assistent` nutzt `genai_lib`
 | `genai_lib.model_config` | Rollenbasierte Modellwahl für Agenten-Komponenten |
 | `pmo_assistent.rag` | Laden, Chunking, Chroma-Indexierung und Tabellenzugriff für den PMO-Korpus |
 | `pmo_assistent` (übrige Module) | Gemeinsame Bausteine des PMO-Assistenten: Hilfsfunktionen, Zitatprüfung, Schemas, States und Briefing-Export |
-| Projektsteckbrief | Vereinfachter Auszug aus dem PMO-Korpus, den Notebooks ohne Dokumentensuche mit `load_project_facts()` aus `pmo_assistent.data` laden |
+| Projektsteckbrief | Vereinfachter Auszug aus dem PMO-Korpus, den Notebooks ohne Dokumentensuche mit den fachlichen Helfern aus `pmo_assistent.data` laden |
 | Environment-Setup | Reproduzierbare Colab- und lokale Laufzeitumgebung |
 | Model Roles | Trennung von Baseline, Worker, Judge, Planner und Router |
 
@@ -81,7 +81,7 @@ uv pip install --system git+https://github.com/ralf-42/Agenten.git#subdirectory=
 
 | Modul | Beschreibung | Hauptfunktionen |
 |-------|-------------|----------------|
-| **data.py** | Projektdaten laden | `load_project_facts` (Projektsteckbrief), `load_eval_cases` (gemeinsames Eval-Set) |
+| **data.py** | Projektdaten laden | `load_project_risks`, `load_project_roles` und weitere Helfer für den Steckbrief, `load_eval_cases` (gemeinsames Eval-Set) |
 | **rag.py** | Wiederverwendbare PMO-RAG-Kette | Mehrformat-Lader, Chunking, Chroma-Vectorstore, Indexierung, Tabellenzugriff mit `read_pmo_table_as_markdown` |
 | **korpus_metadaten.py** | Metadaten der Korpusdokumente | Projekt und Freigabestatus aus dem Ablageort, Datum, Dokumenttyp und IDs aus dem Dokument; aufgerufen von `rag` |
 | **tools.py**, **evidence.py**, **schemas.py**, **state.py**, **report.py** | Gemeinsame Bausteine des PMO-Assistenten | Hilfsfunktionen, Zitatprüfung, Pydantic-Schemas, States, Briefing-Export |
@@ -631,10 +631,10 @@ Das Paket `pmo_assistent` liegt neben `genai_lib` und enthält neben der RAG-Ket
 
 | Untermodul | Inhalt | Zusatzpakete |
 |---|---|---|
-| `data` | `load_project_facts` (Projektsteckbrief), `load_eval_cases` (Eval-Set) | `requests` |
+| `data` | `load_project_risks`, `load_project_roles` und weitere Helfer für den Steckbrief, `load_eval_cases` (Eval-Set) | `requests` |
 | `rag` | PMO-RAG-Kette (Abschnitt oben) | Chroma, OpenAI-Embeddings, MarkItDown |
 | `korpus_metadaten` | Metadaten aus Ablageort und Dokument | keine |
-| `tools` | Hilfsfunktionen `days_until_appointment`, `format_task`, `report_risk_status`, `find_project_source`, `classify_request`, `assess_risk` | keine; ohne übergebene Daten wird der Steckbrief über `load_project_facts` geladen |
+| `tools` | Hilfsfunktionen `days_until_appointment`, `format_task`, `report_risk_status`, `find_project_source`, `classify_request`, `assess_risk` | keine; ohne übergebene Daten wird der Steckbrief über `load_project_risks` oder `load_source_index` geladen |
 | `evidence` | Zitatprüfung `check_citations`, Ablehnungsantwort `build_rejection_answer` mit den Texten `NO_CORPUS` und `NO_EVIDENCE` | keine |
 | `schemas` | Pydantic-Modelle `CitationResult`, `EvidenceResult`, `DecisionResult`, `RiskResult`, `ActionItemResult`, `RequestTypeResult`, `QualityResult`, `PMOBriefingResult` | `pydantic` |
 | `state` | TypedDict-Hierarchie von `PMOCoreState` bis `PMOFullState` | keine |
@@ -642,33 +642,31 @@ Das Paket `pmo_assistent` liegt neben `genai_lib` und enthält neben der RAG-Ket
 
 ### data – Projektsteckbrief und Eval-Set
 
-Beide Funktionen laden Projektdaten aus `02_daten/05_sonstiges/` im GitHub-Repository. Sie gehören zum Fallbeispiel und liegen deshalb in `pmo_assistent`, nicht in `genai_lib.utilities`.
+Der [Projektsteckbrief Kompass](https://github.com/ralf-42/Agenten/blob/main/02_daten/01_text/projekt_kompass_steckbrief.md) enthält einen vereinfachten Auszug aus dem Projektkorpus. Für die inhaltliche Prüfung bleiben die Originaldokumente maßgeblich.
 
-#### . `load_project_facts(section=None, as_dict=False, path=None)` 🆕
-Lädt den Projektsteckbrief Kompass (`02_daten/05_sonstiges/projekt_kompass_steckbrief.md`). Der Steckbrief ist ein vereinfachter Auszug aus dem PMO-Korpus für Notebooks ohne Dokumentensuche; maßgeblich bleiben die Korpusdokumente. Notebooks laden Risiken, Fundstellen oder Beteiligte von dort, statt dieselben Angaben als Inline-Daten zu wiederholen.
+#### Den passenden Helfer auswählen
+
+| Aufgabe | Funktion in `pmo_assistent.data` | Rückgabe |
+|---|---|---|
+| Risiken verarbeiten | `load_project_risks()` | Liste mit einer Zeile pro Risiko |
+| Rollen nachschlagen | `load_project_roles()` | Dictionary mit Namen und Rollen |
+| Entscheidungen oder Risiken als Modellkontext verwenden | `load_decision_context()`, `load_risk_context()` | Jeweils ein Markdown-Abschnitt |
+| Ein vollständiges Briefing vorbereiten | `load_briefing_context()` | Gesamter Steckbrief als Markdown |
+| Die Oberfläche des PMO-Assistenten vorbereiten | `load_demo_data()` | Projektangaben, Abschnittstexte und Tabellen |
+| Den Fundstellenindex für die Bibliothek laden | `load_source_index()` | Dictionary mit Stichwörtern und Dateinamen |
+
+Die Helfer lesen den Steckbrief von GitHub oder mit `path` aus einer lokalen Datei. Für eine einzelne Fundstelle genügt `pmo_helpers.find_project_source(topic)`. Die Bibliothek lädt den Index bei Bedarf selbst.
 
 ```python
-from pmo_assistent.data import load_project_facts
+from pmo_assistent.data import load_project_risks
+from pmo_assistent import tools as pmo_helpers
 
-# Ganzer Steckbrief als Markdown-Text, z. B. als Kontext für ein Modell
-kontext = load_project_facts()
+# Die Risikoliste enthält die Einträge selbst.
+risks = load_project_risks()
 
-# Zweispaltige Tabelle als Dict: Stichwort → Quelldateien
-fundstellen = load_project_facts('fundstellen', as_dict=True)
-
-# Breitere Tabelle als Liste von Zeilen-Dicts
-risks = {risk['id']: risk['thema'] for risk in load_project_facts('risiken', as_dict=True)}
+# Die Suche nennt die Dokumente, in denen du R2 nachlesen kannst.
+print(pmo_helpers.find_project_source('Risiko R2'))
 ```
-
-**Parameter:**
-- `section` (str, optional): Abschnitt des Steckbriefs, z. B. `projekt`, `beteiligte`, `entscheidungen`, `risiken`, `offene punkte`, `termine` oder `fundstellen`. Groß- und Kleinschreibung spielt keine Rolle, der Anfang der Überschrift genügt. Ohne Angabe: ganzer Steckbrief.
-- `as_dict` (bool): Tabelle des Abschnitts als Daten statt als Text. Zweispaltige Tabellen (Projekt, Beteiligte, Fundstellen) ergeben ein Dict erste Spalte → zweite Spalte, alle anderen eine Liste von Dicts mit kleingeschriebenen Spaltennamen (`id`, `status`, `quelle` …).
-- `path` (str, optional): Lokaler Pfad statt GitHub, z. B. für Tests.
-
-**Rückgabe:** `str`, `dict` oder `list[dict]`. Ein nicht eindeutiger Abschnitt oder `as_dict=True` ohne `section` löst `ValueError` aus.
-
-**Hinweis:** Ohne `path` liest die Funktion den Steckbrief aus dem `main`-Zweig auf GitHub; lokale Änderungen am Steckbrief wirken in Colab erst nach dem Push. Jeder Aufruf lädt neu. Ein Notebook lädt einen Abschnitt deshalb einmal in eine Variable und verwendet diese weiter, auch in Tools.
-
 
 #### . `load_eval_cases(ids=None, path=None)` 🆕
 Lädt Testfälle aus dem gemeinsamen Eval-Set `02_daten/05_sonstiges/eval_pmo.json`. Evaluations-Notebooks verwenden so dieselben Fragen und Erwartungen, statt eigene Testfälle inline zu pflegen.
@@ -688,27 +686,24 @@ test_cases = load_eval_cases(['q46', 'q47', 'e24'])
 
 ### tools – Hilfsfunktionen und das Importmuster `pmo_helpers`
 
-Die Funktionen in `tools.py` sind gewöhnliches Python ohne LangChain. Jede Funktion steht im Kurs zuerst ausgeschrieben im Notebook: `days_until_appointment`, `format_task` und `report_risk_status` in **KI-Agenten und Tool Use**, `find_project_source` in **LangChain Erste Agenten**, `classify_request` in **Prompt Engineering für Agenten** und `assess_risk` in **Multi-Tool Agents**. Spätere Notebooks importieren das Modul unter dem Namen `pmo_helpers` und machen daraus mit `@tool` ein Werkzeug:
+Die Funktionen in `tools.py` sind gewöhnliches Python ohne LangChain. Die Beispiele verteilen sich auf mehrere Notebooks: `days_until_appointment`, `format_task` und `report_risk_status` in **KI-Agenten und Tool Use**, `find_project_source` in **LangChain Erste Agenten**, `classify_request` in **Prompt Engineering für Agenten** und `assess_risk` in **Multi-Tool Agents**. Die Notebooks importieren das Modul unter dem Namen `pmo_helpers` und machen daraus mit `@tool` ein Werkzeug.
+
+[![Das Modell übergibt das Thema. Die Bibliothek lädt die Fundstellen bei Bedarf und sucht das erste passende Stichwort.](https://raw.githubusercontent.com/ralf-42/Agenten/main/07_image/b3-pmo-helpers.png)](https://raw.githubusercontent.com/ralf-42/Agenten/main/07_image/b3-pmo-helpers.png "Grafik in Originalgröße öffnen")
 
 ```python
 from pmo_assistent import tools as pmo_helpers
-from pmo_assistent.data import load_project_facts
 from langchain_core.tools import tool
 
-# Fundstellen einmal aus dem Projektsteckbrief laden
-demo_sources = load_project_facts('fundstellen', as_dict=True)
-
-# Tool-Hülle um pmo_helpers.find_project_source: gibt dem Modell nur topic frei, die Fundstellen kommen aus dem Steckbrief
 @tool
 def find_project_source(topic: str) -> str:
     '''Prüft, ob zu einem Thema ein Projektdokument von Projekt Kompass vorliegt, und nennt die Fundstelle.'''
-    return pmo_helpers.find_project_source(topic, sources=demo_sources)
+    return pmo_helpers.find_project_source(topic)
 ```
 
 Das Muster hat drei Gründe:
 
 - **Gleicher Name, sichtbare Herkunft:** Tool und Bibliotheksfunktion heißen gleich, das Präfix `pmo_helpers.` zeigt, dass der Aufruf in die Bibliothek geht. Ein direkter Import mit `from pmo_assistent.tools import find_project_source` würde vom gleichnamigen Tool überdeckt; das Tool riefe dann sich selbst auf und scheiterte.
-- **Schmale Tool-Schnittstelle:** `@tool` übernimmt alle Parameter einer Funktion in das Tool-Schema. Direkt auf die Bibliotheksfunktion gesetzt, sähe das Modell auch `sources` und könnte eigene Fundstellen mitschicken. Die Hülle gibt nur `topic` frei und setzt die geladenen Daten fest ein.
+- **Schmale Tool-Schnittstelle:** `@tool` übernimmt alle Parameter einer Funktion in das Tool-Schema. Direkt auf die Bibliotheksfunktion gesetzt, sähe das Modell auch `sources` und könnte eigene Fundstellen mitschicken. Die Hülle gibt nur `topic` frei und überlässt die Suche der Bibliothek.
 - **Tool-Beschreibung im Notebook:** Der Docstring der Hülle ist die Tool-Beschreibung, nach der das Modell ein Tool auswählt. Er bleibt im Notebook sichtbar.
 
 | Funktion | Zweck | Importiert in |
@@ -716,11 +711,13 @@ Das Muster hat drei Gründe:
 | `days_until_appointment(appointment, reference_date)` | Tage zwischen Stichtag und Termin (`TT.MM.JJJJ`) | LangChain Erste Agenten |
 | `format_task(task, responsible, appointment)` | Aufgabe als Zeile mit Verantwortlichem und Termin | LangChain Erste Agenten |
 | `report_risk_status(risk_id, status, risks=None)` | Statusmeldung zu einem Risiko der Risikoliste oder Fehlermeldung bei ungültiger Eingabe | LangChain Erste Agenten |
-| `find_project_source(topic, sources=None)` | Fundstelle zu einem Thema aus der Fundstellen-Tabelle des Steckbriefs | Prompt Engineering für Agenten, Structured Output, Multi-Tool Agents und weitere |
+| `find_project_source(topic, sources=None)` | Fundstelle zu einem Thema aus der Fundstellen-Tabelle des Steckbriefs | LangChain Erste Agenten, Prompt Engineering für Agenten, Structured Output, Multi-Tool Agents und weitere |
 | `classify_request(text)` | Briefing-Signale wie Entscheidung, Risiko oder Frist in einem Text | Multi-Tool Agents, Deep Agents, Prompts und Ausgabeformate und weitere |
 | `assess_risk(question, has_sources)` | Risiko einer Antwort ohne ausreichende Quellen | Deep Agents |
 
-`report_risk_status` und `find_project_source` laden ohne übergebene Daten (`risks`, `sources`) den Steckbrief bei jedem Aufruf neu. Tool-Hüllen übergeben deshalb einmal geladene Daten.
+Beim ersten Aufruf ohne `sources` lädt `find_project_source` die Fundstellen aus dem Projektsteckbrief. Weitere Aufrufe verwenden dieselbe Tabelle bis zum Neustart des Python-Kernels. Für Tests kannst du der Bibliotheksfunktion ein eigenes Dictionary übergeben. Die Suche liefert Dateinamen und öffnet keine PDFs.
+
+`report_risk_status` prüft dagegen die Risiko-ID und den angegebenen Status und formuliert eine Meldung. Ohne `risks` lädt es die Risikoliste bei jedem Aufruf neu.
 
 ### evidence – Zitatprüfung
 
@@ -738,20 +735,30 @@ finding = result.finding if check['valid'] else build_rejection_answer(check['re
 `NO_EVIDENCE` heißt nur, dass die abgerufenen Quellen nicht reichen, nicht, dass die Information im Korpus fehlt.
 
 ### schemas – Structured Output
+{: #pmo-schemata }
 
 Die Pydantic-Modelle werden mit `llm.with_structured_output(...)` verwendet. Sie tragen eine Kommentarzeile statt eines Docstrings, weil ein Docstring als Schemabeschreibung an das Modell geht. `CitationResult`, `DecisionResult`, `RiskResult` und `ActionItemResult` kommen erstmals in **Structured Output** vor, `QualityResult` in **LCEL vertiefen**, `EvidenceResult` in **RAG-Toolwahl** und `PMOBriefingResult` in der **Sequential Briefing Pipeline**.
 
+Ein Briefing und eine Antwort auf eine einzelne Anfrage können dieselben Belege verwenden. Die Pfeile zeigen, dass sowohl `PMOBriefingResult` als auch `EvidenceResult` ihre Belege als Liste von `CitationResult` speichern.
+
+[![Acht Pydantic-Modelle des PMO-Assistenten mit ihren Feldern und den Beziehungen zwischen den Modellen](https://raw.githubusercontent.com/ralf-42/Agenten/main/07_image/pmo-schemata.png)](https://raw.githubusercontent.com/ralf-42/Agenten/main/07_image/pmo-schemata.png "Pydantic-Schemata in Originalgröße öffnen")
+
 ### state – geschichtete State-Hierarchie
+{: #pmo-state-hierarchie }
 
-Jede Stufe erbt die Felder der vorigen und wird in dem Notebook eingeführt, das sie braucht:
+In `pmo_assistent.state` erbt jede weitere Stufe alle Felder der vorherigen. So hat `PMOEvidenceState` mit den beiden neuen Feldern `evidence` und `diagnostics` insgesamt elf Felder. Die Grafik zeigt auch, welcher Knoten die einzelnen Felder schreibt.
 
-| State | Eingeführt in | Zusätzliche Felder |
+[![Fünf State-Klassen des PMO-Assistenten mit 4, 9, 11, 13 und 16 Feldern sowie den zuständigen Knoten](https://raw.githubusercontent.com/ralf-42/Agenten/main/07_image/b1-langgraph-state-hierarchie.png)](https://raw.githubusercontent.com/ralf-42/Agenten/main/07_image/b1-langgraph-state-hierarchie.png "State-Hierarchie in Originalgröße öffnen")
+
+| State | Aufgabe im Graphen | Zusätzliche Felder |
 |---|---|---|
-| `PMOCoreState` | Warum LangGraph | `query`, `context`, `answer`, `log` |
-| `BriefingState` | LangGraph · StateGraph und Routing (lokal definiert) | `query`, `context`, `draft`, `answer`, `log` |
-| `PMOEvidenceState` | RAG-Toolwahl | `evidence`, `diagnostics` |
-| `PMOReviewState` | Human in the Loop | `approval_status`, `approval_reason` |
-| `PMOFullState` | Supervisor / Reflection | `findings`, `route`, `source_status` |
+| `PMOCoreState` | Anfrage beantworten und Ablauf protokollieren | `query`, `context`, `answer`, `log` |
+| `PMORoutingState` | Anfrage einordnen und Entwürfe prüfen | `request_type`, `draft`, `quality`, `feedback`, `attempts` |
+| `PMOEvidenceState` | Belege und Prüfergebnisse festhalten | `evidence`, `diagnostics` |
+| `PMOReviewState` | Freigabe und Begründung erfassen | `approval_status`, `approval_reason` |
+| `PMOFullState` | Teilaufgaben koordinieren und Befunde zusammenführen | `findings`, `route`, `source_status` |
+
+Der im Notebook **LangGraph · StateGraph und Routing** lokal definierte `BriefingState` steht außerhalb dieser Vererbungshierarchie.
 
 ### report – Briefing darstellen und exportieren
 

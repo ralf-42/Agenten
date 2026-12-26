@@ -7,7 +7,7 @@ Dokumentensuche und das gemeinsame Eval-Set (05_sonstiges/eval_pmo.json) für Te
 und Evaluationen. Das Dokumentenverzeichnis nutzt die Pfade unter 02_daten/01_text/.
 
 Import im Notebook:
-    from pmo_assistent.data import load_project_facts, load_eval_cases
+    from pmo_assistent.data import load_project_risks, load_eval_cases
 """
 
 import json
@@ -106,64 +106,54 @@ def _parse_md_table(text):
     return [dict(zip(header, cells(line))) for line in rows[2:]]
 
 
-def load_project_facts(section=None, as_dict=False, path=None):
-    """
-    Lädt den Projektsteckbrief Kompass aus dem GitHub-Repository.
+def load_briefing_context(path=None) -> str:
+    '''Liest den vollständigen Projektsteckbrief als Markdown für ein Briefing.'''
+    if path is not None:
+        return Path(path).read_text(encoding='utf-8').strip()
+    response = requests.get(PROJECT_FACTS_URL, timeout=30)
+    response.raise_for_status()
+    return response.text.strip()
 
-    Der Steckbrief ist ein vereinfachter Auszug aus dem PMO-Korpus für Module ohne
-    Dokumentensuche. Er liegt außerhalb des RAG-Korpus unter
-    02_daten/01_text/projekt_kompass_steckbrief.md.
 
-    Args:
-        section (str, optional): Abschnitt, z. B. "entscheidungen", "risiken",
-            "offene punkte", "termine", "fundstellen". Groß- und Kleinschreibung
-            egal; der Anfang der Überschrift genügt. Ohne Angabe: ganzer Steckbrief.
-        as_dict (bool): Tabelle des Abschnitts als Daten statt als Text.
-            Zweispaltige Tabellen (Projekt, Beteiligte, Fundstellen) ergeben ein
-            Dict erste Spalte → zweite Spalte, alle anderen eine Liste von Dicts
-            mit kleingeschriebenen Spaltennamen (z. B. "id", "status", "quelle").
-        path (str, optional): Lokaler Pfad statt GitHub, z. B. für Tests.
+def load_decision_context(path=None) -> str:
+    '''Liefert den Abschnitt mit den Entscheidungen als Markdown.'''
+    return _split_md_sections(load_briefing_context(path))['Entscheidungen']
 
-    Returns:
-        str, dict oder list[dict]
 
-    Raises:
-        ValueError: Abschnitt nicht eindeutig gefunden oder as_dict ohne section
+def load_risk_context(path=None) -> str:
+    '''Liefert den Abschnitt mit den Risiken als Markdown.'''
+    return _split_md_sections(load_briefing_context(path))['Risiken']
 
-    Beispiel:
-        >>> kontext = load_project_facts()
-        >>> fundstellen = load_project_facts("fundstellen", as_dict=True)
-        >>> risks = {r["id"]: r["thema"] for r in load_project_facts("risiken", as_dict=True)}
-    """
-    if path is None:
-        response = requests.get(PROJECT_FACTS_URL, timeout=30)
-        response.raise_for_status()
-        content = response.text
-    else:
-        with open(path, "r", encoding="utf-8") as f:
-            content = f.read()
 
-    if section is None:
-        if as_dict:
-            raise ValueError("as_dict=True braucht einen Abschnitt (section).")
-        return content.strip()
+def load_project_risks(path=None) -> list[dict]:
+    '''Liest die Risikoliste mit ID, Thema, Status und weiteren Tabellenspalten.'''
+    return _parse_md_table(load_risk_context(path))
 
-    sections = _split_md_sections(content)
-    key = section.strip().lower()
-    matches = [heading for heading in sections if heading.lower().startswith(key)]
-    if len(matches) != 1:
-        raise ValueError(
-            f"Abschnitt {section!r} nicht eindeutig gefunden. Verfügbar: {', '.join(sections)}"
-        )
-    text = sections[matches[0]]
-    if not as_dict:
-        return text
 
-    records = _parse_md_table(text)
-    if records and len(records[0]) == 2:
-        first, second = list(records[0])
-        return {record[first]: record[second] for record in records}
-    return records
+def load_project_roles(path=None) -> dict:
+    '''Ordnet jeder beteiligten Person ihre Projektrolle zu.'''
+    sections = _split_md_sections(load_briefing_context(path))
+    return {row['name']: row['rolle'] for row in _parse_md_table(sections['Beteiligte'])}
+
+
+def load_source_index(path=None) -> dict:
+    '''Ordnet den Stichwörtern im Steckbrief die zugehörigen Dateinamen zu.'''
+    sections = _split_md_sections(load_briefing_context(path))
+    return {row['stichwort']: row['quelldateien'] for row in _parse_md_table(sections['Fundstellen'])}
+
+
+def load_demo_data(path=None):
+    '''Liest Projektangaben, Markdown und Tabellen für das PMO-Mockup in einem Durchgang.'''
+    sections = _split_md_sections(load_briefing_context(path))
+    project = {row['feld']: row['wert'] for row in _parse_md_table(sections['Projekt'])}
+    texts = {
+        'entscheidungen': sections['Entscheidungen'],
+        'risiken': sections['Risiken'],
+        'offene punkte': sections['Offene Punkte und Action Items'],
+        'termine': sections['Termine'],
+    }
+    tables = {name: _parse_md_table(text) for name, text in texts.items()}
+    return project, texts, tables
 
 
 # ============================================================================

@@ -44,7 +44,7 @@ Die Abhängigkeit läuft nur in eine Richtung: `pmo_assistent` nutzt `genai_lib`
 
 **`pmo_assistent/`**
 
-- **`data.py`** - `load_project_facts()` (Projektsteckbrief Kompass) und `load_eval_cases()` (gemeinsames Eval-Set `eval_pmo.json`)
+- **`data.py`** - `load_project_risks()`, `load_project_roles()`, `load_briefing_context()` (Projektsteckbrief Kompass) und `load_eval_cases()` (gemeinsames Eval-Set `eval_pmo.json`)
 - **`rag.py`** - PMO-Datenbank auf Google Drive aufbauen und öffnen, Retrieval-Kontext formatieren, Korpustabellen lesen
 - **`korpus_metadaten.py`** - Metadaten des PMO-Korpus aus Ablageort und Dokument (nur Standardbibliothek)
 - **`evidence.py`** - Zitatprüfung und Ablehnungsantworten
@@ -56,7 +56,7 @@ Die Abhängigkeit läuft nur in eine Richtung: `pmo_assistent` nutzt `genai_lib`
 - **`ui.py`** - Gradio-Oberfläche des Mockups (`build_pmo_mockup`); einziges Modul, das Gradio braucht
 
 ```python
-from pmo_assistent.data import load_project_facts
+from pmo_assistent.data import load_project_risks
 from pmo_assistent.rag import open_existing_pmo_database, format_retrieval_context
 from pmo_assistent.rag import restore_pmo_database  # nur bei fehlender oder unvollständiger Datenbank
 from pmo_assistent.evidence import check_citations

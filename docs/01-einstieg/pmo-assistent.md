@@ -138,6 +138,8 @@ class ActionItemResult(BaseModel):
     due: str = Field(description="Fälligkeitsdatum im Format TT.MM.JJJJ oder '[offen]'")
 ```
 
+Die [Pydantic-Schemata]({{ '/04-frameworks/einsteiger-genai-lib.html' | relative_url }}#pmo-schemata) zeigen, wie der Assistent Aufgaben, Risiken und Belege zu einem Briefing zusammenfasst. Die [State-Hierarchie]({{ '/04-frameworks/einsteiger-genai-lib.html' | relative_url }}#pmo-state-hierarchie) zeigt, welche Daten er auf dem Weg von der Anfrage bis zur Freigabe speichert.
+
 ## Leitplanken
 
 Der PMO-Assistent bleibt ein Assistenzsystem für PMO-nahe Informationsaufbereitung und Recherche. Diese Grenze ist wichtiger als die konkrete Modellwahl. Wenn das System fehlende Evidenz frei ergänzt oder verbindliche Projektentscheidungen erfindet, ist es auch mit guter Architektur unbrauchbar.

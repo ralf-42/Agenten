@@ -497,7 +497,10 @@ Middleware ergänzt Agenten um wichtige Kontrollmechanismen, etwa Sicherheitspr�
 **Ein Agent mit Human-in-the-Loop für sensible Tools**
 
 ```python
+from langchain.agents import create_agent
 from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
 
 sensitive_tools = [safe_divide]  # hier exemplarisch
 
@@ -515,12 +518,32 @@ secure_agent = create_agent(
         "Bei allen sicherheitsrelevanten Aktionen muss der Mensch zustimmen."
     ),
     middleware=middleware,
+    checkpointer=InMemorySaver(),  # hält den Lauf bis zur Entscheidung fest
+)
+
+config = {"configurable": {"thread_id": "freigabe-1"}}
+
+# Der Lauf stoppt vor dem Tool-Aufruf
+secure_agent.invoke({"messages": [("user", "Teile 10 durch 4.")]}, config=config)
+
+# Nach der Freigabe im selben Thread fortsetzen
+result = secure_agent.invoke(
+    Command(resume={"decisions": [{"type": "approve"}]}),
+    config=config,
 )
 ```
 
+Die Unterbrechung braucht einen Checkpointer und eine `thread_id`. Ohne beides lässt sich der angehaltene Lauf nicht fortsetzen.
+
 Für produktionsnähere Human-in-the-Loop-Abläufe mit explizitem Pause/Resume ist LangGraph `interrupt()` meist besser nachvollziehbar. Die Middleware eignet sich für einfache Agenten, bei denen bestimmte Tools vor der Ausführung bestätigt werden sollen.
 
-> 💡 **Ab `langchain` 1.4.6:** Standardmäßig fragt die Middleware einmal pro Modell-Durchlauf für alle betroffenen Tools gemeinsam (`interrupt_mode="batched"`). Mit `interrupt_mode="per_call"` wird jeder Tool-Aufruf einzeln bestätigt. Dafür braucht der Agent einen Checkpointer.
+> 💡 **Ab `langchain` 1.4.6:** Standardmäßig fragt die Middleware einmal pro Modell-Durchlauf für alle betroffenen Tools gemeinsam (`interrupt_mode="batched"`). Mit `interrupt_mode="per_call"` wird jeder Tool-Aufruf einzeln bestätigt.
+
+**Weitere Bausteine von `create_agent()`**
+
+- **Verlauf eines Threads:** `checkpointer=` speichert Nachrichten und State einer Sitzung.
+- **Daten über Threads hinweg:** `store=` stellt einen gemeinsamen Speicher bereit. Er füllt sich nicht von selbst, eigene Tools müssen darin lesen und schreiben. Ein Beispiel steht in [Memory-Systeme]({{ '/03-entwicklung/state-checkpoints/memory-systeme.html' | relative_url }}).
+- **Planung:** `TodoListMiddleware()` gibt dem Agenten das Tool `write_todos` für eine Aufgabenliste. Die Liste gibt Orientierung, erzwingt aber keine Reihenfolge.
 
 
 **Kontext-Management bei langen Konversationen**
@@ -826,7 +849,7 @@ LangChain liefert die Bausteine für LLM-Anwendungen: Prompts, Modelle, struktur
 
 ---
 
-**Version:** 1.5<br>
-**Stand:** November 2026<br>
+**Version:** 1.6<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.
 

@@ -171,6 +171,7 @@ from langchain.agents.middleware import (
     HumanInTheLoopMiddleware,
     SummarizationMiddleware,
 )
+from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_agent(
     model=llm,
@@ -184,10 +185,13 @@ agent = create_agent(
             trigger=("messages", 20),
         ),
     ],
+    checkpointer=InMemorySaver(),
 )
 ~~~
 
-Für wiederaufnehmbare Freigaben wird der Agent mit einem Checkpointer ausgeführt. Tool-Namen in `interrupt_on` entsprechen den Namen der registrierten Tools.
+Die Freigabe braucht einen Checkpointer und beim Aufruf eine `thread_id`, sonst lässt sich der angehaltene Lauf nicht fortsetzen. `InMemorySaver` genügt für Tests; dauerhaft speichert ein Checkpointer mit Datenbank. Tool-Namen in `interrupt_on` entsprechen den Namen der registrierten Tools.
+
+Für Daten, die über mehrere Threads hinweg gelten, nimmt `create_agent()` zusätzlich einen `store=` entgegen. Bei mehrstufigen Aufgaben kann `TodoListMiddleware()` eine Aufgabenliste führen. Verbindliche Schritte gehören trotzdem in einen LangGraph-Workflow.
 
 ---
 
@@ -252,6 +256,6 @@ Die Fehlerklassen und Wiederholungszahl sollten zum jeweiligen Provider und zur 
 
 ---
 
-**Version:** 2.3<br>
-**Stand:** November 2026<br>
+**Version:** 2.4<br>
+**Stand:** Dezember 2026<br>
 **Kurs:** KI-Agenten. Planen. Handeln. Prüfen.

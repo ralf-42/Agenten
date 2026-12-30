@@ -14,12 +14,12 @@ Standard-Import im Notebook (Kernrollen):
 
 Verwendung:
     from langchain.chat_models import init_chat_model
-    llm        = init_chat_model(BASELINE)
-    worker_llm = init_chat_model(WORKER)
-    judge_llm  = init_chat_model(JUDGE)
+    # Einzelnes Modell für eine Demo
+    llm = init_chat_model(BASELINE, reasoning_effort="none")
 
-    # Qualitätssteuerung über reasoning.effort (nicht temperature):
-    llm = init_chat_model(JUDGE, model_kwargs={"reasoning": {"effort": "high"}})
+    # Zwei Modelle für Zusammenfassung und Prüfung
+    summary_llm = init_chat_model(WORKER, reasoning_effort="low")
+    review_llm = init_chat_model(JUDGE, reasoning_effort="high")
 
 Kernrollen (Luna → Terra → Sol); die Modell-ID steht jeweils nur an der Zuweisung:
     BASELINE         — Baseline / Demo (Luna-Tier)
@@ -43,8 +43,11 @@ temperature ist nur in bestimmten Konfigurationen mit reasoning.effort="none" er
 
 # --- Kernrollen (3 Chat-Tiers) ---
 
+# Die Rollen setzen keinen Reasoning Effort. reasoning_effort im Notebook explizit setzen.
+# Empfehlungen: docs/03-entwicklung/modelle-zugang/modellauswahl.md#reasoning-effort
+
 # Baseline / Demo — günstiges GPT-6-Modell für einfache Beispiele und Demos.
-# reasoning.effort="none" oder "low". Kein temperature.
+# Empfehlung für BASELINE: reasoning_effort="none". Kein temperature.
 BASELINE = "openai:gpt-6-luna"
 
 # Router / leichter Reasoner — einfache Routing- und Auswahlentscheidungen (2-3 Wege).

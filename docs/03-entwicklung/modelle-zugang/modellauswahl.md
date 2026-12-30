@@ -49,7 +49,7 @@ Diese Rollen stehen in `genai_lib.model_config.py`. Die Datei ist die technische
 | Audio-Transkription (veraltet) | `TRANSCRIPTION_SEGMENTS`                | wie `TRANSCRIPTION`                   | nur noch für bestehende Importlisten; Zeitstempel entfallen |
 | Embeddings                   | `EMBEDDINGS`                              | `text-embedding-3-small`              | Retrieval, Chunk-Suche, Vektorindizes                 |
 
-GPT-6-Modelle mit Tool-Aufrufen werden mit `langchain-openai` ab Version 1.7.2 über die Responses API geroutet. Bei einer eigenen `ChatOpenAI`-Konfiguration kann `use_responses_api=True` explizit gesetzt werden. Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
+Das Modell hinter `TRANSCRIPTION_SEGMENTS` wird am 26. Februar 2027 abgeschaltet; die Segment-Zeitstempel benötigen eine gesonderte Migration.
 
 Diese Rollen machen die Modellwahl überprüfbar. Entwickler vergleichen nicht beliebige Modellnamen, sondern entscheiden, ob ein Schritt Baseline, Router, Worker, Planner oder Judge ist. Die konkreten Modell-IDs sind Projektkonfiguration, nicht allgemeine Marktberatung. Vor produktiven Projekten muss die aktuelle Provider-Dokumentation geprüft werden, weil Modellverfügbarkeit, Preise und API-Parameter regelmäßig wechseln.
 
@@ -99,6 +99,72 @@ Der Kurs nutzt die in **Modellrollen** aufgeführten OpenAI-Modelle als Defaults
 3. **Fehlerkosten beachten:** Je teurer eine Fehlentscheidung wird, desto eher lohnt sich ein stärkeres Modell.
 4. **Tool- und JSON-Verhalten prüfen:** Für Agenten zählt nicht nur Textqualität, sondern auch stabiler Tool Use und strukturierte Ausgabe.
 5. **Kosten und Latenz sichtbar machen:** Modellwahl ist Teil der Architektur, nicht nur Qualitätsoptimierung.
+
+### Reasoning Effort
+
+Wähle bei jeder neuen oder überarbeiteten LLM- oder Agentendefinition den Denkaufwand passend zur Aufgabe. Beginne mit der Empfehlung für die Modellrolle. Prüfe an typischen Beispielen, ob eine höhere Stufe die Antwortqualität so weit verbessert, dass sich zusätzliche Laufzeit und Kosten lohnen.
+
+| Rolle | Empfohlener Wert für `reasoning_effort` | Wann passt die Stufe? |
+|---|---|---|
+| `BASELINE` | `none` | Eine einfache Demo oder Extraktion folgt klaren Vorgaben. |
+| `ROUTER` | `none` oder `low` | Bei eindeutigen Kategorien genügt `none`. Bei mehrdeutigen Anfragen mit `low` beginnen. |
+| `WORKER` | `low` oder `medium` | Für eine einfache Zusammenfassung mit `low` starten. Bei widersprüchlichen Quellen `medium` prüfen. |
+| `CODING` | `medium` | Der Code muss mehrere Bedingungen und Randfälle berücksichtigen. |
+| `PLANNER` | `medium` oder `high` | Für überschaubare Abläufe mit `medium` beginnen. Bei vielen Abhängigkeiten `high` prüfen. |
+| `JUDGE` | `high` | Die Bewertung erfordert eine sorgfältige Abwägung mehrerer Kriterien. |
+
+#### Modell im Notebook initialisieren
+
+Setze bei jedem Aufruf von `init_chat_model` den Parameter `reasoning_effort` ausdrücklich, auch wenn der Wert der API-Voreinstellung entspricht. Die Rollenkonstanten legen nur das Modell fest. Verwende bei einem einzelnen Modell den Namen `llm`. Unterscheide mehrere Modelle nach ihrer Aufgabe, etwa `search_llm` und `review_llm`. Übergib die Instanz mit `model=llm` an den Agenten. Auch bei dynamischer Modellwahl erhält jede Stufe einen expliziten Wert.
+
+Für eine einfache Demo genügt ein Modell.
+
+```python
+from langchain.chat_models import init_chat_model
+from genai_lib.model_config import BASELINE, JUDGE, WORKER
+
+llm = init_chat_model(BASELINE, reasoning_effort="none")
+```
+
+Wenn ein Agent Quellen sucht und ein zweites Modell den Entwurf bewertet, lassen sich die Aufgaben getrennt konfigurieren.
+
+```python
+search_llm = init_chat_model(WORKER, reasoning_effort="low")
+review_llm = init_chat_model(JUDGE, reasoning_effort="high")
+```
+
+#### Unterstützte Reasoning-Stufen
+
+Die Tabelle zeigt, welche Werte die **OpenAI Responses API** für die vier Kursmodelle akzeptiert (Stand 30.12.2026). Die Angaben stammen aus der [OpenAI API Deployment Checklist](https://developers.openai.com/api/docs/guides/deployment-checklist).
+
+| Modell | none | low | medium | high | xhigh | max |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| GPT-6 Luna | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| GPT-6.1 Terra | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| GPT-6.2 Sol | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| GPT-6.3 Astra | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+**Was unterscheidet `none` von `low`?**
+
+- **`none`** deaktiviert Reasoning. Das Modell erzeugt keine zusätzlichen Reasoning-Tokens. Das passt etwa, wenn du aus einem Protokoll ein ausdrücklich genanntes Datum übernehmen möchtest.
+- **`low`** lässt Reasoning mit geringem Aufwand zu. Das Modell kann zusätzliche Reasoning-Tokens verwenden, etwa um aus mehreren Terminen die passende Frist für eine bestimmte Aufgabe abzuleiten. Wie viele Tokens es dafür braucht, hängt von der Aufgabe ab.
+
+Bei GPT-6.2 Sol und GPT-6.3 Astra ist `low` die niedrigste verfügbare Stufe. Reasoning bleibt dabei aktiv. Laut [OpenAI Reasoning Guide](https://developers.openai.com/api/docs/guides/reasoning) werden Reasoning-Tokens als Ausgabetokens abgerechnet, auch wenn sie in der Antwort unsichtbar bleiben.
+
+#### API-Voreinstellungen und Tool-Aufrufe
+
+Die folgenden Angaben gelten für die oben zugeordneten Modelle (Stand 30.12.2026). Prüfe sie bei jedem Modellwechsel. Die Kurswerte in der Entscheidungstabelle können davon abweichen.
+
+| Kursrollen | API-Voreinstellung | Hinweise und Quellen |
+|---|---|---|
+| `BASELINE`, `ROUTER` | `medium` | [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) benötigt für Function Calling über Chat Completions `none`. Für Function Calling mit Reasoning die Responses API verwenden. |
+| `WORKER`, `CODING` | `medium` | [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) benötigt für Tool-Aufrufe die Responses API. |
+| `JUDGE`, `PLANNER`, `WORKER_PREMIUM` | im Modellsteckbrief nicht angegeben | [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) lehnt `none` ab. Für die Synthese mit `WORKER_PREMIUM` im Evaluationsbeispiel verwenden wir `medium`. |
+| `FRONTIER` | `medium` | Laut [OpenAI Reasoning Guide](https://developers.openai.com/api/docs/guides/reasoning) gilt diese Voreinstellung bei GPT-6.3 Astra für Chat Completions und die Responses API. |
+
+**Explizit deaktiviert oder Voreinstellung?** Mit `reasoning_effort="none"` schaltest du Reasoning ausdrücklich aus. Lässt du den Parameter weg, gilt die Voreinstellung des Anbieters. Daraus allein kannst du nicht ableiten, ob Reasoning aktiv ist.
+
+Tools, Skills, Structured Output oder der Einsatz eines Deep Agents sind für sich genommen kein Grund, Reasoning abzuschalten. Wenn eine technische Einschränkung einen anderen Wert oder das Weglassen des Parameters erfordert, kommentiere den Grund direkt am Modellaufruf.
 
 ## Entscheidungsbaum
 

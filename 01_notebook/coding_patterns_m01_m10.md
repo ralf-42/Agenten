@@ -38,7 +38,7 @@ Diese einfache Heuristik erkennt das vereinbarte Fehlerformat. Ob der Text eine 
 
 ## 2. LangChain
 
-**Modell nach Rolle wählen (M02, M04–M07, M09, M10).** Die Beispiele verwenden Rollen aus `genai_lib.model_config`, etwa `init_chat_model(BASELINE)` für die Chain in M06 und `init_chat_model(WORKER)` für die Werkzeugschleife in M09.
+**Modell nach Rolle wählen (M02, M04–M07, M09, M10).** Die Rollen aus `genai_lib.model_config` bestimmen das Modell. Den Denkaufwand legst du beim Erstellen von `llm` fest. M06 verwendet für die einfache Chain `llm = init_chat_model(BASELINE, reasoning_effort="none")`. M09 nutzt für die Werkzeugschleife `llm = init_chat_model(WORKER, reasoning_effort="low")`.
 
 **Die Ausgabe vom nächsten Schritt her planen.** Der Aufruf heißt häufig `invoke()`. Was der Aufrufer erhält, hängt vom letzten Verarbeitungsschritt ab.
 

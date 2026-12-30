@@ -1,0 +1,3390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoRA (Low-Rank Adaptation) – Die fachliche Weiterbildung eines KI-Modells</title>
+  <style>
+    /* ==========================================================================
+       DESIGN-TOKENS & BASIS-STYLING
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      /* Primärfarbe (Indigo/Blau) */
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      /* Trainierbar / Positiv (Smaragdgrün) */
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      /* Hinweise / Warnungen (Amber/Orange) */
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+
+      /* QLoRA / Specials (Violett) */
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --violet-border: #ddd6fe;
+
+      /* Gefahr / Full FT (Rot) */
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+
+    /* ==========================================================================
+       HEADER & 3-TAB-NAVIGATION
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 55%, #f5f3ff 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 56px 20px 22px;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+      max-width: 820px;
+      margin: 0 auto 22px;
+    }
+
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border: 2px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & CARDS
+       ========================================================================== */
+    main {
+      max-width: 1160px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.26s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: var(--text-main);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 880px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       EINHEITLICHES 3-TEILIGES TOOLTIP-SYSTEM
+       ========================================================================== */
+    .tip-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 1.5px solid #a5b4fc;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: help;
+      vertical-align: middle;
+      margin-left: 4px;
+      transition: var(--transition);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .tip-trigger:hover,
+    .tip-trigger:focus-visible,
+    .tip-trigger.tip-open {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      outline: none;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+
+    .global-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 360px;
+      width: calc(100vw - 24px);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 15px 16px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      box-shadow: 0 20px 44px -8px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.08);
+      border: 1.5px solid var(--primary-border);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      visibility: hidden;
+    }
+
+    .global-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .tip-header {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .tip-section {
+      margin-bottom: 9px;
+    }
+
+    .tip-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .tip-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .tip-sub-purpose { color: var(--primary); }
+    .tip-sub-how { color: var(--emerald); }
+    .tip-sub-watch { color: var(--amber); }
+
+    .tip-text {
+      color: var(--text-muted);
+      display: block;
+    }
+
+    /* ==========================================================================
+       TAB 1: 3-SCHRITT-GLEICHUNG, SWITCHER, TABELLE, DIDAKTIK & MERKSATZ
+       ========================================================================== */
+    .equation-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .eq-card {
+      flex: 1 1 220px;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .eq-card.base {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      border-style: dashed;
+    }
+
+    .eq-card.adapter {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .eq-card.result {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .eq-op {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-light);
+      padding: 0 2px;
+    }
+
+    .eq-card-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .eq-card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Switcher */
+    .switcher-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      .switcher-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .model-stage {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .adapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .adapter-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-light);
+      background: var(--bg-card);
+      cursor: pointer;
+      max-width: 100%;
+      min-width: 0;
+      flex-wrap: wrap;
+      transition: var(--transition);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .adapter-btn:hover {
+      border-color: var(--primary-border);
+      background: #fafaff;
+    }
+
+    .adapter-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+    }
+
+    .adapter-btn-title {
+      font-weight: 700;
+      font-size: 0.91rem;
+      color: var(--text-main);
+    }
+
+    .adapter-btn-size {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .adapter-btn.none-btn .adapter-btn-size {
+      color: var(--text-light);
+      background: var(--bg-subtle);
+      border-color: var(--border-medium);
+    }
+
+    .plug-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .active-cert-chip {
+      background: linear-gradient(135deg, var(--emerald), #10b981);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      text-align: center;
+      min-width: 260px;
+    }
+
+    .active-cert-chip.empty {
+      background: #e2e8f0;
+      color: #64748b;
+      box-shadow: none;
+      border: 2px dashed #94a3b8;
+    }
+
+    .active-cert-chip.plugging {
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .plug-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 24px;
+      justify-content: center;
+    }
+
+    .plug-line {
+      width: 4px;
+      height: 24px;
+      background: var(--emerald);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .plug-line.empty {
+      background: transparent;
+      border-left: 2px dashed #cbd5e1;
+      width: 2px;
+    }
+
+    .frozen-base-block {
+      width: 100%;
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      color: #334155;
+    }
+
+    .frozen-base-block strong {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .frozen-base-block span {
+      font-size: 0.83rem;
+      color: var(--text-light);
+    }
+
+    .live-output-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .prompt-bubble {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.91rem;
+    }
+
+    .prompt-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .agent-response {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.86rem;
+      min-height: 205px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.55;
+      overflow-x: auto;
+      border: 2px solid var(--primary);
+      transition: var(--transition);
+    }
+
+    .agent-response.prose-mode {
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid var(--border-medium);
+      font-size: 0.91rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .metric-badge {
+      flex: 1 1 180px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #065f46;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+
+    .metric-badge strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    /* Übertragungstabelle */
+    .mapping-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    .mapping-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    .mapping-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      border-bottom: 2px solid var(--primary-border);
+    }
+
+    .mapping-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-main);
+    }
+
+    .mapping-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Didaktik-Boxen & Merksatz */
+    .box-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .box-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-left: 5px solid var(--emerald);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .box-violet {
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      border-left: 5px solid var(--violet);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .box-amber h3 { color: var(--amber-text); font-size: 1.02rem; margin-bottom: 8px; }
+    .box-emerald h3 { color: #065f46; font-size: 1.02rem; margin-bottom: 8px; }
+    .box-violet h3 { color: #5b21b6; font-size: 1.02rem; margin-bottom: 8px; }
+
+    .merksatz-box {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.22);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .merksatz-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       TAB 2: SVG PARALLEL-PFAD, PLAYGROUND, GEOMETRIE & CODE
+       ========================================================================== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .toggle-btn.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--emerald);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .action-btn:hover {
+      background: var(--emerald-hover);
+    }
+
+    .action-btn.merged {
+      background: var(--primary);
+    }
+
+    .diagram-wrapper {
+      background: #fafbff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .diagram-note {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      color: #312e81;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .slider-block {
+      margin-bottom: 18px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .label-with-tip {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .slider-val {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .preset-btn {
+      flex: 1 1 125px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-medium);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .quick-btn {
+      margin-top: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quick-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .warn-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      color: var(--amber-text);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .warn-box.visible {
+      display: block;
+    }
+
+    .course-analogy-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #312e81;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    .module-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mod-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-card);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .mod-chip.checked {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #065f46;
+    }
+
+    .mod-chip input {
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .geometry-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      min-height: 175px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 1px solid var(--border-light);
+    }
+
+    .geo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .geo-w0 {
+      width: 120px;
+      height: 120px;
+      background: #e2e8f0;
+      border: 2px dashed #64748b;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #334155;
+      font-size: 0.84rem;
+    }
+
+    .geo-b {
+      height: 120px;
+      background: linear-gradient(180deg, var(--primary), #6366f1);
+      border-radius: 4px;
+      transition: width 0.25s ease;
+      min-width: 6px;
+    }
+
+    .geo-a {
+      width: 120px;
+      background: linear-gradient(90deg, var(--emerald), #10b981);
+      border-radius: 4px;
+      transition: height 0.25s ease;
+      min-height: 6px;
+    }
+
+    .geo-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-card-label {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-card-value {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0 2px;
+    }
+
+    .stat-card-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    .copy-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .copy-btn.copied {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #065f46;
+    }
+
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.81rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .code-kw { color: #93c5fd; }
+    .code-num { color: #fcd34d; font-weight: 700; }
+    .code-str { color: #6ee7b7; }
+
+    /* ==========================================================================
+       TAB 3: PRAXIS, HARDWARE & INTERAKTIVE CHECKLISTE
+       ========================================================================== */
+    .method-card {
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg-card);
+    }
+
+    .method-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+    }
+
+    .method-card.active {
+      border-color: var(--violet);
+      background: var(--violet-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .method-tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .tag-ft { background: var(--danger-soft); color: #991b1b; }
+    .tag-lora { background: var(--primary-soft); color: var(--primary); }
+    .tag-qlora { background: var(--violet-soft); color: var(--violet); }
+
+    .chart-box {
+      position: relative;
+      padding: 16px 8px 34px;
+      margin-top: 10px;
+    }
+
+    .bar-row {
+      margin-bottom: 18px;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bar-meta {
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 28px;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bar-ft { background: linear-gradient(90deg, #ef4444, #dc2626); }
+    .bar-lora { background: linear-gradient(90deg, #4f46e5, #6366f1); }
+    .bar-qlora { background: linear-gradient(90deg, #7c3aed, #8b5cf6); }
+
+    .threshold-lines {
+      position: relative;
+      height: 30px;
+      border-top: 1px dashed var(--border-medium);
+      margin-top: 8px;
+    }
+
+    .threshold-marker {
+      position: absolute;
+      top: -6px;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .threshold-marker::before {
+      content: "";
+      display: block;
+      width: 2px;
+      height: 10px;
+      background: var(--text-light);
+      margin: 0 auto 2px;
+    }
+
+    .detail-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    /* Interaktive Checkliste */
+    .checklist-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .check-item:hover {
+      border-color: var(--emerald-border);
+      background: #f8fafc;
+    }
+
+    .check-item.done {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: #065f46;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .check-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       STANDARDS: HELL/DUNKEL-MODUS, HEADER-AKTIONEN, INFO-POPOVER & RESET
+       ========================================================================== */
+    html[data-theme="dark"] {
+      --bg-page: #0a0e17;
+      --bg-card: #111827;
+      --bg-subtle: #1a2332;
+      --border-light: rgba(148, 163, 184, 0.2);
+      --border-medium: rgba(148, 163, 184, 0.36);
+
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-light: #94a3b8;
+
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(129, 140, 248, 0.38);
+
+      --emerald: #10b981;
+      --emerald-hover: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --emerald-border: rgba(52, 211, 153, 0.35);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --amber-text: #fde68a;
+
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --violet-border: rgba(167, 139, 250, 0.38);
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.38);
+
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="dark"] header {
+      background: linear-gradient(135deg, #0f172a 0%, #172038 55%, #1e1b3a 100%);
+    }
+
+    html[data-theme="dark"] .global-tooltip {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-color: #334155;
+      box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="dark"] .check-item:hover {
+      background: #1e293b;
+    }
+
+    html[data-theme="dark"] .check-item.done .check-title {
+      color: #6ee7b7;
+    }
+
+    html[data-theme="dark"] .tab-btn.active {
+      background: #4f46e5;
+      border-color: #6366f1;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .diagram-wrapper {
+      background: #0f172a;
+      border-color: var(--border-light);
+    }
+
+    html[data-theme="dark"] #loraSvg rect[fill="#f1f5f9"],
+    html[data-theme="dark"] #loraSvg rect[fill="#ffffff"],
+    html[data-theme="dark"] #loraSvg circle[fill="#ffffff"] {
+      fill: #1e293b;
+    }
+
+    html[data-theme="dark"] #loraSvg rect[fill="#ecfdf5"] {
+      fill: rgba(16, 185, 129, 0.16);
+    }
+
+    html[data-theme="dark"] #loraSvg rect[fill="#eef2ff"] {
+      fill: rgba(99, 102, 241, 0.18);
+    }
+
+    html[data-theme="dark"] #loraSvg text[fill="#0f172a"],
+    html[data-theme="dark"] #loraSvg text[fill="#334155"] {
+      fill: #f1f5f9;
+    }
+
+    html[data-theme="dark"] #loraSvg text[fill="#64748b"] {
+      fill: #94a3b8;
+    }
+
+    html[data-theme="dark"] #loraSvg text[fill="#065f46"],
+    html[data-theme="dark"] #loraSvg text[fill="#047857"] {
+      fill: #6ee7b7;
+    }
+
+    html[data-theme="dark"] #loraSvg text[fill="#312e81"],
+    html[data-theme="dark"] #loraSvg text[fill="#4338ca"],
+    html[data-theme="dark"] #loraSvg text[fill="#4f46e5"] {
+      fill: #a5b4fc;
+    }
+
+    .viz-header-actions {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .viz-reset-btn,
+    .viz-info-btn,
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.25;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .viz-reset-btn:hover,
+    .viz-info-btn:hover,
+    .theme-toggle-btn:hover,
+    .viz-info-wrap.open .viz-info-btn {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .viz-info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .viz-info-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(360px, calc(100vw - 28px));
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16);
+      z-index: 1001;
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .viz-info-popover {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-color: #334155;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .viz-info-wrap.open .viz-info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @media (hover: hover) {
+      .viz-info-wrap:hover .viz-info-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+
+    .viz-info-popover h4 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin: 0 0 7px 0;
+      color: #4f46e5;
+    }
+
+    html[data-theme="dark"] .viz-info-popover h4 {
+      color: #818cf8;
+    }
+
+    .viz-info-popover p {
+      margin: 0 0 6px 0;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    .viz-info-popover p:last-child {
+      margin-bottom: 0;
+    }
+
+    html[data-theme="dark"] .viz-info-popover p {
+      color: #cbd5e1;
+    }
+
+    .viz-info-popover strong {
+      color: #0f172a;
+    }
+
+    html[data-theme="dark"] .viz-info-popover strong {
+      color: #f8fafc;
+    }
+
+    @media (max-width: 780px) {
+      header {
+        padding-top: 58px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .viz-info-popover {
+        position: fixed;
+        top: 56px;
+        left: 14px;
+        right: 14px;
+        width: auto;
+      }
+    }
+
+    /* Mobile-Fix Tab 2 (Codeblock & Grid sprengen Viewport nicht) */
+    .grid-2 > *,
+    .grid-3 > * {
+      min-width: 0;
+    }
+
+    #tab2 pre {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 880px) {
+      #tab2 .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .action-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #loraSvg circle {
+        display: none;
+      }
+    }
+
+    .sources-footer {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .sources-footer strong {
+      color: var(--text-main);
+    }
+
+    .sources-footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .sources-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Kompakter 4-Schritt-Trainings- & Gradientenfluss (Tab 2) */
+    .grad-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 780px) {
+      .grad-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grad-step {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .grad-step:hover {
+      border-color: var(--primary-border);
+    }
+
+    .grad-step.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+    }
+
+    .grad-step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .grad-step-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .grad-detail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .grad-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grad-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .grad-badge.active-ab {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .grad-badge.frozen-w {
+      background: var(--bg-card);
+      border-color: var(--border-medium);
+      color: var(--text-light);
+    }
+
+    details.collapsible-card > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 0;
+      user-select: none;
+    }
+
+    details.collapsible-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.collapsible-card > summary::after {
+      content: "▾ Ausklappen";
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    details.collapsible-card[open] > summary {
+      margin-bottom: 14px;
+    }
+
+    details.collapsible-card[open] > summary::after {
+      content: "▴ Einklappen";
+    }
+
+    .adapter-profile {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .adapter-profile strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & 3-TAB-NAVIGATION
+       ====================================================================== -->
+  <div class="viz-header-actions">
+    <button type="button" class="viz-reset-btn" id="viz-reset-btn" onclick="resetAll()" aria-label="Alle Einstellungen zurücksetzen" title="Alle Regler, Auswahlen und Checkliste auf den Ausgangszustand zurücksetzen">↺ Zurücksetzen</button>
+    <span class="viz-info-wrap" id="viz-info-wrap">
+      <button type="button" class="viz-info-btn" id="viz-info-btn" aria-expanded="false" aria-controls="viz-info-popover" aria-label="Kurze Erläuterung zum Verfahren">ℹ️ Info</button>
+      <div class="viz-info-popover" id="viz-info-popover" role="tooltip">
+        <h4>LoRA – Fachliche Weiterbildung eines KI-Modells</h4>
+        <p><strong>Wofür nutzt man das?</strong> Um ein vortrainiertes Sprachmodell günstig für feste Aufgaben oder Ausgabeformate zu spezialisieren (z. B. JSON-Tool-Calling, Vertragsprüfung oder Marken-Tonfall).</p>
+        <p><strong>Wie funktioniert es?</strong> Das große Basismodell bleibt eingefroren. Statt alle Gewichte zu ändern, trainiert LoRA nur zwei kleine Zusatzmatrizen (A und B) als austauschbaren Adapter.</p>
+        <p><strong>Worauf achten?</strong> Für neues oder veränderliches Faktenwissen eignet sich meist RAG besser; LoRA glänzt bei konsistentem Verhalten, Stil und Struktur.</p>
+      </div>
+    </span>
+    <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Farbschema umschalten">
+      <span id="themeIcon" aria-hidden="true">🌙</span>
+      <span id="themeLabel">Dunkel</span>
+    </button>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <h1>LoRA (Low-Rank Adaptation) – Die fachliche Weiterbildung eines KI-Modells</h1>
+      <p class="subtitle">
+        Verstehe Schritt für Schritt, wie KI-Modelle gezielt für Agenten-Aufgaben spezialisiert werden – ohne die gesamte Grundausbildung zu wiederholen.
+        Klicke oder fahre über jedes <strong>?</strong>-Symbol für kompakte 3-Schritt-Erklärungen.
+      </p>
+
+      <nav class="tab-nav" role="tablist" aria-label="Lernmodule">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab1">
+          <span>🎓</span> Tab 1: Das Prinzip (Weiterbildung)
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab2">
+          <span>⚙️</span> Tab 2: Unter der Haube (Technik &amp; Parameter)
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab3">
+          <span>💻</span> Tab 3: Praxis &amp; Hardware (Full FT vs. LoRA vs. QLoRA)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         TAB 1: DAS PRINZIP (DIE FACHLICHE WEITERBILDUNG)
+         ==================================================================== -->
+    <section id="tab1" class="tab-panel active" role="tabpanel">
+
+      <!-- 1. Einleitungs-Card + 3-Schritt-Gleichung -->
+      <div class="card">
+        <div class="card-title">
+          🎓 LoRA – die fachliche Weiterbildung eines KI-Modells
+          <button type="button" class="tip-trigger" data-tip-key="pretraining" aria-label="Info zu Pre-Training">?</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.96rem;">
+          Stellen wir uns einen Mitarbeiter vor, der über eine fundierte <strong>Berufsausbildung</strong> und umfangreiches allgemeines Wissen verfügt. Nun soll er sich auf eine bestimmte Aufgabe spezialisieren, beispielsweise die <strong>Analyse juristischer Dokumente</strong>. Anstatt eine völlig neue Berufsausbildung zu absolvieren, erhält er eine gezielte <strong>fachliche Weiterbildung</strong>. Seine bisherigen Kenntnisse bleiben erhalten und werden durch spezifische Fähigkeiten ergänzt. Nach genau diesem Prinzip funktioniert <strong>LoRA (Low-Rank Adaptation)</strong>.
+        </p>
+
+        <!-- Visuelle 3-Schritt-Gleichung -->
+        <div class="equation-row">
+          <div class="eq-card base">
+            <div class="eq-card-title">
+              🎓 Berufsausbildung – Basismodell
+              <button type="button" class="tip-trigger" data-tip-key="baseModel" aria-label="Info zu Basismodell W">?</button>
+            </div>
+            <div class="eq-card-desc">Allgemeines Wissen, Sprachverständnis und grundlegende Fähigkeiten (eingefroren).</div>
+          </div>
+          <div class="eq-op">+</div>
+          <div class="eq-card adapter">
+            <div class="eq-card-title">
+              📜 Fachliche Weiterbildung – LoRA-Adapter
+              <button type="button" class="tip-trigger" data-tip-key="loraAdapter" aria-label="Info zu LoRA-Adapter">?</button>
+            </div>
+            <div class="eq-card-desc">Gezielte Spezialisierung durch zusätzliche trainierbare Parameter.</div>
+          </div>
+          <div class="eq-op">=</div>
+          <div class="eq-card result">
+            <div class="eq-card-title">💼 Spezialisierter Mitarbeiter – angepasstes KI-Modell</div>
+            <div class="eq-card-desc">Allgemeine Fähigkeiten kombiniert mit aufgabenspezifischen Fähigkeiten.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Interaktiver Spezialisierungs-Switcher -->
+      <div class="card">
+        <div class="card-title">
+          🔄 Ein Basismodell – verschiedene LoRA-Spezialisierungen
+          <button type="button" class="tip-trigger" data-tip-key="loraAdapter" aria-label="Info zu LoRA-Adapter">?</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 18px;">
+          Ein besonderer Vorteil von LoRA: Für dasselbe Basismodell können verschiedene Zusatzqualifikationen (Fach-Zertifikate) trainiert und bei Bedarf sekundenschnell aktiviert oder ausgetauscht werden. Wähle eine Spezialisierung aus:
+        </p>
+
+        <div class="switcher-layout">
+          <!-- Links: 5 Zusatzqualifikationen + Basismodell -->
+          <div class="model-stage">
+            <div>
+              <div style="font-size: 0.79rem; font-weight: 800; color: var(--text-light); text-transform: uppercase; margin-bottom: 8px;">
+                1. Zusatzqualifikation (LoRA-Adapter) aktivieren:
+              </div>
+              <div class="adapter-list" id="adapterButtons">
+                <button class="adapter-btn none-btn active" data-adapter="none">
+                  <span class="adapter-btn-title">a) Allgemeines Sprachmodell (ohne LoRA-Adapter)</span>
+                  <span class="adapter-btn-size">0 MiB</span>
+                </button>
+                <button class="adapter-btn" data-adapter="legal">
+                  <span class="adapter-btn-title">b) Compliance- &amp; Datenschutzprüfung (Go-Live-Blocker)</span>
+                  <span class="adapter-btn-size">~45 MiB</span>
+                </button>
+                <button class="adapter-btn" data-adapter="json">
+                  <span class="adapter-btn-title">c) Aufgaben- &amp; Ticket-Extraktion (Agenten-JSON)</span>
+                  <span class="adapter-btn-size">~35 MiB</span>
+                </button>
+                <button class="adapter-btn" data-adapter="support">
+                  <span class="adapter-btn-title">d) Projekt-Kommunikation (Status-E-Mail im Team-Ton)</span>
+                  <span class="adapter-btn-size">~40 MiB</span>
+                </button>
+                <button class="adapter-btn" data-adapter="sql">
+                  <span class="adapter-btn-title">e) PMO-Datenbank-Eintrag (SQL-Task-Tracking)</span>
+                  <span class="adapter-btn-size">~50 MiB</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Visuelle Verbindung -->
+            <div class="plug-visual">
+              <div id="activeCertChip" class="active-cert-chip empty">
+                Keine Zusatzqualifikation aktiv
+              </div>
+              <div class="plug-connector">
+                <div id="plugLine" class="plug-line empty"></div>
+              </div>
+              <div class="frozen-base-block">
+                <strong>
+                  🔒 Ausgebildeter Mitarbeiter – 7B Basismodell (14 GB, unverändert)
+                  <button type="button" class="tip-trigger" data-tip-key="frozenWeights" aria-label="Info zu Eingefrorene Gewichte">?</button>
+                </strong>
+                <span>Ursprüngliche Modellgewichte bleiben eingefroren &amp; werden von allen Agenten-Rollen geteilt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rechts: Live-Vorschau -->
+          <div class="live-output-box">
+            <div>
+              <div class="prompt-bubble">
+                <div class="prompt-label">Eingabe-Prompt an den KI-Agenten</div>
+                <div id="promptText"></div>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <div class="prompt-label" id="responseLabel">Antwort des Sprachmodells</div>
+                <div id="agentResponse" class="agent-response prose-mode"></div>
+              </div>
+              <div id="adapterProfile" class="adapter-profile"></div>
+            </div>
+
+            <div class="badge-row">
+              <div class="metric-badge">
+                Größe der Zusatzqualifikation
+                <strong id="badgeSize">0 MiB (14 GB Basismodell)</strong>
+              </div>
+              <div class="metric-badge">
+                Speicherersparnis vs. Kopie
+                <strong id="badgeSaving">Basismodell wird geteilt</strong>
+              </div>
+            </div>
+            <p style="font-size: 0.76rem; color: var(--text-light); margin-top: 8px;">
+              Hinweis: Vorbereitete Beispielantworten für denselben Projekt-Input (kein Live-LLM-Aufruf). Die genannten Adaptergrößen sind Beispielwerte und hängen von Rank (r) und Target Modules ab – nicht vom Fachgebiet.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Übertragungstabelle (einklappbar) -->
+      <details class="card collapsible-card">
+        <summary class="card-title">📋 Übertragung auf die KI</summary>
+        <div class="mapping-table-wrap">
+          <table class="mapping-table">
+            <thead>
+              <tr>
+                <th>Berufliche Analogie</th>
+                <th>Künstliche Intelligenz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Berufsausbildung</td><td>Pre-Training</td></tr>
+              <tr><td>Umfassende Weiterbildung aller Kenntnisse</td><td>Full Fine-Tuning (alle Gewichte werden angepasst)</td></tr>
+              <tr><td>Ausgebildeter Mitarbeiter</td><td>Vortrainiertes Basismodell</td></tr>
+              <tr><td>Vorhandene Kenntnisse</td><td>Ursprüngliche Modellgewichte</td></tr>
+              <tr><td>Fachliche Weiterbildung</td><td>LoRA-Training</td></tr>
+              <tr><td>Schulungsmaterial</td><td>Aufgabenspezifische Trainingsdaten</td></tr>
+              <tr><td>Zusatzqualifikation</td><td>Trainierter LoRA-Adapter</td></tr>
+              <tr><td>Spezialisierter Mitarbeiter</td><td>Basismodell mit LoRA-Adapter</td></tr>
+              <tr><td>Geringerer Ausbildungsaufwand</td><td>Geringerer Rechen- und Speicherbedarf</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- 4. Zwei Didaktik-Boxen: Grenzen der Analogie & LoRA vs. RAG -->
+      <div class="grid-2" style="margin-bottom: 22px;">
+        <div class="box-amber">
+          <h3>⚠️ Grenzen der Analogie</h3>
+          <p style="font-size: 0.91rem; color: var(--text-main);">
+            Bei einem Menschen verändert eine Weiterbildung auch das bereits vorhandene Wissen. Bei LoRA hingegen bleiben die <strong>ursprünglichen Modellgewichte während des Trainings unverändert</strong>. Die Anpassungen werden separat gespeichert und können bei Bedarf jederzeit aktiviert oder deaktiviert werden.
+          </p>
+        </div>
+
+        <div class="box-emerald">
+          <h3 style="display: flex; align-items: center; gap: 4px;">
+            🧭 Entscheidungshilfe: Prompting, Structured Output, RAG oder LoRA?
+            <button type="button" class="tip-trigger" data-tip-key="loraVsRag" aria-label="Info zu LoRA vs. RAG">?</button>
+          </h3>
+          <p style="font-size: 0.89rem; color: var(--text-main); line-height: 1.55;">
+            <strong>Prompt Engineering:</strong> Schnelle Arbeitsanweisung für den aktuellen Kontext.<br />
+            <strong>Structured Output:</strong> Verbindliches JSON-Schema – dafür braucht man heute meist <em>kein</em> LoRA.<br />
+            <strong>RAG (Nachschlagewerk):</strong> Aktuelle Firmendokumente, Richtlinien und häufig wechselnde Fakten.<br />
+            <strong>LoRA (Weiterbildung):</strong> Wiederkehrender Stil, Fachsprache und konsistentes Spezialverhalten (kombinierbar mit RAG).
+          </p>
+        </div>
+      </div>
+
+      <!-- 5. Hervorgehobener Merksatz -->
+      <div class="merksatz-box">
+        <div class="merksatz-icon">💡</div>
+        <div>
+          <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.88; margin-bottom: 3px;">Merksatz</div>
+          <div style="font-size: 1.03rem; font-weight: 700; line-height: 1.5;">
+            LoRA ist für ein KI-Modell das, was eine fachliche Zusatzqualifikation für einen ausgebildeten Mitarbeiter ist: eine gezielte Spezialisierung, ohne die gesamte Grundausbildung wiederholen zu müssen.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: UNTER DER HAUBE (TECHNIK & PARAMETER)
+         ==================================================================== -->
+    <section id="tab2" class="tab-panel" role="tabpanel">
+
+      <!-- 1. Animiertes SVG-Diagramm: Der Parallel-Pfad -->
+      <div class="card">
+        <div class="card-title">
+          🔀 Der Parallel-Pfad im Forward Pass
+          <button type="button" class="tip-trigger" data-tip-key="forwardPass" aria-label="Info zu Forward Pass">?</button>
+          <button type="button" class="tip-trigger" data-tip-key="lowRankMatrices" aria-label="Info zu Low-Rank-Matrizen A und B">?</button>
+        </div>
+
+        <div class="controls-bar">
+          <div>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-light); display: inline-flex; align-items: center; margin-bottom: 4px;">
+              Trainingszustand:
+              <button type="button" class="tip-trigger" data-tip-key="initStep0" aria-label="Info zu Initialisierung Schritt 0">?</button>
+            </span>
+            <div class="toggle-group" id="trainStateToggle">
+              <button class="toggle-btn" data-state="step0">Schritt 0 (Vor Training: B = 0)</button>
+              <button class="toggle-btn active" data-state="trained">Nach Training (B ≠ 0)</button>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button id="mergeBtn" class="action-btn">
+              <span>⚡</span> Merge testen (merge_adapter)
+            </button>
+            <button type="button" class="tip-trigger" data-tip-key="merge" aria-label="Info zu Merge">?</button>
+          </div>
+        </div>
+
+        <div class="diagram-wrapper">
+          <svg id="loraSvg" viewBox="0 0 860 270" width="100%" height="auto" style="max-height: 270px; display: block; margin: 0 auto;">
+            <defs>
+              <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              </marker>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+              </marker>
+              <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+              </marker>
+            </defs>
+
+            <!-- Input x -->
+            <rect x="12" y="108" width="84" height="54" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+            <text x="54" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Input x</text>
+            <text x="54" y="149" text-anchor="middle" font-size="11" fill="#64748b">d-dim</text>
+
+            <!-- UNMERGED GROUP -->
+            <g id="svgUnmerged">
+              <!-- Oberer Pfad: Eingefrorenes Grundwissen W -->
+              <path id="pathFrozen" d="M 96 135 L 148 135 L 148 62 L 625 62 L 625 110" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowGray)" />
+              <!-- Animierter Daten-Impuls (oben) -->
+              <circle r="5" fill="#475569">
+                <animateMotion dur="2.6s" repeatCount="indefinite" path="M 96 135 L 148 135 L 148 62 L 625 62 L 625 110" />
+              </circle>
+
+              <rect x="242" y="20" width="265" height="84" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 4" />
+              <text x="374" y="53" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">🔒 Matrix W (Eingefroren)</text>
+              <text x="374" y="75" text-anchor="middle" font-size="11.5" fill="#64748b">Grundwissen (d × d) – keine Updates</text>
+
+              <!-- Unterer Pfad: Trainierbare Weiterbildung A & B -->
+              <rect x="184" y="152" width="410" height="104" rx="14" fill="#ecfdf5" fill-opacity="0.55" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="196" y="169" font-size="10.5" font-weight="700" fill="#047857">📜 Trainierbare Weiterbildung (LoRA-Adapter A &amp; B)</text>
+
+              <path id="pathLoraIn" d="M 96 135 L 148 135 L 148 208 L 194 208" fill="none" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowEmerald)" />
+              <path id="loraPathOut" d="M 472 208 L 625 208 L 625 160" fill="none" stroke="#059669" stroke-width="3.2" marker-end="url(#arrowEmerald)" />
+
+              <!-- Animierter Daten-Impuls (unten) -->
+              <circle id="loraPulse" r="5" fill="#059669">
+                <animateMotion dur="2.6s" repeatCount="indefinite" path="M 96 135 L 148 135 L 148 208 L 625 208 L 625 160" />
+              </circle>
+
+              <!-- Matrix A -->
+              <rect x="200" y="180" width="112" height="58" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+              <text x="256" y="205" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">Matrix A</text>
+              <text id="svgSubA" x="256" y="223" text-anchor="middle" font-size="10.5" fill="#047857">Komprimiert: d → 16</text>
+
+              <path d="M 312 208 L 352 208" fill="none" stroke="#059669" stroke-width="2.8" marker-end="url(#arrowEmerald)" />
+
+              <!-- Matrix B -->
+              <rect id="svgBoxB" x="358" y="180" width="114" height="58" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2" />
+              <text id="svgTextB" x="415" y="205" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">Matrix B</text>
+              <text id="svgSubB" x="415" y="223" text-anchor="middle" font-size="10.5" fill="#4338ca">Expandiert: 16 → d</text>
+
+              <!-- Skalierungs-Box alpha/r -->
+              <rect x="502" y="185" width="80" height="46" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="2" />
+              <text x="542" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">Gewicht α/r</text>
+              <text id="svgScaleVal" x="542" y="220" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4f46e5">2.00×</text>
+
+              <!-- Summationsknoten (+) -->
+              <circle cx="625" cy="135" r="22" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5" />
+              <text x="625" y="142" text-anchor="middle" font-size="22" font-weight="800" fill="#4f46e5">+</text>
+              <path d="M 647 135 L 690 135" fill="none" stroke="#4f46e5" stroke-width="2.8" marker-end="url(#arrowIndigo)" />
+            </g>
+
+            <!-- MERGED GROUP -->
+            <g id="svgMerged" style="display: none;">
+              <path d="M 96 135 L 690 135" fill="none" stroke="#059669" stroke-width="3.2" marker-end="url(#arrowEmerald)" />
+              <circle r="5.5" fill="#059669">
+                <animateMotion dur="1.8s" repeatCount="indefinite" path="M 96 135 L 690 135" />
+              </circle>
+              <rect x="206" y="76" width="388" height="116" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="3" />
+              <text x="400" y="114" text-anchor="middle" font-size="16" font-weight="800" fill="#065f46">⚡ Verschmolzene Matrix W'</text>
+              <text x="400" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">W' = W + (α / r) · B · A</text>
+              <text x="400" y="166" text-anchor="middle" font-size="11.5" fill="#065f46">0 ms zusätzliche Inferenz-Latenz – Wissen in Fleisch und Blut!</text>
+            </g>
+
+            <!-- Output h -->
+            <rect x="698" y="104" width="148" height="62" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+            <text x="772" y="129" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Output h</text>
+            <text id="svgOutputFormula" x="772" y="149" text-anchor="middle" font-size="10.5" fill="#4338ca">Wx + (α/r)·BAx</text>
+          </svg>
+        </div>
+
+        <div id="diagramNote" class="diagram-note"></div>
+      </div>
+
+      <!-- 1b. Kompakter 4-Schritt-Trainings- & Gradientenfluss -->
+      <div class="card">
+        <div class="controls-bar" style="margin-bottom: 10px;">
+          <div class="card-title" style="margin-bottom: 0;">
+            🔄 Wie entsteht der Adapter? (4-Schritt-Gradientenfluss)
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="gradNextBtn" class="quick-btn">⏭ Nächster Schritt</button>
+          </div>
+        </div>
+        <div class="grad-steps" id="gradSteps">
+          <button type="button" class="grad-step active" data-step="0">
+            <div class="grad-step-num">Schritt 1</div>
+            <div class="grad-step-title">Forward Pass</div>
+          </button>
+          <button type="button" class="grad-step" data-step="1">
+            <div class="grad-step-num">Schritt 2</div>
+            <div class="grad-step-title">Loss berechnen</div>
+          </button>
+          <button type="button" class="grad-step" data-step="2">
+            <div class="grad-step-num">Schritt 3</div>
+            <div class="grad-step-title">Backpropagation</div>
+          </button>
+          <button type="button" class="grad-step" data-step="3">
+            <div class="grad-step-num">Schritt 4</div>
+            <div class="grad-step-title">Nur A &amp; B updaten</div>
+          </button>
+        </div>
+        <div class="grad-detail">
+          <div id="gradStepText" style="flex: 1 1 360px;"></div>
+          <div class="grad-badges">
+            <span class="grad-badge frozen-w" id="gradBadgeW">🔒 Matrix W: eingefroren</span>
+            <span class="grad-badge" id="gradBadgeAB">📜 A &amp; B: bereit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. LoRA Config Playground & Geometrie -->
+      <div class="grid-2">
+        <!-- Links: Playground -->
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-title">🎛️ LoRA Config Playground</div>
+
+          <!-- Modellgröße -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <span>Basismodell-Größe:</span>
+            </div>
+            <div class="toggle-group" id="modelSizeTab2">
+              <button class="toggle-btn active" data-model="7b">7B (d=4096, 32 Layer)</button>
+              <button class="toggle-btn" data-model="13b">13B (d=5120, 40 Layer)</button>
+              <button class="toggle-btn" data-model="70b">70B (d=8192, 80 Layer)</button>
+            </div>
+          </div>
+
+          <!-- Schnell-Presets -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <span>Schnell-Presets (Weiterbildungs-Typ):</span>
+            </div>
+            <div class="preset-row" id="presetButtons">
+              <button type="button" class="preset-btn" data-preset="minimal">Minimal (Crashkurs)</button>
+              <button type="button" class="preset-btn" data-preset="balanced">Balanced (Standard)</button>
+              <button type="button" class="preset-btn active" data-preset="maximum">Maximum (All-Linear)</button>
+            </div>
+          </div>
+
+          <!-- Rank r -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <span class="label-with-tip" id="rankSliderLabel">
+                Rank (r) – Umfang der Weiterbildung
+                <button type="button" class="tip-trigger viz-param-help" data-tip-key="rank" aria-label="Info zu Rank r">?</button>
+              </span>
+              <span class="slider-val" id="rankValLabel">r = 16</span>
+            </div>
+            <input type="range" id="rankSlider" aria-labelledby="rankSliderLabel" min="0" max="4" step="1" value="2" title="LoRA-Rank r: klein (4–8) = sehr sparsam für Stil/Format, groß (32–64) = mehr Kapazität für komplexe Domänen, aber höheres Overfitting-Risiko." />
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-light); margin-top: 4px;">
+              <span>4</span><span>8</span><span>16</span><span>32</span><span>64</span>
+            </div>
+            <div id="courseAnalogyBox" class="course-analogy-box"></div>
+          </div>
+
+          <!-- Alpha -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <span class="label-with-tip" id="alphaSliderLabel">
+                Alpha (α) – Gewichtung des Fachwissens
+                <button type="button" class="tip-trigger viz-param-help" data-tip-key="alpha" aria-label="Info zu Alpha und Skalierung">?</button>
+              </span>
+              <span class="slider-val" id="alphaValLabel">α = 32 (α/r = 2.00×)</span>
+            </div>
+            <input type="range" id="alphaSlider" aria-labelledby="alphaSliderLabel" min="4" max="128" step="4" value="32" title="Skalierung Alpha (α): steuert über α/r die Stärke des Adapters. Faustregel: α = r oder α = 2·r; zu klein bremst das Lernen, zu groß destabilisiert." />
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-light); margin-top: 4px;">
+              <span>4</span><span>32</span><span>64</span><span>96</span><span>128</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="alphaRule1Btn" class="quick-btn">Standard: α = r (1.0×)</button>
+              <button type="button" id="alphaRule2Btn" class="quick-btn">Empfohlen: α = 2 × r (2.0×)</button>
+            </div>
+            <div id="alphaWarnBox" class="warn-box">
+              <strong>⚠️ Achtung Alpha-Falle!</strong> Dein Skalierungsfaktor <strong>α / r</strong> liegt außerhalb des bewährten Bereichs (0.5× bis 4.0×). Wenn du <em>r</em> veränderst, passe <em>α</em> mit an, damit das neue Fachwissen weder untergeht noch das Grundwissen übertönt!
+            </div>
+          </div>
+
+          <!-- Dropout -->
+          <div class="slider-block">
+            <div class="slider-header">
+              <span class="label-with-tip" id="dropoutSliderLabel">
+                LoRA Dropout (lora_dropout)
+                <button type="button" class="tip-trigger viz-param-help" data-tip-key="dropout" aria-label="Info zu LoRA Dropout">?</button>
+              </span>
+              <span class="slider-val" id="dropoutValLabel">0.05</span>
+            </div>
+            <input type="range" id="dropoutSlider" aria-labelledby="dropoutSliderLabel" min="0" max="0.20" step="0.01" value="0.05" title="LoRA-Dropout: 0.00 = keine Regularisierung; 0.05–0.10 kann das Risiko von Overfitting verringern und die Generalisierung verbessern." />
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-light); margin-top: 4px;">
+              <span>0.00</span><span>0.05 (Standard)</span><span>0.10</span><span>0.20</span>
+            </div>
+          </div>
+
+          <!-- Target Modules -->
+          <div class="slider-block" style="margin-bottom: 0;">
+            <div class="slider-header">
+              <span class="label-with-tip">
+                Target Modules (Attention &amp; MLP)
+                <button type="button" class="tip-trigger" data-tip-key="targetModules" aria-label="Info zu Target Modules">?</button>
+              </span>
+            </div>
+            <div class="module-grid" id="targetModulesGrid">
+              <label class="mod-chip checked"><input type="checkbox" value="q_proj" checked /> q_proj</label>
+              <label class="mod-chip checked"><input type="checkbox" value="v_proj" checked /> v_proj</label>
+              <label class="mod-chip checked"><input type="checkbox" value="k_proj" checked /> k_proj</label>
+              <label class="mod-chip checked"><input type="checkbox" value="o_proj" checked /> o_proj</label>
+              <label class="mod-chip checked"><input type="checkbox" value="gate_proj" checked /> gate_proj</label>
+              <label class="mod-chip checked"><input type="checkbox" value="up_proj" checked /> up_proj</label>
+              <label class="mod-chip checked"><input type="checkbox" value="down_proj" checked /> down_proj</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rechts: Geometrie, KPIs & PEFT-Code -->
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-title">📐 Proportionale Geometrie &amp; Live-Kennzahlen</div>
+          <div class="geometry-stage">
+            <div class="geo-item">
+              <div class="geo-w0">
+                <span>🔒 W</span>
+                <span id="geoW0Dim" style="font-size: 0.72rem; font-weight: 500;">4096 × 4096</span>
+              </div>
+              <div class="geo-label">Grundwissen</div>
+            </div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-light);">vs.</div>
+            <div class="geo-item">
+              <div id="geoB" class="geo-b" style="width: 14px;"></div>
+              <div class="geo-label" id="geoBDim">B (4096 × 16)</div>
+            </div>
+            <div style="font-size: 1.1rem; font-weight: 800; color: var(--text-light);">×</div>
+            <div class="geo-item">
+              <div id="geoA" class="geo-a" style="height: 14px;"></div>
+              <div class="geo-label" id="geoADim">A (16 × 4096)</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="stat-card">
+              <div class="stat-card-label">Trainierbare Params</div>
+              <div class="stat-card-value" id="statParams">39,98 Mio.</div>
+              <div class="stat-card-sub" id="statPercent">0,57 % vom Modell</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Skalierung (α / r)</div>
+              <div class="stat-card-value" id="statScaling">2.00×</div>
+              <div class="stat-card-sub" id="statScalingHint">Kräftiger Einfluss</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Adapter-Größe (FP16)</div>
+              <div class="stat-card-value" id="statSizeMB">76,2 MiB</div>
+              <div class="stat-card-sub">statt GB-Kopie</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-label">Kompression</div>
+              <div class="stat-card-value" id="statSavings">175×</div>
+              <div class="stat-card-sub">weniger als Full FT</div>
+            </div>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-light); margin-top: -6px; margin-bottom: 12px;">
+            Hinweis: Vereinfachte Schätzung mit <code>N = r·(d_in + d_out)</code> ohne Grouped Query Attention (GQA). Bei GQA-Modellen besitzen <code>k_proj</code> und <code>v_proj</code> häufig kleinere Dimensionen; die reale Parameterzahl hängt deshalb auch von den ausgewählten Zielmodulen ab.
+          </p>
+
+          <div class="code-header">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-light);">Live Python-Code (Hugging Face PEFT):</span>
+            <button type="button" id="copyCodeBtn" class="copy-btn">📋 Code kopieren</button>
+          </div>
+          <pre class="code-block" id="liveCodeBlock"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: PRAXIS & HARDWARE (FULL FT VS. LORA VS. QLORA)
+         ==================================================================== -->
+    <section id="tab3" class="tab-panel" role="tabpanel">
+
+      <!-- 1. Vergleichskarten & VRAM-Diagramm -->
+      <div class="card">
+        <div class="controls-bar">
+          <div class="card-title" style="margin-bottom: 0;">
+            💻 Praxis &amp; Hardware: Full FT vs. LoRA vs. QLoRA
+            <button type="button" class="tip-trigger" data-tip-key="quantization" aria-label="Info zu Quantisierung">?</button>
+          </div>
+          <div class="toggle-group" id="hwModelToggle">
+            <button class="toggle-btn active" data-hwmodel="7b">7B Modell (Llama-3 / Mistral 7B)</button>
+            <button class="toggle-btn" data-hwmodel="70b">65B / 70B Modell (Llama 70B)</button>
+          </div>
+        </div>
+
+        <!-- 3 anklickbare Vergleichskarten -->
+        <div class="grid-3" id="methodCards">
+          <div class="method-card" data-method="ft">
+            <span class="method-tag tag-ft">100 % Gewichte trainiert</span>
+            <h3 style="font-size: 1rem; margin-bottom: 4px; display: flex; align-items: center;">
+              Full Fine-Tuning
+              <button type="button" class="tip-trigger" data-tip-key="fullFt" aria-label="Info zu Full Fine-Tuning">?</button>
+            </h3>
+            <p style="font-size: 0.83rem; color: var(--text-muted);">Umfassende Weiterbildung aller Modellgewichte – extrem hoher Speicherbedarf.</p>
+            <div style="margin-top: 10px; font-weight: 800; color: var(--danger);" id="cardFtVram">~112 GB VRAM</div>
+          </div>
+
+          <div class="method-card" data-method="lora">
+            <span class="method-tag tag-lora">16-Bit Basis + 16-Bit Adapter</span>
+            <h3 style="font-size: 1rem; margin-bottom: 4px; display: flex; align-items: center;">
+              LoRA (16-Bit)
+              <button type="button" class="tip-trigger" data-tip-key="loraAdapter" aria-label="Info zu LoRA">?</button>
+            </h3>
+            <p style="font-size: 0.83rem; color: var(--text-muted);">Fachliche Weiterbildung bei voller 16-Bit-Präzision.</p>
+            <div style="margin-top: 10px; font-weight: 800; color: var(--primary);" id="cardLoraVram">~18 GB VRAM</div>
+          </div>
+
+          <div class="method-card active" data-method="qlora">
+            <span class="method-tag tag-qlora">4-Bit NF4 Basis + 16-Bit Adapter</span>
+            <h3 style="font-size: 1rem; margin-bottom: 4px; display: flex; align-items: center;">
+              QLoRA (4-Bit)
+              <button type="button" class="tip-trigger" data-tip-key="qlora" aria-label="Info zu QLoRA">?</button>
+            </h3>
+            <p style="font-size: 0.83rem; color: var(--text-muted);">Kompaktes Taschen-Handbuch für den kleinen Arbeitsplatz.</p>
+            <div style="margin-top: 10px; font-weight: 800; color: var(--violet);" id="cardQloraVram">~8 GB VRAM</div>
+          </div>
+        </div>
+
+        <!-- Dynamisches VRAM-Balkendiagramm -->
+        <div class="chart-box">
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span>Full Fine-Tuning (16-Bit)</span>
+              <span class="bar-meta" id="barFtMeta"></span>
+            </div>
+            <div class="bar-track">
+              <div id="barFtFill" class="bar-fill bar-ft" style="width: 93%;">~112 GB</div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span>LoRA (16-Bit Basis + Adapter)</span>
+              <span class="bar-meta" id="barLoraMeta"></span>
+            </div>
+            <div class="bar-track">
+              <div id="barLoraFill" class="bar-fill bar-lora" style="width: 15%;">~18 GB</div>
+            </div>
+          </div>
+
+          <div class="bar-row" style="margin-bottom: 6px;">
+            <div class="bar-label-row">
+              <span>QLoRA (4-Bit NF4 Basis + 16-Bit Adapter)</span>
+              <span class="bar-meta" id="barQloraMeta"></span>
+            </div>
+            <div class="bar-track">
+              <div id="barQloraFill" class="bar-fill bar-qlora" style="width: 7%;">~8 GB</div>
+            </div>
+          </div>
+
+          <div class="threshold-lines" id="thresholdLines"></div>
+        </div>
+
+        <!-- Detail-Panel -->
+        <div class="detail-panel" id="methodDetailPanel"></div>
+
+        <!-- Ehrliche QLoRA Trade-off-Box -->
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="box-violet">
+            <h3 style="display: flex; align-items: center; gap: 4px;">
+              🗜️ Vorteil von QLoRA &amp; Quantisierung
+              <button type="button" class="tip-trigger" data-tip-key="quantization" aria-label="Info zu Quantisierung">?</button>
+            </h3>
+            <p style="font-size: 0.89rem; color: var(--text-main);">
+              Spart rund <strong>75 % VRAM</strong> gegenüber der 16-Bit-Basis. Dadurch lassen sich 7B-Modelle auf Consumer-GPUs (oder sogar Laptops) und 65B/70B-Modelle auf einer einzelnen 48-GB-GPU trainieren – bei nahezu identischer Qualität dank <strong>NF4 &amp; Double Quantization</strong>.
+            </p>
+          </div>
+          <div class="box-amber">
+            <h3>⚖️ Ehrlicher Trade-off bei QLoRA</h3>
+            <p style="font-size: 0.89rem; color: var(--text-main);">
+              Die laufende 4-Bit-Dequantisierung beim Rechnen kann die <strong>Trainingsgeschwindigkeit reduzieren</strong> – der tatsächliche Unterschied zu 16-Bit-LoRA hängt von Hardware, Modellarchitektur und Implementierung ab.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Quellen &amp; Stand (Dezember 2026):</strong>
+      Hu et al. (2021), <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a> ·
+      Dettmers et al. (2023), <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">QLoRA: Efficient Finetuning of Quantized LLMs</a> ·
+      <a href="https://huggingface.co/docs/peft/conceptual_guides/lora" target="_blank" rel="noopener">Hugging Face PEFT – LoRA Dokumentation</a>.
+    </footer>
+  </main>
+
+  <!-- Globales 3-teiliges Tooltip-Overlay -->
+  <div id="globalTooltip" class="global-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT (Vollständig eigenständig)
+       ====================================================================== -->
+  <script>
+    /* ----------------------------------------------------------------------
+       1. EINHEITLICHES 3-TEILIGES TOOLTIP-SYSTEM (16 FACHBEGRIFFE)
+       ---------------------------------------------------------------------- */
+    const tooltipTexts = {
+      // 1. Basismodell (W)
+      baseModel: {
+        title: "Basismodell (W)",
+        purpose: "Bildet das breite Fundament für Sprache, Logik und Weltwissen – wie die abgeschlossene Berufsausbildung eines Mitarbeiters.",
+        how: "Besteht aus Milliarden vortrainierten Gewichten in großen Matrizen (W), die bei LoRA unverändert bleiben.",
+        watch: "Wähle ein starkes, passendes Basismodell (z. B. 7B/8B für lokale Agenten) – LoRA veredelt das Fundament, ersetzt es aber nicht."
+      },
+      // 2. Pre-Training
+      pretraining: {
+        title: "Pre-Training",
+        purpose: "Vermittelt dem Sprachmodell sein allgemeines Sprachverständnis und Weltwissen – die eigentliche Berufsausbildung.",
+        how: "Das Modell liest riesige Textmengen (Billionen Wörter) und lernt dabei, das jeweils nächste Wort präzise vorherzusagen.",
+        watch: "Pre-Training kostet oft Millionen Euro und gigantische Rechenzentren – genau deshalb nutzen wir fertige Basismodelle plus LoRA."
+      },
+      // 3. LoRA-Adapter
+      loraAdapter: {
+        title: "LoRA-Adapter",
+        purpose: "Spezialisiert ein allgemeines Basismodell gezielt für eine Aufgabe – wie eine modulare fachliche Zusatzqualifikation.",
+        how: "Kleine, trainierbare Zusatzmatrizen (A & B) speichern nur die gelernte Änderung separat vom Basismodell.",
+        watch: "Ein Adapter ist oft nur 35–80 MB groß (statt 14 GB) und lässt sich je nach Agenten-Aufgabe sekundenschnell austauschen."
+      },
+      // 4. LoRA vs. RAG
+      loraVsRag: {
+        title: "LoRA vs. RAG",
+        purpose: "Hilft zu entscheiden, ob ein KI-Agent eine neue Fähigkeit lernen (LoRA) oder aktuelles Wissen nachschlagen (RAG) soll.",
+        how: "LoRA passt Stil, Format und Verhalten über Modellgewichte an; RAG sucht relevante Textstellen aus Dokumenten und fügt sie in den Prompt ein.",
+        watch: "In der Praxis ergänzen sich beide ideal: RAG für aktuelle Fakten, LoRA für fehlerfreies Tool-Calling und einheitlichen Stil."
+      },
+      // 5. Forward Pass
+      forwardPass: {
+        title: "Forward Pass",
+        purpose: "Berechnet aus deiner Eingabe (Prompt) Schritt für Schritt die Antwort des KI-Modells.",
+        how: "Der Input x fließt parallel durch das eingefrorene Grundwissen (W·x) und durch die Weiterbildung ((α/r)·B·A·x); beide Ergebnisse werden addiert.",
+        watch: "Während des Trainings bleibt der Rechenaufwand gering, weil nur für den kleinen rechten Pfad Gradienten berechnet werden."
+      },
+      // 6. Eingefrorene Gewichte (Frozen)
+      frozenWeights: {
+        title: "Eingefrorene Gewichte (Frozen)",
+        purpose: "Schützt das wertvolle Grundwissen des Basismodells davor, beim Spezialisieren überschrieben zu werden.",
+        how: "Im Code wird requires_grad = False gesetzt – die Originalgewichte W erhalten während des Trainings keinerlei Updates.",
+        watch: "Da W unverändert bleibt, spart man massiv Speicher und kann viele verschiedene Agenten-Adapter auf demselben Basismodell betreiben."
+      },
+      // 7. Low-Rank-Matrizen (A & B)
+      lowRankMatrices: {
+        title: "Low-Rank-Matrizen (A & B)",
+        purpose: "Ermöglichen eine drastische Einsparung an trainierbaren Parametern (oft 100× bis 1000× weniger als Full Fine-Tuning).",
+        how: "Statt eine riesige d×d-Matrix zu trainieren, komprimiert Matrix A den Input auf den kleinen Rank r und Matrix B expandiert ihn wieder auf d.",
+        watch: "Die meisten Anpassungen beim Fine-Tuning lassen sich erstaunlich gut in diesem kleinen Unterraum (Low-Rank) abbilden."
+      },
+      // 8. Initialisierung (Schritt 0)
+      initStep0: {
+        title: "Initialisierung (Schritt 0)",
+        purpose: "Stellt sicher, dass das Modell beim allerersten Trainingsschritt exakt so gut startet wie das unberührte Basismodell.",
+        how: "Matrix A wird zufällig initialisiert, Matrix B aber komplett mit Nullen (B = 0) – dadurch ist der Adapter-Beitrag am Start exakt 0.",
+        watch: "Ohne B = 0 würde zufälliges Rauschen am Anfang das vorhandene Grundwissen stören und das Training instabil machen."
+      },
+      // 9. Rank (r)
+      rank: {
+        title: "Rank (r)",
+        purpose: "Steuert die Kapazität bzw. den Umfang der fachlichen Weiterbildung (vom kompakten Crashkurs bis zum Fachlehrgang).",
+        how: "Bestimmt die innere Engpass-Dimension der Matrizen A und B (typisch: 4, 8, 16, 32 oder 64).",
+        watch: "Ein höherer Rank ist nicht automatisch besser: r = 8 oder 16 ist meist der beste Kompromiss; zu hohe Werte erhöhen Overfitting."
+      },
+      // 10. Alpha (α) & Skalierung (α/r)
+      alpha: {
+        title: "Alpha (α) & Skalierung (α/r)",
+        purpose: "Regelt, wie stark das neue Spezialwissen im Arbeitsalltag gegenüber dem allgemeinen Grundwissen gewichtet wird.",
+        how: "Der Adapter-Output wird vor dem Addieren mit dem Faktor α / r multipliziert.",
+        watch: "Alpha-Falle vermeiden: Wenn du r änderst, passe α mit an (bewährte Faustregel: α = r oder α = 2 × r)."
+      },
+      // 11. Merge (merge_and_unload)
+      merge: {
+        title: "Merge (merge_and_unload)",
+        purpose: "Macht das trainierte Modell im Produktivbetrieb so schnell wie das Original – das Spezialwissen geht in Fleisch und Blut über.",
+        how: "Die gelernte Änderung (α/r)·B·A wird mathematisch fest auf W addiert (W' = W + ΔW), sodass nur noch eine Matrix existiert.",
+        watch: "Nach dem Merge gibt es 0 ms zusätzliche Latenz! Nur wenn du Adapter dynamisch zur Laufzeit wechseln willst, lässt du sie getrennt."
+      },
+      // 12. Target Modules (Attention & MLP)
+      targetModules: {
+        title: "Target Modules (Attention & MLP)",
+        purpose: "Legt fest, in welchen Schichten des Modells überhaupt Weiterbildungs-Adapter eingefügt werden.",
+        how: "Du wählst zwischen reinen Attention-Schichten (q_proj, v_proj, k_proj, o_proj) oder allen linearen Schichten inklusive MLP (gate, up, down).",
+        watch: "Alle linearen Schichten (All-Linear) zu wählen verbessert die Qualität oft stärker als einfach nur den Rank r zu erhöhen."
+      },
+      // 13. LoRA Dropout
+      dropout: {
+        title: "LoRA Dropout",
+        purpose: "Verhindert, dass der Adapter deine Trainingsbeispiele stur auswendig lernt (Overfitting).",
+        how: "Schaltet während jedes Trainingsschritts zufällig einen kleinen Anteil (z. B. 5 % = 0.05) der Adapter-Signale auf Null.",
+        watch: "0.05 ist ein guter Standard für 7B/13B-Modelle. Bei sehr großen Modellen (70B) oder sehr großen Datensätzen reicht oft 0.00."
+      },
+      // 14. Full Fine-Tuning
+      fullFt: {
+        title: "Full Fine-Tuning",
+        purpose: "Passt sämtliche Parameter eines Modells an – sinnvoll bei riesigen Datenmengen oder grundlegender Neuausrichtung.",
+        how: "Alle Milliarden Gewichte, Gradienten und Optimizer-Zustände werden gleichzeitig im GPU-Speicher gehalten und aktualisiert.",
+        watch: "Sehr teuer, extrem hoher VRAM-Bedarf und Risiko, dass das Modell bisherige Fähigkeiten vergisst (Catastrophic Forgetting)."
+      },
+      // 15. Quantisierung (4-Bit / 8-Bit) – EXAKTER VORGEGEBENER TEXT
+      quantization: {
+        title: "Quantisierung (4-Bit / 8-Bit)",
+        purpose: "Erklärt, wie riesige Sprachmodelle so komprimiert werden, dass sie sogar lokal auf einem normalen Laptop oder günstigeren Servern laufen.",
+        how: "Die Modellgewichte werden von genauen Fließkommazahlen (z. B. 16 Bit) auf kompaktere Ganzzahlen (8 Bit oder 4 Bit) gerundet.",
+        watch: "4-Bit- oder 8-Bit-Quantisierung spart oft 50–75 % Speicher bei überraschend geringem Qualitätsverlust – ideal für lokale Tests und Kostensenkung."
+      },
+      // 16. QLoRA (NF4 & Double Quantization)
+      qlora: {
+        title: "QLoRA (NF4 & Double Quantization)",
+        purpose: "Macht das Fine-Tuning großer Modelle (7B bis 70B) auch am kleinen Arbeitsplatz mit einer einzelnen GPU bezahlbar.",
+        how: "Komprimiert das eingefrorene Basismodell per 4-Bit NormalFloat4 (NF4) und Double Quantization, trainiert die LoRA-Adapter aber in 16-Bit.",
+        watch: "Spart massiv VRAM bei nahezu gleicher Qualität wie 16-Bit-LoRA – einziger Kompromiss ist ~20–30 % längere Trainingszeit."
+      }
+    };
+
+    const tooltipEl = document.getElementById("globalTooltip");
+    let pinnedTrigger = null;
+
+    function renderTooltipContent(data) {
+      return `
+        <div class="tip-header">${data.title}</div>
+        <div class="tip-section">
+          <div class="tip-sub tip-sub-purpose">🎯 Wofür nutzt man das?</div>
+          <span class="tip-text">${data.purpose}</span>
+        </div>
+        <div class="tip-section">
+          <div class="tip-sub tip-sub-how">⚙️ Wie funktioniert es?</div>
+          <span class="tip-text">${data.how}</span>
+        </div>
+        <div class="tip-section">
+          <div class="tip-sub tip-sub-watch">💡 Worauf achten?</div>
+          <span class="tip-text">${data.watch}</span>
+        </div>
+      `;
+    }
+
+    function showTooltip(trigger) {
+      const data = tooltipTexts[trigger.dataset.tipKey];
+      if (!data) return;
+
+      tooltipEl.innerHTML = renderTooltipContent(data);
+      tooltipEl.classList.add("visible");
+      tooltipEl.setAttribute("aria-hidden", "false");
+
+      const rect = trigger.getBoundingClientRect();
+      const tipRect = tooltipEl.getBoundingClientRect();
+      const margin = 12;
+
+      let left = rect.left + rect.width / 2 - tipRect.width / 2;
+      if (left < margin) left = margin;
+      if (left + tipRect.width > window.innerWidth - margin) {
+        left = window.innerWidth - tipRect.width - margin;
+      }
+
+      let top = rect.top - tipRect.height - 10;
+      if (top < margin) top = rect.bottom + 10;
+      if (top + tipRect.height > window.innerHeight - margin) {
+        top = Math.max(margin, window.innerHeight - tipRect.height - margin);
+      }
+
+      tooltipEl.style.left = `${Math.round(left)}px`;
+      tooltipEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function hideTooltip() {
+      tooltipEl.classList.remove("visible");
+      tooltipEl.setAttribute("aria-hidden", "true");
+      if (pinnedTrigger) {
+        pinnedTrigger.classList.remove("tip-open");
+        pinnedTrigger = null;
+      }
+    }
+
+    document.querySelectorAll(".tip-trigger").forEach((btn) => {
+      btn.addEventListener("mouseenter", () => { if (!pinnedTrigger) showTooltip(btn); });
+      btn.addEventListener("mouseleave", () => { if (!pinnedTrigger) hideTooltip(); });
+      btn.addEventListener("focus", () => { if (!pinnedTrigger) showTooltip(btn); });
+      btn.addEventListener("blur", () => { if (!pinnedTrigger) hideTooltip(); });
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (pinnedTrigger === btn) {
+          hideTooltip();
+        } else {
+          if (pinnedTrigger) pinnedTrigger.classList.remove("tip-open");
+          pinnedTrigger = btn;
+          btn.classList.add("tip-open");
+          showTooltip(btn);
+        }
+      });
+    });
+
+    document.addEventListener("click", hideTooltip);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTooltip(); });
+    window.addEventListener("scroll", hideTooltip, { passive: true });
+    window.addEventListener("resize", hideTooltip);
+
+    /* ----------------------------------------------------------------------
+       2. TAB-NAVIGATION
+       ---------------------------------------------------------------------- */
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hideTooltip();
+        tabBtns.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        tabPanels.forEach((p) => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    /* ----------------------------------------------------------------------
+       3. TAB 1: KI-AGENTEN-SPEZIALISIERUNGS-SWITCHER (5 ROLLEN)
+       ---------------------------------------------------------------------- */
+    const sharedCasePrompt =
+      "„Im Projekt Kompass steht die Datenschutzfreigabe für den Produktivbetrieb noch aus. Ohne diese Freigabe darf der Produktivbetrieb gemäß den internen Projektvorgaben nicht aufgenommen werden. Mara Vogt soll die Freigabe bis zum 15. Januar 2027 einholen.“";
+
+    const adapterData = {
+      none: {
+        chipText: "Kein LoRA-Adapter aktiv (Allgemeines Sprachmodell)",
+        isEmpty: true,
+        sizeBadge: "0 MiB (nur 14 GB Basismodell)",
+        savingBadge: "Allgemeines Grundwissen",
+        prompt: sharedCasePrompt,
+        label: "Antwort ohne LoRA-Adapter (Allgemeines Sprachmodell)",
+        isProse: true,
+        profile: {
+          goal: "Allgemeine, verständliche Zusammenfassung ohne Spezialformat",
+          material: "Allgemeines Pre-Training & Instruktions-Tuning",
+          limit: "Ohne Vorgaben variieren Struktur, Fachsprache und Ausgabeformat stärker",
+          eval: "Inhaltliche Korrektheit und Vollständigkeit"
+        },
+        output:
+          "Im Projekt Kompass fehlt noch die Datenschutzfreigabe für den Produktivbetrieb. Ohne diese Freigabe darf das System laut Projektvorgaben nicht produktiv gehen. Mara Vogt soll sie bis zum 15. Januar 2027 einholen."
+      },
+      legal: {
+        chipText: "📜 Zertifikat aktiv: Compliance & Datenschutzprüfung (~45 MiB)",
+        isEmpty: false,
+        sizeBadge: "~45 MiB statt 14 GB (0,32 %)",
+        savingBadge: "99,68 % kleiner als Vollkopie",
+        prompt: sharedCasePrompt,
+        label: "Antwort mit Compliance- & Datenschutz-Adapter",
+        isProse: true,
+        profile: {
+          goal: "Strukturierte Vorprüfung mit Risikoeinschätzung und offenen Rückfragen",
+          material: "Geprüfte Compliance-Prüfberichte und Go-Live-Checklisten",
+          limit: "Ersetzt keine Rechtsberatung und prüft nur den mitgegebenen Kontext",
+          eval: "Übereinstimmung mit geprüften Referenzbewertungen"
+        },
+        output:
+          "COMPLIANCE-VORPRÜFUNG\n• Prüfgegenstand: Ausstehende Datenschutzfreigabe vor Produktivbetrieb (Projekt Kompass)\n• Risikoeinschätzung: Hoch – verbindlicher Go-Live-Blocker gemäß Projektvorgaben\n• Fehlende Informationen: Art der verarbeiteten Daten, betroffene Systeme, Status von Auftragsverarbeitungsvertrag (AVV) und Datenschutz-Folgenabschätzung (DSFA)\n• Empfehlung: Freigabestatus bei Mara Vogt (Stichtag: 15. Januar 2027) klären und vor Produktivgang dokumentiert freigeben lassen."
+      },
+      json: {
+        chipText: "📜 Zertifikat aktiv: Aufgaben- & Ticket-Extraktion (~35 MiB)",
+        isEmpty: false,
+        sizeBadge: "~35 MiB statt 14 GB (0,25 %)",
+        savingBadge: "99,75 % kleiner als Vollkopie",
+        prompt: sharedCasePrompt,
+        label: "Antwort mit Aufgaben-Extraktions-Adapter (Strukturierter Funktionsvorschlag)",
+        isProse: false,
+        profile: {
+          goal: "Konsistente Extraktion von Projekt-Aufgaben in ein festes JSON-Schema",
+          material: "Paare aus Projektnotizen und validierten Funktionsaufruf-Objekten",
+          limit: "Erzeugt nur einen JSON-Vorschlag – Tool-Ausführung & Freigabe steuert die Anwendung (oft genügt auch Structured Output)",
+          eval: "Schemakonformität und korrekte Feldwerte"
+        },
+        output: `{
+  "tool_call": "create_project_action_item",
+  "arguments": {
+    "project": "Kompass",
+    "task": "Datenschutzfreigabe für Produktivbetrieb einholen",
+    "owner": "Mara Vogt",
+    "due_date": "2027-01-15",
+    "severity": "blocker"
+  }
+}`
+      },
+      support: {
+        chipText: "📜 Zertifikat aktiv: Projekt-Kommunikation (~40 MiB)",
+        isEmpty: false,
+        sizeBadge: "~40 MiB statt 14 GB (0,29 %)",
+        savingBadge: "99,71 % kleiner als Vollkopie",
+        prompt: sharedCasePrompt,
+        label: "Antwort mit Projekt-Kommunikations-Adapter (Team-Tonfall)",
+        isProse: true,
+        profile: {
+          goal: "Kurze, verbindliche Status-Nachrichten im einheitlichen Unternehmensstil",
+          material: "Redigierte Projekt-E-Mails und interne Kommunikationsrichtlinien",
+          limit: "Versendet keine E-Mails selbst und darf keine unbelegten Zusagen machen",
+          eval: "Einhaltung der Kommunikationsrichtlinien"
+        },
+        output:
+          "Hallo Mara,\n\nfür den Produktivstart unseres Projekts Kompass benötigen wir zwingend noch die Datenschutzfreigabe.\n\nBitte hole die Freigabe bis zum 15. Januar 2027 ein und gib uns anschließend eine kurze Rückmeldung. Falls noch Unterlagen fehlen oder sich der Termin verzögert, informiere uns bitte frühzeitig.\n\nVielen Dank und viele Grüße\nDein Projekt-Team"
+      },
+      sql: {
+        chipText: "📜 Zertifikat aktiv: PMO-Datenbank-Eintrag (~50 MiB)",
+        isEmpty: false,
+        sizeBadge: "~50 MiB statt 14 GB (0,36 %)",
+        savingBadge: "99,64 % kleiner als Vollkopie",
+        prompt: sharedCasePrompt,
+        label: "Antwort mit Text-to-SQL-Adapter (Parametrisierter SQL-Vorschlag + Parameter)",
+        isProse: false,
+        profile: {
+          goal: "Übersetzung von Projekt-Aufgaben in gültiges, parametrisiertes SQL",
+          material: "Schema-Beispiele und geprüfte Text-to-SQL-Paare",
+          limit: "Benötigt Tabellen-Schema & SQL-Dialekt im Kontext; hat keinen eigenen Datenbankzugriff",
+          eval: "Ausführbarkeit gegen Testdaten und korrektes Datenbankergebnis"
+        },
+        output: `-- SQL-Vorlage (Schema 'project_tasks' als Kontext erforderlich)
+INSERT INTO project_tasks (project_name, title, owner, due_date, status, is_blocker)
+VALUES (:project_name, :title, :owner, :due_date, :status, :is_blocker);
+
+-- Zu bindende Parameter (durch die Anwendung):
+{
+  "project_name": "Kompass",
+  "title": "Datenschutzfreigabe für Produktivbetrieb einholen",
+  "owner": "Mara Vogt",
+  "due_date": "2027-01-15",
+  "status": "open",
+  "is_blocker": true
+}`
+      }
+    };
+
+    const adapterButtons = document.querySelectorAll(".adapter-btn");
+    const activeCertChip = document.getElementById("activeCertChip");
+    const plugLine = document.getElementById("plugLine");
+    const promptText = document.getElementById("promptText");
+    const agentResponse = document.getElementById("agentResponse");
+    const responseLabel = document.getElementById("responseLabel");
+    const adapterProfile = document.getElementById("adapterProfile");
+    const badgeSize = document.getElementById("badgeSize");
+    const badgeSaving = document.getElementById("badgeSaving");
+
+    function selectAdapter(key) {
+      const data = adapterData[key];
+      adapterButtons.forEach((b) => b.classList.toggle("active", b.dataset.adapter === key));
+
+      activeCertChip.classList.add("plugging");
+      setTimeout(() => {
+        activeCertChip.textContent = data.chipText;
+        activeCertChip.classList.toggle("empty", data.isEmpty);
+        plugLine.classList.toggle("empty", data.isEmpty);
+        activeCertChip.classList.remove("plugging");
+      }, 110);
+
+      promptText.textContent = data.prompt;
+      responseLabel.textContent = data.label;
+      agentResponse.textContent = data.output;
+      agentResponse.classList.toggle("prose-mode", data.isProse);
+      if (adapterProfile && data.profile) {
+        adapterProfile.innerHTML =
+          `<div><strong>🎯 Trainingsziel:</strong> ${data.profile.goal}</div>` +
+          `<div><strong>📚 Trainingsmaterial:</strong> ${data.profile.material}</div>` +
+          `<div><strong>⚠️ Grenze:</strong> ${data.profile.limit}</div>` +
+          `<div><strong>✅ Qualitätsprüfung:</strong> ${data.profile.eval}</div>`;
+      }
+      badgeSize.textContent = data.sizeBadge;
+      badgeSaving.textContent = data.savingBadge;
+    }
+
+    adapterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => selectAdapter(btn.dataset.adapter));
+    });
+    selectAdapter("none");
+
+    /* ----------------------------------------------------------------------
+       4. TAB 2: UNTER DER HAUBE (SVG, PLAYGROUND, GEOMETRIE & CODE)
+       ---------------------------------------------------------------------- */
+    const rankValues = [4, 8, 16, 32, 64];
+
+    const modelConfigs = {
+      "7b": { d: 4096, d_ff: 11008, layers: 32, totalParams: 7_000_000_000 },
+      "13b": { d: 5120, d_ff: 13824, layers: 40, totalParams: 13_000_000_000 },
+      "70b": { d: 8192, d_ff: 28672, layers: 80, totalParams: 70_000_000_000 }
+    };
+
+    const presets = {
+      minimal: { rIdx: 1, alpha: 16, mods: ["q_proj", "v_proj"] },
+      balanced: { rIdx: 2, alpha: 32, mods: ["q_proj", "v_proj", "k_proj", "o_proj"] },
+      maximum: { rIdx: 2, alpha: 32, mods: ["q_proj", "v_proj", "k_proj", "o_proj", "gate_proj", "up_proj", "down_proj"] }
+    };
+
+    const courseAnalogies = {
+      4: "📘 <strong>Kompakter Impuls-Workshop (r = 4):</strong> Extrem sparsam – ideal für einfache Stil- oder Format-Anpassungen.",
+      8: "📗 <strong>Praxis-Seminar (r = 8):</strong> Sehr effizienter Ausgangswert für viele Chat- und Agenten-Rollen.",
+      16: "📙 <strong>Solider Fachkurs (r = 16):</strong> Häufig verwendeter Ausgangswert für Tool-Calling, Kundenservice und strukturierte Ausgaben.",
+      32: "📕 <strong>Vertiefungs-Lehrgang (r = 32):</strong> Erhöhte Anpassungskapazität für anspruchsvolle Fachdomänen wie Jura oder Code.",
+      64: "🎓 <strong>Intensiv-Speziallehrgang (r = 64):</strong> Höchste im Simulator wählbare Kapazität – ab hier oft kaum noch Mehrwert bei höherem Overfitting-Risiko."
+    };
+
+    let stateTab2 = {
+      trainState: "trained",
+      isMerged: false,
+      model: "7b",
+      rank: 16,
+      alpha: 32,
+      dropout: 0.05,
+      targetModules: [...presets.maximum.mods]
+    };
+
+    const rankSlider = document.getElementById("rankSlider");
+    const alphaSlider = document.getElementById("alphaSlider");
+    const dropoutSlider = document.getElementById("dropoutSlider");
+    const mergeBtn = document.getElementById("mergeBtn");
+    let rawCodeString = "";
+
+    function syncPresetHighlight() {
+      const sortedCurrent = [...stateTab2.targetModules].sort().join(",");
+      document.querySelectorAll("#presetButtons .preset-btn").forEach((btn) => {
+        const p = presets[btn.dataset.preset];
+        const sortedPreset = [...p.mods].sort().join(",");
+        const matches =
+          sortedCurrent === sortedPreset &&
+          stateTab2.rank === rankValues[p.rIdx] &&
+          stateTab2.alpha === p.alpha;
+        btn.classList.toggle("active", matches);
+      });
+    }
+
+    function updateTab2() {
+      const cfg = modelConfigs[stateTab2.model];
+      const r = stateTab2.rank;
+      const alpha = stateTab2.alpha;
+      const scaling = alpha / r;
+
+      // 1. Labels & Weiterbildungs-Analogie
+      document.getElementById("rankValLabel").textContent = `r = ${r}`;
+      document.getElementById("alphaValLabel").textContent = `α = ${alpha} (α/r = ${scaling.toFixed(2)}×)`;
+      document.getElementById("dropoutValLabel").textContent = stateTab2.dropout.toFixed(2);
+      document.getElementById("courseAnalogyBox").innerHTML = courseAnalogies[r];
+
+      // 2. Alpha-Falle Warnung
+      const isAlphaTrap = scaling < 0.5 || scaling > 4.0;
+      document.getElementById("alphaWarnBox").classList.toggle("visible", isAlphaTrap);
+
+      // 3. SVG Diagramm
+      const svgUnmerged = document.getElementById("svgUnmerged");
+      const svgMerged = document.getElementById("svgMerged");
+      const diagramNote = document.getElementById("diagramNote");
+      const svgOutputFormula = document.getElementById("svgOutputFormula");
+
+      const isStep0 = stateTab2.trainState === "step0";
+      if (isStep0) {
+        stateTab2.isMerged = false;
+      }
+      mergeBtn.disabled = isStep0;
+      mergeBtn.title = isStep0
+        ? "Bei Schritt 0 ist B = 0 (ΔW = 0) – ein Merge hätte keine Wirkung (W' = W)."
+        : "Adaptergewichte reversibel mit merge_adapter() / unmerge_adapter() testen";
+
+      if (stateTab2.isMerged) {
+        svgUnmerged.style.display = "none";
+        svgMerged.style.display = "block";
+        mergeBtn.innerHTML = "<span>🔄</span> Trennen (unmerge_adapter)";
+        mergeBtn.classList.add("merged");
+        svgOutputFormula.textContent = "h = W' · x (1 Pfad)";
+        diagramNote.innerHTML =
+          "<strong>⚡ Merge aktiv (<code>merge_adapter()</code>):</strong> 0 ms zusätzliche Inferenz-Latenz (<code>W' = W + (α/r)·B·A</code>). Für Tests reversibel per <code>unmerge_adapter()</code>; für den dauerhaften Produktiv-Export nutzt man <code>merge_and_unload()</code>.";
+      } else {
+        svgUnmerged.style.display = "block";
+        svgMerged.style.display = "none";
+        mergeBtn.innerHTML = "<span>⚡</span> Merge testen (merge_adapter)";
+        mergeBtn.classList.remove("merged");
+        svgOutputFormula.textContent = "Wx + (α/r)·BAx";
+
+        document.getElementById("svgSubA").textContent = `Komprimiert: d → ${r}`;
+        document.getElementById("svgScaleVal").textContent = `${scaling.toFixed(2)}×`;
+
+        const strokeW = isStep0 ? 1.5 : Math.min(7.5, Math.max(1.8, 2 + scaling * 1.1));
+        document.getElementById("loraPathOut").setAttribute("stroke-width", strokeW.toFixed(1));
+        document.getElementById("loraPulse").style.opacity = isStep0 ? "0.25" : "1";
+
+        if (isStep0) {
+          document.getElementById("svgBoxB").setAttribute("fill", "#f1f5f9");
+          document.getElementById("svgBoxB").setAttribute("stroke", "#94a3b8");
+          document.getElementById("svgTextB").textContent = "Matrix B = 0";
+          document.getElementById("svgSubB").textContent = "Adapter-Output = 0";
+          diagramNote.innerHTML =
+            "<strong>Schritt 0 (Vor Training):</strong> Matrix B startet komplett mit Nullen. Der Mitarbeiter beginnt bei <strong>0 % neuem Einfluss</strong> – das eingefrorene Grundwissen W bleibt am Start völlig ungestört.";
+        } else {
+          document.getElementById("svgBoxB").setAttribute("fill", "#eef2ff");
+          document.getElementById("svgBoxB").setAttribute("stroke", "#4f46e5");
+          document.getElementById("svgTextB").textContent = "Matrix B";
+          document.getElementById("svgSubB").textContent = `Expandiert: ${r} → d`;
+          diagramNote.innerHTML =
+            `<strong>Nach Training:</strong> Input x läuft parallel durch das eingefrorene Grundwissen W und die trainierbare Weiterbildung (<em>r = ${r}</em>). Die Gewichtung <strong>α/r = ${scaling.toFixed(2)}×</strong> steuert die Pfeildicke und Einflussstärke.`;
+        }
+      }
+
+      // 4. Geometrie
+      const barPx = Math.max(6, Math.round((r / 64) * 34));
+      document.getElementById("geoB").style.width = `${barPx}px`;
+      document.getElementById("geoA").style.height = `${barPx}px`;
+      document.getElementById("geoW0Dim").textContent = `${cfg.d} × ${cfg.d}`;
+      document.getElementById("geoBDim").textContent = `B (${cfg.d} × ${r})`;
+      document.getElementById("geoADim").textContent = `A (${r} × ${cfg.d})`;
+
+      // 5. Parameter-Berechnung
+      const attnMods = ["q_proj", "v_proj", "k_proj", "o_proj"];
+      let trainablePerLayer = 0;
+      stateTab2.targetModules.forEach((mod) => {
+        if (attnMods.includes(mod)) {
+          trainablePerLayer += 2 * cfg.d * r;
+        } else {
+          trainablePerLayer += (cfg.d + cfg.d_ff) * r;
+        }
+      });
+
+      const trainableParams = trainablePerLayer * cfg.layers;
+      const pct = (trainableParams / cfg.totalParams) * 100;
+      const compression = trainableParams > 0 ? Math.round(cfg.totalParams / trainableParams) : 0;
+      const sizeMB = (trainableParams * 2) / (1024 * 1024);
+
+      document.getElementById("statParams").textContent =
+        trainableParams >= 1_000_000
+          ? `${(trainableParams / 1_000_000).toFixed(2).replace(".", ",")} Mio.`
+          : `${Math.round(trainableParams / 1000)} Tsd.`;
+      document.getElementById("statPercent").textContent = `${pct.toFixed(2).replace(".", ",")} % vom Modell`;
+      document.getElementById("statScaling").textContent = `${scaling.toFixed(2)}×`;
+      document.getElementById("statScalingHint").textContent =
+        scaling < 0.5
+          ? "Geringe Skalierung"
+          : scaling > 4.0
+            ? "Hohe Skalierung – prüfen"
+            : scaling >= 1.5
+              ? "Kräftiger Einfluss"
+              : "Ausgewogener Einfluss";
+      document.getElementById("statSizeMB").textContent = `${sizeMB.toFixed(1).replace(".", ",")} MiB`;
+      document.getElementById("statSavings").textContent = `${compression}×`;
+
+      // 6. Live PEFT-Codeblock
+      const modsFormatted = stateTab2.targetModules.map((m) => `"${m}"`).join(", ");
+      const modsHtml = stateTab2.targetModules.map((m) => `<span class="code-str">"${m}"</span>`).join(", ");
+
+      rawCodeString =
+        `from peft import LoraConfig\n\n` +
+        `config = LoraConfig(\n` +
+        `    r=${r},\n` +
+        `    lora_alpha=${alpha},\n` +
+        `    target_modules=[${modsFormatted}],\n` +
+        `    lora_dropout=${stateTab2.dropout.toFixed(2)},\n` +
+        `    bias="none",\n` +
+        `    task_type="CAUSAL_LM"\n` +
+        `)`;
+
+      document.getElementById("liveCodeBlock").innerHTML =
+        `<span class="code-kw">from</span> peft <span class="code-kw">import</span> LoraConfig\n\n` +
+        `config = LoraConfig(\n` +
+        `    r=<span class="code-num">${r}</span>,\n` +
+        `    lora_alpha=<span class="code-num">${alpha}</span>,\n` +
+        `    target_modules=[${modsHtml}],\n` +
+        `    lora_dropout=<span class="code-num">${stateTab2.dropout.toFixed(2)}</span>,\n` +
+        `    bias=<span class="code-str">"none"</span>,\n` +
+        `    task_type=<span class="code-str">"CAUSAL_LM"</span>\n` +
+        `)`;
+
+      syncPresetHighlight();
+    }
+
+    // Event-Listener Tab 2
+    document.querySelectorAll("#trainStateToggle .toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#trainStateToggle .toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        stateTab2.trainState = btn.dataset.state;
+        stateTab2.isMerged = false;
+        updateTab2();
+      });
+    });
+
+    mergeBtn.addEventListener("click", () => {
+      if (stateTab2.trainState === "step0") return;
+      stateTab2.isMerged = !stateTab2.isMerged;
+      updateTab2();
+    });
+
+    document.querySelectorAll("#modelSizeTab2 .toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modelSizeTab2 .toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        stateTab2.model = btn.dataset.model;
+        updateTab2();
+      });
+    });
+
+    document.querySelectorAll("#presetButtons .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = presets[btn.dataset.preset];
+        rankSlider.value = p.rIdx;
+        stateTab2.rank = rankValues[p.rIdx];
+        alphaSlider.value = p.alpha;
+        stateTab2.alpha = p.alpha;
+        stateTab2.targetModules = [...p.mods];
+        document.querySelectorAll("#targetModulesGrid .mod-chip input").forEach((cb) => {
+          cb.checked = p.mods.includes(cb.value);
+          cb.parentElement.classList.toggle("checked", cb.checked);
+        });
+        updateTab2();
+      });
+    });
+
+    rankSlider.addEventListener("input", () => {
+      stateTab2.rank = rankValues[parseInt(rankSlider.value, 10)];
+      updateTab2();
+    });
+
+    alphaSlider.addEventListener("input", () => {
+      stateTab2.alpha = parseInt(alphaSlider.value, 10);
+      updateTab2();
+    });
+
+    dropoutSlider.addEventListener("input", () => {
+      stateTab2.dropout = parseFloat(dropoutSlider.value);
+      updateTab2();
+    });
+
+    document.getElementById("alphaRule1Btn").addEventListener("click", () => {
+      const val = Math.min(128, Math.max(4, stateTab2.rank));
+      alphaSlider.value = val;
+      stateTab2.alpha = val;
+      updateTab2();
+    });
+
+    document.getElementById("alphaRule2Btn").addEventListener("click", () => {
+      const val = Math.min(128, Math.max(4, stateTab2.rank * 2));
+      alphaSlider.value = val;
+      stateTab2.alpha = val;
+      updateTab2();
+    });
+
+    document.querySelectorAll("#targetModulesGrid .mod-chip input").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const checkedBoxes = Array.from(document.querySelectorAll("#targetModulesGrid .mod-chip input:checked"));
+        if (checkedBoxes.length === 0) {
+          cb.checked = true;
+          return;
+        }
+        cb.parentElement.classList.toggle("checked", cb.checked);
+        stateTab2.targetModules = checkedBoxes.map((c) => c.value);
+        updateTab2();
+      });
+    });
+
+    // Kopier-Button (Clipboard API mit iFrame-Fallback)
+    const copyCodeBtn = document.getElementById("copyCodeBtn");
+    function showCopyFeedback(ok) {
+      copyCodeBtn.textContent = ok ? "✅ Kopiert!" : "⚠️ Kopieren fehlgeschlagen";
+      copyCodeBtn.classList.toggle("copied", ok);
+      setTimeout(() => {
+        copyCodeBtn.textContent = "📋 Code kopieren";
+        copyCodeBtn.classList.remove("copied");
+      }, 1800);
+    }
+    copyCodeBtn.addEventListener("click", async () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(rawCodeString);
+          showCopyFeedback(true);
+          return;
+        } catch (_err) {
+          // Fallback unten
+        }
+      }
+      const tempArea = document.createElement("textarea");
+      tempArea.value = rawCodeString;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_err) {
+        ok = false;
+      }
+      document.body.removeChild(tempArea);
+      showCopyFeedback(ok);
+    });
+
+    updateTab2();
+
+    /* ----------------------------------------------------------------------
+       4b. KOMPAKTER 4-SCHRITT-GRADIENTENFLUSS (TAB 2)
+       ---------------------------------------------------------------------- */
+    const gradStepInfo = [
+      {
+        text: "<strong>1. Forward Pass:</strong> Ein Trainingsbeispiel (Eingabe + Zielantwort) läuft durch das eingefrorene Basismodell <code>W</code> und parallel durch die kleinen Adapter-Matrizen <code>A</code> und <code>B</code>.",
+        w: "🔒 Matrix W: nur lesen",
+        ab: "📜 A & B: berechnen Δh",
+        abActive: false
+      },
+      {
+        text: "<strong>2. Loss berechnen:</strong> Die Modellantwort wird mit der Zielantwort verglichen. Je größer die Abweichung, desto höher der Fehler (z. B. illustrativer Loss: <em>2,85 → 0,38</em> über viele Schritte).",
+        w: "🔒 Matrix W: unverändert",
+        ab: "📜 A & B: warten auf Feedback",
+        abActive: false
+      },
+      {
+        text: "<strong>3. Backpropagation:</strong> Der Fehler wandert rückwärts durch das Netz (auch durch <code>W</code>, um vorgelagerte Adapter zu erreichen). Für <code>W</code> selbst werden jedoch <strong>keine</strong> Gewichts-Updates oder Optimizer-Zustände gespeichert – optimiert werden nur <code>A</code> und <code>B</code>.",
+        w: "🔒 Matrix W: kein Update",
+        ab: "⚡ A & B: Parameter-Gradienten aktiv",
+        abActive: true
+      },
+      {
+        text: "<strong>4. Optimizer-Update:</strong> Ausschließlich die wenigen Parameter in <code>A</code> und <code>B</code> werden leicht angepasst. Das spart bis zu ~99 % Optimizer-Speicher – und <code>W</code> bleibt vollständig erhalten.",
+        w: "🔒 Matrix W: 100 % unverändert",
+        ab: "✅ A & B: aktualisiert",
+        abActive: true
+      }
+    ];
+    let gradStepIdx = 0;
+
+    function updateGradStep(idx) {
+      gradStepIdx = ((idx % gradStepInfo.length) + gradStepInfo.length) % gradStepInfo.length;
+      const info = gradStepInfo[gradStepIdx];
+      document.querySelectorAll("#gradSteps .grad-step").forEach((btn) => {
+        btn.classList.toggle("active", parseInt(btn.dataset.step, 10) === gradStepIdx);
+      });
+      document.getElementById("gradStepText").innerHTML = info.text;
+      document.getElementById("gradBadgeW").textContent = info.w;
+      const badgeAB = document.getElementById("gradBadgeAB");
+      badgeAB.textContent = info.ab;
+      badgeAB.classList.toggle("active-ab", info.abActive);
+    }
+
+    document.querySelectorAll("#gradSteps .grad-step").forEach((btn) => {
+      btn.addEventListener("click", () => updateGradStep(parseInt(btn.dataset.step, 10)));
+    });
+    document.getElementById("gradNextBtn").addEventListener("click", () => updateGradStep(gradStepIdx + 1));
+    updateGradStep(0);
+
+    /* ----------------------------------------------------------------------
+       5. TAB 3: PRAXIS, HARDWARE & INTERAKTIVE CHECKLISTE
+       ---------------------------------------------------------------------- */
+    const hwData = {
+      "7b": {
+        maxVram: 120,
+        thresholds: [
+          { gb: 12, label: "12 GB Consumer/Laptop" },
+          { gb: 24, label: "24 GB RTX 4090" },
+          { gb: 48, label: "48 GB Profi-GPU" },
+          { gb: 80, label: "80 GB A100/H100" }
+        ],
+        methods: {
+          ft: {
+            title: "Full Fine-Tuning (16-Bit) – 7B Modell",
+            vram: "~112 GB VRAM",
+            barValue: 112,
+            meta: "2× A100 (80 GB) • Sehr teuer • Basis-Tempo",
+            checkpoint: "~14 GB pro Aufgabe",
+            hardware: "Multi-GPU-Server (z. B. 2× A100 80 GB)",
+            pros: "Maximale Flexibilität bei sehr großen Trainingsdatensätzen.",
+            tradeoff: "Extrem hoher VRAM-Bedarf, teuer, Risiko von Catastrophic Forgetting."
+          },
+          lora: {
+            title: "LoRA (16-Bit) – 7B Modell",
+            vram: "~18 GB VRAM",
+            barValue: 18,
+            meta: "1× RTX 4090 (24 GB) • Günstig • Schnell",
+            checkpoint: "~40–80 MB pro Adapter",
+            hardware: "1× Consumer-GPU mit 24 GB (RTX 3090 / 4090)",
+            pros: "Schnelles Training, volle 16-Bit-Präzision, winzige austauschbare Zertifikate.",
+            tradeoff: "Benötigt mindestens eine 24-GB-Grafikkarte."
+          },
+          qlora: {
+            title: "QLoRA (4-Bit NF4) – 7B Modell",
+            vram: "~8 GB VRAM",
+            barValue: 8,
+            meta: "1× 12 GB GPU / Colab T4 • Sehr günstig • ~25 % langsamer",
+            checkpoint: "~40–80 MB pro Adapter",
+            hardware: "1× Consumer-GPU (8–12 GB), Laptop-GPU oder kostenloses Google Colab",
+            pros: "Macht Fine-Tuning für jeden Einsteiger am kleinen Arbeitsplatz zugänglich.",
+            tradeoff: "Laufende 4-Bit-Dequantisierung kann das Training verlangsamen (abhängig von Hardware und Implementierung)."
+          }
+        }
+      },
+      "70b": {
+        maxVram: 800,
+        thresholds: [
+          { gb: 48, label: "48 GB (1× Profi-GPU)" },
+          { gb: 160, label: "160 GB (2× A100)" },
+          { gb: 640, label: "640 GB (8× A100 Cluster)" }
+        ],
+        methods: {
+          ft: {
+            title: "Full Fine-Tuning (16-Bit) – 65B / 70B Modell",
+            vram: "~780 GB VRAM",
+            barValue: 780,
+            meta: "10+ A100 Cluster • Extrem teuer • Rechenzentrum",
+            checkpoint: "~140 GB pro Aufgabe",
+            hardware: "Multi-Node GPU-Cluster (10+ A100 80 GB)",
+            pros: "Nur für große Forschungslabore oder Spezial-Pretraining relevant.",
+            tradeoff: "Für kleine Teams oder Einsteiger praktisch unbezahlbar."
+          },
+          lora: {
+            title: "LoRA (16-Bit) – 65B / 70B Modell",
+            vram: "~160 GB VRAM",
+            barValue: 160,
+            meta: "2× A100/H100 (80 GB) • Mittel-Hoch • Schnell",
+            checkpoint: "~150–250 MB pro Adapter",
+            hardware: "2× A100 / H100 (80 GB) in der Cloud",
+            pros: "Spart ca. 80 % VRAM gegenüber Full FT bei voller 16-Bit-Präzision.",
+            tradeoff: "Passt noch nicht auf eine einzelne Grafikkarte."
+          },
+          qlora: {
+            title: "QLoRA (4-Bit NF4) – 65B / 70B Modell",
+            vram: "~44 GB VRAM",
+            barValue: 44,
+            meta: "1× 48 GB Profi-GPU • Bezahlbar • ~25 % langsamer",
+            checkpoint: "~150–250 MB pro Adapter",
+            hardware: "1× einzelne 48-GB-Profi-GPU (z. B. A6000 / L40S)",
+            pros: "Macht selbst riesige 65B/70B-Modelle auf einer einzigen GPU trainierbar!",
+            tradeoff: "Laufende 4-Bit-Dequantisierung kann das Training verlangsamen (abhängig von Hardware und Implementierung)."
+          }
+        }
+      }
+    };
+
+    let stateTab3 = { hwModel: "7b", method: "qlora" };
+
+    function updateTab3() {
+      const data = hwData[stateTab3.hwModel];
+      const m = data.methods;
+
+      document.getElementById("cardFtVram").textContent = m.ft.vram;
+      document.getElementById("cardLoraVram").textContent = m.lora.vram;
+      document.getElementById("cardQloraVram").textContent = m.qlora.vram;
+
+      document.getElementById("barFtMeta").textContent = m.ft.meta;
+      document.getElementById("barLoraMeta").textContent = m.lora.meta;
+      document.getElementById("barQloraMeta").textContent = m.qlora.meta;
+
+      document.getElementById("barFtFill").style.width = `${Math.min(100, (m.ft.barValue / data.maxVram) * 100)}%`;
+      document.getElementById("barFtFill").textContent = m.ft.vram;
+
+      document.getElementById("barLoraFill").style.width = `${Math.max(10, (m.lora.barValue / data.maxVram) * 100)}%`;
+      document.getElementById("barLoraFill").textContent = m.lora.vram;
+
+      document.getElementById("barQloraFill").style.width = `${Math.max(7, (m.qlora.barValue / data.maxVram) * 100)}%`;
+      document.getElementById("barQloraFill").textContent = m.qlora.vram;
+
+      const thresholdContainer = document.getElementById("thresholdLines");
+      thresholdContainer.innerHTML = "";
+      data.thresholds.forEach((t) => {
+        const pct = Math.min(90, Math.max(10, (t.gb / data.maxVram) * 100));
+        const el = document.createElement("div");
+        el.className = "threshold-marker";
+        el.style.left = `${pct}%`;
+        el.textContent = t.label;
+        thresholdContainer.appendChild(el);
+      });
+
+      document.querySelectorAll("#methodCards .method-card").forEach((c) => {
+        c.classList.toggle("active", c.dataset.method === stateTab3.method);
+      });
+
+      const active = m[stateTab3.method];
+      document.getElementById("methodDetailPanel").innerHTML = `
+        <h4 style="font-size: 1.02rem; margin-bottom: 10px; color: var(--text-main);">🔍 Details: ${active.title}</h4>
+        <div class="grid-2" style="gap: 12px; font-size: 0.9rem;">
+          <div><strong>💾 VRAM-Bedarf:</strong> ${active.vram}</div>
+          <div><strong>📦 Checkpoint-Größe:</strong> ${active.checkpoint}</div>
+          <div><strong>🖥️ Empfohlene Hardware:</strong> ${active.hardware}</div>
+          <div><strong>✅ Vorteil:</strong> ${active.pros}</div>
+        </div>
+        <div style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">
+          <strong>⚠️ Trade-off:</strong> ${active.tradeoff}
+        </div>
+        <div style="margin-top: 8px; font-size: 0.8rem; color: var(--text-light);">
+          <em>Hinweis: Alle VRAM- und Hardware-Werte sind Richtwerte. Der tatsächliche Bedarf hängt stark von Sequenzlänge, Batch Size, Optimizer und Gradient Checkpointing ab.</em>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("#hwModelToggle .toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#hwModelToggle .toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        stateTab3.hwModel = btn.dataset.hwmodel;
+        updateTab3();
+      });
+    });
+
+    document.querySelectorAll("#methodCards .method-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        stateTab3.method = card.dataset.method;
+        updateTab3();
+      });
+    });
+
+    updateTab3();
+
+    /* ----------------------------------------------------------------------
+       6. STANDARDS: INFO-POPOVER, RESET & HELL/DUNKEL-SCHALTER (AM ENDE -> KEINE TDZ)
+       ---------------------------------------------------------------------- */
+    const infoWrap = document.getElementById("viz-info-wrap");
+    const infoBtn = document.getElementById("viz-info-btn");
+    if (infoWrap && infoBtn) {
+      infoBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = infoWrap.classList.toggle("open");
+        infoBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      document.addEventListener("click", (e) => {
+        if (infoWrap.classList.contains("open") && !infoWrap.contains(e.target)) {
+          infoWrap.classList.remove("open");
+          infoBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && infoWrap.classList.contains("open")) {
+          infoWrap.classList.remove("open");
+          infoBtn.setAttribute("aria-expanded", "false");
+          infoBtn.focus();
+        }
+      });
+    }
+
+    function resetAll() {
+      // Tab 1 zurücksetzen
+      selectAdapter("none");
+
+      // Tab 2 zurücksetzen
+      stateTab2 = {
+        trainState: "trained",
+        isMerged: false,
+        model: "7b",
+        rank: 16,
+        alpha: 32,
+        dropout: 0.05,
+        targetModules: [...presets.maximum.mods]
+      };
+      rankSlider.value = "2";
+      alphaSlider.value = "32";
+      dropoutSlider.value = "0.05";
+      document.querySelectorAll("#trainStateToggle .toggle-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.state === "trained");
+      });
+      document.querySelectorAll("#modelSizeTab2 .toggle-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.model === "7b");
+      });
+      document.querySelectorAll("#targetModulesGrid .mod-chip input").forEach((cb) => {
+        cb.checked = presets.maximum.mods.includes(cb.value);
+        cb.parentElement.classList.toggle("checked", cb.checked);
+      });
+      updateTab2();
+      updateGradStep(0);
+
+      // Tab 3 zurücksetzen
+      stateTab3.hwModel = "7b";
+      stateTab3.method = "qlora";
+      document.querySelectorAll("#hwModelToggle .toggle-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.hwmodel === "7b");
+      });
+      updateTab3();
+    }
+    window.resetAll = resetAll;
+
+    const THEME_KEY = "lora_weiterbildung_theme";
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function setTheme(theme) {
+      const normalized = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", normalized);
+      if (themeIcon) themeIcon.textContent = normalized === "dark" ? "☀️" : "🌙";
+      if (themeLabel) themeLabel.textContent = normalized === "dark" ? "Hell" : "Dunkel";
+      try {
+        localStorage.setItem(THEME_KEY, normalized);
+      } catch (_err) {}
+    }
+
+    function initTheme() {
+      let saved = "light";
+      try {
+        saved = localStorage.getItem(THEME_KEY) || "light";
+      } catch (_err) {
+        saved = "light";
+      }
+      setTheme(saved);
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        setTheme(current === "dark" ? "light" : "dark");
+      });
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>

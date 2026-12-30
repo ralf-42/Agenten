@@ -78,7 +78,7 @@ Entscheidungshilfen, Parametrierung, Optimierung und Training von Sprachmodellen
 | **DSPy** | Programmier- und Optimierungsmodell für LM-Pipelines (optionale Vertiefung) | [DSPy]({{ '/visualisierungen/prompt_dspy/' | relative_url }}){:target="_blank" rel="noopener"} |
 | **Quantisierung LLM** | Quantisierung von Sprachmodellen – Bit-Formate, VRAM & Qualitäts-Trade-off | [Quantisierung LLM]({{ '/visualisierungen/quantisierung_llm/' | relative_url }}){:target="_blank" rel="noopener"} |
 | **LLM-Training** | Pre-Training, SFT, RL und Evaluation im Überblick | [LLM-Training]({{ '/visualisierungen/llm_training/' | relative_url }}){:target="_blank" rel="noopener"} |
-| **Fine-Tuning LoRA** | Low-Rank Adaptation für effizientes Fine-Tuning | [LoRA Fine-Tuning]({{ '/visualisierungen/lora_fine_tuning/' | relative_url }}){:target="_blank" rel="noopener"} |
+| **LoRA – Fachliche Weiterbildung** | Einsteiger-Visualisierung zu LoRA: Weiterbildungs-Analogie, Agenten-Adapter-Switcher, Parameter & Full FT vs. LoRA vs. QLoRA | [LoRA Weiterbildung]({{ '/visualisierungen/lora_weiterbildung/' | relative_url }}){:target="_blank" rel="noopener"} |
 
 ---
 

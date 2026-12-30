@@ -80,25 +80,8 @@ Das Agent Lab läuft im Mock-Modus ohne Modellaufruf. Der Start-Reiter zeigt die
 
 ## Kursstruktur
 
-Der gemeinsame Grundlagenpfad führt von M01 bis M17. M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M80 begleitet das Leitprojekt. M90–M93 helfen bei Einrichtung und Projektpflege. M46 bleibt bis nach dem Pilotkurs reserviert.
+Der gemeinsame Grundlagenpfad führt von M01 bis M17. M20–M33 bieten Aufbauaufgaben, M40–M45 vertiefen einzelne Themen. M80 begleitet das Leitprojekt. M90–M93 helfen bei Einrichtung und Projektpflege. 
 
-[Alle Notebooks und Zuordnung der bisherigen Nummern](https://github.com/ralf-42/Agenten/blob/main/01_notebook/README.md)
-
-**Begleitnotebook zum Leitprojekt** · [M80 · PMO-Assistent in Gradio](https://colab.research.google.com/github/ralf-42/Agenten/blob/main/01_notebook/M80_pmo_mockup.ipynb) · [Online-Mockup ansehen](https://ralf-42.github.io/Agenten/visualisierungen/pmo_assistent/)
-
-| Tag | Gemeinsam | Grundlagen | Wahlangebote |
-| --- | --- | --- | --- |
-| Montag | Eigene Werkzeuge, erster Agent und Prompts | M01–M03 | M20, M80 als Demo |
-| Dienstag | Strukturierte Ausgaben, mehrere Werkzeuge, Ketten, erster Graph und Routing | M04–M08 | M21, M40 |
-| Mittwoch | Tool-Schleife, Checkpoints, Freigabe, erster Deep Agent und Suchindex | M09–M13 | M22, M23, M32, M45 |
-| Donnerstag | Recherche, manipulierte Quellen, Evaluation und Supervisor | M14–M16 | M24–M29, M31 |
-| Freitag | Skill ändern, Belege prüfen, Export ablehnen oder freigeben, MCP als Demo | M17 | Eigener Skill, M44 oder M30. M33 (nach der Demo) und M41–M43 im Selbststudium |
-
-Am Donnerstag spielen die Teilnehmenden im Supervisor-Block eine KI-Delegation-Poker-Runde. Am Anwendungsfall **PMO-Assistenten** entscheiden sie, welche Schritte autonom laufen dürfen und wo eine menschliche Freigabe nötig ist.
-
-### DeepAgents-Lernpfad
-
-Am Mittwoch delegierst du in M12 die Recherche an einen Subagenten. Am Donnerstag bindest du in M14 die Suche als Werkzeug ein und vergleichst in M15 Antworten mit denselben Treffern. Am Freitag veränderst du in M17 einen Skill und prüfst das Briefing vor dem Export. M44 und M45 vertiefen die Arbeit mit mehreren Skills und die Laufzeitsteuerung.
 
 ### Kursprogression auf einen Blick
 

@@ -146,7 +146,7 @@ Die Tabelle zeigt, welche Werte die **OpenAI Responses API** für die vier Kursm
 
 **Was unterscheidet `none` von `low`?**
 
-- **`none`** deaktiviert Reasoning. Das Modell erzeugt keine zusätzlichen Reasoning-Tokens. Das passt etwa, wenn du aus einem Protokoll ein ausdrücklich genanntes Datum übernehmen möchtest.
+- **`none`** deaktiviert Reasoning. Das Modell erzeugt keine zusätzlichen Reasoning-Tokens. Das passt etwa, wenn man aus einem Protokoll ein ausdrücklich genanntes Datum übernehmen möchte.
 - **`low`** lässt Reasoning mit geringem Aufwand zu. Das Modell kann zusätzliche Reasoning-Tokens verwenden, etwa um aus mehreren Terminen die passende Frist für eine bestimmte Aufgabe abzuleiten. Wie viele Tokens es dafür braucht, hängt von der Aufgabe ab.
 
 Bei GPT-6.2 Sol und GPT-6.3 Astra ist `low` die niedrigste verfügbare Stufe. Reasoning bleibt dabei aktiv. Laut [OpenAI Reasoning Guide](https://developers.openai.com/api/docs/guides/reasoning) werden Reasoning-Tokens als Ausgabetokens abgerechnet, auch wenn sie in der Antwort unsichtbar bleiben.
